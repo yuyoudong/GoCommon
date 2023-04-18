@@ -9,7 +9,12 @@ import (
 )
 
 func InitTracer(anyRobotURL, name, version, instance string) *sdktrace.TracerProvider {
-	traceClient := public.NewHTTPClient(public.WithAnyRobotURL(anyRobotURL))
+	var traceClient public.Client
+	if anyRobotURL == "" {
+		traceClient = public.NewStdoutClient("./AnyRobotTrace.txt")
+	} else {
+		traceClient = public.NewHTTPClient(public.WithAnyRobotURL(anyRobotURL))
+	}
 	traceExporter := ar_trace.NewExporter(traceClient)
 	public.SetServiceInfo(name, version, instance)
 	tracerProvider := sdktrace.NewTracerProvider(sdktrace.WithBatcher(traceExporter), sdktrace.WithResource(ar_trace.TraceResource()))
