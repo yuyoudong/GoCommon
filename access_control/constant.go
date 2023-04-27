@@ -21,3 +21,11 @@ func (a AccessType) Exist(b int32) bool {
 func (a AccessType) Add(b int32) int32 {
 	return a.ToInt32() | b
 }
+func (a AccessType) ExistBatch(args ...int32) bool {
+	for _, e := range args {
+		if (a.ToInt32() & e) <= 0 {
+			return false
+		}
+	}
+	return true
+}
