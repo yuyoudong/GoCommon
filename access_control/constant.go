@@ -14,18 +14,30 @@ func (a AccessType) ToInt32() int32 {
 	return int32(a)
 }
 
+//Exist return  b exist a AccessType
 func (a AccessType) Exist(b int32) bool {
-	return (a.ToInt32() & b) > 0
+	return (a.ToInt32() & b) == a.ToInt32() //>0
 }
 
-func (a AccessType) Add(b int32) int32 {
-	return a.ToInt32() | b
-}
+//ExistBatch return multiple b all exist a AccessType
 func (a AccessType) ExistBatch(args ...int32) bool {
-	for _, e := range args {
-		if (a.ToInt32() & e) <= 0 {
+	for _, e := range args { //<=0
+		if (a.ToInt32() & e) != a.ToInt32() { //false a.ToInt32() & e == 0
 			return false
 		}
 	}
 	return true
+}
+
+//Add return  b add a AccessType
+func (a AccessType) Add(b int32) int32 {
+	return a.ToInt32() | b
+}
+
+//Reduce return b reduce a AccessType, if b has not exist a AccessType return self,include  multiple a AccessType
+func (a AccessType) Reduce(b int32) int32 {
+	if a.ToInt32()&b == a.ToInt32() {
+		return b ^ a.ToInt32()
+	}
+	return b
 }
