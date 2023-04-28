@@ -37,3 +37,17 @@ const (
 func (i Resource) ToInt32() int32 {
 	return int32(i)
 }
+
+var SubResource = map[Resource]struct{}{
+	UnpublishedBusinessModel:     {},
+	UnpublishedBusinessForm:      {},
+	UnpublishedBusinessFlowchart: {},
+	UnpublishedBusinessIndicator: {},
+}
+
+func (i Resource) IsSubResource() bool {
+	if _, exist := SubResource[i]; exist {
+		return true
+	}
+	return false
+}
