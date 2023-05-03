@@ -31,10 +31,10 @@ const (
 	BusinessModelingTaskScope                          //业务建模任务
 	BusinessStandardizationTaskScope                   //业务标准化任务
 	BusinessIndicatorTaskScope                         //业务指标梳理任务
-	//TaskBusinessModel
-	//TaskBusinessForm
-	//TaskBusinessFlowchart
-	//TaskBusinessIndicator
+	TaskBusinessModel
+	TaskBusinessForm
+	TaskBusinessFlowchart
+	TaskBusinessIndicator
 
 	SLen int = iota
 )
