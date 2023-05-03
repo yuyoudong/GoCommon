@@ -13,30 +13,26 @@ func _() {
 	_ = x[BusinessForm-3]
 	_ = x[BusinessFlowchart-4]
 	_ = x[BusinessIndicator-5]
-	_ = x[UnpublishedBusinessModel-6]
-	_ = x[UnpublishedBusinessForm-7]
-	_ = x[UnpublishedBusinessFlowchart-8]
-	_ = x[UnpublishedBusinessIndicator-9]
-	_ = x[Project-10]
-	_ = x[Task-11]
-	_ = x[OperationLog-12]
-	_ = x[Flowchart-13]
-	_ = x[Role-14]
-	_ = x[BusinessStructure-15]
-	_ = x[BusinessStandard-16]
-	_ = x[BusinessKnowledgeNetwork-17]
-	_ = x[DataAcquisition-18]
-	_ = x[DataConnection-19]
-	_ = x[Metadata-20]
-	_ = x[DataSecurity-21]
-	_ = x[DataQuality-22]
-	_ = x[DataProcessing-23]
-	_ = x[DataUnderstand-24]
+	_ = x[Project-6]
+	_ = x[Task-7]
+	_ = x[OperationLog-8]
+	_ = x[Flowchart-9]
+	_ = x[Role-10]
+	_ = x[BusinessStructure-11]
+	_ = x[BusinessStandard-12]
+	_ = x[BusinessKnowledgeNetwork-13]
+	_ = x[DataAcquisition-14]
+	_ = x[DataConnection-15]
+	_ = x[Metadata-16]
+	_ = x[DataSecurity-17]
+	_ = x[DataQuality-18]
+	_ = x[DataProcessing-19]
+	_ = x[DataUnderstand-20]
 }
 
-const _Resource_name = "BusinessDomainBusinessModelBusinessFormBusinessFlowchartBusinessIndicatorUnpublishedBusinessModelUnpublishedBusinessFormUnpublishedBusinessFlowchartUnpublishedBusinessIndicatorProjectTaskOperationLogFlowchartRoleBusinessStructureBusinessStandardBusinessKnowledgeNetworkDataAcquisitionDataConnectionMetadataDataSecurityDataQualityDataProcessingDataUnderstand"
+const _Resource_name = "BusinessDomainBusinessModelBusinessFormBusinessFlowchartBusinessIndicatorProjectTaskOperationLogFlowchartRoleBusinessStructureBusinessStandardBusinessKnowledgeNetworkDataAcquisitionDataConnectionMetadataDataSecurityDataQualityDataProcessingDataUnderstand"
 
-var _Resource_index = [...]uint16{0, 14, 27, 39, 56, 73, 97, 120, 148, 176, 183, 187, 199, 208, 212, 229, 245, 269, 284, 298, 306, 318, 329, 343, 357}
+var _Resource_index = [...]uint8{0, 14, 27, 39, 56, 73, 80, 84, 96, 105, 109, 126, 142, 166, 181, 195, 203, 215, 226, 240, 254}
 
 func (i Resource) String() string {
 	i -= 1

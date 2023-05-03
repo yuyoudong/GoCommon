@@ -6,21 +6,23 @@ package access_control
 type Resource int32
 
 const (
-	BusinessDomain               Resource = iota + 1 //业务域
-	BusinessModel                                    //主干业务
-	BusinessForm                                     //业务表
-	BusinessFlowchart                                //流程图
-	BusinessIndicator                                //指标
-	UnpublishedBusinessModel                         //任务下主干业务
-	UnpublishedBusinessForm                          //任务下业务表
-	UnpublishedBusinessFlowchart                     //任务下流程图
-	UnpublishedBusinessIndicator                     //任务下指标
-	Project                                          //项目
-	Task                                             //任务
-	OperationLog                                     //操作日志
-	Flowchart                                        //流水线
-	Role                                             //角色
-	BusinessStructure                                //业务架构
+	BusinessDomain    Resource = iota + 1 //业务域
+	BusinessModel                         //主干业务
+	BusinessForm                          //业务表
+	BusinessFlowchart                     //流程图
+	BusinessIndicator                     //指标
+
+	//UnpublishedBusinessModel                         //任务下主干业务
+	//UnpublishedBusinessForm                          //任务下业务表
+	//UnpublishedBusinessFlowchart                     //任务下流程图
+	//UnpublishedBusinessIndicator                     //任务下指标
+
+	Project           //项目
+	Task              //任务
+	OperationLog      //操作日志
+	Flowchart         //流水线
+	Role              //角色
+	BusinessStructure //业务架构
 
 	BusinessStandard             //业务标准
 	BusinessKnowledgeNetwork     //业务知识网络
@@ -39,10 +41,14 @@ func (i Resource) ToInt32() int32 {
 }
 
 var SubResource = map[Resource]struct{}{
-	UnpublishedBusinessModel:     {},
-	UnpublishedBusinessForm:      {},
-	UnpublishedBusinessFlowchart: {},
-	UnpublishedBusinessIndicator: {},
+	//UnpublishedBusinessModel:     {},
+	//UnpublishedBusinessForm:      {},
+	//UnpublishedBusinessFlowchart: {},
+	//UnpublishedBusinessIndicator: {},
+	BusinessModel:     {},
+	BusinessForm:      {},
+	BusinessFlowchart: {},
+	BusinessIndicator: {},
 }
 
 func (i Resource) IsSubResource() bool {
