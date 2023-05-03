@@ -10,6 +10,13 @@ const (
 	DELETE_ACCESS
 )
 
+var AllAccessType = map[AccessType]struct{}{
+	GET_ACCESS:    {},
+	POST_ACCESS:   {},
+	PUT_ACCESS:    {},
+	DELETE_ACCESS: {},
+}
+
 func (a AccessType) ToInt32() int32 {
 	return int32(a)
 }
@@ -40,4 +47,24 @@ func (a AccessType) Reduce(b int32) int32 {
 		return b ^ a.ToInt32()
 	}
 	return b
+}
+
+func Verify(a int32) bool {
+	if a == NONE.ToInt32() {
+		return true
+	}
+	var tmp = NONE
+	for accessType, _ := range AllAccessType {
+		tmp = AccessType(tmp.Add(accessType.ToInt32()))
+	}
+	if a > tmp.ToInt32() {
+		return false
+	}
+	for accessType, _ := range AllAccessType {
+		if (accessType.ToInt32() & a) == accessType.ToInt32() {
+			return true
+		}
+	}
+
+	return false
 }
