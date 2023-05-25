@@ -24,16 +24,15 @@ const (
 	Role              Resource = 14 //角色
 	BusinessStructure Resource = 15 //业务架构
 
-	BusinessStandard         Resource = 16 //业务标准
-	BusinessKnowledgeNetwork Resource = 17 //业务知识网络
-	DataAcquisition          Resource = 18 //数据采集
-	DataConnection           Resource = 19 //数据连接
-	Metadata                 Resource = 20 //元数据管理
-	DataSecurity             Resource = 21 //数据安全
-	DataQuality              Resource = 22 //数据质量
-	DataProcessing           Resource = 23 //数据加工
-	DataUnderstand           Resource = 24 //数据理解
-	ILen                     int      = 24
+	NewStandard Resource = 16 //新建标准
+	//BusinessKnowledgeNetwork Resource = 17 //业务知识网络
+	DataAcquisition Resource = 18 //数据采集
+	//DataConnection           Resource = 19 //数据连接
+	//Metadata                 Resource = 20 //元数据管理
+	//DataSecurity             Resource = 21 //数据安全
+	DataQuality    Resource = 22 //数据质量
+	DataProcessing Resource = 23 //数据加工
+	// DataUnderstand           Resource = 24 //数据理解
 )
 
 func (i Resource) ToInt32() int32 {
