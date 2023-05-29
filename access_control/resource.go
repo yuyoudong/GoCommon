@@ -3,6 +3,16 @@ package access_control
 //go:generate go get golang.org/x/tools/cmd/stringer
 //go:generate $GOPATH/bin/stringer -type=Resource
 //go:generate go mod tidy
+
+/**
+增加后端资源，用于接口权限控制
+步骤：
+1. 增加后端资源枚举值
+2. 在相关服务对一组资源的接口的路由组中增加AccessControl中间件，即可进行访问控制
+3. 在configuration-center服务中给内置角色增加该权限值，通过INSERT SQL
+*/
+
+//Resource 后端资源枚举值，必须为正数，且不能与已有资源值重复
 type Resource int32
 
 const (
@@ -32,22 +42,4 @@ const (
 
 func (i Resource) ToInt32() int32 {
 	return int32(i)
-}
-
-var SubResource = map[Resource]struct{}{
-	//UnpublishedBusinessModel:     {},
-	//UnpublishedBusinessForm:      {},
-	//UnpublishedBusinessFlowchart: {},
-	//UnpublishedBusinessIndicator: {},
-	BusinessModel:     {},
-	BusinessForm:      {},
-	BusinessFlowchart: {},
-	BusinessIndicator: {},
-}
-
-func (i Resource) IsSubResource() bool {
-	if _, exist := SubResource[i]; exist {
-		return true
-	}
-	return false
 }

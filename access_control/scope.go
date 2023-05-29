@@ -8,6 +8,17 @@ import (
 //go:generate go get golang.org/x/tools/cmd/stringer
 //go:generate $GOPATH/bin/stringer -type=Scope
 //go:generate go mod tidy
+
+/**
+增加前端资源，用于界面的访问控制
+步骤：
+1. 增加前端资源枚举值
+2. 增加前端资源转换结构体映射属性
+3. 增加前端资源返回结构体映射属性
+4. 在configuration-center服务中给内置角色增加该权限值，通过INSERT SQL
+*/
+
+//Scope 1.前端资源枚举值，必须为负数,且不能与已有资源值重复
 type Scope int32
 
 const (
@@ -40,10 +51,7 @@ const (
 	TaskNewStandardScope          Scope = -31 //任务下新建标准
 )
 
-func (i Scope) ToInt32() int32 {
-	return int32(i)
-}
-
+//ScopeTransfer 2.前端资源转换结构体
 type ScopeTransfer struct {
 	NormalBusinessDomain    int32 `type:"-1"` //业务域
 	NormalBusinessStructure int32 `type:"-2"` //业务架构
@@ -78,16 +86,7 @@ type ScopeTransfer struct {
 	TaskNewStandard                int32 `type:"-31"` //任务下新建标准
 }
 
-func (r *ScopeTransfer) SetValue(tag Scope, value int32) {
-	rt := reflect.TypeOf(*r)
-	for k := 0; k < rt.NumField(); k++ {
-		if rt.Field(k).Tag.Get("type") == strconv.Itoa(int(tag)) {
-			reflect.ValueOf(r).Elem().FieldByName(rt.Field(k).Name).SetInt(int64(value))
-			return
-		}
-	}
-}
-
+//AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
 type AccessControl struct {
 	Normal Normal     `json:"normal"`
 	Task   TaskStruct `json:"task"`
@@ -123,4 +122,41 @@ type TaskStruct struct {
 	TaskBusinessFlowchart int32 `json:"business_flowchart"` //业务流程图
 	TaskBusinessIndicator int32 `json:"business_indicator"` //指标
 	TaskNewStandard       int32 `json:"new_standard"`       //新建标准
+}
+
+//————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
+
+func (r *ScopeTransfer) SetValue(tag Scope, value int32) {
+	rt := reflect.TypeOf(*r)
+	for k := 0; k < rt.NumField(); k++ {
+		if rt.Field(k).Tag.Get("type") == strconv.Itoa(int(tag)) {
+			reflect.ValueOf(r).Elem().FieldByName(rt.Field(k).Name).SetInt(int64(value))
+			return
+		}
+	}
+}
+func (i Scope) ToInt32() int32 {
+	return int32(i)
+}
+
+//ManageScopeSet 管理员权限，拥有以下资源即拥有管理员权限
+var ManageScopeSet = map[Scope]struct{}{
+	BusinessDomainScope:    {},
+	BusinessStructureScope: {},
+	BusinessModelScope:     {},
+	BusinessFormScope:      {},
+	BusinessFlowchartScope: {},
+	BusinessIndicatorScope: {},
+	ProjectScope:           {},
+	PipelineKanbanScope:    {},
+	TaskKanbanScope:        {},
+	TaskScope:              {},
+	PipelineScope:          {},
+}
+
+func (i Scope) IsSubResource() bool {
+	if _, exist := ManageScopeSet[i]; exist {
+		return true
+	}
+	return false
 }
