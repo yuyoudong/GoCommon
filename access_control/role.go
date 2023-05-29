@@ -1,5 +1,7 @@
 package access_control
 
+//以下为系统内置角色
+
 const ProjectMgm = "09095468-122a-4c6a-8bd3-0c2e438782de"                //项目管理员
 const SystemMgm = "033a0ef3-f98f-4498-a8b8-1d6266f500a3"                 //系统管理员
 const BusinessMgm = "2927b1fb-df1b-451c-9519-4ba6aa46a22"                //业务管理员
