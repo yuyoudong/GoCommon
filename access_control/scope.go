@@ -27,17 +27,12 @@ const (
 	DataQualityScope              Scope = -20 //数据质量
 	DataProcessingScope           Scope = -21 //数据加工
 	DataUnderstandScope           Scope = -22 //数据理解
-	//BusinessModelingTaskScope        Scope = -23 //业务建模任务
-	//BusinessStandardizationTaskScope Scope = -24 //业务标准化任务
-	//BusinessIndicatorTaskScope       Scope = -25 //业务指标梳理任务
-	TaskBusinessModel     Scope = -26 //任务下主干业务
-	TaskBusinessForm      Scope = -27 //任务下业务表
-	TaskBusinessFlowchart Scope = -28 //任务下业务流程图
-	TaskBusinessIndicator Scope = -29 //任务下指标
-	NewStandardScope      Scope = -30 //新建标准
-	//BusinessNewStandardizationTaskScope Scope = -30 //新建标准任务
-	//BusinessAcquisitionTaskScope        Scope = -31 //数据采集任务
-	//BusinessProcessingTaskScope         Scope = -32 //数据加工任务
+	TaskBusinessModel             Scope = -26 //任务下主干业务
+	TaskBusinessForm              Scope = -27 //任务下业务表
+	TaskBusinessFlowchart         Scope = -28 //任务下业务流程图
+	TaskBusinessIndicator         Scope = -29 //任务下指标
+	NewStandardScope              Scope = -30 //新建标准
+	TaskNewStandardScope          Scope = -31 //任务下新建标准
 
 	SLen int = 29
 )
