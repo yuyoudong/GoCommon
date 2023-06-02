@@ -22,12 +22,10 @@ func _() {
 	_ = x[RoleScope - -13]
 	_ = x[BusinessStandardScope - -14]
 	_ = x[BusinessKnowledgeNetworkScope - -15]
-	_ = x[DataAcquisitionScope - -16]
 	_ = x[DataConnectScope - -17]
 	_ = x[MetadataScope - -18]
 	_ = x[DataSecurityScope - -19]
 	_ = x[DataQualityScope - -20]
-	_ = x[DataProcessingScope - -21]
 	_ = x[DataUnderstandScope - -22]
 	_ = x[TaskBusinessModel - -26]
 	_ = x[TaskBusinessForm - -27]
@@ -35,31 +33,43 @@ func _() {
 	_ = x[TaskBusinessIndicator - -29]
 	_ = x[NewStandardScope - -30]
 	_ = x[TaskNewStandardScope - -31]
+	_ = x[DataAcquisitionScope - -32]
+	_ = x[TaskDataAcquisitionScope - -33]
+	_ = x[DataProcessingScope - -34]
+	_ = x[TaskDataProcessingScope - -35]
 }
 
 const (
-	_Scope_name_0 = "TaskNewStandardScopeNewStandardScopeTaskBusinessIndicatorTaskBusinessFlowchartTaskBusinessFormTaskBusinessModel"
-	_Scope_name_1 = "DataUnderstandScopeDataProcessingScopeDataQualityScopeDataSecurityScopeMetadataScopeDataConnectScopeDataAcquisitionScopeBusinessKnowledgeNetworkScopeBusinessStandardScopeRoleScopePipelineScopeTaskScopeTaskKanbanScopePipelineKanbanScopeProjectScope"
-	_Scope_name_2 = "BusinessIndicatorScopeBusinessFlowchartScopeBusinessFormScopeBusinessModelScopeBusinessStructureScopeBusinessDomainScope"
+	_Scope_name_0 = "TaskDataProcessingScopeDataProcessingScopeTaskDataAcquisitionScopeDataAcquisitionScopeTaskNewStandardScopeNewStandardScopeTaskBusinessIndicatorTaskBusinessFlowchartTaskBusinessFormTaskBusinessModel"
+	_Scope_name_1 = "DataUnderstandScope"
+	_Scope_name_2 = "DataQualityScopeDataSecurityScopeMetadataScopeDataConnectScope"
+	_Scope_name_3 = "BusinessKnowledgeNetworkScopeBusinessStandardScopeRoleScopePipelineScopeTaskScopeTaskKanbanScopePipelineKanbanScopeProjectScope"
+	_Scope_name_4 = "BusinessIndicatorScopeBusinessFlowchartScopeBusinessFormScopeBusinessModelScopeBusinessStructureScopeBusinessDomainScope"
 )
 
 var (
-	_Scope_index_0 = [...]uint8{0, 20, 36, 57, 78, 94, 111}
-	_Scope_index_1 = [...]uint8{0, 19, 38, 54, 71, 84, 100, 120, 149, 170, 179, 192, 201, 216, 235, 247}
-	_Scope_index_2 = [...]uint8{0, 22, 44, 61, 79, 101, 120}
+	_Scope_index_0 = [...]uint8{0, 23, 42, 66, 86, 106, 122, 143, 164, 180, 197}
+	_Scope_index_2 = [...]uint8{0, 16, 33, 46, 62}
+	_Scope_index_3 = [...]uint8{0, 29, 50, 59, 72, 81, 96, 115, 127}
+	_Scope_index_4 = [...]uint8{0, 22, 44, 61, 79, 101, 120}
 )
 
 func (i Scope) String() string {
 	switch {
-	case -31 <= i && i <= -26:
-		i -= -31
+	case -35 <= i && i <= -26:
+		i -= -35
 		return _Scope_name_0[_Scope_index_0[i]:_Scope_index_0[i+1]]
-	case -22 <= i && i <= -8:
-		i -= -22
-		return _Scope_name_1[_Scope_index_1[i]:_Scope_index_1[i+1]]
+	case i == -22:
+		return _Scope_name_1
+	case -20 <= i && i <= -17:
+		i -= -20
+		return _Scope_name_2[_Scope_index_2[i]:_Scope_index_2[i+1]]
+	case -15 <= i && i <= -8:
+		i -= -15
+		return _Scope_name_3[_Scope_index_3[i]:_Scope_index_3[i+1]]
 	case -6 <= i && i <= -1:
 		i -= -6
-		return _Scope_name_2[_Scope_index_2[i]:_Scope_index_2[i+1]]
+		return _Scope_name_4[_Scope_index_4[i]:_Scope_index_4[i+1]]
 	default:
 		return "Scope(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
