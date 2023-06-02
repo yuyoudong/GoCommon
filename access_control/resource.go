@@ -35,9 +35,8 @@ const (
 	BusinessStructure Resource = 15 //业务架构
 
 	NewStandard     Resource = 16 //新建标准
-	DataAcquisition Resource = 18 //数据采集
-	DataQuality     Resource = 22 //数据质量
-	DataProcessing  Resource = 23 //数据加工
+	DataAcquisition Resource = 17 //数据采集
+	DataProcessing  Resource = 18 //数据加工
 )
 
 func (i Resource) ToInt32() int32 {
