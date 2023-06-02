@@ -36,12 +36,10 @@ const (
 	RoleScope                     Scope = -13 //角色
 	BusinessStandardScope         Scope = -14 //业务标准
 	BusinessKnowledgeNetworkScope Scope = -15 //业务知识网络
-	DataAcquisitionScope          Scope = -16 //数据采集
 	DataConnectScope              Scope = -17 //数据连接
 	MetadataScope                 Scope = -18 //元数据管理
 	DataSecurityScope             Scope = -19 //数据安全
 	DataQualityScope              Scope = -20 //数据质量
-	DataProcessingScope           Scope = -21 //数据加工
 	DataUnderstandScope           Scope = -22 //数据理解
 	TaskBusinessModel             Scope = -26 //任务下主干业务
 	TaskBusinessForm              Scope = -27 //任务下业务表
@@ -49,6 +47,11 @@ const (
 	TaskBusinessIndicator         Scope = -29 //任务下指标
 	NewStandardScope              Scope = -30 //新建标准
 	TaskNewStandardScope          Scope = -31 //任务下新建标准
+	DataAcquisitionScope          Scope = -32 //数据采集
+	TaskDataAcquisitionScope      Scope = -33 //任务下数据采集
+	DataProcessingScope           Scope = -34 //数据加工
+	TaskDataProcessingScope       Scope = -35 //任务下数据加工
+
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -68,12 +71,10 @@ type ScopeTransfer struct {
 	NormalRole                     int32 `type:"-13"` //角色
 	NormalBusinessStandard         int32 `type:"-14"` //业务标准
 	NormalBusinessKnowledgeNetwork int32 `type:"-15"` //业务知识网络
-	NormalDataAcquisition          int32 `type:"-16"` //数据采集
 	NormalDataConnect              int32 `type:"-17"` //数据连接
 	NormalMetadata                 int32 `type:"-18"` //元数据管理
 	NormalDataSecurity             int32 `type:"-19"` //数据安全
 	NormalDataQuality              int32 `type:"-20"` //数据质量
-	NormalDataProcessing           int32 `type:"-21"` //数据加工
 	NormalDataUnderstand           int32 `type:"-22"` //数据理解
 	BusinessModelingTask           int32 `type:"-23"` //业务建模任务
 	BusinessStandardizationTask    int32 `type:"-24"` //业务标准化任务
@@ -84,6 +85,10 @@ type ScopeTransfer struct {
 	TaskBusinessIndicator          int32 `type:"-29"` //任务下指标
 	NormalNewStandard              int32 `type:"-30"` //新建标准
 	TaskNewStandard                int32 `type:"-31"` //任务下新建标准
+	NormalDataAcquisition          int32 `type:"-32"` //数据采集
+	TaskDataAcquisition            int32 `type:"-33"` //任务下数据采集
+	NormalDataProcessing           int32 `type:"-34"` //数据加工
+	TaskDataProcessing             int32 `type:"-35"` //任务下数据加工
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -122,6 +127,8 @@ type TaskStruct struct {
 	TaskBusinessFlowchart int32 `json:"business_flowchart"` //业务流程图
 	TaskBusinessIndicator int32 `json:"business_indicator"` //指标
 	TaskNewStandard       int32 `json:"new_standard"`       //新建标准
+	TaskDataAcquisition   int32 `json:"data_acquisition"`   //数据采集
+	TaskDataProcessing    int32 `json:"data_processing"`    //数据加工
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
