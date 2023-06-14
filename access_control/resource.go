@@ -37,6 +37,7 @@ const (
 	NewStandard     Resource = 16 //新建标准
 	DataAcquisition Resource = 17 //数据采集
 	DataProcessing  Resource = 18 //数据加工
+	DataSource      Resource = 19 //数据源
 )
 
 func (i Resource) ToInt32() int32 {

@@ -52,6 +52,7 @@ const (
 	DataProcessingScope           Scope = -34 //数据加工
 	TaskDataProcessingScope       Scope = -35 //任务下数据加工
 	TaskStdCreateScope            Scope = -36 //标准化-标准创建任务表
+	DataSourceScope               Scope = -37 //数据源
 
 )
 
@@ -91,6 +92,7 @@ type ScopeTransfer struct {
 	NormalDataProcessing           int32 `type:"-34"` //数据加工
 	TaskDataProcessing             int32 `type:"-35"` //任务下数据加工
 	TaskStdCreate                  int32 `type:"-36"` //标准化-标准创建任务表
+	NormalDataSource               int32 `type:"-37"` //数据源
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -122,6 +124,7 @@ type Normal struct {
 	NormalDataProcessing           int32 `json:"data_processing"`            //数据加工
 	NormalDataUnderstand           int32 `json:"data_understand"`            //数据理解
 	NormalNewStandard              int32 `json:"new_standard"`               //新建标准
+	NormalDataSource               int32 `json:"datasource"`                 //数据源
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

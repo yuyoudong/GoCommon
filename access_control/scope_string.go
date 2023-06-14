@@ -38,10 +38,11 @@ func _() {
 	_ = x[DataProcessingScope - -34]
 	_ = x[TaskDataProcessingScope - -35]
 	_ = x[TaskStdCreateScope - -36]
+	_ = x[DataSourceScope - -37]
 }
 
 const (
-	_Scope_name_0 = "TaskStdCreateScopeTaskDataProcessingScopeDataProcessingScopeTaskDataAcquisitionScopeDataAcquisitionScopeTaskNewStandardScopeNewStandardScopeTaskBusinessIndicatorTaskBusinessFlowchartTaskBusinessFormTaskBusinessModel"
+	_Scope_name_0 = "DataSourceScopeTaskStdCreateScopeTaskDataProcessingScopeDataProcessingScopeTaskDataAcquisitionScopeDataAcquisitionScopeTaskNewStandardScopeNewStandardScopeTaskBusinessIndicatorTaskBusinessFlowchartTaskBusinessFormTaskBusinessModel"
 	_Scope_name_1 = "DataUnderstandScope"
 	_Scope_name_2 = "DataQualityScopeDataSecurityScopeMetadataScopeDataConnectScope"
 	_Scope_name_3 = "BusinessKnowledgeNetworkScopeBusinessStandardScopeRoleScopePipelineScopeTaskScopeTaskKanbanScopePipelineKanbanScopeProjectScope"
@@ -49,7 +50,7 @@ const (
 )
 
 var (
-	_Scope_index_0 = [...]uint8{0, 18, 41, 60, 84, 104, 124, 140, 161, 182, 198, 215}
+	_Scope_index_0 = [...]uint8{0, 15, 33, 56, 75, 99, 119, 139, 155, 176, 197, 213, 230}
 	_Scope_index_2 = [...]uint8{0, 16, 33, 46, 62}
 	_Scope_index_3 = [...]uint8{0, 29, 50, 59, 72, 81, 96, 115, 127}
 	_Scope_index_4 = [...]uint8{0, 22, 44, 61, 79, 101, 120}
@@ -57,8 +58,8 @@ var (
 
 func (i Scope) String() string {
 	switch {
-	case -36 <= i && i <= -26:
-		i -= -36
+	case -37 <= i && i <= -26:
+		i -= -37
 		return _Scope_name_0[_Scope_index_0[i]:_Scope_index_0[i+1]]
 	case i == -22:
 		return _Scope_name_1
