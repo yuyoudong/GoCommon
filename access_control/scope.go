@@ -124,7 +124,7 @@ type Normal struct {
 	NormalDataProcessing           int32 `json:"data_processing"`            //数据加工
 	NormalDataUnderstand           int32 `json:"data_understand"`            //数据理解
 	NormalNewStandard              int32 `json:"new_standard"`               //新建标准
-	//NormalDataSource               int32 `json:"datasource"`                 //数据源
+	NormalDataSource               int32 `json:"datasource"`                 //数据源
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
