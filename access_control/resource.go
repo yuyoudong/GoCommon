@@ -38,6 +38,9 @@ const (
 	DataAcquisition Resource = 17 //数据采集
 	DataProcessing  Resource = 18 //数据加工
 	DataSource      Resource = 19 //数据源
+
+	GlossaryAndBusinessDomainDefinition Resource = 20 //业务域定义
+	CatalogCategory                     Resource = 21 //目录分类
 )
 
 func (i Resource) ToInt32() int32 {
