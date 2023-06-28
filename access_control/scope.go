@@ -54,6 +54,8 @@ const (
 	TaskStdCreateScope            Scope = -36 //标准化-标准创建任务表
 	DataSourceScope               Scope = -37 //数据源
 
+	GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
+	CatalogCategoryScope                     Scope = -39 //目录分类
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -93,6 +95,9 @@ type ScopeTransfer struct {
 	TaskDataProcessing             int32 `type:"-35"` //任务下数据加工
 	TaskStdCreate                  int32 `type:"-36"` //标准化-标准创建任务表
 	NormalDataSource               int32 `type:"-37"` //数据源
+
+	NormalGlossaryAndBusinessDomainDefinition int32 `type:"-38"` //术语表和业务域定义
+	NormalCatalogCategory                     int32 `type:"-39"` //目录分类
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -125,6 +130,9 @@ type Normal struct {
 	NormalDataUnderstand           int32 `json:"data_understand"`            //数据理解
 	NormalNewStandard              int32 `json:"new_standard"`               //新建标准
 	NormalDataSource               int32 `json:"datasource"`                 //数据源
+
+	NormalGlossaryAndBusinessDomainDefinition int32 `json:"glossary_and_business_domain_definition"` //术语表和业务域定义
+	NormalCatalogCategory                     int32 `json:"catalog_category"`                        //目录分类
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
