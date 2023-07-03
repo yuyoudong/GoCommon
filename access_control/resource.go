@@ -41,6 +41,13 @@ const (
 
 	GlossaryAndBusinessDomainDefinition Resource = 20 //业务域定义
 	CatalogCategory                     Resource = 21 //目录分类
+
+	DataResourceCatalogBusinessObject Resource = 22 //数据资产目录-业务对象
+	DataResourceCatalogDataCatalog    Resource = 23 //数据资产目录-数据目录
+	DataResourceCatalogFeatureMgm     Resource = 24 //数据资产目录-需求管理
+	DataResourceCatalogApplyList      Resource = 25 //数据资产目录-申请清单
+
+	DataFeatureMgm Resource = 26 //数据需求管理
 )
 
 func (i Resource) ToInt32() int32 {
