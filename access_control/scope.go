@@ -57,13 +57,14 @@ const (
 	GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
 	CatalogCategoryScope                     Scope = -39 //目录分类
 
-	DataAssetOverviewScope                 = -40 //数据资产全景
-	DataResourceCatalogBusinessObjectScope = -41 //数据资产目录-业务对象
-	DataResourceCatalogDataCatalogScope    = -42 //数据资产目录-数据目录
-	DataResourceCatalogFeatureMgmScope     = -43 //数据资产目录-需求管理
-	DataResourceCatalogApplyListScope      = -44 //数据资产目录-申请清单
+	DataAssetOverviewScope                    = -40 //数据资产全景
+	DataResourceCatalogBusinessObjectScope    = -41 //数据资产目录-业务对象
+	DataResourceCatalogDataCatalogScope       = -42 //数据资产目录-数据目录
+	NormalDataResourceCatalogDataFeatureScope = -43 //数据资产目录-数据需求
+	DataResourceCatalogApplyListScope         = -44 //数据资产目录-申请清单
 
-	DataFeatureMgmScope = -45 //数据需求管理
+	DataFeatureScope        = -45 //数据需求管理-数据需求
+	DataFeatureAnalyzeScope = -46 //数据需求管理-数据需求分析
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -110,9 +111,10 @@ type ScopeTransfer struct {
 	NormalDataAssetOverviewScope                 int32 `type:"-40"`
 	NormalDataResourceCatalogBusinessObjectScope int32 `type:"-41"`
 	NormalDataResourceCatalogDataCatalogScope    int32 `type:"-42"`
-	NormalDataResourceCatalogFeatureMgmScope     int32 `type:"-43"`
+	NormalDataResourceCatalogDataFeatureScope    int32 `type:"-43"`
 	NormalDataResourceCatalogApplyListScope      int32 `type:"-44"`
-	NormalDataFeatureMgmScope                    int32 `type:"-45"`
+	NormalDataFeatureScope                       int32 `type:"-45"`
+	NormalDataFeatureAnalyzeScope                int32 `type:"-46"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -152,9 +154,10 @@ type Normal struct {
 	NormalDataAssetOverviewScope                 int32 `json:"data_asset_overview"`
 	NormalDataResourceCatalogBusinessObjectScope int32 `json:"data_resource_catalog_business_object"`
 	NormalDataResourceCatalogDataCatalogScope    int32 `json:"data_resource_catalog_data_catalog"`
-	NormalDataResourceCatalogFeatureMgmScope     int32 `json:"data_resource_catalog_feature_mgm"`
+	NormalDataResourceCatalogDataFeatureScope    int32 `json:"data_resource_catalog_data_feature"`
 	NormalDataResourceCatalogApplyListScope      int32 `json:"data_resource_catalog_apply_list"`
-	NormalDataFeatureMgmScope                    int32 `json:"data_feature_mgm"`
+	NormalDataFeatureScope                       int32 `json:"data_feature"`
+	NormalDataFeatureAnalyzeScope                int32 `json:"data_feature_analyze"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
