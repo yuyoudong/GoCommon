@@ -49,6 +49,9 @@ const (
 
 	DataFeature        Resource = 26 //数据需求管理-数据需求
 	DataFeatureAnalyze Resource = 26 //数据需求管理-数据需求分析
+
+	Glossary     = 27 //业务标准-业务术语
+	DataStandard = 28 //业务标准-数据标准
 )
 
 func (i Resource) ToInt32() int32 {
