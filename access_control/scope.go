@@ -57,19 +57,22 @@ const (
 	GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
 	CatalogCategoryScope                     Scope = -39 //目录分类
 
-	DataAssetOverviewScope                    = -40 //数据资产全景
-	DataResourceCatalogBusinessObjectScope    = -41 //数据资产目录-业务对象
-	DataResourceCatalogDataCatalogScope       = -42 //数据资产目录-数据目录
-	NormalDataResourceCatalogDataFeatureScope = -43 //数据资产目录-数据需求
-	DataResourceCatalogApplyListScope         = -44 //数据资产目录-申请清单
+	DataAssetOverviewScope                    Scope = -40 //数据资产全景 无对应后端接口
+	DataResourceCatalogBusinessObjectScope    Scope = -41 //数据资产目录-业务对象 22
+	DataResourceCatalogDataCatalogScope       Scope = -42 //数据资产目录-数据目录 23
+	NormalDataResourceCatalogDataFeatureScope Scope = -43 //数据资产目录-数据需求 24
+	DataResourceCatalogApplyListScope         Scope = -44 //数据资产目录-申请清单 25
 
-	DataFeatureScope        = -45 //数据需求管理-数据需求
-	DataFeatureAnalyzeScope = -46 //数据需求管理-数据需求分析
+	DataResourceCatalogScope Scope = -45 //数据目录管理-数据资源目录 26
+	DataFeatureScope         Scope = -46 //数据需求管理-数据需求 27
+	DataFeatureAnalyzeScope  Scope = -47 //数据需求管理-数据需求分析 28
 
-	GlossaryScope     = -47 //业务标准-业务术语
-	DataStandardScope = -48 //业务标准-数据标准
+	GlossaryScope    Scope = -48 //业务标准-业务术语 29
+	DataElementScope Scope = -49 //业务标准-数据标准-数据元 30
+	CodeTableScope   Scope = -50 //业务标准-数据标准-码表 31
+	CodeRulesScope   Scope = -51 //业务标准-数据标准-编码规则 32
 
-	ServiceManagementScope = -49 //接口服务管理
+	ServiceManagementScope = -52 //接口服务管理 33
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -118,13 +121,17 @@ type ScopeTransfer struct {
 	NormalDataResourceCatalogDataCatalogScope    int32 `type:"-42"`
 	NormalDataResourceCatalogDataFeatureScope    int32 `type:"-43"`
 	NormalDataResourceCatalogApplyListScope      int32 `type:"-44"`
-	NormalDataFeatureScope                       int32 `type:"-45"`
-	NormalDataFeatureAnalyzeScope                int32 `type:"-46"`
 
-	NormalGlossaryScope     int32 `type:"-47"`
-	NormalDataStandardScope int32 `type:"-48"`
+	NormalDataResourceCatalogScope int32 `type:"-45"`
+	NormalDataFeatureScope         int32 `type:"-46"`
+	NormalDataFeatureAnalyzeScope  int32 `type:"-47"`
 
-	NormalServiceManagementScope int32 `type:"-49"`
+	NormalGlossaryScope    int32 `type:"-48"`
+	NormalDataElementScope int32 `type:"-49"`
+	NormalCodeTableScope   int32 `type:"-50"`
+	NormalCodeRulesScope   int32 `type:"-51"`
+
+	NormalServiceManagementScope int32 `type:"-52"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -169,8 +176,11 @@ type Normal struct {
 	NormalDataFeatureScope                       int32 `json:"data_feature"`
 	NormalDataFeatureAnalyzeScope                int32 `json:"data_feature_analyze"`
 
-	NormalGlossaryScope          int32 `json:"glossary"`
-	NormalDataStandardScope      int32 `json:"data_stadnard"`
+	NormalGlossaryScope    int32 `json:"glossary"`
+	NormalDataElementScope int32 `json:"data_element"`
+	NormalCodeTableScope   int32 `json:"code_table"`
+	NormalCodeRulesScope   int32 `json:"code_rules"`
+
 	NormalServiceManagementScope int32 `json:"service_management"`
 }
 type TaskStruct struct {

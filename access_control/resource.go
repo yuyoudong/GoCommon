@@ -47,12 +47,17 @@ const (
 	DataResourceCatalogDataFeature    Resource = 24 //数据资产目录-需求管理
 	DataResourceCatalogApplyList      Resource = 25 //数据资产目录-申请清单
 
-	DataFeature        Resource = 26 //数据需求管理-数据需求
-	DataFeatureAnalyze Resource = 26 //数据需求管理-数据需求分析
+	DataResourceCatalog Resource = 26 //数据目录管理-数据资源目录
+	DataFeature         Resource = 27 //数据需求管理-数据需求
+	DataFeatureAnalyze  Resource = 28 //数据需求管理-数据需求分析
 
-	Glossary          = 27 //业务标准-业务术语
-	DataStandard      = 28 //业务标准-数据标准
-	ServiceManagement = 29 //接口服务管理
+	Glossary    = 29 //业务标准-业务术语
+	DataElement = 30 //业务标准-数据标准-数据元
+	CodeTable   = 31 //业务标准-数据标准-码表
+	CodeRules   = 32 //业务标准-数据标准-编码规则
+
+	ServiceManagement = 33 //接口服务管理
+
 )
 
 func (i Resource) ToInt32() int32 {
