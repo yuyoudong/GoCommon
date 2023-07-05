@@ -52,7 +52,7 @@ const (
 
 	Glossary          = 27 //业务标准-业务术语
 	DataStandard      = 28 //业务标准-数据标准
-	ServiceManagement = 28 //业务标准-数据标准
+	ServiceManagement = 28 //接口服务管理
 )
 
 func (i Resource) ToInt32() int32 {

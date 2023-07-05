@@ -69,7 +69,7 @@ const (
 	GlossaryScope     = -47 //业务标准-业务术语
 	DataStandardScope = -48 //业务标准-数据标准
 
-	ServiceManagementScope = -49 //业务标准-数据标准
+	ServiceManagementScope = -49 //接口服务管理
 )
 
 //ScopeTransfer 2.前端资源转换结构体
