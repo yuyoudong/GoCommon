@@ -17,7 +17,7 @@ const IndicatorMgmEngineer = "d173ed4c-d4f2-44bb-8a75-646d13e195a2"      //指�
 
 const TCSystemMgm = "tc1a0ef3-f98f-4498-a8b8-1d6266f500a3"            //系统管理员
 const TCDataOperationEngineer = "tc2a0ef3-df1b-451c-9519-4ba6aa46a22" //数据运营工程师
-const TCDataGroomingEngineer = "tc3a0ef3-97e0-4d8b-a904-c8a01fc444fd" //数据治理工程师
+const TCDataGovernEngineer = "tc3a0ef3-97e0-4d8b-a904-c8a01fc444fd"   //数据治理工程师
 const TCDataOwner = "tc4a0ef3-1e1c-4bf6-ba63-1dcbbf980d10"            //数据owner
 const TCDataButler = "tc5a0ef3-1e1c-4bf6-ba63-4ba6aa46a22"            //数据管家
 const TCNormal = "tc6a0ef3-1e1c-4bf6-ba63-c8a01fc445fd"               //普通用户
