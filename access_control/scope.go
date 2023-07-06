@@ -72,7 +72,7 @@ const (
 	CodeTableScope   Scope = -50 //业务标准-数据标准-码表 31
 	CodeRulesScope   Scope = -51 //业务标准-数据标准-编码规则 32
 
-	ServiceManagementScope = -52 //接口服务管理 33
+	ServiceManagementScope Scope = -52 //接口服务管理 33
 )
 
 //ScopeTransfer 2.前端资源转换结构体
