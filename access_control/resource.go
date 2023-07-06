@@ -51,12 +51,10 @@ const (
 	DataFeature         Resource = 27 //数据需求管理-数据需求
 	DataFeatureAnalyze  Resource = 28 //数据需求管理-数据需求分析
 
-	Glossary    Resource = 29 //业务标准-业务术语
-	DataElement Resource = 30 //业务标准-数据标准-数据元
-	CodeTable   Resource = 31 //业务标准-数据标准-码表
-	CodeRules   Resource = 32 //业务标准-数据标准-编码规则
+	Glossary     Resource = 29 //业务标准-业务术语
+	DataStandard Resource = 30 //业务标准-数据标准
 
-	ServiceManagement Resource = 33 //接口服务管理
+	ServiceManagement Resource = 31 //接口服务管理
 
 )
 
