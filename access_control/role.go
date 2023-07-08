@@ -15,10 +15,10 @@ const IndicatorMgmEngineer = "d173ed4c-d4f2-44bb-8a75-646d13e195a2"      //指�
 
 //region 以下tc系统内置角色
 
-const TCSystemMgm = "tc1a0ef3-f98f-4498-a8b8-1d6266f500a3"            //系统管理员
-const TCDataOperationEngineer = "tc2a0ef3-df1b-451c-9519-4ba6aa46a22" //数据运营工程师
-const TCDataGovernEngineer = "tc3a0ef3-97e0-4d8b-a904-c8a01fc444fd"   //数据治理工程师
-const TCDataOwner = "tc4a0ef3-1e1c-4bf6-ba63-1dcbbf980d10"            //数据owner
-const TCDataButler = "tc5a0ef3-1e1c-4bf6-ba63-4ba6aa46a22"            //数据管家
-const TCNormal = "tc6a0ef3-1e1c-4bf6-ba63-c8a01fc445fd"               //普通用户
+const TCSystemMgm = "00001f64-209f-4260-91f8-c61c6f820136"             //系统管理员
+const TCDataOwner = "00002fb7-1e54-4ce1-bc02-626cb1f85f62"             //数据owner
+const TCDataButler = "00003148-fbbf-4879-988d-54af7c98c7ed"            //数据管家
+const TCDataOperationEngineer = "00004606-f318-450f-bc53-f0720b27acff" //数据运营工程师
+const TCDataGovernEngineer = "00005871-cedd-4216-bde0-94ced210e898"    //数据治理工程师
+const TCNormal = "0000663b-46a9-45e4-b6f7-a6bd8c18bd46"                //普通用户
 //endregion
