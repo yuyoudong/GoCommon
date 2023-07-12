@@ -56,6 +56,8 @@ const (
 
 	ServiceManagement Resource = 31 //接口服务管理
 
+	DataExplorationUnderstanding Resource = 32 //数据探查理解
+
 )
 
 func (i Resource) ToInt32() int32 {

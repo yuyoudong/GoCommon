@@ -63,7 +63,7 @@ const (
 	DataResourceCatalogDataFeatureScope    Scope = -43 //数据资产目录-数据需求 24
 	DataResourceCatalogApplyListScope      Scope = -44 //数据资产目录-申请清单 25
 
-	DataResourceCatalogScope Scope = -45 //数据目录管理-数据资源目录 26
+	DataResourceCatalogScope Scope = -45 //数据运营管理-数据目录管理-数据资源目录 26   数据运营管理-数据目录管理-目录分类-39  21
 	DataFeatureScope         Scope = -46 //数据需求管理-数据需求 27
 	DataFeatureAnalyzeScope  Scope = -47 //数据需求管理-数据需求分析 28
 
@@ -71,6 +71,8 @@ const (
 	DataStandardScope Scope = -49 //业务标准-数据标准-数据元 30
 
 	ServiceManagementScope Scope = -50 //接口服务管理 31
+
+	DataExplorationUnderstandingScope Scope = -51 //接口服务管理 32
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -128,6 +130,8 @@ type ScopeTransfer struct {
 	NormalDataStandardScope int32 `type:"-49"`
 
 	NormalServiceManagementScope int32 `type:"-50"`
+
+	NormalDataExplorationUnderstandingScope int32 `type:"-51"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -175,7 +179,8 @@ type Normal struct {
 	NormalGlossaryScope     int32 `json:"glossary"`
 	NormalDataStandardScope int32 `json:"data_standard"`
 
-	NormalServiceManagementScope int32 `json:"service_management"`
+	NormalServiceManagementScope            int32 `json:"service_management"`
+	NormalDataExplorationUnderstandingScope int32 `json:"data_exploration_understanding"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
