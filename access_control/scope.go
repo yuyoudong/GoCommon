@@ -57,11 +57,11 @@ const (
 	GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
 	CatalogCategoryScope                     Scope = -39 //目录分类
 
-	DataAssetOverviewScope                    Scope = -40 //数据资产全景 无对应后端接口
-	DataResourceCatalogBusinessObjectScope    Scope = -41 //数据资产目录-业务对象 22
-	DataResourceCatalogDataCatalogScope       Scope = -42 //数据资产目录-数据目录 23
-	NormalDataResourceCatalogDataFeatureScope Scope = -43 //数据资产目录-数据需求 24
-	DataResourceCatalogApplyListScope         Scope = -44 //数据资产目录-申请清单 25
+	DataAssetOverviewScope                 Scope = -40 //数据资产全景 无对应后端接口
+	DataResourceCatalogBusinessObjectScope Scope = -41 //数据资产目录-业务对象 22
+	DataResourceCatalogDataCatalogScope    Scope = -42 //数据资产目录-数据目录 23
+	DataResourceCatalogDataFeatureScope    Scope = -43 //数据资产目录-数据需求 24
+	DataResourceCatalogApplyListScope      Scope = -44 //数据资产目录-申请清单 25
 
 	DataResourceCatalogScope Scope = -45 //数据目录管理-数据资源目录 26
 	DataFeatureScope         Scope = -46 //数据需求管理-数据需求 27
