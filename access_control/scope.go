@@ -173,6 +173,7 @@ type Normal struct {
 	NormalDataResourceCatalogDataCatalogScope    int32 `json:"data_resource_catalog_data_catalog"`
 	NormalDataResourceCatalogDataFeatureScope    int32 `json:"data_resource_catalog_data_feature"`
 	NormalDataResourceCatalogApplyListScope      int32 `json:"data_resource_catalog_apply_list"`
+	NormalDataResourceCatalogScope               int32 `json:"data_resource_catalog"`
 	NormalDataFeatureScope                       int32 `json:"data_feature"`
 	NormalDataFeatureAnalyzeScope                int32 `json:"data_feature_analyze"`
 
