@@ -76,6 +76,7 @@ const (
 
 	IndependentDataAcquisitionTask Scope = -52 //独立任务 数据采集任务  TaskScope -11  任务子类
 	IndependentDataProcessingTask  Scope = -53 //独立任务 数据加工任务  TaskScope -11  任务子类
+	AuditManagementScope           Scope = -54 //审核管理
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -137,6 +138,7 @@ type ScopeTransfer struct {
 	NormalDataExplorationUnderstandingScope int32 `type:"-51"`
 	NormalIndependentDataAcquisitionTask    int32 `type:"-52"`
 	NormalIndependentDataProcessingTask     int32 `type:"-53"`
+	AuditManagementScope                    int32 `type:"-54"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -189,6 +191,7 @@ type Normal struct {
 	NormalDataExplorationUnderstandingScope int32 `json:"data_exploration_understanding"`
 	NormalIndependentDataAcquisitionTask    int32 `json:"independent_data_acquisition_task"`
 	NormalIndependentDataProcessingTask     int32 `json:"independent_data_processing_task"`
+	AuditManagementScope                    int32 `json:"audit_management"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
