@@ -12,7 +12,7 @@ package access_control
 3. 在configuration-center服务中给内置角色增加该权限值，通过INSERT SQL
 */
 
-//Resource 后端资源枚举值，必须为正数，且不能与已有资源值重复
+// Resource 后端资源枚举值，必须为正数，且不能与已有资源值重复
 type Resource int32
 
 const (
@@ -58,6 +58,7 @@ const (
 
 	DataExplorationUnderstanding Resource = 32 //数据探查理解
 	AuditManagement              Resource = 33 //审核管理
+	DataAssetOverview            Resource = 34 //数据资产全景
 
 )
 
