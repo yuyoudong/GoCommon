@@ -72,7 +72,7 @@ const (
 
 	ServiceManagementScope Scope = -50 //接口服务管理 31
 
-	DataExplorationUnderstandingScope Scope = -51 //接口服务管理 32
+	DataExplorationUnderstandingDataResourceCatalogUnderstandingScope Scope = -51 //数据探查理解-数据资源目录理解
 
 	IndependentDataAcquisitionTask Scope = -52 //独立任务 数据采集任务  TaskScope -11  任务子类
 	IndependentDataProcessingTask  Scope = -53 //独立任务 数据加工任务  TaskScope -11  任务子类
@@ -135,10 +135,11 @@ type ScopeTransfer struct {
 
 	NormalServiceManagementScope int32 `type:"-50"`
 
-	NormalDataExplorationUnderstandingScope int32 `type:"-51"`
-	NormalIndependentDataAcquisitionTask    int32 `type:"-52"`
-	NormalIndependentDataProcessingTask     int32 `type:"-53"`
-	AuditManagementScope                    int32 `type:"-54"`
+	NormalDataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `type:"-51"`
+
+	NormalIndependentDataAcquisitionTask int32 `type:"-52"`
+	NormalIndependentDataProcessingTask  int32 `type:"-53"`
+	AuditManagementScope                 int32 `type:"-54"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -187,11 +188,13 @@ type Normal struct {
 	NormalGlossaryScope     int32 `json:"glossary"`
 	NormalDataStandardScope int32 `json:"data_standard"`
 
-	NormalServiceManagementScope            int32 `json:"service_management"`
-	NormalDataExplorationUnderstandingScope int32 `json:"data_exploration_understanding"`
-	NormalIndependentDataAcquisitionTask    int32 `json:"independent_data_acquisition_task"`
-	NormalIndependentDataProcessingTask     int32 `json:"independent_data_processing_task"`
-	AuditManagementScope                    int32 `json:"audit_management"`
+	NormalServiceManagementScope int32 `json:"service_management"`
+
+	NormalDataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `json:"data_exploration_understanding_data_resource_catalog_understanding"`
+
+	NormalIndependentDataAcquisitionTask int32 `json:"independent_data_acquisition_task"`
+	NormalIndependentDataProcessingTask  int32 `json:"independent_data_processing_task"`
+	AuditManagementScope                 int32 `json:"audit_management"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

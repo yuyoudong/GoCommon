@@ -56,9 +56,10 @@ const (
 
 	ServiceManagement Resource = 31 //接口服务管理
 
-	DataExplorationUnderstanding Resource = 32 //数据探查理解
-	AuditManagement              Resource = 33 //审核管理
-	DataAssetOverview            Resource = 34 //数据资产全景
+	DataExplorationUnderstandingDataResourceCatalogUnderstanding Resource = 32 //数据探查理解-数据资源目录理解
+
+	AuditManagement   Resource = 33 //审核管理
+	DataAssetOverview Resource = 34 //数据资产全景
 
 )
 
