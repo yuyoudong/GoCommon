@@ -136,6 +136,7 @@ type ScopeTransfer struct {
 	NormalServiceManagementScope int32 `type:"-50"`
 
 	NormalDataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `type:"-51"`
+	TaskDataExplorationUnderstandingDataResourceCatalogUnderstanding        int32 `type:"-51"`
 
 	NormalIndependentDataAcquisitionTask int32 `type:"-52"`
 	NormalIndependentDataProcessingTask  int32 `type:"-53"`
@@ -205,6 +206,8 @@ type TaskStruct struct {
 	TaskDataAcquisition   int32 `json:"data_acquisition"`   //数据采集
 	TaskDataProcessing    int32 `json:"data_processing"`    //数据加工
 	TaskStdCreate         int32 `json:"std_create"`         //标准化-标准创建任务表
+
+	TaskDataExplorationUnderstandingDataResourceCatalogUnderstanding int32 `json:"data_exploration_understanding_data_resource_catalog_understanding"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
@@ -214,7 +217,7 @@ func (r *ScopeTransfer) SetValue(tag Scope, value int32) {
 	for k := 0; k < rt.NumField(); k++ {
 		if rt.Field(k).Tag.Get("type") == strconv.Itoa(int(tag)) {
 			reflect.ValueOf(r).Elem().FieldByName(rt.Field(k).Name).SetInt(int64(value))
-			return
+			//return
 		}
 	}
 }
