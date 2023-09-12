@@ -145,8 +145,8 @@ type ScopeTransfer struct {
 	NormalIndependentDataProcessingTask  int32 `type:"-53"`
 	AuditProcessScope                    int32 `type:"-54"`
 	AuditStrategyScope                   int32 `type:"-55"`
-	AuditPendingAssetFrontScope          int32 `type:"-56"`
-	AuditPendingWorkBackScope            int32 `type:"-57"`
+	//AuditPendingAssetFrontScope          int32 `type:"-56"`
+	AuditPendingWorkBackScope int32 `type:"-57"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -203,8 +203,8 @@ type Normal struct {
 	NormalIndependentDataProcessingTask  int32 `json:"independent_data_processing_task"`
 	AuditProcessScope                    int32 `json:"audit_process"`
 	AuditStrategyScope                   int32 `json:"audit_strategy"`
-	AuditPendingAssetFrontScope          int32 `json:"audit_pending_asset_front"`
-	AuditPendingWorkBackScope            int32 `json:"audit_pending_work_back"`
+	//AuditPendingAssetFrontScope          int32 `json:"audit_pending_asset_front"`
+	AuditPendingWorkBackScope int32 `json:"audit_pending_work_back"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
