@@ -60,10 +60,10 @@ const (
 
 	DataAssetOverview Resource = 34 //数据资产全景
 
-	AuditProcess           Resource = 35 //审核流程
-	AuditStrategy          Resource = 36 //审核策略
-	AuditPendingAssetFront Resource = 37 //审核待办-资产前台
-	AuditPendingWorkBack   Resource = 38 //审核待办-工作台后台
+	AuditProcess  Resource = 35 //审核流程
+	AuditStrategy Resource = 36 //审核策略
+	//AuditPendingAssetFront Resource = 37 //审核待办-资产前台
+	AuditPendingWorkBack Resource = 38 //审核待办-工作台后台
 )
 
 func (i Resource) ToInt32() int32 {

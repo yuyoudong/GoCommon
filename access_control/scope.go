@@ -78,8 +78,8 @@ const (
 	IndependentDataProcessingTask  Scope = -53 //独立任务 数据加工任务  TaskScope -11  任务子类
 	AuditProcessScope              Scope = -54 //审核流程
 	AuditStrategyScope             Scope = -55 //审核策略
-	AuditPendingAssetFrontScope    Scope = -56 //审核待办-资产前台
-	AuditPendingWorkBackScope      Scope = -57 //审核待办-工作台后台
+	//AuditPendingAssetFrontScope    Scope = -56 //审核待办-资产前台
+	AuditPendingWorkBackScope Scope = -57 //审核待办-工作台后台
 )
 
 //ScopeTransfer 2.前端资源转换结构体
