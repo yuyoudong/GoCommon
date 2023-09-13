@@ -70,7 +70,7 @@ const (
 	GlossaryScope     Scope = -48 //业务标准-业务术语 29
 	DataStandardScope Scope = -49 //业务标准-数据标准-数据元 30
 
-	ServiceManagementScope Scope = -50 //接口服务管理(前台) 31
+	ServiceManagementScope Scope = -50 //接口服务管理(后台) 31
 
 	DataExplorationUnderstandingDataResourceCatalogUnderstandingScope Scope = -51 //数据探查理解-数据资源目录理解
 
@@ -80,7 +80,7 @@ const (
 	AuditStrategyScope             Scope = -55 //审核策略
 	AuditPendingScope              Scope = -56 //审核待办
 
-	ServiceManagementBackScope Scope = -57 //接口服务管理(后台) 33
+	ServiceManagementFrontScope Scope = -57 //接口服务管理(前台) 33
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -148,7 +148,7 @@ type ScopeTransfer struct {
 	AuditStrategyScope                   int32 `type:"-55"`
 	AuditPendingScope                    int32 `type:"-56"`
 
-	NormalServiceManagementBackScope int32 `type:"-57"`
+	NormalServiceManagementFrontScope int32 `type:"-57"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -207,7 +207,7 @@ type Normal struct {
 	AuditStrategyScope                   int32 `json:"audit_strategy"`
 	AuditPendingScope                    int32 `json:"audit_pending"`
 
-	NormalServiceManagementBackScope int32 `json:"service_management_back"`
+	NormalServiceManagementFrontScope int32 `json:"service_management_front"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

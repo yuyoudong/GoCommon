@@ -54,8 +54,8 @@ const (
 	Glossary     Resource = 29 //业务标准-业务术语
 	DataStandard Resource = 30 //业务标准-数据标准
 
-	ServiceManagement     Resource = 31 //接口服务管理(前台)
-	ServiceManagementBack Resource = 33 //接口服务管理(后台)
+	ServiceManagement      Resource = 31 //接口服务管理(后台)
+	ServiceManagementFront Resource = 33 //接口服务管理(前台)
 
 	DataExplorationUnderstandingDataResourceCatalogUnderstanding Resource = 32 //数据探查理解-数据资源目录理解
 
