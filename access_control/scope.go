@@ -59,18 +59,18 @@ const (
 
 	DataAssetOverviewScope                 Scope = -40 //数据资产全景 无对应后端接口
 	DataResourceCatalogBusinessObjectScope Scope = -41 //数据资产目录-业务对象 22
-	DataResourceCatalogDataCatalogScope    Scope = -42 //数据资产目录-数据目录 23
+	DataResourceCatalogDataCatalogScope    Scope = -42 //数据目录(前台) 23
 	DataResourceCatalogDataFeatureScope    Scope = -43 //数据资产目录-数据需求 24
 	DataResourceCatalogApplyListScope      Scope = -44 //数据资产目录-申请清单 25
 
-	DataResourceCatalogScope Scope = -45 //数据运营管理-数据目录管理-数据资源目录 26   数据运营管理-数据目录管理-目录分类-39  21
+	DataResourceCatalogScope Scope = -45 //数据资源目录(后台) 26   数据运营管理-数据目录管理-目录分类-39  21
 	DataFeatureScope         Scope = -46 //数据需求管理-数据需求申请 27
 	DataFeatureAnalyzeScope  Scope = -47 //数据需求管理-数据需求分析 28
 
 	GlossaryScope     Scope = -48 //业务标准-业务术语 29
 	DataStandardScope Scope = -49 //业务标准-数据标准-数据元 30
 
-	ServiceManagementScope Scope = -50 //接口服务管理 31
+	ServiceManagementScope Scope = -50 //接口服务管理(前台) 31
 
 	DataExplorationUnderstandingDataResourceCatalogUnderstandingScope Scope = -51 //数据探查理解-数据资源目录理解
 
@@ -79,6 +79,8 @@ const (
 	AuditProcessScope              Scope = -54 //审核流程
 	AuditStrategyScope             Scope = -55 //审核策略
 	AuditPendingScope              Scope = -56 //审核待办
+
+	ServiceManagementBackScope Scope = -57 //接口服务管理(后台) 33
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -145,6 +147,8 @@ type ScopeTransfer struct {
 	AuditProcessScope                    int32 `type:"-54"`
 	AuditStrategyScope                   int32 `type:"-55"`
 	AuditPendingScope                    int32 `type:"-56"`
+
+	NormalServiceManagementBackScope int32 `type:"-57"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -202,6 +206,8 @@ type Normal struct {
 	AuditProcessScope                    int32 `json:"audit_process"`
 	AuditStrategyScope                   int32 `json:"audit_strategy"`
 	AuditPendingScope                    int32 `json:"audit_pending"`
+
+	NormalServiceManagementBackScope int32 `json:"service_management_back"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

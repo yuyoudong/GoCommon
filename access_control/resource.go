@@ -43,18 +43,19 @@ const (
 	CatalogCategory                     Resource = 21 //目录分类
 
 	DataResourceCatalogBusinessObject Resource = 22 //数据资产目录-业务对象
-	DataResourceCatalogDataCatalog    Resource = 23 //数据资产目录-数据目录
+	DataResourceCatalogDataCatalog    Resource = 23 //数据目录(前台) 我的资产中心、数据服务超市
 	DataResourceCatalogDataFeature    Resource = 24 //数据资产目录-需求管理
 	DataResourceCatalogApplyList      Resource = 25 //数据资产目录-申请清单
 
-	DataResourceCatalog Resource = 26 //数据运营管理-数据资源目录
+	DataResourceCatalog Resource = 26 //数据资源目录(后台)
 	DataFeature         Resource = 27 //数据需求管理-数据需求申请
 	DataFeatureAnalyze  Resource = 28 //数据需求管理-数据需求分析
 
 	Glossary     Resource = 29 //业务标准-业务术语
 	DataStandard Resource = 30 //业务标准-数据标准
 
-	ServiceManagement Resource = 31 //接口服务管理
+	ServiceManagement     Resource = 31 //接口服务管理(前台)
+	ServiceManagementBack Resource = 33 //接口服务管理(后台)
 
 	DataExplorationUnderstandingDataResourceCatalogUnderstanding Resource = 32 //数据探查理解-数据资源目录理解
 
