@@ -54,16 +54,17 @@ const (
 	Glossary     Resource = 29 //业务标准-业务术语
 	DataStandard Resource = 30 //业务标准-数据标准
 
-	ServiceManagement      Resource = 31 //接口服务管理(后台)
-	ServiceManagementFront Resource = 33 //接口服务管理(前台)
+	ServiceManagement Resource = 31 //接口服务管理(后台)
 
 	DataExplorationUnderstandingDataResourceCatalogUnderstanding Resource = 32 //数据探查理解-数据资源目录理解
 
 	DataAssetOverview Resource = 34 //数据资产全景
 
+	AuditStrategy Resource = 33 //审核策略
 	AuditProcess  Resource = 35 //审核流程
-	AuditStrategy Resource = 36 //审核策略
 	AuditPending  Resource = 37 //审核待办
+
+	ServiceManagementFront Resource = 38 //接口服务管理(前台)
 )
 
 func (i Resource) ToInt32() int32 {
