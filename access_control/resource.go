@@ -39,8 +39,9 @@ const (
 	DataProcessing  Resource = 18 //数据加工
 	DataSource      Resource = 19 //数据源
 
-	GlossaryAndBusinessDomainDefinition Resource = 20 //业务域定义
-	CatalogCategory                     Resource = 21 //目录分类
+	//GlossaryAndBusinessDomainDefinition Resource = 20 //业务域定义
+
+	CatalogCategory Resource = 21 //目录分类
 
 	DataResourceCatalogBusinessObject Resource = 22 //数据资产目录-业务对象
 	DataResourceCatalogDataCatalog    Resource = 23 //数据目录(前台) 我的资产中心、数据服务超市

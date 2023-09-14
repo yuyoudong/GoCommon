@@ -54,8 +54,8 @@ const (
 	TaskStdCreateScope            Scope = -36 //标准化-标准创建任务表
 	DataSourceScope               Scope = -37 //数据源
 
-	GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
-	CatalogCategoryScope                     Scope = -39 //目录分类
+	//GlossaryAndBusinessDomainDefinitionScope Scope = -38 //术语表和业务域定义
+	CatalogCategoryScope Scope = -39 //目录分类
 
 	DataAssetOverviewScope                 Scope = -40 //数据资产全景 无对应后端接口
 	DataResourceCatalogBusinessObjectScope Scope = -41 //数据资产目录-业务对象 22
@@ -121,8 +121,8 @@ type ScopeTransfer struct {
 	TaskStdCreate                  int32 `type:"-36"` //标准化-标准创建任务表
 	NormalDataSource               int32 `type:"-37"` //数据源
 
-	NormalGlossaryAndBusinessDomainDefinition int32 `type:"-38"` //术语表和业务域定义
-	NormalCatalogCategory                     int32 `type:"-39"` //目录分类
+	//NormalGlossaryAndBusinessDomainDefinition int32 `type:"-38"` //术语表和业务域定义
+	NormalCatalogCategory int32 `type:"-39"` //目录分类
 
 	NormalDataAssetOverviewScope                 int32 `type:"-40"`
 	NormalDataResourceCatalogBusinessObjectScope int32 `type:"-41"`
@@ -182,8 +182,8 @@ type Normal struct {
 	NormalNewStandard              int32 `json:"new_standard"`               //新建标准
 	NormalDataSource               int32 `json:"datasource"`                 //数据源
 
-	NormalGlossaryAndBusinessDomainDefinition int32 `json:"glossary_and_business_domain_definition"` //术语表和业务域定义
-	NormalCatalogCategory                     int32 `json:"catalog_category"`                        //目录分类
+	//NormalGlossaryAndBusinessDomainDefinition int32 `json:"glossary_and_business_domain_definition"` //术语表和业务域定义
+	NormalCatalogCategory int32 `json:"catalog_category"` //目录分类
 
 	NormalDataAssetOverviewScope                 int32 `json:"data_asset_overview"`
 	NormalDataResourceCatalogBusinessObjectScope int32 `json:"data_resource_catalog_business_object"`
