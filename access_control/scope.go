@@ -60,11 +60,11 @@ const (
 	DataAssetOverviewScope                 Scope = -40 //数据资产全景 无对应后端接口
 	DataResourceCatalogBusinessObjectScope Scope = -41 //数据资产目录-业务对象 22
 	DataResourceCatalogDataCatalogScope    Scope = -42 //数据目录(前台) 23
-	DataResourceCatalogDataFeatureScope    Scope = -43 //数据资产目录-数据需求 24
+	DataResourceCatalogDataFeatureScope    Scope = -43 //数据资产目录-需求申请(前台) 24
 	DataResourceCatalogApplyListScope      Scope = -44 //数据资产目录-申请清单 25
 
 	DataResourceCatalogScope Scope = -45 //数据资源目录(后台) 26   数据运营管理-数据目录管理-目录分类-39  21
-	DataFeatureScope         Scope = -46 //数据需求管理-数据需求申请 27
+	DataFeatureScope         Scope = -46 //数据需求管理-数据需求申请(后台) 27
 	DataFeatureAnalyzeScope  Scope = -47 //数据需求管理-数据需求分析 28
 
 	GlossaryScope     Scope = -48 //业务标准-业务术语 29

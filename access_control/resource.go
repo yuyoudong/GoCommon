@@ -45,11 +45,11 @@ const (
 
 	DataResourceCatalogBusinessObject Resource = 22 //数据资产目录-业务对象
 	DataResourceCatalogDataCatalog    Resource = 23 //数据目录(前台) 我的资产中心、数据服务超市
-	DataResourceCatalogDataFeature    Resource = 24 //数据资产目录-需求管理
+	DataResourceCatalogDataFeature    Resource = 24 //数据资产目录-需求申请(前台)
 	DataResourceCatalogApplyList      Resource = 25 //数据资产目录-申请清单
 
 	DataResourceCatalog Resource = 26 //数据资源目录(后台)
-	DataFeature         Resource = 27 //数据需求管理-数据需求申请
+	DataFeature         Resource = 27 //数据需求管理-数据需求申请(后台)
 	DataFeatureAnalyze  Resource = 28 //数据需求管理-数据需求分析
 
 	Glossary     Resource = 29 //业务标准-业务术语
