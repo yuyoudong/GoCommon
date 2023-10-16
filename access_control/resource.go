@@ -66,6 +66,8 @@ const (
 	AuditPending  Resource = 37 //审核待办
 
 	ServiceManagementFront Resource = 38 //接口服务管理(前台)
+
+	InfoSystem Resource = 39 //信息系统
 )
 
 func (i Resource) ToInt32() int32 {
