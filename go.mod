@@ -10,6 +10,7 @@ require (
 )
 
 require (
+	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.2 // indirect
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230404081217-cc8b04a8b683 // indirect
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span v0.0.0-20230404081727-cff3c4971085 // indirect
 	github.com/cenkalti/backoff/v4 v4.2.0 // indirect
