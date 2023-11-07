@@ -31,6 +31,7 @@ const (
 	AuthorizationFailure       = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport       = publicPreCoder + "AccessTypeNotSupport"
 	GetAccessPermissionFailure = publicPreCoder + "GetAccessPermissionFailure"
+	GetRolesInfo               = publicPreCoder + "GetRolesInfo"
 )
 
 var publicErrorMap = ErrorCode{
@@ -99,6 +100,11 @@ var publicErrorMap = ErrorCode{
 		Solution:    "",
 	},
 	GetAccessPermissionFailure: {
+		Description: "配置中心获取访问权限失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetRolesInfo: {
 		Description: "配置中心获取访问权限失败",
 		Cause:       "",
 		Solution:    "",
