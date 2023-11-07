@@ -35,91 +35,91 @@ const (
 
 var publicErrorMap = ErrorCode{
 	PublicInternalError: {
-		description: "内部错误",
-		cause:       "",
-		solution:    "",
+		Description: "内部错误",
+		Cause:       "",
+		Solution:    "",
 	},
 	PublicInvalidParameter: {
-		description: "参数值校验不通过",
-		cause:       "",
-		solution:    "请使用请求参数构造规范化的请求字符串。详细信息参见产品 API 文档",
+		Description: "参数值校验不通过",
+		Cause:       "",
+		Solution:    "请使用请求参数构造规范化的请求字符串。详细信息参见产品 API 文档",
 	},
 	PublicInvalidParameterJson: {
-		description: "参数值校验不通过：json格式错误",
-		solution:    "请使用请求参数构造规范化的请求字符串，详细信息参见产品 API 文档",
+		Description: "参数值校验不通过：json格式错误",
+		Solution:    "请使用请求参数构造规范化的请求字符串，详细信息参见产品 API 文档",
 	},
 	PublicInvalidParameterValue: {
-		description: "参数值[param]校验不通过",
-		cause:       "",
-		solution:    "请使用请求参数构造规范化的请求字符串。详细信息参见产品 API 文档",
+		Description: "参数值[param]校验不通过",
+		Cause:       "",
+		Solution:    "请使用请求参数构造规范化的请求字符串。详细信息参见产品 API 文档",
 	},
 	PublicDatabaseError: {
-		description: "数据库异常",
-		cause:       "",
-		solution:    "请检查数据库状态",
+		Description: "数据库异常",
+		Cause:       "",
+		Solution:    "请检查数据库状态",
 	},
 	PublicRequestParameterError: {
-		description: "请求参数格式错误",
-		cause:       "输入请求参数格式或内容有问题",
-		solution:    "请输入正确格式的请求参数",
+		Description: "请求参数格式错误",
+		Cause:       "输入请求参数格式或内容有问题",
+		Solution:    "请输入正确格式的请求参数",
 	},
 	PublicUniqueIDError: {
-		description: "ID生成失败",
-		cause:       "",
-		solution:    "",
+		Description: "ID生成失败",
+		Cause:       "",
+		Solution:    "",
 	},
 	NotAuthentication: {
-		description: "无用户登录信息",
-		cause:       "",
-		solution:    "",
+		Description: "无用户登录信息",
+		Cause:       "",
+		Solution:    "",
 	},
 	HydraException: {
-		description: "授权服务异常",
-		cause:       "",
-		solution:    "",
+		Description: "授权服务异常",
+		Cause:       "",
+		Solution:    "",
 	},
 	AuthenticationFailure: {
-		description: "用户登录已过期",
-		cause:       "",
-		solution:    "",
+		Description: "用户登录已过期",
+		Cause:       "",
+		Solution:    "",
 	},
 	GetUserInfoFailure: {
-		description: "获取用户信息失败",
-		cause:       "",
-		solution:    "",
+		Description: "获取用户信息失败",
+		Cause:       "",
+		Solution:    "",
 	},
 	AuthorizationFailure: {
-		description: "暂无权限，您可联系系统管理员配置",
-		cause:       "",
-		solution:    "",
+		Description: "暂无权限，您可联系系统管理员配置",
+		Cause:       "",
+		Solution:    "",
 	},
 	AccessTypeNotSupport: {
-		description: "暂不支持的访问类型",
-		cause:       "",
-		solution:    "",
+		Description: "暂不支持的访问类型",
+		Cause:       "",
+		Solution:    "",
 	},
 	GetAccessPermissionFailure: {
-		description: "配置中心获取访问权限失败",
-		cause:       "",
-		solution:    "",
+		Description: "配置中心获取访问权限失败",
+		Cause:       "",
+		Solution:    "",
 	},
 }
 
-type ErrorCodeInfo struct {
+type ErrorCodeFullInfo struct {
 	Code        string      `json:"code"`
-	Description string      `json:"description"`
-	Cause       string      `json:"cause"`
-	Solution    string      `json:"solution"`
+	Description string      `json:"Description"`
+	Cause       string      `json:"Cause"`
+	Solution    string      `json:"Solution"`
 	Detail      interface{} `json:"detail,omitempty"`
 }
 
-type errorCodeInfo struct {
-	description string
-	cause       string
-	solution    string
+type ErrorCodeInfo struct {
+	Description string
+	Cause       string
+	Solution    string
 }
 
-type ErrorCode map[string]errorCodeInfo
+type ErrorCode map[string]ErrorCodeInfo
 
 var errorCodeMap ErrorCode
 
@@ -170,7 +170,7 @@ func newCoder(errCode string, err any, args ...any) error {
 		errCode = PublicInternalError
 	}
 
-	desc := errInfo.description
+	desc := errInfo.Description
 	if len(args) > 0 {
 		desc = FormatDescription(desc, args...)
 	}
@@ -178,7 +178,7 @@ func newCoder(errCode string, err any, args ...any) error {
 		err = struct{}{}
 	}
 
-	coder := agcodes.New(errCode, desc, errInfo.cause, errInfo.solution, err, "")
+	coder := agcodes.New(errCode, desc, errInfo.Cause, errInfo.Solution, err, "")
 	return agerrors.NewCode(coder)
 }
 
