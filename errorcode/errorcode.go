@@ -33,7 +33,7 @@ const (
 	GetAccessPermissionFailure = publicPreCoder + "GetAccessPermissionFailure"
 )
 
-var publicErrorMap = errorCode{
+var publicErrorMap = ErrorCode{
 	PublicInternalError: {
 		description: "内部错误",
 		cause:       "",
@@ -105,7 +105,7 @@ var publicErrorMap = errorCode{
 	},
 }
 
-type ErrorCode struct {
+type ErrorCodeInfo struct {
 	Code        string      `json:"code"`
 	Description string      `json:"description"`
 	Cause       string      `json:"cause"`
@@ -119,19 +119,19 @@ type errorCodeInfo struct {
 	solution    string
 }
 
-type errorCode map[string]errorCodeInfo
+type ErrorCode map[string]errorCodeInfo
 
-var errorCodeMap errorCode
+var errorCodeMap ErrorCode
 
 func IsErrorCode(err error) bool {
 	_, ok := err.(*agerrors.Error)
 	return ok
 }
 
-func registerErrorCode(errCodes ...errorCode) {
+func RegisterErrorCode(errCodes ...ErrorCode) {
 	if errorCodeMap == nil {
 		// errorCodeMap init
-		errorCodeMap = errorCode{}
+		errorCodeMap = ErrorCode{}
 	}
 
 	for _, m := range errCodes {
@@ -147,7 +147,7 @@ func registerErrorCode(errCodes ...errorCode) {
 }
 
 func init() {
-	registerErrorCode(publicErrorMap)
+	RegisterErrorCode(publicErrorMap)
 }
 
 func Desc(errCode string, args ...any) error {
