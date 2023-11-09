@@ -412,7 +412,7 @@ func (u *usermgntSvc) BatchGetUserInfoByID(ctx context.Context, userIDs []string
 			userIDsStr += ","
 		}
 	}
-	fields := "account,name,csf_level,frozen,roles,email,telephone,third_attr,third_id"
+	fields := "account,name,csf_level,frozen,roles,email,telephone,third_attr,third_id,parent_deps"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userIDsStr, fields)
 	respParam, err := u.httpClient.Get(target, nil)
 	if err != nil {
