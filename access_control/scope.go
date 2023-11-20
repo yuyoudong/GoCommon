@@ -82,7 +82,8 @@ const (
 
 	ServiceManagementFrontScope Scope = -57 //接口服务管理(前台) 33
 
-	InfoSystemScope Scope = -58 //信息系统 39
+	InfoSystemScope    Scope = -58 //信息系统 39
+	SceneAnalysisScope Scope = -59 //信息系统 40
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -152,7 +153,8 @@ type ScopeTransfer struct {
 
 	NormalServiceManagementFrontScope int32 `type:"-57"`
 
-	InfoSystemScope int32 `type:"-58"`
+	InfoSystemScope    int32 `type:"-58"`
+	SceneAnalysisScope int32 `type:"-59"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -213,7 +215,8 @@ type Normal struct {
 
 	NormalServiceManagementFrontScope int32 `json:"service_management_front"`
 
-	InfoSystemScope int32 `json:"info_system"`
+	InfoSystemScope    int32 `json:"info_system"`
+	SceneAnalysisScope int32 `json:"scene_analysis"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
