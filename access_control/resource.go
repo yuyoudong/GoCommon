@@ -67,8 +67,8 @@ const (
 
 	ServiceManagementFront Resource = 38 //接口服务管理(前台)
 
-	InfoSystem Resource = 39 //信息系统
-	SceneAnalysis = 40 //场景分析
+	InfoSystem    Resource = 39 //信息系统
+	SceneAnalysis Resource = 40 //场景分析
 )
 
 func (i Resource) ToInt32() int32 {
