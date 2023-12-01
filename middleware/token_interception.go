@@ -38,6 +38,13 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			AbortResponse(c, errorcode.Desc(errorcode.AuthenticationFailure))
 			return
 		}
+
+		if info.VisitorID == info.ClientID {
+			c.Set(interception.Token, tokenID)
+			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
+			c.Next()
+			return
+		}
 		name, _, err := m.userMgm.GetUserNameByUserID(newCtx, info.VisitorID)
 		if err != nil {
 			log.WithContext(c.Request.Context()).Error("userMgm GetUserNameByUserID err", zap.Error(err))
