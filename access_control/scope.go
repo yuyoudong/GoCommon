@@ -83,7 +83,7 @@ const (
 	ServiceManagementFrontScope Scope = -57 //接口服务管理(前台) 33
 
 	InfoSystemScope    Scope = -58 //信息系统 39
-	SceneAnalysisScope Scope = -59 //信息系统 40
+	SceneAnalysisScope Scope = -59 //场景分析 40
 )
 
 //ScopeTransfer 2.前端资源转换结构体
