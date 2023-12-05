@@ -14,7 +14,7 @@ import (
 	"go.uber.org/zap"
 )
 
-func (m *Middleware) TokenInterception() gin.HandlerFunc {
+func (m *MiddlewareInstance) TokenInterception() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var err error
 		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
@@ -61,7 +61,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 	}
 }
 
-func (m *Middleware) SkipTokenInterception() gin.HandlerFunc {
+func (m *MiddlewareInstance) SkipTokenInterception() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var err error
 		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())

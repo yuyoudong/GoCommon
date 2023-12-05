@@ -9,7 +9,7 @@ import (
 	"net/http"
 )
 
-func (m *Middleware) AccessControl(resource access_control.Resource) gin.HandlerFunc {
+func (m *MiddlewareInstance) AccessControl(resource access_control.Resource) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var err error
 		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
@@ -28,7 +28,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 		c.Next()
 	}
 }
-func (m *Middleware) distributeAccessType(ctx context.Context, method string, resource access_control.Resource) (bool, error) {
+func (m *MiddlewareInstance) distributeAccessType(ctx context.Context, method string, resource access_control.Resource) (bool, error) {
 	switch method {
 	case http.MethodGet:
 		return m.configurationCenterDriven.HasAccessPermission(ctx, "", access_control.GET_ACCESS, resource)
