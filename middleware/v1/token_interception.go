@@ -23,20 +23,17 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		tokenID := c.GetHeader("Authorization")
 		token := strings.TrimPrefix(tokenID, "Bearer ")
 		if tokenID == "" || token == "" {
-			c.Writer.WriteHeader(http.StatusUnauthorized)
-			ginx.AbortResponse(c, errorcode.Desc(errorcode.NotAuthentication))
+			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.Desc(errorcode.NotAuthentication))
 			return
 		}
 		info, err := m.hydra.Introspect(newCtx, token)
 		if err != nil {
 			log.WithContext(c.Request.Context()).Error("TokenInterception Introspect", zap.Error(err))
-			c.Writer.WriteHeader(http.StatusBadRequest)
-			ginx.AbortResponse(c, errorcode.Desc(errorcode.HydraException))
+			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.HydraException))
 			return
 		}
 		if !info.Active {
-			c.Writer.WriteHeader(http.StatusUnauthorized)
-			ginx.AbortResponse(c, errorcode.Desc(errorcode.AuthenticationFailure))
+			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.Desc(errorcode.AuthenticationFailure))
 			return
 		}
 
@@ -50,8 +47,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		name, _, err := m.userMgm.GetUserNameByUserID(newCtx, info.VisitorID)
 		if err != nil {
 			log.WithContext(c.Request.Context()).Error("userMgm GetUserNameByUserID err", zap.Error(err))
-			c.Writer.WriteHeader(http.StatusBadRequest)
-			ginx.AbortResponse(c, errorcode.Desc(errorcode.GetUserInfoFailure))
+			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetUserInfoFailure))
 			return
 		}
 		userInfo := &middleware.User{ID: info.VisitorID, Name: name}

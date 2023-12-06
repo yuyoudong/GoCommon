@@ -34,6 +34,12 @@ devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v0.0.0-20230426090729-d6a428f
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v0.0.0-20230426090729-d6a428fd072e/go.mod h1:jDAkgOgNwpDQ5FSH1jadOMK7YZ6HL7Z5d8BW4zBgHOY=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231107020424-421eb62153ff h1:Jh05f8Qp804UKzZHeWrajuisYfHQTypgSrOOiAyxsKM=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231107020424-421eb62153ff/go.mod h1:jjjKDx9WdAIBbC5cPdFlFCUGE0rvnT8XqK6971sxcBs=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206092707-df83b1523786 h1:Tef2RwB1/lptNCap5Ogrcg7jI2VE2dWnjEBZT/YH4vk=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206092707-df83b1523786/go.mod h1:jjjKDx9WdAIBbC5cPdFlFCUGE0rvnT8XqK6971sxcBs=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206093208-64396da9c360 h1:+wOzJuhdHfzHrt7TZvKhaMsFXqhDF2UNB8qgmDUIgI8=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206093208-64396da9c360/go.mod h1:jjjKDx9WdAIBbC5cPdFlFCUGE0rvnT8XqK6971sxcBs=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206093326-dd2d3e9cf9a0 h1:ng3/a7RCEK+0NAhWmSVIXlVYYMzMR4GKQkFe1X+NGEw=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.5-0.20231206093326-dd2d3e9cf9a0/go.mod h1:jjjKDx9WdAIBbC5cPdFlFCUGE0rvnT8XqK6971sxcBs=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9 h1:soAr+jyRFuwnWch5NzDsC/zv/1rElGK3mGlI0No2Bbo=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9/go.mod h1:GBCGHicLdqVaQb6ji7qBgFNgtgaJkJfpIhD5DkDQa+Q=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14 h1:r2xyJ0b3b4nbC+QTU7UTBVc2hjgCrWSxHWxkqka4iRs=
@@ -265,6 +271,7 @@ github.com/google/pprof v0.0.0-20210407192527-94a9f03dee38/go.mod h1:kpwsk12EmLe
 github.com/google/renameio v0.1.0/go.mod h1:KWCgfxg9yswjAJkECMjeO8J8rahYeXnNhOm40UhjYkI=
 github.com/google/uuid v1.1.1/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/google/uuid v1.1.2/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/google/uuid v1.3.0 h1:t6JiXgmwXMjEs8VusXIJk2BXHsn+wx8BZdTaoZ5fu7I=
 github.com/google/uuid v1.3.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/googleapis/gax-go/v2 v2.0.4/go.mod h1:0Wqv26UfaUD9n4G6kQubkQ+KchISgw+vpHVxEJEs9eg=
 github.com/googleapis/gax-go/v2 v2.0.5/go.mod h1:DWXyrwAJ9X0FpwwEdw+IPEYBICEFu5mhpdKc/us6bOk=
@@ -680,6 +687,8 @@ golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJ
 golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 golang.org/x/sync v0.0.0-20220513210516-0976fa681c29/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 golang.org/x/sync v0.0.0-20220601150217-0de741cfad7f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+golang.org/x/sync v0.1.0 h1:wsuoTGHzEhffawBOhz5CYhcrV4IdKZbEyZjBMuTp12o=
+golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
 golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
 golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=

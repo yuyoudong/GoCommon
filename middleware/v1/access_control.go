@@ -20,8 +20,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 		defer func() { af_trace.TelemetrySpanEnd(span, err) }()
 		if c.Value(interception.TokenTypeClient) != nil && c.Value(interception.TokenTypeClient).(int) == interception.TokenTypeClient {
 			if c.Request.Header.Get("userId") == "" {
-				c.Writer.WriteHeader(http.StatusBadRequest)
-				ginx.AbortResponse(c, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
 				return
 			}
 			userId = c.Request.Header.Get("userId")
@@ -32,13 +31,11 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 		}
 		pass, err := m.distributeAccessType(newCtx, c.Request.Method, userId, resource)
 		if err != nil {
-			c.Writer.WriteHeader(http.StatusBadRequest)
-			ginx.AbortResponse(c, err)
+			ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
 			return
 		}
 		if !pass {
-			c.Writer.WriteHeader(http.StatusForbidden)
-			ginx.AbortResponse(c, errorcode.Desc(errorcode.AuthorizationFailure))
+			ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
 			return
 		}
 
