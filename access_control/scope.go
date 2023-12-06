@@ -84,6 +84,7 @@ const (
 
 	InfoSystemScope    Scope = -58 //信息系统 39
 	SceneAnalysisScope Scope = -59 //场景分析 40
+	FormViewScope      Scope = -60 //数据表视图 41
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -155,6 +156,7 @@ type ScopeTransfer struct {
 
 	InfoSystemScope    int32 `type:"-58"`
 	SceneAnalysisScope int32 `type:"-59"`
+	FormViewScopeScope int32 `type:"-60"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -217,6 +219,7 @@ type Normal struct {
 
 	InfoSystemScope    int32 `json:"info_system"`
 	SceneAnalysisScope int32 `json:"scene_analysis"`
+	FormViewScope      int32 `json:"form_view"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

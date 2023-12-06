@@ -69,6 +69,7 @@ const (
 
 	InfoSystem    Resource = 39 //信息系统
 	SceneAnalysis Resource = 40 //场景分析
+	FormView      Resource = 41 //数据表视图
 )
 
 func (i Resource) ToInt32() int32 {
