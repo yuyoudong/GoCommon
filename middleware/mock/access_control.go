@@ -5,7 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (m *MiddlewareInstance) AccessControl(resource access_control.Resource) gin.HandlerFunc {
+func (m *Middleware) AccessControl(resource access_control.Resource) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.Next()
 	}

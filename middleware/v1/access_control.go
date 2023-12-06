@@ -1,0 +1,62 @@
+package v1
+
+import (
+	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
+	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
+	"github.com/gin-gonic/gin"
+	"net/http"
+)
+
+func (m *Middleware) AccessControl(resource access_control.Resource) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var err error
+		var userId string
+		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
+		defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+		if c.Value(interception.TokenTypeClient) != nil && c.Value(interception.TokenTypeClient).(int) == interception.TokenTypeClient {
+			if c.Request.Header.Get("userId") == "" {
+				c.Writer.WriteHeader(http.StatusBadRequest)
+				ginx.AbortResponse(c, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
+				return
+			}
+			userId = c.Request.Header.Get("userId")
+		} else {
+			if user, exist := c.Value(interception.InfoName).(*middleware.User); exist {
+				userId = user.ID
+			}
+		}
+		pass, err := m.distributeAccessType(newCtx, c.Request.Method, userId, resource)
+		if err != nil {
+			c.Writer.WriteHeader(http.StatusBadRequest)
+			ginx.AbortResponse(c, err)
+			return
+		}
+		if !pass {
+			c.Writer.WriteHeader(http.StatusForbidden)
+			ginx.AbortResponse(c, errorcode.Desc(errorcode.AuthorizationFailure))
+			return
+		}
+
+		c.Next()
+	}
+}
+
+func (m *Middleware) distributeAccessType(ctx context.Context, method string, userid string, resource access_control.Resource) (bool, error) {
+	switch method {
+	case http.MethodGet:
+		return m.configurationCenterDriven.HasAccessPermission(ctx, userid, access_control.GET_ACCESS, resource)
+	case http.MethodPost:
+		return m.configurationCenterDriven.HasAccessPermission(ctx, userid, access_control.POST_ACCESS, resource)
+	case http.MethodPut:
+		return m.configurationCenterDriven.HasAccessPermission(ctx, userid, access_control.PUT_ACCESS, resource)
+	case http.MethodDelete:
+		return m.configurationCenterDriven.HasAccessPermission(ctx, userid, access_control.DELETE_ACCESS, resource)
+	default:
+		return false, errorcode.Desc(errorcode.AccessTypeNotSupport)
+	}
+}

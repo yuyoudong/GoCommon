@@ -24,14 +24,15 @@ const (
 	PublicRequestParameterError = publicPreCoder + "RequestParameterError"
 	PublicUniqueIDError         = publicPreCoder + "PublicUniqueIDError"
 
-	NotAuthentication          = publicPreCoder + "NotAuthentication"
-	HydraException             = publicPreCoder + "HydraException"
-	AuthenticationFailure      = publicPreCoder + "AuthenticationFailure"
-	GetUserInfoFailure         = publicPreCoder + "GetUserInfoFailure"
-	AuthorizationFailure       = publicPreCoder + "AuthorizationFailure"
-	AccessTypeNotSupport       = publicPreCoder + "AccessTypeNotSupport"
-	GetAccessPermissionFailure = publicPreCoder + "GetAccessPermissionFailure"
-	GetRolesInfo               = publicPreCoder + "GetRolesInfo"
+	NotAuthentication                     = publicPreCoder + "NotAuthentication"
+	HydraException                        = publicPreCoder + "HydraException"
+	AuthenticationFailure                 = publicPreCoder + "AuthenticationFailure"
+	GetUserInfoFailure                    = publicPreCoder + "GetUserInfoFailure"
+	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
+	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
+	GetAccessPermissionFailure            = publicPreCoder + "GetAccessPermissionFailure"
+	GetRolesInfo                          = publicPreCoder + "GetRolesInfo"
+	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
 )
 
 var publicErrorMap = ErrorCode{
@@ -108,6 +109,11 @@ var publicErrorMap = ErrorCode{
 		Description: "配置中心获取访问权限失败",
 		Cause:       "",
 		Solution:    "",
+	},
+	AccessControlClientTokenMustHasUserId: {
+		Description: "客户端token必须携带userId",
+		Cause:       "",
+		Solution:    "请重试",
 	},
 }
 
