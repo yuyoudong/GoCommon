@@ -30,8 +30,6 @@ const (
 	GetUserInfoFailure                    = publicPreCoder + "GetUserInfoFailure"
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
-	GetAccessPermissionFailure            = publicPreCoder + "GetAccessPermissionFailure"
-	GetRolesInfo                          = publicPreCoder + "GetRolesInfo"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
 )
 
@@ -100,16 +98,6 @@ var publicErrorMap = ErrorCode{
 		Cause:       "",
 		Solution:    "",
 	},
-	GetAccessPermissionFailure: {
-		Description: "配置中心获取访问权限失败",
-		Cause:       "",
-		Solution:    "",
-	},
-	GetRolesInfo: {
-		Description: "配置中心获取访问权限失败",
-		Cause:       "",
-		Solution:    "",
-	},
 	AccessControlClientTokenMustHasUserId: {
 		Description: "客户端token必须携带userId",
 		Cause:       "",
@@ -119,9 +107,9 @@ var publicErrorMap = ErrorCode{
 
 type ErrorCodeFullInfo struct {
 	Code        string      `json:"code"`
-	Description string      `json:"Description"`
-	Cause       string      `json:"Cause"`
-	Solution    string      `json:"Solution"`
+	Description string      `json:"description"`
+	Cause       string      `json:"cause"`
+	Solution    string      `json:"solution"`
 	Detail      interface{} `json:"detail,omitempty"`
 }
 
