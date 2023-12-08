@@ -82,9 +82,11 @@ const (
 
 	ServiceManagementFrontScope Scope = -57 //接口服务管理(前台) 33
 
-	InfoSystemScope    Scope = -58 //信息系统 39
-	SceneAnalysisScope Scope = -59 //场景分析 40
-	FormViewScope      Scope = -60 //数据表视图 41
+	InfoSystemScope          Scope = -58 //信息系统 39
+	SceneAnalysisScope       Scope = -59 //场景分析 40
+	FormViewScope            Scope = -60 //数据表视图 41
+	IndicatorManagementScope Scope = -61 // 指标管理42
+	DataModelScope           Scope = -62 // 数据建模43
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -154,9 +156,11 @@ type ScopeTransfer struct {
 
 	NormalServiceManagementFrontScope int32 `type:"-57"`
 
-	InfoSystemScope    int32 `type:"-58"`
-	SceneAnalysisScope int32 `type:"-59"`
-	FormViewScopeScope int32 `type:"-60"`
+	InfoSystemScope          int32 `type:"-58"`
+	SceneAnalysisScope       int32 `type:"-59"`
+	FormViewScopeScope       int32 `type:"-60"`
+	IndicatorManagementScope int32 `type:"-61"`
+	DataModelScope           int32 `type:"-62"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -217,9 +221,11 @@ type Normal struct {
 
 	NormalServiceManagementFrontScope int32 `json:"service_management_front"`
 
-	InfoSystemScope    int32 `json:"info_system"`
-	SceneAnalysisScope int32 `json:"scene_analysis"`
-	FormViewScope      int32 `json:"form_view"`
+	InfoSystemScope          int32 `json:"info_system"`
+	SceneAnalysisScope       int32 `json:"scene_analysis"`
+	FormViewScope            int32 `json:"form_view"`
+	IndicatorManagementScope int32 `type:"indicator_management"`
+	DataModelScope           int32 `type:"data_model"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
