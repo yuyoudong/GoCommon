@@ -224,8 +224,8 @@ type Normal struct {
 	InfoSystemScope          int32 `json:"info_system"`
 	SceneAnalysisScope       int32 `json:"scene_analysis"`
 	FormViewScope            int32 `json:"form_view"`
-	IndicatorManagementScope int32 `type:"indicator_management"`
-	DataModelScope           int32 `type:"data_model"`
+	IndicatorManagementScope int32 `json:"indicator_management"`
+	DataModelScope           int32 `json:"data_model"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
