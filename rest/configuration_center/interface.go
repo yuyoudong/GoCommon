@@ -10,6 +10,7 @@ type ConfigurationCenterDriven interface {
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*GetDataSourcesByIds, error)
+	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -41,4 +42,16 @@ type GetDataSourcesByIds struct {
 	UpdatedAt      int64  `json:"updated_at"`       // 更新时间
 	LastScan       int64  `json:"last_scan"`        // 最近一次扫描时间
 	DataViewSource string `json:"data_view_source"` // 数据视图源
+}
+
+type DataSourcePage struct {
+	ID           string `json:"id"`             // 数据源id
+	Name         string `json:"name"`           // 数据源名称
+	CatalogName  string `json:"catalog_name"`   // 数据源catalog名称
+	Type         string `json:"type"`           // 数据源类型
+	SourceType   string `json:"source_type"`    // 数据源来源类型
+	DatabaseName string `json:"database_name"`  // 数据库名称
+	Schema       string `json:"schema"`         // 数据库模式
+	UpdatedByUID string `json:"updated_by_uid"` // 修改人
+	UpdatedAt    int64  `json:"updated_at"`     // 修改时间
 }
