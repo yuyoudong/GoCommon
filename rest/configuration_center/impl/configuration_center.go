@@ -34,7 +34,7 @@ func (c *ConfigurationCenterDriven) HasAccessPermission(ctx context.Context, uid
 	var err error
 	ctx, span := af_trace.StartInternalSpan(ctx)
 	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
-	urlStr := fmt.Sprintf("http://%s/api/configuration-center/v1/access-control", c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/access-control", c.baseURL)
 	query := map[string]string{
 		"access_type": strconv.Itoa(int(accessType.ToInt32())),
 		"resource":    strconv.Itoa(int(resource.ToInt32())),
@@ -83,7 +83,7 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 
 	errorMsg := "DrivenConfigurationCenter GetRolesInfo "
 
-	urlStr := fmt.Sprintf("http://%s/api/configuration-center/v1/roles/%s/%s", c.baseURL, rid, uid)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/roles/%s/%s", c.baseURL, rid, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
 	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 	resp, err := c.client.Do(request)
@@ -118,7 +118,7 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 // GetInfoSystemsPrecision 批量查询
 func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
-	urlStr := fmt.Sprintf("http://%s/api/configuration-center/v1/info-system/precision", c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/info-system/precision", c.baseURL)
 
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
@@ -168,7 +168,7 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 // GetDataSourcePrecision 批量查询
 func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, ids []string) ([]*configuration_center.GetDataSourcesByIds, error) {
 	errorMsg := "DrivenConfigurationCenter GetDataSourcePrecision "
-	urlStr := fmt.Sprintf("http://%s/api/configuration-center/v1/datasource/precision", c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource/precision", c.baseURL)
 
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
@@ -218,7 +218,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 // GetDataSourcesByType 查询数据源
 func (c *ConfigurationCenterDriven) GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*configuration_center.DataSourcePage, error) {
 	errorMsg := "DrivenConfigurationCenter GetDataSourcesByType "
-	urlStr := fmt.Sprintf("http://%s/api/configuration-center/v1/datasource?type=%s&limit=2000", c.baseURL, dataBaseType)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource?type=%s&limit=2000", c.baseURL, dataBaseType)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
 	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
