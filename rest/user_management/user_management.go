@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"errors"
 	"fmt"
 	"github.com/mitchellh/mapstructure"
@@ -66,7 +67,7 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 // GetAccessorIDsByUserID 获取指定用户的访问令牌
 func (u *usermgntSvc) GetAccessorIDsByUserID(ctx context.Context, userID string) (accessorIDs []string, err error) {
 	target := fmt.Sprintf("%s/v1/users/%s/accessor_ids", u.baseURL, userID)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetAccessorIdsByUserID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetAccessorIdsByUserID failed", zap.Error(err), zap.String("target", target))
@@ -85,7 +86,7 @@ func (u *usermgntSvc) GetAccessorIDsByUserID(ctx context.Context, userID string)
 func (u *usermgntSvc) GetUserNameByUserID(ctx context.Context, userID string) (name string, isNormalUser bool, err error) {
 	fields := "roles,name"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserNameByUserID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetUserNameByUserID failed", zap.Error(err), zap.String("url", target))
@@ -107,7 +108,7 @@ func (u *usermgntSvc) GetUserNameByUserID(ctx context.Context, userID string) (n
 func (u *usermgntSvc) GetUserRolesByUserID(ctx context.Context, userID string) (roleTypes []RoleType, err error) {
 	fields := "roles"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserRolesByUserID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetUserRolesByUserID failed", zap.Error(err), zap.String("url", target))
@@ -130,7 +131,7 @@ func (u *usermgntSvc) GetUserRolesByUserID(ctx context.Context, userID string) (
 func (u *usermgntSvc) GetDepAllUsers(ctx context.Context, depID string) (userIDs []string, err error) {
 	fields := "all_user_ids"
 	target := fmt.Sprintf("%s/v1/departments/%s/%s", u.baseURL, depID, fields)
-	respParam, err := u.httpClientEx.Get(target, nil)
+	respParam, err := u.httpClientEx.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetDepartmentAllUser failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetDepartmentAllUser failed", zap.Error(err), zap.String("url", target))
@@ -146,7 +147,7 @@ func (u *usermgntSvc) GetDepAllUsers(ctx context.Context, depID string) (userIDs
 func (u *usermgntSvc) GetDepAllUserInfos(ctx context.Context, depID string) (userInfos []UserInfo, err error) {
 	fields := "all_users"
 	target := fmt.Sprintf("%s/v1/departments/%s/%s", u.baseURL, depID, fields)
-	respParam, err := u.httpClientEx.Get(target, nil)
+	respParam, err := u.httpClientEx.Get(ctx, target, nil)
 	if err != nil {
 		log.WithContext(ctx).Error("GetDepAllUserInfos failed", zap.Error(err), zap.String("url", target))
 		return userInfos, err
@@ -172,7 +173,7 @@ func (u *usermgntSvc) GetDepAllUserInfos(ctx context.Context, depID string) (use
 func (u *usermgntSvc) GetDirectDepAllUserInfos(ctx context.Context, depID string) (userIds []string, err error) {
 	fields := "member_ids"
 	target := fmt.Sprintf("%s/v1/departments/%s/%s", u.baseURL, depID, fields)
-	respParam, err := u.httpClientEx.Get(target, nil)
+	respParam, err := u.httpClientEx.Get(ctx, target, nil)
 	if err != nil {
 		log.WithContext(ctx).Error("GetDirectDepAllUserInfos failed", zap.Error(err), zap.String("url", target))
 		return userIds, err
@@ -191,7 +192,7 @@ func (u *usermgntSvc) GetGroupMembers(ctx context.Context, groupID string) (user
 	}
 
 	target := fmt.Sprintf("%v/v1/group-members", u.baseURL)
-	_, respParam, err := u.httpClient.Post(target, nil, tmpInfo)
+	_, respParam, err := u.httpClient.Post(ctx, target, nil, tmpInfo)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetGroupMembers failed: %v, url: %v", err, target)
 		log.WithContext(ctx).Error("GetGroupMembers failed", zap.Error(err), zap.String("url", target))
@@ -217,7 +218,7 @@ func (u *usermgntSvc) getOrgNameIDInfo(ctx context.Context, orgInfo *orgIDInfo) 
 		"group_ids":      orgInfo.GroupIDs,
 	}
 	target := fmt.Sprintf("%v/v1/names", u.baseURL)
-	_, respParam, err := u.httpClient.Post(target, nil, tmpInfo)
+	_, respParam, err := u.httpClient.Post(ctx, target, nil, tmpInfo)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("getOrgNameIDInfo failed: %v, url: %v", err, target)
 		log.WithContext(ctx).Error("getOrgNameIDInfo failed", zap.Error(err), zap.String("url", target))
@@ -348,7 +349,7 @@ func (u *usermgntSvc) GetNameByAccessorIDs(ctx context.Context, accessorIDs map[
 // GetAppInfo 获取应用账户信息
 func (u *usermgntSvc) GetAppInfo(ctx context.Context, appID string) (info AppInfo, err error) {
 	target := fmt.Sprintf("%s/v1/apps/%s", u.baseURL, appID)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetAppInfo failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetAppInfo failed", zap.Error(err), zap.String("url", target))
@@ -361,9 +362,11 @@ func (u *usermgntSvc) GetAppInfo(ctx context.Context, appID string) (info AppInf
 
 // GetDepIDsByUserID 获取用户所属部门ID
 func (u *usermgntSvc) GetDepIDsByUserID(ctx context.Context, userID string) (pathIDs []string, err error) {
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
 	fields := "department_ids"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetDepIDsByUserID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetDepIDsByUserID failed", zap.Error(err), zap.String("url", target))
@@ -380,7 +383,7 @@ func (u *usermgntSvc) GetDepIDsByUserID(ctx context.Context, userID string) (pat
 
 func (u *usermgntSvc) GetUserInfoByID(ctx context.Context, userID string) (userInfo UserInfo, err error) {
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, "groups")
-	resp, err := u.httpClient.Get(target, nil)
+	resp, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserInfoByID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetUserInfoByID failed", zap.Error(err), zap.String("url", target))
@@ -401,6 +404,8 @@ func (u *usermgntSvc) GetUserInfoByID(ctx context.Context, userID string) (userI
 
 // BatchGetUserInfoByID 批量获取用户的基础信息
 func (u *usermgntSvc) BatchGetUserInfoByID(ctx context.Context, userIDs []string) (userInfoMap map[string]UserInfo, err error) {
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
 	userInfoMap = make(map[string]UserInfo)
 	var userIDsStr string
 	if len(userIDs) == 0 {
@@ -414,7 +419,7 @@ func (u *usermgntSvc) BatchGetUserInfoByID(ctx context.Context, userIDs []string
 	}
 	fields := "account,name,csf_level,frozen,roles,email,telephone,third_attr,third_id,parent_deps"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userIDsStr, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("BatchGetUserInfoByID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("BatchGetUserInfoByID failed", zap.Error(err), zap.String("url", target))
@@ -462,7 +467,7 @@ func (u *usermgntSvc) convertUserInfo(info map[string]interface{}) (userInfo Use
 // GetAccessorIDsByDepartID 获取部门访问令牌
 func (u *usermgntSvc) GetAccessorIDsByDepartID(ctx context.Context, depID string) (accessorIDs []string, err error) {
 	target := fmt.Sprintf("%s/v1/departments/%s/accessor_ids", u.baseURL, depID)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetAccessorIDsByDepartID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetAccessorIDsByDepartID failed", zap.Error(err), zap.String("url", target))
@@ -480,7 +485,7 @@ func (u *usermgntSvc) GetAccessorIDsByDepartID(ctx context.Context, depID string
 // 一个[][]Department类型代表多个组织结构部门链路，用于描述从根组织到用户直属部门的多个链路(用户直属于多个部门)
 func (u *usermgntSvc) GetUserParentDepartments(ctx context.Context, userID string) (parentDeps [][]Department, err error) {
 	endPoint := ContactStr(u.baseURL, "/v1/users/", userID, "/parent_deps")
-	respParam, err := u.httpClient.Get(endPoint, nil)
+	respParam, err := u.httpClient.Get(ctx, endPoint, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserParentDepartments failed:%v, url:%v", err, endPoint)
 		log.WithContext(ctx).Error("GetUserParentDepartments failed", zap.Error(err), zap.String("url", endPoint))
@@ -506,7 +511,7 @@ func ContactStr(strSlice ...string) string {
 
 func (u *usermgntSvc) GetDepartments(ctx context.Context, level int) (departmentInfos []*DepartmentInfo, err error) {
 	target := fmt.Sprintf("%s/v1/departments?level=%d", u.baseURL, level)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		log.WithContext(ctx).Error("GetDepartments failed", zap.Error(err), zap.String("url", target))
 		return
@@ -525,7 +530,7 @@ func (u *usermgntSvc) GetDepartments(ctx context.Context, level int) (department
 
 func (u *usermgntSvc) GetDepartmentParentInfo(ctx context.Context, ids, fields string) (departmentParentInfos []*DepartmentParentInfo, err error) {
 	target := fmt.Sprintf("%s/v1/departments/%s/%s", u.baseURL, ids, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		log.WithContext(ctx).Error("GetDepartmentParentInfo failed", zap.Error(err), zap.String("url", target))
 		return
@@ -566,7 +571,7 @@ func (u *usermgntSvc) GetDepartmentInfo(ctx context.Context, departmentIds []str
 	departmentId = strings.TrimRight(departmentId, ",")
 
 	target := fmt.Sprintf("%s/v1/departments/%s/%s", u.baseURL, departmentId, fields)
-	respParam, err := u.httpClient.Get(target, nil)
+	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		log.WithContext(ctx).Error("GetDepartmentInfo failed", zap.Error(err), zap.String("url", target))
 		return
