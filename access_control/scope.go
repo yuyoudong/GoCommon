@@ -87,6 +87,7 @@ const (
 	FormViewScope            Scope = -60 //数据表视图 41
 	IndicatorManagementScope Scope = -61 // 指标管理42
 	DataModelScope           Scope = -62 // 数据建模43
+	SubjectDomainScope       Scope = -63 // 数据建模44
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -161,6 +162,7 @@ type ScopeTransfer struct {
 	FormViewScopeScope       int32 `type:"-60"`
 	IndicatorManagementScope int32 `type:"-61"`
 	DataModelScope           int32 `type:"-62"`
+	SubjectDomainScope       int32 `type:"-63"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -226,6 +228,7 @@ type Normal struct {
 	FormViewScope            int32 `json:"form_view"`
 	IndicatorManagementScope int32 `json:"indicator_management"`
 	DataModelScope           int32 `json:"data_model"`
+	SubjectDomainScope       int32 `json:"subject_domain"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

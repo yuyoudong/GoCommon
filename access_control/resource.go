@@ -72,6 +72,7 @@ const (
 	FormView            Resource = 41 //数据表视图
 	IndicatorManagement Resource = 42 // 指标管理
 	DataModel           Resource = 43 // 数据建模
+	SubjectDomain       Resource = 44 // 主题域
 )
 
 func (i Resource) ToInt32() int32 {
