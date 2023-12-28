@@ -166,7 +166,7 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 }
 
 // GetDataSourcePrecision 批量查询
-func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, ids []string) ([]*configuration_center.DataSources, error) {
+func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, ids []string) ([]*configuration_center.DataSourcesPrecision, error) {
 	errorMsg := "DrivenConfigurationCenter GetDataSourcePrecision "
 	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource/precision", c.baseURL)
 
