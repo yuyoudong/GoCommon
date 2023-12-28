@@ -191,7 +191,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
 		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
 	}
-	res := make([]*configuration_center.DataSources, 0)
+	res := make([]*configuration_center.DataSourcesPrecision, 0)
 	if resp.StatusCode == http.StatusOK {
 		err = jsoniter.Unmarshal(body, &res)
 		if err != nil {
