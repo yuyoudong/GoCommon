@@ -159,7 +159,7 @@ type ScopeTransfer struct {
 
 	InfoSystemScope          int32 `type:"-58"`
 	SceneAnalysisScope       int32 `type:"-59"`
-	FormViewScopeScope       int32 `type:"-60"`
+	FormViewScope            int32 `type:"-60"`
 	IndicatorManagementScope int32 `type:"-61"`
 	DataModelScope           int32 `type:"-62"`
 	SubjectDomainScope       int32 `type:"-63"`

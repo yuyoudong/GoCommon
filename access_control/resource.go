@@ -16,8 +16,8 @@ package access_control
 type Resource int32
 
 const (
-	BusinessDomain    Resource = 1 //业务域
-	BusinessModel     Resource = 2 //主干业务
+	BusinessDomain    Resource = 1 //业务域 业务流程
+	BusinessModel     Resource = 2 //业务模型
 	BusinessForm      Resource = 3 //业务表
 	BusinessFlowchart Resource = 4 //流程图
 	BusinessIndicator Resource = 5 //指标
