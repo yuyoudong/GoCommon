@@ -153,7 +153,9 @@ func init() {
 func Desc(errCode string, args ...any) error {
 	return newCoder(errCode, nil, args...)
 }
-
+func WithDetail(errCode string, detail map[string]any) error {
+	return newCoder(errCode, detail)
+}
 func Detail(errCode string, err any, args ...any) error {
 	return newCoder(errCode, err, args...)
 }
