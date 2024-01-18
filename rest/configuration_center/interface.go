@@ -32,6 +32,7 @@ type DataSourcesPrecision struct {
 	Name         string `json:"name"`           // 数据源名称
 	CatalogName  string `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32  `json:"type"`           // 数据库类型
+	TypeName     string `json:"type_name"`      // 数据库类型名称
 	Host         string `json:"host"`           // 连接地址
 	Port         int32  `json:"port"`           // 端口
 	Username     string `json:"username"`       // 用户名
@@ -50,6 +51,7 @@ type DataSources struct {
 	Name         string    `json:"name"`           // 数据源名称
 	CatalogName  string    `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32     `json:"type"`           // 数据库类型
+	TypeName     string    `json:"type_name"`      // 数据库类型名称
 	Host         string    `json:"host"`           // 连接地址
 	Port         int32     `json:"port"`           // 端口
 	Username     string    `json:"username"`       // 用户名
