@@ -57,3 +57,69 @@ func (m *Middleware) distributeAccessType(ctx context.Context, method string, us
 		return false, errorcode.Desc(errorcode.AccessTypeNotSupport)
 	}
 }
+func (m *Middleware) MultipleAccessControl(resources ...access_control.Resource) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var err error
+		var userId string
+		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
+		defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+		if c.Value(interception.TokenTypeClient) != nil && c.Value(interception.TokenTypeClient).(int) == interception.TokenTypeClient {
+			if c.Request.Header.Get("userId") == "" {
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
+				return
+			}
+			userId = c.Request.Header.Get("userId")
+		} else {
+			if user, exist := c.Value(interception.InfoName).(*middleware.User); exist {
+				userId = user.ID
+			}
+		}
+		for _, resource := range resources {
+			pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
+			if err != nil {
+				c.Writer.WriteHeader(http.StatusBadRequest)
+				ginx.AbortResponse(c, err)
+				return
+			}
+			if pass {
+				c.Next()
+				return
+			}
+		}
+		c.Writer.WriteHeader(http.StatusForbidden)
+		ginx.AbortResponse(c, errorcode.Desc(errorcode.AuthorizationFailure))
+	}
+}
+
+func (m *Middleware) AccessControlWithAccessType(accessType access_control.AccessType, resource access_control.Resource) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var err error
+		var userId string
+		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
+		defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+		if c.Value(interception.TokenTypeClient) != nil && c.Value(interception.TokenTypeClient).(int) == interception.TokenTypeClient {
+			if c.Request.Header.Get("userId") == "" {
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
+				return
+			}
+			userId = c.Request.Header.Get("userId")
+		} else {
+			if user, exist := c.Value(interception.InfoName).(*middleware.User); exist {
+				userId = user.ID
+			}
+		}
+		pass, err := m.configurationCenterDriven.HasAccessPermission(newCtx, userId, accessType, resource)
+		if err != nil {
+			c.Writer.WriteHeader(http.StatusBadRequest)
+			ginx.AbortResponse(c, err)
+			return
+		}
+		if !pass {
+			c.Writer.WriteHeader(http.StatusForbidden)
+			ginx.AbortResponse(c, errorcode.Desc(errorcode.AuthorizationFailure))
+			return
+		}
+
+		c.Next()
+	}
+}
