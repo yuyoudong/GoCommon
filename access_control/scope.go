@@ -88,6 +88,9 @@ const (
 	IndicatorManagementScope Scope = -61 // 指标管理42
 	DataModelScope           Scope = -62 // 数据建模43
 	SubjectDomainScope       Scope = -63 // 数据建模44
+
+	CodeGenerationRuleScope Scope = -64 // 编码生成规则 45
+	CodeScope               Scope = -65 // 编码生成规则 46
 )
 
 //ScopeTransfer 2.前端资源转换结构体
@@ -163,6 +166,8 @@ type ScopeTransfer struct {
 	IndicatorManagementScope int32 `type:"-61"`
 	DataModelScope           int32 `type:"-62"`
 	SubjectDomainScope       int32 `type:"-63"`
+
+	CodeGenerationRuleScope int32 `type:"-64"`
 }
 
 //AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -229,6 +234,8 @@ type Normal struct {
 	IndicatorManagementScope int32 `json:"indicator_management"`
 	DataModelScope           int32 `json:"data_model"`
 	SubjectDomainScope       int32 `json:"subject_domain"`
+
+	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
