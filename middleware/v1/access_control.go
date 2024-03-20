@@ -29,7 +29,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 				userId = user.ID
 			}
 		}
-		pass, err := m.distributeAccessType(newCtx, c.Request.Method, userId, resource)
+		pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
 		if err != nil {
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
 			return
@@ -43,7 +43,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 	}
 }
 
-func (m *Middleware) distributeAccessType(ctx context.Context, method string, userid string, resource access_control.Resource) (bool, error) {
+func (m *Middleware) distributeAccessType(ctx context.Context, userid string, method string, resource access_control.Resource) (bool, error) {
 	switch method {
 	case http.MethodGet:
 		return m.configurationCenterDriven.HasAccessPermission(ctx, userid, access_control.GET_ACCESS, resource)
