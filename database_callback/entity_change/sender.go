@@ -17,7 +17,12 @@ const (
 	ChangeOptionDelete = "delete"
 )
 
-type EntityMsg struct {
+type EntityMsgMessage struct {
+	Header  EntityMsgMessageHeader  `json:"header"`
+	Payload EntityMsgMessagePayload `json:"payload"`
+}
+type EntityMsgMessageHeader struct{}
+type EntityMsgMessagePayload struct {
 	Type  string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
 	Graph string `json:"graph"`                                               //图谱的名称
 	Name  string `json:"name" binding:"required"`                             //实体的名称
@@ -39,10 +44,13 @@ func NewChangeSender(s MessageSender) Register {
 func (c *ChangeSender) Remind(entity BusinessEntity, name, option string) {
 	graphs := entity.GraphName()
 	for i := range graphs {
-		msg := &EntityMsg{
-			Type:  option,
-			Graph: graphs[i],
-			Name:  name,
+		msg := &EntityMsgMessage{
+			Header: EntityMsgMessageHeader{},
+			Payload: EntityMsgMessagePayload{
+				Type:  option,
+				Graph: graphs[i],
+				Name:  name,
+			},
 		}
 		bs, _ := json.Marshal(msg)
 		if err := c.sender.Send(bs); err != nil {
