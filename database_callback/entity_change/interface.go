@@ -1,7 +1,9 @@
 package entity_change
 
+import "gorm.io/gorm"
+
 type Register interface {
-	RegisterCallback()
+	RegisterCallback(db *gorm.DB)
 }
 
 // BusinessEntity 实现了该接口，就会有消息投递到MQ， AD接受到消息后就会重新构建图谱

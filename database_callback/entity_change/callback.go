@@ -37,8 +37,8 @@ func (c *ChangeSender) SendEntityDeleteMsg(db *gorm.DB) {
 }
 
 // RegisterCallback 注册回调
-func (c *ChangeSender) RegisterCallback() {
-	c.client.Callback().Create().Register("create_msg:after_save", c.SendEntityCreateMsg)
-	c.client.Callback().Update().Register("update_msg:after_update", c.SendEntityUpdateMsg)
-	c.client.Callback().Delete().Register("delete_msg:after_delete", c.SendEntityDeleteMsg)
+func (c *ChangeSender) RegisterCallback(client *gorm.DB) {
+	client.Callback().Create().Register("create_msg:after_save", c.SendEntityCreateMsg)
+	client.Callback().Update().Register("update_msg:after_update", c.SendEntityUpdateMsg)
+	client.Callback().Delete().Register("delete_msg:after_delete", c.SendEntityDeleteMsg)
 }
