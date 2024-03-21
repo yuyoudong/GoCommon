@@ -1,0 +1,55 @@
+package entity_change
+
+import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"encoding/json"
+	"gorm.io/gorm"
+)
+
+/*
+--------说明：
+AD的知识图谱需要实时增量构建，下面利用了gorm的callback，在新增，删除，更新的时候，发送提示到MQ
+认知助手收到消息后，消费消息，通知AD开始增量构建
+*/
+
+const (
+	ChangeOptionCreate = "create"
+	ChangeOptionUpdate = "update"
+	ChangeOptionDelete = "delete"
+)
+
+type EntityMsg struct {
+	Type  string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
+	Graph string `json:"graph"`                                               //图谱的名称
+	Name  string `json:"name" binding:"required"`                             //实体的名称
+}
+
+// ChangeSender 变更消息发送处理逻辑
+type ChangeSender struct {
+	sender MessageSender
+	client *gorm.DB
+}
+
+func NewChangeSender(client *gorm.DB, s MessageSender) Register {
+	return &ChangeSender{
+		sender: s,
+		client: client,
+	}
+}
+
+// Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
+// 所有也就去掉了使用channel逻辑
+func (c *ChangeSender) Remind(entity BusinessEntity, name, option string) {
+	graphs := entity.GraphName()
+	for i := range graphs {
+		msg := &EntityMsg{
+			Type:  option,
+			Graph: graphs[i],
+			Name:  name,
+		}
+		bs, _ := json.Marshal(msg)
+		if err := c.sender.Publish(bs); err != nil {
+			log.Errorf("send entity change %v to kafka error %v", msg, err.Error())
+		}
+	}
+}
