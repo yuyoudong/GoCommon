@@ -89,6 +89,7 @@ const (
 	DataModelScope           Scope = -62 // 数据建模43
 	SubjectDomainScope       Scope = -63 // 数据建模44
 	BusinessDiagnosisScope   Scope = -64 // 业务诊断
+	AuthServiceScope         Scope = -65 // 权限服务
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -165,6 +166,7 @@ type ScopeTransfer struct {
 	DataModelScope           int32 `type:"-62"`
 	SubjectDomainScope       int32 `type:"-63"`
 	BusinessDiagnosisScope   int32 `type:"-64"` // 业务诊断
+	AuthServiceScope         int32 `type:"-65"` // 权限服务
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -232,6 +234,7 @@ type Normal struct {
 	DataModelScope           int32 `json:"data_model"`
 	SubjectDomainScope       int32 `json:"subject_domain"`
 	BusinessDiagnosisScope   int32 `json:"business_diagnosis_scope"` // 业务诊断
+	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
