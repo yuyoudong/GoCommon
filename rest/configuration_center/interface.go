@@ -13,6 +13,7 @@ type ConfigurationCenterDriven interface {
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
+	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 }
 
 type GetInfoSystemByIdsRes struct {
