@@ -74,6 +74,7 @@ const (
 	DataModel           Resource = 43 // 数据建模
 	SubjectDomain       Resource = 44 // 主题域
 	BusinessDiagnosis   Resource = 45 // 业务诊断
+	AuthService         Resource = 46 // 权限服务
 )
 
 func (i Resource) ToInt32() int32 {
