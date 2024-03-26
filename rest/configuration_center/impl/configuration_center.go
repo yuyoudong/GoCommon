@@ -6,6 +6,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"errors"
@@ -262,7 +263,13 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 	errorMsg := "DrivenConfigurationCenter GetAllDataSources "
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/datasource/all", c.baseURL)
 
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	request.Header.Set("Authorization", token)
+
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
