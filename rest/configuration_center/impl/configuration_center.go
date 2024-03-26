@@ -263,13 +263,7 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 	errorMsg := "DrivenConfigurationCenter GetAllDataSources "
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/datasource/all", c.baseURL)
 
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", token)
-
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
@@ -309,7 +303,13 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, reqParam configuration_center.QueryPageReqParam) (res *configuration_center.QueryPageReapParam, err error) {
 	errorMsg := "DrivenConfigurationCenter GetDepartmentList "
 
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
 	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d", c.baseURL, reqParam.ID, reqParam.Offset, reqParam.Limit), nil)
+	request.Header.Set("Authorization", token)
+
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
