@@ -11,6 +11,7 @@ const (
 	GetRolesInfo               = drivenPreCoder + "GetRolesInfo"
 	GetInfoSystemDetail        = drivenPreCoder + "GetInfoSystemDetail"
 	GetAccessPermissionFailure = drivenPreCoder + "GetAccessPermissionFailure"
+	GetDepartmentList          = drivenPreCoder + "GetDepartmentList"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -25,9 +26,13 @@ var drivenErrorMap = ErrorCode{
 		Cause:       "",
 		Solution:    "",
 	},
-
 	GetInfoSystemDetail: {
 		Description: "配置中心获取信息系统信息失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetDepartmentList: {
+		Description: "配置中心获取部门列表失败",
 		Cause:       "",
 		Solution:    "请重试",
 	},

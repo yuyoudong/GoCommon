@@ -73,9 +73,11 @@ const (
 	IndicatorManagement Resource = 42 // 指标管理
 	DataModel           Resource = 43 // 数据建模
 	SubjectDomain       Resource = 44 // 主题域
+	BusinessDiagnosis   Resource = 45 // 业务诊断
+	AuthService         Resource = 46 // 权限服务
 
-	CodeGenerationRule Resource = 45 // 编码生成规则
-	Code               Resource = 46 // 编码
+	CodeGenerationRule Resource = 47 // 编码生成规则
+	Code               Resource = 48 // 编码
 )
 
 func (i Resource) ToInt32() int32 {

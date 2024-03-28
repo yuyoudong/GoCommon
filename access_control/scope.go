@@ -18,7 +18,7 @@ import (
 4. 在configuration-center服务中给内置角色增加该权限值，通过INSERT SQL
 */
 
-//Scope 1.前端资源枚举值，必须为负数,且不能与已有资源值重复
+// Scope 1.前端资源枚举值，必须为负数,且不能与已有资源值重复
 type Scope int32
 
 const (
@@ -88,12 +88,14 @@ const (
 	IndicatorManagementScope Scope = -61 // 指标管理42
 	DataModelScope           Scope = -62 // 数据建模43
 	SubjectDomainScope       Scope = -63 // 数据建模44
+	BusinessDiagnosisScope   Scope = -64 // 业务诊断
+	AuthServiceScope         Scope = -65 // 权限服务
 
-	CodeGenerationRuleScope Scope = -64 // 编码生成规则 45
-	CodeScope               Scope = -65 // 编码生成规则 46
+	CodeGenerationRuleScope Scope = -66 // 编码生成规则 47
+	CodeScope               Scope = -67 // 编码生成规则 48
 )
 
-//ScopeTransfer 2.前端资源转换结构体
+// ScopeTransfer 2.前端资源转换结构体
 type ScopeTransfer struct {
 	NormalBusinessDomain    int32 `type:"-1"` //业务域
 	NormalBusinessStructure int32 `type:"-2"` //业务架构
@@ -166,11 +168,13 @@ type ScopeTransfer struct {
 	IndicatorManagementScope int32 `type:"-61"`
 	DataModelScope           int32 `type:"-62"`
 	SubjectDomainScope       int32 `type:"-63"`
+	BusinessDiagnosisScope   int32 `type:"-64"` // 业务诊断
+	AuthServiceScope         int32 `type:"-65"` // 权限服务
 
-	CodeGenerationRuleScope int32 `type:"-64"`
+	CodeGenerationRuleScope int32 `type:"-66"`
 }
 
-//AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
+// AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
 type AccessControl struct {
 	Normal Normal     `json:"normal"`
 	Task   TaskStruct `json:"task"`
@@ -234,6 +238,8 @@ type Normal struct {
 	IndicatorManagementScope int32 `json:"indicator_management"`
 	DataModelScope           int32 `json:"data_model"`
 	SubjectDomainScope       int32 `json:"subject_domain"`
+	BusinessDiagnosisScope   int32 `json:"business_diagnosis_scope"` // 业务诊断
+	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
 
 	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
 }
@@ -265,7 +271,7 @@ func (i Scope) ToInt32() int32 {
 	return int32(i)
 }
 
-//ManageScopeSet 管理员权限，拥有以下资源即拥有管理员权限
+// ManageScopeSet 管理员权限，拥有以下资源即拥有管理员权限
 var ManageScopeSet = map[Scope]struct{}{
 	BusinessDomainScope:    {},
 	BusinessStructureScope: {},

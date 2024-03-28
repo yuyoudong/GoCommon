@@ -13,6 +13,7 @@ type ConfigurationCenterDriven interface {
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
+	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -75,3 +76,27 @@ type DataSourcePage struct {
 	UpdatedByUID string `json:"updated_by_uid"` // 修改人
 	UpdatedAt    int64  `json:"updated_at"`     // 修改时间
 }
+
+//region GetDepartmentList
+
+type QueryPageReqParam struct {
+	Offset int    `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                           // 页码
+	Limit  int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
+	ID     string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
+}
+
+type QueryPageReapParam struct {
+	Entries    []*SummaryInfo `json:"entries" binding:"required"`                      // 对象列表
+	TotalCount int64          `json:"total_count" binding:"required,ge=0" example:"3"` // 当前筛选条件下的对象数量
+}
+type SummaryInfo struct {
+	ID   string `json:"id" `  // 对象ID
+	Name string `json:"name"` // 对象名称
+	Type string `json:"type"` // 对象类型
+	Path string `json:"path"` // 对象路径
+
+	PathID string `json:"path_id"` // 对象ID路径
+	Expand bool   `json:"expand"`  // 是否能展开
+}
+
+//endregion

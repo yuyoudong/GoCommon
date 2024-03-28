@@ -31,6 +31,9 @@ const (
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
+
+	ContextNotHaveToken    = publicPreCoder + "ContextNotHaveToken"
+	ContextNotHaveUserInfo = publicPreCoder + "ContextNotHaveUserInfo"
 )
 
 var publicErrorMap = ErrorCode{
@@ -100,6 +103,16 @@ var publicErrorMap = ErrorCode{
 	},
 	AccessControlClientTokenMustHasUserId: {
 		Description: "客户端token必须携带userId",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	ContextNotHaveToken: {
+		Description: "上下文中没有令牌",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	ContextNotHaveUserInfo: {
+		Description: "上下文中没有用户信息",
 		Cause:       "",
 		Solution:    "请重试",
 	},

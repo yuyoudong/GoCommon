@@ -13,6 +13,7 @@ require (
 	go.opentelemetry.io/otel v1.15.1
 	go.opentelemetry.io/otel/sdk v1.11.2
 	go.uber.org/zap v1.24.0
+	gorm.io/gorm v1.24.5
 )
 
 require (
