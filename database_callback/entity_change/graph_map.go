@@ -10,7 +10,7 @@ func NewEntityGraphMap() EntityGraphMap {
 	return make(map[string][]string)
 }
 
-func (e EntityGraphMap) Record(ts []schema.Tabler, graphName string) {
+func (e EntityGraphMap) Record(graphName string, ts []GormModel) {
 	for _, t := range ts {
 		e[t.TableName()] = append(e[t.TableName()], graphName)
 	}
