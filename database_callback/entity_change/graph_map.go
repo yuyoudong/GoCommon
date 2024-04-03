@@ -15,3 +15,10 @@ func (e EntityGraphMap) Record(graphName string, ts []GormModel) {
 		e[t.TableName()] = append(e[t.TableName()], graphName)
 	}
 }
+func (e EntityGraphMap) DestGraph(modelName string) []string {
+	graphNames, ok := e[modelName]
+	if !ok {
+		return []string{}
+	}
+	return graphNames
+}
