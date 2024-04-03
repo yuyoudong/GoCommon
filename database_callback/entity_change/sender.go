@@ -3,6 +3,7 @@ package entity_change
 import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
+	"gorm.io/gorm/schema"
 )
 
 /*
@@ -41,8 +42,8 @@ func NewChangeSender(s MessageSender) Register {
 
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
-func (c *ChangeSender) Remind(entity BusinessEntity, name, option string) {
-	graphs := entity.GraphName()
+func (c *ChangeSender) Remind(table schema.Tabler, name, option string) {
+	graphs := c.sender.DestGraph(table.TableName())
 	for i := range graphs {
 		msg := &EntityMsgMessage{
 			Header: EntityMsgMessageHeader{},

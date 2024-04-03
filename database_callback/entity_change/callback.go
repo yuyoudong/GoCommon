@@ -2,6 +2,7 @@ package entity_change
 
 import (
 	"gorm.io/gorm"
+	"gorm.io/gorm/schema"
 	"reflect"
 )
 
@@ -9,12 +10,12 @@ import (
 func (c *ChangeSender) SendEntityCreateMsg(db *gorm.DB) {
 	if db.Statement.ReflectValue.Kind() == reflect.Slice {
 		value := db.Statement.ReflectValue.Index(0)
-		entity, ok := value.Interface().(BusinessEntity)
+		entity, ok := value.Interface().(schema.Tabler)
 		if ok {
 			go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionCreate)
 		}
 	}
-	entity, ok := db.Statement.Model.(BusinessEntity)
+	entity, ok := db.Statement.Model.(schema.Tabler)
 	if ok {
 		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionCreate)
 	}
@@ -22,7 +23,7 @@ func (c *ChangeSender) SendEntityCreateMsg(db *gorm.DB) {
 
 // SendEntityUpdateMsg 发送实体更新消息
 func (c *ChangeSender) SendEntityUpdateMsg(db *gorm.DB) {
-	entity, ok := db.Statement.Model.(BusinessEntity)
+	entity, ok := db.Statement.Model.(schema.Tabler)
 	if ok {
 		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionUpdate)
 	}
@@ -30,7 +31,7 @@ func (c *ChangeSender) SendEntityUpdateMsg(db *gorm.DB) {
 
 // SendEntityDeleteMsg 发送实体删除消息
 func (c *ChangeSender) SendEntityDeleteMsg(db *gorm.DB) {
-	entity, ok := db.Statement.Model.(BusinessEntity)
+	entity, ok := db.Statement.Model.(schema.Tabler)
 	if ok {
 		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionDelete)
 	}
