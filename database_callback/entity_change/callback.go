@@ -2,7 +2,6 @@ package entity_change
 
 import (
 	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
 	"reflect"
 )
 
@@ -10,31 +9,20 @@ import (
 func (c *ChangeSender) SendEntityCreateMsg(db *gorm.DB) {
 	if db.Statement.ReflectValue.Kind() == reflect.Slice {
 		value := db.Statement.ReflectValue.Index(0)
-		entity, ok := value.Interface().(schema.Tabler)
-		if ok {
-			go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionCreate)
-		}
+		go c.Remind(value.Interface(), db.Statement.Schema.Name, ChangeOptionCreate)
+		return
 	}
-	entity, ok := db.Statement.Model.(schema.Tabler)
-	if ok {
-		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionCreate)
-	}
+	go c.Remind(db.Statement.Model, db.Statement.Schema.Name, ChangeOptionCreate)
 }
 
 // SendEntityUpdateMsg 发送实体更新消息
 func (c *ChangeSender) SendEntityUpdateMsg(db *gorm.DB) {
-	entity, ok := db.Statement.Model.(schema.Tabler)
-	if ok {
-		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionUpdate)
-	}
+	go c.Remind(db.Statement.Model, db.Statement.Schema.Name, ChangeOptionUpdate)
 }
 
 // SendEntityDeleteMsg 发送实体删除消息
 func (c *ChangeSender) SendEntityDeleteMsg(db *gorm.DB) {
-	entity, ok := db.Statement.Model.(schema.Tabler)
-	if ok {
-		go c.Remind(entity, db.Statement.Schema.Name, ChangeOptionDelete)
-	}
+	go c.Remind(db.Statement.Model, db.Statement.Schema.Name, ChangeOptionDelete)
 }
 
 // RegisterCallback 注册回调
