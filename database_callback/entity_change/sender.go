@@ -3,6 +3,8 @@ package entity_change
 import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
+	"fmt"
+	"gorm.io/gorm/schema"
 )
 
 /*
@@ -26,6 +28,7 @@ type EntityMsgMessagePayload struct {
 	Type  string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
 	Graph string `json:"graph"`                                               //图谱的名称
 	Name  string `json:"name" binding:"required"`                             //实体的名称
+	Model any    `json:"model" binding:"model"`                               //实体的所有信息
 }
 
 // ChangeSender 变更消息发送处理逻辑
@@ -41,8 +44,13 @@ func NewChangeSender(s MessageSender) Register {
 
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
-func (c *ChangeSender) Remind(entity BusinessEntity, name, option string) {
-	graphs := entity.GraphName()
+func (c *ChangeSender) Remind(model any, name, option string) {
+	table, ok := model.(schema.Tabler)
+	if !ok {
+		fmt.Printf("model is not a graph entity, message:%v", model)
+		return
+	}
+	graphs := c.sender.DestGraph(table.TableName())
 	for i := range graphs {
 		msg := &EntityMsgMessage{
 			Header: EntityMsgMessageHeader{},
@@ -50,6 +58,7 @@ func (c *ChangeSender) Remind(entity BusinessEntity, name, option string) {
 				Type:  option,
 				Graph: graphs[i],
 				Name:  name,
+				Model: model,
 			},
 		}
 		bs, _ := json.Marshal(msg)

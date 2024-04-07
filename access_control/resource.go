@@ -75,6 +75,9 @@ const (
 	SubjectDomain       Resource = 44 // 主题域
 	BusinessDiagnosis   Resource = 45 // 业务诊断
 	AuthService         Resource = 46 // 权限服务
+
+	CodeGenerationRule Resource = 47 // 编码生成规则
+	Code               Resource = 48 // 编码
 )
 
 func (i Resource) ToInt32() int32 {
