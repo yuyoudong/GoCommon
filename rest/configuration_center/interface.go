@@ -14,6 +14,7 @@ type ConfigurationCenterDriven interface {
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
+	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -97,6 +98,22 @@ type SummaryInfo struct {
 
 	PathID string `json:"path_id"` // 对象ID路径
 	Expand bool   `json:"expand"`  // 是否能展开
+}
+
+//endregion
+
+//region GetDepartmentList
+
+type GetDepartmentPrecisionRes struct {
+	Departments []*DepartmentInternal `json:"departments"`
+}
+type DepartmentInternal struct {
+	ID        string `gorm:"column:id;primaryKey" json:"id"`                                // 对象ID
+	Name      string `gorm:"column:name;not null" json:"name"`                              // 对象名称
+	PathID    string `gorm:"column:path_id;not null" json:"path_id"`                        // 路径ID
+	Path      string `gorm:"column:path;not null" json:"path"`                              // 路径
+	Type      int32  `gorm:"column:type" json:"type"`                                       // 类型
+	DeletedAt int32  `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
 }
 
 //endregion
