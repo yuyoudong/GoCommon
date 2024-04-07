@@ -12,6 +12,7 @@ const (
 	GetInfoSystemDetail        = drivenPreCoder + "GetInfoSystemDetail"
 	GetAccessPermissionFailure = drivenPreCoder + "GetAccessPermissionFailure"
 	GetDepartmentList          = drivenPreCoder + "GetDepartmentList"
+	GetDepartmentPrecision     = drivenPreCoder + "GetDepartmentPrecision"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -33,6 +34,11 @@ var drivenErrorMap = ErrorCode{
 	},
 	GetDepartmentList: {
 		Description: "配置中心获取部门列表失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetDepartmentPrecision: {
+		Description: "配置中心获取部门失败",
 		Cause:       "",
 		Solution:    "请重试",
 	},

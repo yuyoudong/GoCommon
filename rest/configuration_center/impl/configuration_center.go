@@ -313,13 +313,13 @@ func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, reqPa
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
+		return nil, errorcode.Detail(errorcode.GetDepartmentList, err.Error())
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
+		return nil, errorcode.Detail(errorcode.GetDepartmentList, err.Error())
 	}
 
 	if resp.StatusCode != http.StatusOK {
@@ -363,13 +363,13 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
 	}
 
 	if resp.StatusCode != http.StatusOK {
@@ -377,20 +377,20 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 			res := new(errorcode.ErrorCodeFullInfo)
 			if err = jsoniter.Unmarshal(body, res); err != nil {
 				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
-				return nil, errorcode.Detail(errorcode.GetDepartmentList, err.Error())
+				return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
 			}
 			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDepartmentList)
+			return nil, errorcode.Desc(errorcode.GetDepartmentPrecision)
 		}
 	}
 
 	res = &configuration_center.GetDepartmentPrecisionRes{}
 	if err = jsoniter.Unmarshal(body, &res); err != nil {
 		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetDepartmentList, err.Error())
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
 	}
 	return res, nil
 }
