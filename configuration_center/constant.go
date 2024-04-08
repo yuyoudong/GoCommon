@@ -14,3 +14,10 @@ var (
 func SourceTypeStringToInt(sourceType string) int32 {
 	return enum.ToInteger[SourceType](sourceType).Int32()
 }
+
+type UserStatus int32
+
+const (
+	UserNormal UserStatus = 1
+	UserDelete UserStatus = 2
+)
