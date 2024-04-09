@@ -8,7 +8,6 @@ const (
 	POST_ACCESS
 	PUT_ACCESS
 	DELETE_ACCESS
-	PATCH_ACCESS
 )
 
 var AllAccessType = map[AccessType]struct{}{
@@ -16,7 +15,6 @@ var AllAccessType = map[AccessType]struct{}{
 	POST_ACCESS:   {},
 	PUT_ACCESS:    {},
 	DELETE_ACCESS: {},
-	PATCH_ACCESS:  {},
 }
 
 func (a AccessType) ToInt32() int32 {
