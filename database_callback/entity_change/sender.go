@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"gorm.io/gorm/schema"
+	"time"
 )
 
 /*
@@ -25,10 +26,11 @@ type EntityMsgMessage struct {
 }
 type EntityMsgMessageHeader struct{}
 type EntityMsgMessagePayload struct {
-	Type  string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
-	Graph string `json:"graph"`                                               //图谱的名称
-	Name  string `json:"name" binding:"required"`                             //实体的名称
-	Model any    `json:"model" binding:"model"`                               //实体的所有信息
+	Type      string    `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
+	Graph     string    `json:"graph"`                                               //图谱的名称
+	Name      string    `json:"name" binding:"required"`                             //实体的名称
+	Model     any       `json:"model" binding:"model"`                               //实体的所有信息
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 // ChangeSender 变更消息发送处理逻辑
@@ -44,7 +46,7 @@ func NewChangeSender(s MessageSender) Register {
 
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
-func (c *ChangeSender) Remind(model any, name, option string) {
+func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option string) {
 	table, ok := model.(schema.Tabler)
 	if !ok {
 		fmt.Printf("model is not a graph entity, message:%v", model)
@@ -55,10 +57,11 @@ func (c *ChangeSender) Remind(model any, name, option string) {
 		msg := &EntityMsgMessage{
 			Header: EntityMsgMessageHeader{},
 			Payload: EntityMsgMessagePayload{
-				Type:  option,
-				Graph: graphs[i],
-				Name:  name,
-				Model: model,
+				Type:      option,
+				Graph:     graphs[i],
+				Name:      name,
+				Model:     model,
+				UpdatedAt: updateTime,
 			},
 		}
 		bs, _ := json.Marshal(msg)
