@@ -7,12 +7,14 @@ const (
 
 // Driven error
 const (
-	drivenPreCoder             = drivenModelName + "."
-	GetRolesInfo               = drivenPreCoder + "GetRolesInfo"
-	GetInfoSystemDetail        = drivenPreCoder + "GetInfoSystemDetail"
-	GetAccessPermissionFailure = drivenPreCoder + "GetAccessPermissionFailure"
-	GetDepartmentList          = drivenPreCoder + "GetDepartmentList"
-	GetDepartmentPrecision     = drivenPreCoder + "GetDepartmentPrecision"
+	drivenPreCoder                   = drivenModelName + "."
+	GetRolesInfo                     = drivenPreCoder + "GetRolesInfo"
+	GetInfoSystemDetail              = drivenPreCoder + "GetInfoSystemDetail"
+	GetAccessPermissionFailure       = drivenPreCoder + "GetAccessPermissionFailure"
+	GetDepartmentList                = drivenPreCoder + "GetDepartmentList"
+	GetDepartmentPrecision           = drivenPreCoder + "GetDepartmentPrecision"
+	SceneAnalysisDrivenError         = drivenPreCoder + "SceneAnalysisDrivenError"
+	SceneAnalysisDrivenGetSceneError = drivenPreCoder + "SceneAnalysisDrivenGetSceneError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -39,6 +41,16 @@ var drivenErrorMap = ErrorCode{
 	},
 	GetDepartmentPrecision: {
 		Description: "配置中心获取部门失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	SceneAnalysisDrivenError: {
+		Description: "场景分析解析错误码失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	SceneAnalysisDrivenGetSceneError: {
+		Description: "场景分析获取详情失败",
 		Cause:       "",
 		Solution:    "请重试",
 	},

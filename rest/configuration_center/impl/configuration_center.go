@@ -358,6 +358,9 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 	if len(params) > 0 {
 		urlStr = urlStr + "?" + strings.Join(params, "&")
 	}
+
+	log.Infof(errorMsg+" url:%s \n", urlStr)
+
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
 
 	resp, err := c.client.Do(request.WithContext(ctx))
