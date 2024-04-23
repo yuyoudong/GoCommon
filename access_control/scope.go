@@ -93,6 +93,8 @@ const (
 
 	CodeGenerationRuleScope Scope = -66 // 编码生成规则 47
 	CodeScope               Scope = -67 // 编码生成规则 48
+	DataUsingTypeScope      Scope = -68 // 资源类型管理
+	GetDataUsingTypeScope   Scope = -69 // 获取资源类型管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -172,6 +174,7 @@ type ScopeTransfer struct {
 	AuthServiceScope         int32 `type:"-65"` // 权限服务
 
 	CodeGenerationRuleScope int32 `type:"-66"`
+	DataUsingTypeScope      int32 `type:"-68"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -242,6 +245,7 @@ type Normal struct {
 	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
 
 	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
+	DataUsingTypeScope      int32 `json:"general_config"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

@@ -78,6 +78,8 @@ const (
 
 	CodeGenerationRule Resource = 47 // 编码生成规则
 	Code               Resource = 48 // 编码
+	DataUsingType      Resource = 49 // 资产或目录类型
+	GetDataUsingType   Resource = 50 // 获取资产或目录类型
 )
 
 func (i Resource) ToInt32() int32 {
