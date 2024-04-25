@@ -8,22 +8,28 @@ import (
 
 // SendEntityCreateMsg 发送实体创建消息
 func (c *ChangeSender) SendEntityCreateMsg(db *gorm.DB) {
-	if db.Statement.ReflectValue.Kind() == reflect.Slice {
-		value := db.Statement.ReflectValue.Index(0)
-		go c.Remind(value.Interface(), time.Now(), db.Statement.Schema.Name, ChangeOptionCreate)
-		return
+	if db.Statement != nil && db.Statement.Schema != nil {
+		if db.Statement.ReflectValue.Kind() == reflect.Slice {
+			value := db.Statement.ReflectValue.Index(0)
+			go c.Remind(value.Interface(), time.Now(), db.Statement.Schema.Name, ChangeOptionCreate)
+			return
+		}
+		go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionCreate)
 	}
-	go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionCreate)
 }
 
 // SendEntityUpdateMsg 发送实体更新消息
 func (c *ChangeSender) SendEntityUpdateMsg(db *gorm.DB) {
-	go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionUpdate)
+	if db.Statement != nil && db.Statement.Schema != nil {
+		go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionUpdate)
+	}
 }
 
 // SendEntityDeleteMsg 发送实体删除消息
 func (c *ChangeSender) SendEntityDeleteMsg(db *gorm.DB) {
-	go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionDelete)
+	if db.Statement != nil && db.Statement.Schema != nil {
+		go c.Remind(db.Statement.Model, time.Now(), db.Statement.Schema.Name, ChangeOptionDelete)
+	}
 }
 
 // RegisterCallback 注册回调
