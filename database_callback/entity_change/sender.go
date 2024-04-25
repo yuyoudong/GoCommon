@@ -1,7 +1,6 @@
 package entity_change
 
 import (
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
 	"fmt"
 	"gorm.io/gorm/schema"
@@ -78,7 +77,7 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 		}
 		bs, _ := json.Marshal(msg)
 		if err := c.sender.Send(bs); err != nil {
-			log.Errorf("send entity change %v to kafka error %v", msg, err.Error())
+			fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
 		}
 	}
 }
