@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"gorm.io/gorm/schema"
+	"runtime"
 	"time"
 )
 
@@ -47,6 +48,17 @@ func NewChangeSender(s MessageSender) Register {
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
 func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option string) {
+	defer func() {
+		if e := recover(); e != nil {
+			if v, ok := e.(error); ok {
+				fmt.Printf("remind error,%v\n", v)
+			}
+			buf := make([]byte, 1024*1024)
+			buf = buf[:runtime.Stack(buf, false)]
+			fmt.Printf("%s", buf)
+		}
+	}()
+
 	table, ok := model.(schema.Tabler)
 	if !ok {
 		fmt.Printf("model is not a graph entity, message:%v", model)
