@@ -1,6 +1,7 @@
 package entity_change
 
 import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
 	"encoding/json"
 	"fmt"
 	"gorm.io/gorm/schema"
@@ -38,7 +39,7 @@ type ChangeSender struct {
 	sender MessageSender
 }
 
-func NewChangeSender(s MessageSender) Register {
+func NewChangeSender(s MessageSender) database_callback.Register {
 	return &ChangeSender{
 		sender: s,
 	}
