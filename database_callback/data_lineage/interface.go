@@ -12,9 +12,9 @@ type MessageSender interface {
 }
 
 type LineageOption interface {
-	Create(db *gorm.DB, fetcher InfoFetcher) ([]any, error)
-	Update(db *gorm.DB, fetcher InfoFetcher) (any, error)
-	Delete(db *gorm.DB, fetcher InfoFetcher) (any, error)
+	Create(ctx context.Context, db *gorm.DB, fetcher InfoFetcher) ([]any, error)
+	Update(ctx context.Context, db *gorm.DB, fetcher InfoFetcher) (any, error)
+	Delete(ctx context.Context, db *gorm.DB, fetcher InfoFetcher) (any, error)
 }
 
 // InfoFetcher 信息查询接口，每个项目自定义实现
@@ -22,4 +22,5 @@ type InfoFetcher interface {
 	GetDepartmentInfo(ctx context.Context, id string) (DepartmentInfo, error)
 	GetInfoSystem(ctx context.Context, id string) (InfoSystemInfo, error)
 	GetUserInfo(ctx context.Context, id string) (UserInfo, error)
+	GetDatasourceInfo(ctx context.Context, id string) (DataSources, error)
 }
