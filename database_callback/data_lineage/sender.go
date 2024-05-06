@@ -37,16 +37,18 @@ type Content struct {
 
 // ChangeSender 变更消息发送处理逻辑
 type ChangeSender struct {
-	sender MessageSender
+	sender  MessageSender
+	fetcher InfoFetcher
 }
 
-func NewChangeSender(s MessageSender) database_callback.Register {
+func NewChangeSender(s MessageSender, f InfoFetcher) database_callback.Register {
 	return &ChangeSender{
-		sender: s,
+		sender:  s,
+		fetcher: f,
 	}
 }
 
-func content(db *gorm.DB, model any, option string) (*Content, error) {
+func content(db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Content, error) {
 	var ds []any
 	var err error
 	var d any
@@ -57,12 +59,12 @@ func content(db *gorm.DB, model any, option string) (*Content, error) {
 	}
 	switch option {
 	case ChangeOptionCreate:
-		ds, err = lineageOpt.Create(db)
+		ds, err = lineageOpt.Create(db, fetcher)
 	case ChangeOptionUpdate:
-		d, err = lineageOpt.Update(db)
+		d, err = lineageOpt.Update(db, fetcher)
 		ds = append(ds, d)
 	case ChangeOptionDelete:
-		d, err = lineageOpt.Delete(db)
+		d, err = lineageOpt.Delete(db, fetcher)
 		ds = append(ds, d)
 	}
 	if err != nil {
@@ -87,7 +89,7 @@ func (c *ChangeSender) Send(db *gorm.DB, model any, option string) {
 		}
 	}()
 
-	data, err := content(db, model, option)
+	data, err := content(db, c.fetcher, model, option)
 	if err != nil {
 		log.Printf("query lineage error,%v\n", err)
 		return

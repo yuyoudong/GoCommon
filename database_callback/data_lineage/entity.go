@@ -59,3 +59,29 @@ type LineageIndicator struct {
 	UpdatedAt         int64  `json:"updated_at"`
 	ColumnUIDS        string `json:"column_uids"`
 }
+
+// region fetcherModel
+
+// DepartmentInfo 部门信息  来自DepartmentInternal
+type DepartmentInfo struct {
+	ID     string `json:"id" `     // 对象ID
+	Name   string `json:"name"`    // 对象名称
+	Type   string `json:"type"`    // 对象类型
+	Path   string `json:"path"`    // 对象路径
+	PathID string `json:"path_id"` // 对象ID路径
+}
+
+// InfoSystemInfo 信息系统
+type InfoSystemInfo struct {
+	ID          string `json:"id"`          // 信息系统业务id
+	Name        string `json:"name"`        // 信息系统名称
+	Description string `json:"description"` // 信息系统描述
+}
+
+// UserInfo 用户信息
+type UserInfo struct {
+	ID   string `json:"id"`   // 用户ID
+	Name string `json:"name"` // 用户名称
+}
+
+//endregion
