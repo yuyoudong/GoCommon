@@ -18,9 +18,9 @@ type LineageOption interface {
 
 // InfoFetcher 信息查询接口，每个项目自定义实现
 type InfoFetcher interface {
-	GetTableInfo(ctx context.Context, id string) (TableInfo, error)
-	GetDepartmentInfo(ctx context.Context, id string) (DepartmentInfo, error)
-	GetInfoSystem(ctx context.Context, id string) (InfoSystemInfo, error)
-	GetUserInfo(ctx context.Context, id string) (UserInfo, error)
-	GetDatasourceInfo(ctx context.Context, id string) (DataSources, error)
+	GetTableInfo(ctx context.Context, id string) (*TableInfo, error)
+	GetDepartmentInfo(ctx context.Context, id string) (*DepartmentInfo, error)
+	GetInfoSystem(ctx context.Context, id string) (*InfoSystemInfo, error)
+	GetUserInfo(ctx context.Context, id string) (*UserInfo, error)
+	GetDatasourceInfo(ctx context.Context, id string) (*DataSources, error)
 }
