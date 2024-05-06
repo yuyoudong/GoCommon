@@ -1,6 +1,7 @@
 package data_lineage
 
 import (
+	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
 	"encoding/json"
 	"fmt"
@@ -48,7 +49,7 @@ func NewChangeSender(s MessageSender, f InfoFetcher) database_callback.Register 
 	}
 }
 
-func content(db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Content, error) {
+func content(ctx context.Context, db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Content, error) {
 	var ds []any
 	var err error
 	var d any
@@ -59,12 +60,12 @@ func content(db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Conte
 	}
 	switch option {
 	case ChangeOptionCreate:
-		ds, err = lineageOpt.Create(db, fetcher)
+		ds, err = lineageOpt.Create(ctx, db, fetcher)
 	case ChangeOptionUpdate:
-		d, err = lineageOpt.Update(db, fetcher)
+		d, err = lineageOpt.Update(ctx, db, fetcher)
 		ds = append(ds, d)
 	case ChangeOptionDelete:
-		d, err = lineageOpt.Delete(db, fetcher)
+		d, err = lineageOpt.Delete(ctx, db, fetcher)
 		ds = append(ds, d)
 	}
 	if err != nil {
@@ -77,7 +78,7 @@ func content(db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Conte
 }
 
 // Send  发送血缘数据
-func (c *ChangeSender) Send(db *gorm.DB, model any, option string) {
+func (c *ChangeSender) Send(ctx context.Context, db *gorm.DB, model any, option string) {
 	defer func() {
 		if e := recover(); e != nil {
 			if v, ok := e.(error); ok {
@@ -89,7 +90,7 @@ func (c *ChangeSender) Send(db *gorm.DB, model any, option string) {
 		}
 	}()
 
-	data, err := content(db, c.fetcher, model, option)
+	data, err := content(ctx, db, c.fetcher, model, option)
 	if err != nil {
 		log.Printf("query lineage error,%v\n", err)
 		return

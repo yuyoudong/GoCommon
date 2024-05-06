@@ -1,27 +1,28 @@
 package data_lineage
 
 import (
+	"context"
 	"gorm.io/gorm"
 )
 
 // SendLineageCreateMsg 发送实体新建消息
 func (c *ChangeSender) SendLineageCreateMsg(db *gorm.DB) {
 	if db.Statement != nil {
-		go c.Send(db, db.Statement.Model, ChangeOptionCreate)
+		go c.Send(context.Background(), db, db.Statement.Model, ChangeOptionCreate)
 	}
 }
 
 // SendLineageUpdateMsg 发送实体更新消息
 func (c *ChangeSender) SendLineageUpdateMsg(db *gorm.DB) {
 	if db.Statement != nil {
-		go c.Send(db, db.Statement.Model, ChangeOptionUpdate)
+		go c.Send(context.Background(), db, db.Statement.Model, ChangeOptionUpdate)
 	}
 }
 
 // SendLineageDeleteMsg 发送实体删除消息
 func (c *ChangeSender) SendLineageDeleteMsg(db *gorm.DB) {
 	if db.Statement != nil {
-		go c.Send(db, db.Statement.Model, ChangeOptionDelete)
+		go c.Send(context.Background(), db, db.Statement.Model, ChangeOptionDelete)
 	}
 }
 
