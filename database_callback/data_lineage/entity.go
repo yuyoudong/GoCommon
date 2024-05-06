@@ -103,11 +103,11 @@ type DataSources struct {
 
 // TableInfo 表的信息，应该兼容其他任何表和视图
 type TableInfo struct {
-	ID            strings `json:"id"`
-	TechnicalName string  `json:"technical_name"` // 表技术名称
-	BusinessName  string  `json:"business_name"`  // 表业务名称
-	Type          int32   `json:"type"`           // 逻辑视图来源 1：数据源、2：用户、3：应用
-	DatasourceID  string  `json:"datasource_id"`  // 数据源id
+	ID            string `json:"id"`
+	TechnicalName string `json:"technical_name"` // 表技术名称
+	BusinessName  string `json:"business_name"`  // 表业务名称
+	Type          int32  `json:"type"`           // 逻辑视图来源 1：数据源、2：用户、3：应用
+	DatasourceID  string `json:"datasource_id"`  // 数据源id
 }
 
 //endregion
