@@ -1,12 +1,13 @@
 package entity_change
 
 import (
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
 	"encoding/json"
 	"fmt"
-	"gorm.io/gorm/schema"
 	"runtime"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
+	"gorm.io/gorm/schema"
 )
 
 /*
