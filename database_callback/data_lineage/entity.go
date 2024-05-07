@@ -1,5 +1,20 @@
 package data_lineage
 
+type EntityMsgMessage struct {
+	Header  EntityMsgMessageHeader  `json:"header"`
+	Payload EntityMsgMessagePayload `json:"payload"`
+}
+type EntityMsgMessageHeader struct{}
+
+type EntityMsgMessagePayload struct {
+	Type    string  `json:"type" binding:"required,oneof="sql lineage"` //实体变更的类型
+	Content Content `json:"content"`
+}
+type Content struct {
+	Type     string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
+	Entities []any  `json:"entities"`
+}
+
 // LineageTable   血缘图谱的表
 type LineageTable struct {
 	UUID           string `json:"uuid"`
@@ -33,7 +48,7 @@ type LineageField struct {
 	TechnicalName  string `json:"technical_name"`
 	Comment        string `json:"comment"`
 	DataType       string `json:"table_type"`
-	PrimaryKey     string `json:"primary_key"`
+	PrimaryKey     bool   `json:"primary_key"`
 	TableUUID      string `json:"table_uuid"`
 	CreatedAt      int64  `json:"created_at"`
 	UpdatedAt      int64  `json:"updated_at"`
@@ -84,8 +99,8 @@ type UserInfo struct {
 	Name string `json:"name"` // 用户名称
 }
 
-// DataSources 数据源信息
-type DataSources struct {
+// DataSource 数据源信息
+type DataSource struct {
 	DataSourceID uint64 `json:"data_source_id"` // 数据源雪花id
 	ID           string `json:"id"`             // 数据源业务id
 	InfoSystemID string `json:"info_system_id"` // 信息系统id
@@ -108,6 +123,8 @@ type TableInfo struct {
 	BusinessName  string `json:"business_name"`  // 表业务名称
 	Type          int32  `json:"type"`           // 逻辑视图来源 1：数据源、2：用户、3：应用
 	DatasourceID  string `json:"datasource_id"`  // 数据源id
+	CreatedAt     int64  `json:"created_at"`
+	UpdatedAt     int64  `json:"updated_at"`
 }
 
 //endregion

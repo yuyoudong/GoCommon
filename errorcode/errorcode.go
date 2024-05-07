@@ -178,6 +178,12 @@ func New(errorCode, description, cause, solution string, detail interface{}, err
 	return agerrors.NewCode(coder)
 }
 
+// ManualNew 手动new一个错误
+func ManualNew(errCode string, err ErrorCodeInfo) error {
+	coder := agcodes.New(errCode, err.Description, err.Cause, err.Solution, err, "")
+	return agerrors.NewCode(coder)
+}
+
 func newCoder(errCode string, err any, args ...any) error {
 	errInfo, ok := errorCodeMap[errCode]
 	if !ok {

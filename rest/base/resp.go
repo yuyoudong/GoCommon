@@ -1,0 +1,36 @@
+package base
+
+import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"errors"
+)
+
+const (
+	SUCCESS_CODE = "0"
+	SUCCESS_TAG  = "success"
+)
+
+type CommonResponse[T any] struct {
+	Code        string `json:"code"`
+	Description string `json:"description"`
+	Solution    string `json:"solution"`
+	Data        T      `json:"data"`
+}
+
+func (c CommonResponse[T]) Error() error {
+	if c.Code == SUCCESS_CODE || c.Code == SUCCESS_TAG {
+		return nil
+	}
+	return errors.New(c.Description)
+}
+
+func (c CommonResponse[T]) ErrorCode() error {
+	if c.Code == SUCCESS_CODE || c.Code == SUCCESS_TAG {
+		return nil
+	}
+	return errorcode.ManualNew(c.Code, errorcode.ErrorCodeInfo{
+		Description: c.Description,
+		Solution:    c.Solution,
+		Cause:       "",
+	})
+}

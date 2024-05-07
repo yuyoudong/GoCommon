@@ -3,11 +3,14 @@ package data_lineage
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
-	"encoding/json"
 	"fmt"
-	"gorm.io/gorm"
 	"log"
 	"runtime"
+)
+
+const (
+	TableTypeFormView  = "form-view"
+	TableTypeDataTable = "data-table"
 )
 
 const (
@@ -21,35 +24,42 @@ const (
 	ChangeOptionDelete = "delete"
 )
 
-type EntityMsgMessage struct {
-	Header  EntityMsgMessageHeader  `json:"header"`
-	Payload EntityMsgMessagePayload `json:"payload"`
-}
-type EntityMsgMessageHeader struct{}
-
-type EntityMsgMessagePayload struct {
-	Type    string  `json:"type" binding:"required,oneof="sql lineage"` //实体变更的类型
-	Content Content `json:"content"`
-}
-type Content struct {
-	Type     string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
-	Entities []any  `json:"entities"`
+// MessageSender 发送消息的，一般是MQ，抽象成接口，以防各个项目不同的MQ实现
+// 各个项目的实现应该将topic隐藏其中
+type MessageSender interface {
+	Send(ctx context.Context, body any) error
 }
 
-// ChangeSender 变更消息发送处理逻辑
-type ChangeSender struct {
+// InfoFetcher 信息查询接口，每个项目自定义实现
+type InfoFetcher interface {
+	GetTableInfo(ctx context.Context, id string) (*TableInfo, error)
+	GetDepartmentInfo(ctx context.Context, id string) (*DepartmentInfo, error)
+	GetInfoSystem(ctx context.Context, id string) (*InfoSystemInfo, error)
+	GetUserInfo(ctx context.Context, id string) (*UserInfo, error)
+	GetDatasourceInfo(ctx context.Context, id string) (*DataSource, error)
+}
+
+// LineageOption 血缘监控的操作
+type LineageOption interface {
+	Create(ctx context.Context, fetcher InfoFetcher) ([]any, error)
+	Update(ctx context.Context, fetcher InfoFetcher) (any, error)
+	Delete(ctx context.Context, fetcher InfoFetcher) (any, error)
+}
+
+// LineageSender 变更消息发送处理逻辑
+type LineageSender struct {
 	sender  MessageSender
 	fetcher InfoFetcher
 }
 
-func NewChangeSender(s MessageSender, f InfoFetcher) database_callback.Register {
-	return &ChangeSender{
+func NewLineageSender(s MessageSender, f InfoFetcher) database_callback.Register {
+	return &LineageSender{
 		sender:  s,
 		fetcher: f,
 	}
 }
 
-func content(ctx context.Context, db *gorm.DB, fetcher InfoFetcher, model any, option string) (*Content, error) {
+func content(ctx context.Context, fetcher InfoFetcher, model any, option string) (*Content, error) {
 	var ds []any
 	var err error
 	var d any
@@ -60,12 +70,12 @@ func content(ctx context.Context, db *gorm.DB, fetcher InfoFetcher, model any, o
 	}
 	switch option {
 	case ChangeOptionCreate:
-		ds, err = lineageOpt.Create(ctx, db, fetcher)
+		ds, err = lineageOpt.Create(ctx, fetcher)
 	case ChangeOptionUpdate:
-		d, err = lineageOpt.Update(ctx, db, fetcher)
+		d, err = lineageOpt.Update(ctx, fetcher)
 		ds = append(ds, d)
 	case ChangeOptionDelete:
-		d, err = lineageOpt.Delete(ctx, db, fetcher)
+		d, err = lineageOpt.Delete(ctx, fetcher)
 		ds = append(ds, d)
 	}
 	if err != nil {
@@ -78,7 +88,7 @@ func content(ctx context.Context, db *gorm.DB, fetcher InfoFetcher, model any, o
 }
 
 // Send  发送血缘数据
-func (c *ChangeSender) Send(ctx context.Context, db *gorm.DB, model any, option string) {
+func (c *LineageSender) Send(ctx context.Context, model any, option string) {
 	defer func() {
 		if e := recover(); e != nil {
 			if v, ok := e.(error); ok {
@@ -90,7 +100,7 @@ func (c *ChangeSender) Send(ctx context.Context, db *gorm.DB, model any, option 
 		}
 	}()
 
-	data, err := content(ctx, db, c.fetcher, model, option)
+	data, err := content(ctx, c.fetcher, model, option)
 	if err != nil {
 		log.Printf("query lineage error,%v\n", err)
 		return
@@ -103,8 +113,7 @@ func (c *ChangeSender) Send(ctx context.Context, db *gorm.DB, model any, option 
 			Content: *data,
 		},
 	}
-	bs, _ := json.Marshal(msg)
-	if err := c.sender.Send(bs); err != nil {
+	if err := c.sender.Send(ctx, msg); err != nil {
 		fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
 	}
 }
