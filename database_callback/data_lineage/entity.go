@@ -11,8 +11,9 @@ type EntityMsgMessagePayload struct {
 	Content Content `json:"content"`
 }
 type Content struct {
-	Type     string `json:"type" binding:"required,oneof="create update delete"` //实体变更的类型
-	Entities []any  `json:"entities"`
+	Type      string `json:"type" binding:"required,oneof="create update delete"`        //实体变更的类型
+	ClassName string `json:"class_name" binding:"required,oneof="table field indicator"` //实体类的类型
+	Entities  []any  `json:"entities"`
 }
 
 // LineageTable   血缘图谱的表

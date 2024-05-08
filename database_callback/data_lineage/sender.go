@@ -9,6 +9,12 @@ import (
 )
 
 const (
+	LineageEntityTypeTable     string = "table"     //血缘的数据表实体类
+	LineageEntityTypeField     string = "field"     //血缘的数据表字段
+	LineageEntityTypeIndicator string = "indicator" // //血缘的指标
+)
+
+const (
 	TableTypeFormView  = "form-view"
 	TableTypeDataTable = "data-table"
 )
@@ -41,6 +47,7 @@ type InfoFetcher interface {
 
 // LineageOption 血缘监控的操作
 type LineageOption interface {
+	EntityName() string //返回实体名称
 	Create(ctx context.Context, fetcher InfoFetcher) ([]any, error)
 	Update(ctx context.Context, fetcher InfoFetcher) (any, error)
 	Delete(ctx context.Context, fetcher InfoFetcher) (any, error)
@@ -82,8 +89,9 @@ func content(ctx context.Context, fetcher InfoFetcher, model any, option string)
 		return nil, err
 	}
 	return &Content{
-		Type:     option,
-		Entities: ds,
+		Type:      option,
+		ClassName: lineageOpt.EntityName(),
+		Entities:  ds,
 	}, nil
 }
 

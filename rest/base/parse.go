@@ -15,6 +15,8 @@ import (
 )
 
 const (
+	ParamTypeStructTag = "param_type"
+
 	ParamKeyTypeUri   = "uri"
 	ParamKeyTypeQuery = "query"
 	ParamKeyTypeForm  = "form"
@@ -68,8 +70,8 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 			continue
 		}
 		//处理body参数
-		if key := fieldType.Tag.Get(ParamKeyTypeJson); key != "" {
-			bodyRef.SetMapIndex(reflect.ValueOf(key).Elem(), fieldValue.Elem())
+		if k, vs := getKeyJsonValue(fieldType, fieldValue, ParamKeyTypeJson); k != "" {
+			bodyRef.SetMapIndex(reflect.ValueOf(k), vs)
 			continue
 		}
 	}
@@ -84,6 +86,8 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 		if err != nil {
 			return nil, err
 		}
+		fmt.Printf("body:%v", string(bts))
+
 		reader = bytes.NewReader(bts)
 		header.Set("Content-Type", "application/json")
 	case len(formUrlEncoded) > 0:
@@ -141,6 +145,11 @@ func getKeyStringValue(fieldType reflect.StructField, fieldValue reflect.Value, 
 		return "", []string{}
 	}
 	return key, getFieldStringValue(fieldValue)
+}
+
+func getKeyJsonValue(fieldType reflect.StructField, fieldValue reflect.Value, tag string) (string, reflect.Value) {
+	key := fieldType.Tag.Get(tag)
+	return key, fieldValue
 }
 
 // IsExported 判断一个反射结构体字段是否可导出

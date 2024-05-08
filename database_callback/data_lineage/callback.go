@@ -28,7 +28,7 @@ func (c *LineageSender) SendLineageDeleteMsg(db *gorm.DB) {
 
 // RegisterCallback 注册回调
 func (c *LineageSender) RegisterCallback(client *gorm.DB) {
-	client.Callback().Create().Register("create_msg:after_save", c.SendLineageCreateMsg)
-	client.Callback().Update().Register("update_msg:after_update", c.SendLineageUpdateMsg)
-	client.Callback().Delete().Register("delete_msg:after_delete", c.SendLineageDeleteMsg)
+	client.Callback().Create().Register("create_lineage_msg:after_save", c.SendLineageCreateMsg)
+	client.Callback().Update().Register("update_lineage_msg:after_update", c.SendLineageUpdateMsg)
+	client.Callback().Delete().Register("delete_lineage_msg:after_delete", c.SendLineageDeleteMsg)
 }

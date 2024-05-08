@@ -17,6 +17,7 @@ type Callbacks struct {
 
 func NewCallback(db *gorm.DB, e EntityChangeCallback, d DataLineageCallback) *Callbacks {
 	return &Callbacks{
+		db:          db,
 		entitChange: e,
 		dataLineage: d,
 	}

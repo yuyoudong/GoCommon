@@ -24,10 +24,7 @@ func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
 	path := "kafka/produce"
 	url := d.baseURL + path
 	//处理参数
-	req := metadata_manage.SendLineageReq{
-		SendLineageReqBody: data,
-	}
-	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
+	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodPost, url, data)
 	if err != nil {
 		return err
 	}
