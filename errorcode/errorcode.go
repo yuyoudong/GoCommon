@@ -12,6 +12,12 @@ const (
 	publicModelName = "Public"
 )
 
+var Success = map[string]string{
+	"code":        "0",
+	"description": "成功",
+	"solution":    "",
+}
+
 // Public error
 const (
 	publicPreCoder = publicModelName + "."
