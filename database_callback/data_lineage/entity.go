@@ -58,22 +58,22 @@ type LineageField struct {
 }
 
 type LineageIndicator struct {
-	UUID              string `json:"uuid"`
-	Name              string `json:"name"`
-	Description       string `json:"description"`
-	Code              string `json:"code"`
-	IndicatorType     string `json:"indicator_type"`
-	Expression        string `json:"expression"`
-	AtomicIndicatorID string `json:"atomic_indicator_id"`
-	TimeRestrict      string `json:"time_restrict"`
-	ModifierRestrict  string `json:"modifier_restrict"`
-	OwnerUID          string `json:"owner_uid"`
-	OwnerName         string `json:"owner_name"`
-	DepartmentID      string `json:"department_id"`
-	DepartmentName    string `json:"department_name"`
-	CreatedAt         int64  `json:"created_at"`
-	UpdatedAt         int64  `json:"updated_at"`
-	ColumnUIDS        string `json:"column_uids"`
+	UUID             string `json:"uuid"`
+	Name             string `json:"name"`
+	Description      string `json:"description"`
+	Code             string `json:"code"`
+	IndicatorType    string `json:"indicator_type"`
+	Expression       string `json:"expression"`
+	IndicatorUUIDS   string `json:"indicator_uuids"` //引用的指标ID
+	TimeRestrict     string `json:"time_restrict"`
+	ModifierRestrict string `json:"modifier_restrict"`
+	OwnerUID         string `json:"owner_uid"`
+	OwnerName        string `json:"owner_name"`
+	DepartmentID     string `json:"department_id"`
+	DepartmentName   string `json:"department_name"`
+	CreatedAt        int64  `json:"created_at"`
+	UpdatedAt        int64  `json:"updated_at"`
+	ColumnUIDS       string `json:"column_uids"` //引用的字段
 }
 
 // region fetcherModel

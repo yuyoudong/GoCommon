@@ -12,14 +12,15 @@ type DrivenImpl struct {
 	httpClient *http.Client
 }
 
-// NewDriven 元数据服务的调用
-func NewDriven(httpClient *http.Client, baseURL string) metadata_manage.Driven {
+// NewDrivenImpl 元数据服务的调用
+func NewDrivenImpl(httpClient *http.Client) metadata_manage.Driven {
 	return &DrivenImpl{
-		baseURL:    baseURL,
+		baseURL:    base.Service.MetaDataHost,
 		httpClient: httpClient,
 	}
 }
 
+// SendLineage 发送血缘到元数据平台
 func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
 	path := "kafka/produce"
 	url := d.baseURL + path

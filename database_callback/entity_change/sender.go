@@ -46,6 +46,12 @@ func NewChangeSender(s MessageSender) database_callback.Register {
 	}
 }
 
+func NewEntityChangeCallback(s MessageSender) database_callback.EntityChangeCallback {
+	return &ChangeSender{
+		sender: s,
+	}
+}
+
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
 func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option string) {
@@ -82,4 +88,8 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 			fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
 		}
 	}
+}
+
+func (c *ChangeSender) IsEmpty() bool {
+	return false
 }

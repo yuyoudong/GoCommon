@@ -3,7 +3,6 @@ package base
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
 	"io"
@@ -15,26 +14,26 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 	var respData R
 	req, err := NewRequest(ctx, method, url, args)
 	if err != nil {
-		return respData, err
+		return respData, errorcode.Detail(errorcode.BadRequestError, err.Error())
 	}
 	resp, err := client.Do(req)
 	if err != nil {
-		return respData, err
+		return respData, errorcode.Detail(errorcode.DoRequestError, err.Error())
 	}
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Printf(err.Error()+"io.ReadAll", zap.Error(err))
-		return respData, errorcode.Detail(errorcode.GetRolesInfo, err.Error())
+		return respData, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
 	log.Printf(string(body))
 	//几种错误处理
 	if resp.StatusCode != http.StatusOK {
-		return respData, fmt.Errorf("invalid request")
+		return respData, errorcode.Detail(errorcode.RequestFailedError, err.Error())
 	}
 	err = jsoniter.Unmarshal(body, &respData)
 	if err != nil {
 		log.Printf(err.Error()+" json.Unmarshal error", zap.Error(err))
-		return respData, errorcode.Detail(errorcode.GetRolesInfo, err)
+		return respData, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return respData, nil
 }
