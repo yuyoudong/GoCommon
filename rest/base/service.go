@@ -18,7 +18,10 @@ func init() {
 
 func (s *ServiceConfig) Init() {
 	st := reflect.TypeOf(s)
+	st = st.Elem()
 	sv := reflect.ValueOf(s)
+	sv = sv.Elem()
+
 	for i := 0; i < st.NumField(); i++ {
 		fieldType := st.Field(i)
 		fieldTag := fieldType.Tag.Get("env")
