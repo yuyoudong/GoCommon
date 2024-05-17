@@ -31,7 +31,7 @@ func (s *ServiceConfig) Init() {
 		//设置环境变量
 		existEnvValue := os.Getenv(fieldTag)
 		if existEnvValue != "" {
-			fmt.Printf("key %v using exists env: %v", fieldTag, existEnvValue)
+			fmt.Printf("key %v using exists env: %v\n", fieldTag, existEnvValue)
 			sv.Field(i).SetString(existEnvValue)
 		}
 	}
@@ -51,7 +51,6 @@ func (s *ServiceConfig) initService() {
 	s.ConfigurationCenterHost = schema + "configuration-center:8133"
 	s.BusinessGroomingHost = schema + "business-grooming:8123"
 	s.TaskCenterHost = schema + "task-center:8143"
-	s.ConfigurationCenterHost = schema + "configuration-center:8133"
 	s.DataCatalogHost = schema + "data-catalog:8153"
 	s.DataSubjectHost = schema + "data-subject:8123"
 	s.DataViewHost = schema + "data-view:8123"

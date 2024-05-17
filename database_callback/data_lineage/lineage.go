@@ -126,7 +126,7 @@ func (c *LineageSender) Send(ctx context.Context, model any, option string) {
 		},
 	}
 	if err := c.sender.Send(ctx, msg); err != nil {
-		fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
+		fmt.Printf("send lineage %v\n error %v", msg, err.Error())
 	}
 }
 

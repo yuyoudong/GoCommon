@@ -5,6 +5,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -22,6 +23,13 @@ import (
 type ConfigurationCenterDriven struct {
 	baseURL string
 	client  *http.Client
+}
+
+func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.ConfigurationCenterDriven {
+	return &ConfigurationCenterDriven{
+		client:  client,
+		baseURL: base.Service.ConfigurationCenterHost,
+	}
 }
 
 func NewConfigurationCenterDriven(client *http.Client, configurationCenterUrl string) configuration_center.ConfigurationCenterDriven {
