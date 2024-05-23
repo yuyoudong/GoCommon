@@ -1,45 +1,63 @@
 package data_view
 
-import "context"
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io"
+)
 
 type Driven interface {
-	DeleteRelated(ctx context.Context, subjectDomainId string) error
-	QueryViewCount(ctx context.Context, req *QueryViewCountReq) (*QueryViewCountResp, error)
-	QueryViewDetailInMap(ctx context.Context, subjectID []string) (map[string]*FormViewInfo, error)
+	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
+	QueryViewCount(ctx context.Context, flag string, id ...string) (*QueryViewDetailBySubjectIDResp, error)
+	QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
 }
 
-// region QueryViewCount
+// region DeleteRelated
 
-type QueryViewCountReq struct {
-	ViewType int32 `json:"view_type"`
+type DeleteRelatedReq struct {
+	SubjectDomainIDs []string      `json:"subject_domain_ids"`
+	LogicEntityIDs   []string      `json:"logic_entity_ids"`
+	MoveDeletes      []*MoveDelete `json:"move_deletes"`
 }
 
-type QueryViewCountResp struct {
-	LogicalEntityViewCount int `json:"level_logical_view"`
+type MoveDelete struct {
+	SubjectDomainID string `json:"subject_domain_id"`
+	LogicEntityID   string `json:"logic_entity_id"`
 }
 
-// QueryViewCount end
+func (d *DeleteRelatedReq) Empty() bool {
+	return len(d.LogicEntityIDs) <= 0 && len(d.SubjectDomainIDs) <= 0 && len(d.MoveDeletes) <= 0
+}
+
+func (d *DeleteRelatedReq) Reader() io.Reader {
+	bts, _ := json.Marshal(d)
+	return bytes.NewReader(bts)
+}
+
+// DeleteRelated end
 
 //region QueryViewDetailBySubjectIDReq
 
+const (
+	QueryFlagAll   = "all"
+	QueryFlagCount = "count"
+	QueryFlagTotal = "total"
+)
+
 type QueryViewDetailBySubjectIDReq struct {
-	SubjectID []string `json:"subject_id"`
+	Flag string   `json:"flag"` //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
+	ID   []string `json:"id"`   //业务域，业务对象ID
 }
 
 type QueryViewDetailBySubjectIDResp struct {
-	FormViewInfos []*FormViewInfo `json:"form_view_infos"`
+	Total       int64                `json:"total"`
+	RelationNum []DomainViewRelation `json:"relation_num"`
 }
 
-type FormViewInfo struct {
-	ID            string `json:"id"`             // 逻辑视图uuid
-	TechnicalName string `json:"technical_name"` // 表技术名称
-	BusinessName  string `json:"business_name"`  // 表业务名称
-	Type          string `json:"type"`           // 逻辑视图来源 1：数据源、2：用户、3：应用
-	DatasourceID  string `json:"datasource_id"`  // 数据源id
-	OwnerId       string `json:"owner_id"`       // 数据Ownerid
-	SubjectId     string `json:"subject_id"`     // 主题域id
-	DepartmentId  string `json:"department_id"`  // 所属部门id
-	Description   string `json:"description"`    // 逻辑视图描述
+type DomainViewRelation struct {
+	SubjectDomainID string `json:"subject_domain_id"` //业务域，业务对象ID
+	RelationViewNum int64  `json:"relation_view_num"`
 }
 
-//endregion
+//QueryViewDetailBySubjectIDReq end

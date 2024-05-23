@@ -1,0 +1,33 @@
+package data_application_service
+
+import "context"
+
+type Driven interface {
+	QueryDomainServices(ctx context.Context, flag string, id ...string) (*QueryDomainServicesResp, error)
+	QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
+}
+
+// region QueryDomainServices
+
+const (
+	QueryFlagAll   = "all"
+	QueryFlagCount = "count"
+	QueryFlagTotal = "total"
+)
+
+type QueryDomainServicesArgs struct {
+	Flag string   `json:"flag"` //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
+	ID   []string `json:"id"`   //业务域，业务对象ID
+}
+
+type QueryDomainServicesResp struct {
+	Total       int64                   `json:"total"`
+	RelationNum []DomainServiceRelation `json:"relation_num"`
+}
+
+type DomainServiceRelation struct {
+	SubjectDomainID    string `json:"subject_domain_id"` //业务域，业务对象ID
+	RelationServiceNum int64  `json:"relation_service_num"`
+}
+
+// endregion

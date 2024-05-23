@@ -16,6 +16,7 @@ func init() {
 	Service.Init()
 }
 
+// Init 初始化服务注册，省去了诸多服务名的注册，更新chart的麻烦
 func (s *ServiceConfig) Init() {
 	st := reflect.TypeOf(s)
 	st = st.Elem()
@@ -37,14 +38,17 @@ func (s *ServiceConfig) Init() {
 	}
 }
 
+// ServiceConfig 服务地址注册
 type ServiceConfig struct {
-	ConfigurationCenterHost string `env:"CONFIGURATION_CENTER_HOST"`
-	BusinessGroomingHost    string `env:"BUSINESS_GROOMING_HOST"`
-	TaskCenterHost          string `env:"TASK_CENTER_HOST"`
-	DataCatalogHost         string `env:"DATA_CATALOG_HOST"`
-	DataSubjectHost         string `env:"DATA_SUBJECT_HOST"`
-	DataViewHost            string `env:"DATA_VIEW_HOST"`
-	MetaDataHost            string `env:"METADATA_HOST"`
+	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST"`
+	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST"`
+	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST"`
+	TaskCenterHost             string `env:"TASK_CENTER_HOST"`
+	DataCatalogHost            string `env:"DATA_CATALOG_HOST"`
+	DataSubjectHost            string `env:"DATA_SUBJECT_HOST"`
+	DataViewHost               string `env:"DATA_VIEW_HOST"`
+	MetaDataHost               string `env:"METADATA_HOST"`
+	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
@@ -55,4 +59,6 @@ func (s *ServiceConfig) initService() {
 	s.DataSubjectHost = schema + "data-subject:8123"
 	s.DataViewHost = schema + "data-view:8123"
 	s.MetaDataHost = schema + "metadata-manage:80"
+	s.IndicatorManagement = schema + "indicator-management:8123"
+	s.DataApplicationServiceHost = schema + "data-exploration-service:8281"
 }

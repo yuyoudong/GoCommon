@@ -25,14 +25,14 @@ type ConfigurationCenterDriven struct {
 	client  *http.Client
 }
 
-func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.ConfigurationCenterDriven {
+func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
 		client:  client,
 		baseURL: base.Service.ConfigurationCenterHost,
 	}
 }
 
-func NewConfigurationCenterDriven(client *http.Client, configurationCenterUrl string) configuration_center.ConfigurationCenterDriven {
+func NewConfigurationCenterDriven(client *http.Client, configurationCenterUrl string) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
 		client:  client,
 		baseURL: configurationCenterUrl,

@@ -6,7 +6,8 @@ import (
 	"time"
 )
 
-type ConfigurationCenterDriven interface {
+type Driven interface {
+	//HasAccessPermission  查询是否有权限
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
@@ -15,6 +16,8 @@ type ConfigurationCenterDriven interface {
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
+	//Query
+	QueryTags(ctx context.Context, id ...string) (map[string]*Tag, error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -114,6 +117,15 @@ type DepartmentInternal struct {
 	Path      string `gorm:"column:path;not null" json:"path"`                              // 路径
 	Type      int32  `gorm:"column:type" json:"type"`                                       // 类型
 	DeletedAt int32  `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
+}
+
+//endregion
+
+//region QueryTags
+
+type Tag struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 //endregion

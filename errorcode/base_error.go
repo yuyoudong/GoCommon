@@ -4,7 +4,7 @@ func init() {
 	RegisterErrorCode(baseErrorMap)
 }
 
-const baseErrorPreCode = "ServiceCall."
+const baseErrorPreCode = "ServiceCall.Base."
 const (
 	BadRequestError        = baseErrorPreCode + "BadRequestError"
 	DoRequestError         = baseErrorPreCode + "DoRequestError"

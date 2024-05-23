@@ -25,14 +25,14 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 		log.Printf(err.Error()+"io.ReadAll", zap.Error(err))
 		return respData, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
-	log.Printf(string(body))
+	log.Printf("call %s:%s response %s", method, url, string(body))
 	//几种错误处理
 	if resp.StatusCode != http.StatusOK {
 		return respData, errorcode.Detail(errorcode.RequestFailedError, err.Error())
 	}
 	err = jsoniter.Unmarshal(body, &respData)
 	if err != nil {
-		log.Printf(err.Error()+" json.Unmarshal error", zap.Error(err))
+		log.Printf("json.Unmarshal error:%v", err.Error())
 		return respData, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return respData, nil
