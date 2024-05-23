@@ -10,10 +10,10 @@ import (
 type Middleware struct {
 	hydra                     hydra.Hydra
 	userMgm                   user_management.DrivenUserMgnt
-	configurationCenterDriven configuration_center.ConfigurationCenterDriven
+	configurationCenterDriven configuration_center.Driven
 }
 
-func NewMiddleware(hydra hydra.Hydra, userMgm user_management.DrivenUserMgnt, configurationCenterDriven configuration_center.ConfigurationCenterDriven) middleware.Middleware {
+func NewMiddleware(hydra hydra.Hydra, userMgm user_management.DrivenUserMgnt, configurationCenterDriven configuration_center.Driven) middleware.Middleware {
 	return &Middleware{
 		hydra:                     hydra,
 		userMgm:                   userMgm,

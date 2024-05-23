@@ -10,10 +10,10 @@ import (
 //抽象类，还有三个方法需要具体的实现
 
 type CommonInfoFetcher struct {
-	cc configuration_center.ConfigurationCenterDriven
+	cc configuration_center.Driven
 }
 
-func NewInfoFetcher(c configuration_center.ConfigurationCenterDriven) CommonInfoFetcher {
+func NewInfoFetcher(c configuration_center.Driven) CommonInfoFetcher {
 	return CommonInfoFetcher{
 		cc: c,
 	}
