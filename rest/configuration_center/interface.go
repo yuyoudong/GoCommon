@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-type ConfigurationCenterDriven interface {
+type Driven interface {
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)

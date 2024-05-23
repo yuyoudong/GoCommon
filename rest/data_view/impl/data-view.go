@@ -85,11 +85,11 @@ func (d *DrivenImpl) QueryViewCount(ctx context.Context, flag string, id ...stri
 }
 
 func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
+	results := make(map[string]int64)
 	resp, err := d.QueryViewCount(ctx, flag, id...)
 	if err != nil {
-		return nil, err
+		return results, err
 	}
-	results := make(map[string]int64)
 	for _, v := range resp.RelationNum {
 		results[v.SubjectDomainID] = v.RelationViewNum
 	}

@@ -36,11 +36,11 @@ func (d DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id .
 }
 
 func (d DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
+	result := make(map[string]int64)
 	resp, err := d.QueryDomainIndicators(ctx, flag, id...)
 	if err != nil {
-		return nil, err
+		return result, err
 	}
-	result := make(map[string]int64)
 	for _, node := range resp.RelationNum {
 		result[node.SubjectDomainID] = node.RelationCount
 	}
