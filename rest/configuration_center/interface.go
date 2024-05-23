@@ -6,8 +6,7 @@ import (
 	"time"
 )
 
-type Driven interface {
-	//HasAccessPermission  查询是否有权限
+type ConfigurationCenterDriven interface {
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
@@ -16,8 +15,7 @@ type Driven interface {
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
-	//Query
-	QueryTags(ctx context.Context, id ...string) (map[string]*Tag, error)
+	GetDepartmentByPath(ctx context.Context, paths GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -121,11 +119,14 @@ type DepartmentInternal struct {
 
 //endregion
 
-//region QueryTags
+//region GetDepartmentByPath
 
-type Tag struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+type GetDepartmentByPathReq struct {
+	Paths []string `json:"paths" binding:"required,gt=0,unique"`
+}
+
+type GetDepartmentByPathRes struct {
+	Departments map[string]*DepartmentInternal `json:"departments"`
 }
 
 //endregion

@@ -405,3 +405,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 	}
 	return res, nil
 }
+
+func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, paths configuration_center.GetDepartmentByPathReq) (res *configuration_center.GetDepartmentByPathRes, err error) {
+	return
+}
