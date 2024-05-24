@@ -2,15 +2,16 @@ package impl
 
 import (
 	"context"
+	"fmt"
+	"io"
+	"net/http"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
-	"io"
-	"net/http"
 )
 
 type DrivenImpl struct {
@@ -77,7 +78,7 @@ func (d *DrivenImpl) QueryViewCount(ctx context.Context, flag string, id ...stri
 	}
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[driven.QueryViewDetailBySubjectIDResp](ctx, d.httpClient, http.MethodPost, url, args)
+	resp, err := base.Call[driven.QueryViewDetailBySubjectIDResp](ctx, d.httpClient, http.MethodGet, url, args)
 	if err != nil {
 		return nil, err
 	}

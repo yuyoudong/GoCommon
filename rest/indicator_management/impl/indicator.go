@@ -2,9 +2,10 @@ package impl
 
 import (
 	"context"
+	"net/http"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management"
-	"net/http"
 )
 
 type DrivenImpl struct {
@@ -28,7 +29,7 @@ func (d DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id .
 	}
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[driven.QueryDomainIndicatorsResp](ctx, d.httpClient, http.MethodPost, url, args)
+	resp, err := base.Call[driven.QueryDomainIndicatorsResp](ctx, d.httpClient, http.MethodGet, url, args)
 	if err != nil {
 		return nil, err
 	}

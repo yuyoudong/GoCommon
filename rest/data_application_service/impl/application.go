@@ -2,9 +2,10 @@ package impl
 
 import (
 	"context"
+	"net/http"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service"
-	"net/http"
 )
 
 type DrivenImpl struct {
@@ -21,7 +22,7 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 }
 
 func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, id ...string) (*driven.QueryDomainServicesResp, error) {
-	path := "/api/data-application-service/frontend/v1/stats/subject-relation-count"
+	path := "/api/data-application-service/internal/v1/stats/subject-relation-count"
 	args := driven.QueryDomainServicesArgs{
 		Flag: flag,
 		ID:   id,
