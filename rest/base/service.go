@@ -59,6 +59,6 @@ func (s *ServiceConfig) initService() {
 	s.DataSubjectHost = schema + "data-subject:8123"
 	s.DataViewHost = schema + "data-view:8123"
 	s.MetaDataHost = schema + "metadata-manage:80"
-	s.IndicatorManagement = schema + "indicator-management:8123"
-	s.DataApplicationServiceHost = schema + "data-exploration-service:8281"
+	s.IndicatorManagement = schema + "indicator-management:8213"
+	s.DataApplicationServiceHost = schema + "data-application-service:8156"
 }
