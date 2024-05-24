@@ -28,7 +28,7 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 	log.Printf("call %s:%s response %s", method, url, string(body))
 	//几种错误处理
 	if resp.StatusCode != http.StatusOK {
-		return respData, errorcode.Detail(errorcode.RequestFailedError, err.Error())
+		return respData, errorcode.Detail(errorcode.RequestFailedError, string(body))
 	}
 	err = jsoniter.Unmarshal(body, &respData)
 	if err != nil {
