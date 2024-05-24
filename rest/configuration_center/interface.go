@@ -15,7 +15,7 @@ type Driven interface {
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
-	GetDepartmentByPath(ctx context.Context, paths GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
+	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 }
 
 type GetInfoSystemByIdsRes struct {

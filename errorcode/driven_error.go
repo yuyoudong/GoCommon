@@ -16,6 +16,7 @@ const (
 	SceneAnalysisDrivenError         = drivenPreCoder + "SceneAnalysisDrivenError"
 	SceneAnalysisDrivenGetSceneError = drivenPreCoder + "SceneAnalysisDrivenGetSceneError"
 	GetDepartmentByPathError         = drivenPreCoder + "GetDepartmentByPathError"
+	GetDataSubjectByPathError        = drivenPreCoder + "GetDataSubjectByPathError"
 	GetAuditProcessDefinitionError   = drivenPreCoder + "GetAuditProcessDefinitionError"
 )
 
@@ -58,6 +59,11 @@ var drivenErrorMap = ErrorCode{
 	},
 	GetDepartmentByPathError: {
 		Description: "内部获取部门信息失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetDataSubjectByPathError: {
+		Description: "内部获取主题域信息失败",
 		Cause:       "",
 		Solution:    "请重试",
 	},

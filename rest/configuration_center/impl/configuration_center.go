@@ -406,7 +406,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 	return res, nil
 }
 
-func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, paths configuration_center.GetDepartmentByPathReq) (res *configuration_center.GetDepartmentByPathRes, err error) {
+func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, paths *configuration_center.GetDepartmentByPathReq) (res *configuration_center.GetDepartmentByPathRes, err error) {
 	errorMsg := "DrivenConfigurationCenter GetDepartmentByPath "
 
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/department/paths", c.baseURL)
