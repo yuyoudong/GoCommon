@@ -92,6 +92,9 @@ func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, id ..
 		return results, err
 	}
 	for _, v := range resp.RelationNum {
+		if v.RelationViewNum <= 0 {
+			continue
+		}
 		results[v.SubjectDomainID] = v.RelationViewNum
 	}
 	return results, nil

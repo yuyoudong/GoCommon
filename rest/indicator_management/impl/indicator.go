@@ -43,6 +43,9 @@ func (d DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag strin
 		return result, err
 	}
 	for _, node := range resp.RelationNum {
+		if node.RelationCount <= 0 {
+			continue
+		}
 		result[node.SubjectDomainID] = node.RelationCount
 	}
 	return result, nil

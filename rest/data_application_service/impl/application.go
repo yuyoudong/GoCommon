@@ -43,6 +43,9 @@ func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, f
 		return result, err
 	}
 	for _, node := range resp.RelationNum {
+		if node.RelationServiceNum <= 0 {
+			continue
+		}
 		result[node.SubjectDomainID] = node.RelationServiceNum
 	}
 	return result, nil
