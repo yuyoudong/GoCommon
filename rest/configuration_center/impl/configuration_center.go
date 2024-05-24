@@ -407,5 +407,25 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 }
 
 func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, paths configuration_center.GetDepartmentByPathReq) (res *configuration_center.GetDepartmentByPathRes, err error) {
-	return
+	errorMsg := "DrivenConfigurationCenter GetDepartmentByPath "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/department/paths", c.baseURL)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, paths)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, c.client, paths)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+
+	res = &configuration_center.GetDepartmentByPathRes{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, err.Error())
+	}
+	return res, nil
 }

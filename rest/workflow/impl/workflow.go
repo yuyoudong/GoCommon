@@ -31,19 +31,19 @@ func (c *WorkflowDriven) GetAuditProcessDefinition(ctx context.Context, procDefK
 
 	log.Infof(errorMsg+" url:%s \n", urlStr)
 
-	statusCode, body, err := base.GetWithToken(ctx, errorMsg, urlStr, c.client)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, nil)
 	if err != nil {
-		return nil, err
+		return nil, errorcode.Detail(errorcode.GetAuditProcessDefinitionError, err.Error())
 	}
 
 	if statusCode != http.StatusOK {
-		return nil, base.StatusCodeNotOK(errorMsg, statusCode, body)
+		return nil, errorcode.Detail(errorcode.GetAuditProcessDefinitionError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
 	}
 
 	res = &workflow.ProcessDefinitionGetRes{}
 	if err = jsoniter.Unmarshal(body, &res); err != nil {
 		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
+		return nil, errorcode.Detail(errorcode.GetAuditProcessDefinitionError, err.Error())
 	}
 	return res, nil
 }

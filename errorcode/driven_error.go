@@ -15,6 +15,8 @@ const (
 	GetDepartmentPrecision           = drivenPreCoder + "GetDepartmentPrecision"
 	SceneAnalysisDrivenError         = drivenPreCoder + "SceneAnalysisDrivenError"
 	SceneAnalysisDrivenGetSceneError = drivenPreCoder + "SceneAnalysisDrivenGetSceneError"
+	GetDepartmentByPathError         = drivenPreCoder + "GetDepartmentByPathError"
+	GetAuditProcessDefinitionError   = drivenPreCoder + "GetAuditProcessDefinitionError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -51,6 +53,16 @@ var drivenErrorMap = ErrorCode{
 	},
 	SceneAnalysisDrivenGetSceneError: {
 		Description: "场景分析获取详情失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetDepartmentByPathError: {
+		Description: "内部获取部门信息失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetAuditProcessDefinitionError: {
+		Description: "workflow获取规则失败",
 		Cause:       "",
 		Solution:    "请重试",
 	},

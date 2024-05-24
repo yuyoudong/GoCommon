@@ -1,14 +1,17 @@
 package base
 
 import (
+	"bytes"
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"errors"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
 	"io"
 	"net/http"
+	"strconv"
 )
 
 func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
@@ -16,34 +19,46 @@ func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
 		res := new(errorcode.ErrorCodeFullInfo)
 		if err := jsoniter.Unmarshal(body, res); err != nil {
 			log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
-			return errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
+			return err
 		}
 		log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
 		return errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 	} else {
 		log.Error(errorMsg+"http status error", zap.Int("status", statusCode))
-		return errorcode.Desc(errorcode.GetDepartmentPrecision)
+		return errors.New("http status error: " + strconv.Itoa(statusCode))
 	}
 }
 
-func GetWithToken(ctx context.Context, errorMsg string, urlStr string, client *http.Client) (int, []byte, error) {
+func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr string, client *http.Client, req any) (int, []byte, error) {
 	token, err := util.GetToken(ctx)
 	if err != nil {
 		return 0, nil, err
 	}
-	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	var reqBody io.Reader
+	switch method {
+	case http.MethodGet:
+		reqBody = nil
+	case http.MethodPost:
+		jsonReq, err := jsoniter.Marshal(req)
+		if err != nil {
+			return 0, nil, err
+		}
+		reqBody = bytes.NewReader(jsonReq)
+	}
+
+	request, _ := http.NewRequest(method, urlStr, reqBody)
 	request.Header.Set("Authorization", token)
 
 	resp, err := client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
-		return 0, nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
+		return 0, nil, err
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
-		return 0, nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err.Error())
+		return 0, nil, err
 	}
 	return resp.StatusCode, body, nil
 }
