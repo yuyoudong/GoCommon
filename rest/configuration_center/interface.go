@@ -17,6 +17,7 @@ type Driven interface {
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
+	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -137,6 +138,18 @@ type HierarchyTag struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
 	Color string `json:"color"`
+}
+
+//endregion
+
+// region ConfigurationCenterDriven
+
+type GetLabelByIdRes struct {
+	ID          string `json:"id"`           // 标签id
+	Name        string `json:"name"`         // 标签名称
+	Description string `json:"description"`  // 标签描述
+	LabelIcon   string `json:"icon"`         //  标签颜色
+	LabelPath   string `json:"name_display"` //  标签路径
 }
 
 //endregion

@@ -429,8 +429,3 @@ func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, pat
 	}
 	return res, nil
 }
-
-func (c *ConfigurationCenterDriven) QueryDataGrade(ctx context.Context, id ...string) (map[string]*configuration_center.HierarchyTag, error) {
-	//TODO implement me
-	panic("implement me")
-}
