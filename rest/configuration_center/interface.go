@@ -16,8 +16,8 @@ type Driven interface {
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
+	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 }
-
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称
@@ -127,6 +127,16 @@ type GetDepartmentByPathReq struct {
 
 type GetDepartmentByPathRes struct {
 	Departments map[string]*DepartmentInternal `json:"departments"`
+}
+
+//endregion
+
+//region QueryDataGrade
+
+type HierarchyTag struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Color string `json:"color"`
 }
 
 //endregion
