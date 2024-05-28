@@ -95,6 +95,7 @@ const (
 	CodeScope               Scope = -67 // 编码生成规则 48
 	DataUsingTypeScope      Scope = -68 // 资源类型管理
 	GetDataUsingTypeScope   Scope = -69 // 获取资源类型管理
+	TimestampBlacklistScope Scope = -70 // 业务更新时间戳黑名单
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -175,6 +176,7 @@ type ScopeTransfer struct {
 
 	CodeGenerationRuleScope int32 `type:"-66"`
 	DataUsingTypeScope      int32 `type:"-68"`
+	TimestampBlacklistScope int32 `type:"-70"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -246,6 +248,7 @@ type Normal struct {
 
 	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
 	DataUsingTypeScope      int32 `json:"general_config"`
+	TimestampBlacklist      int32 `json:"timestamp_blacklist"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
