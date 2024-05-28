@@ -99,3 +99,7 @@ func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, id ..
 	}
 	return results, nil
 }
+
+func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, id ...string) ([]driven.FormViewInfo, error) {
+	return nil, nil
+}

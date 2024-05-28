@@ -11,6 +11,7 @@ type Driven interface {
 	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
 	QueryViewCount(ctx context.Context, flag string, id ...string) (*QueryViewDetailBySubjectIDResp, error)
 	QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
+	QueryViewFieldInfo(ctx context.Context, id ...string) ([]FormViewInfo, error)
 }
 
 // region DeleteRelated
@@ -35,7 +36,7 @@ func (d *DeleteRelatedReq) Reader() io.Reader {
 	return bytes.NewReader(bts)
 }
 
-// DeleteRelated end
+//endregion
 
 //region QueryViewDetailBySubjectIDReq
 
@@ -60,4 +61,21 @@ type DomainViewRelation struct {
 	RelationViewNum int64  `json:"relation_view_num"`
 }
 
-//QueryViewDetailBySubjectIDReq end
+//endregion
+
+// region QueryViewFieldInfo
+
+type FormViewInfo struct {
+	BusinessName  string      `json:"business_name"`
+	TechnicalName string      `json:"technical_name"`
+	Fields        []ViewField `json:"fields"`
+}
+
+type ViewField struct {
+	BusinessName  string `json:"business_name"`
+	TechnicalName string `json:"technical_name"`
+	DataType      string `json:"data_type"`
+	IsPrimary     bool   `json:"is_primary"`
+}
+
+//endregion
