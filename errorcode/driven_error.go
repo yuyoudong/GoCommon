@@ -18,6 +18,7 @@ const (
 	GetDepartmentByPathError         = drivenPreCoder + "GetDepartmentByPathError"
 	GetDataSubjectByPathError        = drivenPreCoder + "GetDataSubjectByPathError"
 	GetAuditProcessDefinitionError   = drivenPreCoder + "GetAuditProcessDefinitionError"
+	GetGradeLabelError               = drivenPreCoder + "GetGradeLabelError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -70,6 +71,10 @@ var drivenErrorMap = ErrorCode{
 	GetAuditProcessDefinitionError: {
 		Description: "workflow获取规则失败",
 		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetGradeLabelError: {
+		Description: "获取分级标签信息错误",
 		Solution:    "请重试",
 	},
 }

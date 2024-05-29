@@ -132,12 +132,20 @@ type GetDepartmentByPathRes struct {
 
 //endregion
 
-//region QueryDataGrade
+// region QueryDataGrade
+
+type QueryDataGradeReq struct {
+	Ids string `uri:"ids"`
+}
+
+type QueryDataGradeResp struct {
+	Entries []HierarchyTag
+}
 
 type HierarchyTag struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Color string `json:"color"`
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Icon string `json:"icon"`
 }
 
 //endregion

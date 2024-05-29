@@ -11,7 +11,7 @@ type Driven interface {
 	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
 	QueryViewCount(ctx context.Context, flag string, id ...string) (*QueryViewDetailBySubjectIDResp, error)
 	QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
-	QueryViewFieldInfo(ctx context.Context, id ...string) ([]FormViewInfo, error)
+	QueryViewFieldInfo(ctx context.Context, id ...string) ([]*SubjectFormViewInfo, error)
 }
 
 // region DeleteRelated
@@ -65,18 +65,27 @@ type DomainViewRelation struct {
 
 // region QueryViewFieldInfo
 
-type FormViewInfo struct {
-	BusinessName  string      `json:"business_name"`
-	TechnicalName string      `json:"technical_name"`
-	Fields        []ViewField `json:"fields"`
+type GetRelatedFieldInfoReq struct {
+	IDs string `query:"ids"`
 }
 
-type ViewField struct {
-	BusinessName  string      `json:"business_name"`
-	TechnicalName string      `json:"technical_name"`
-	DataType      string      `json:"data_type"`
-	Property      SubjectProp `json:"property"`
-	IsPrimary     bool        `json:"is_primary"`
+type GetRelatedFieldInfoResp struct {
+	Data []*SubjectFormViewInfo `json:"data"`
+}
+
+type SubjectFormViewInfo struct {
+	BusinessName  string              `json:"business_name"`
+	TechnicalName string              `json:"technical_name"`
+	Fields        []*SubjectViewField `json:"fields"`
+}
+
+type SubjectViewField struct {
+	BusinessName  string       `json:"business_name"`
+	TechnicalName string       `json:"technical_name"`
+	DataType      string       `json:"data_type"`
+	Property      *SubjectProp `json:"property"`
+	SubjectID     string       `json:"subject_id"`
+	IsPrimary     bool         `json:"is_primary"`
 }
 
 type SubjectProp struct {

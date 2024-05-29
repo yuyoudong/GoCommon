@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
@@ -100,6 +101,16 @@ func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, id ..
 	return results, nil
 }
 
-func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, id ...string) ([]driven.FormViewInfo, error) {
-	return nil, nil
+func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, id ...string) ([]*driven.SubjectFormViewInfo, error) {
+	path := "/api/internal/data-view/v1/subject-domain/logic-view/fields"
+	args := driven.GetRelatedFieldInfoReq{
+		IDs: strings.Join(id, ","),
+	}
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.GetRelatedFieldInfoResp](ctx, d.httpClient, http.MethodGet, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Data, err
 }

@@ -4,21 +4,37 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
 	"io"
 	"net/http"
+	"strings"
 )
 
-func (c *ConfigurationCenterDriven) QueryDataGrade(ctx context.Context, id ...string) (map[string]*configuration_center.HierarchyTag, error) {
-	//TODO implement me
-	panic("implement me")
+func (c *ConfigurationCenterDriven) QueryDataGrade(ctx context.Context, id ...string) (map[string]*driven.HierarchyTag, error) {
+	path := "/api/internal/configuration-center/v1/grade-label/list/:ids"
+	args := driven.QueryDataGradeReq{
+		Ids: strings.Join(id, ","),
+	}
+	url := c.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.QueryDataGradeResp](ctx, c.client, http.MethodGet, url, args)
+	if err != nil {
+		log.Errorf("QueryDataGrade error %v", err.Error())
+		return nil, errorcode.Desc(errorcode.GetGradeLabelError)
+	}
+	result := make(map[string]*driven.HierarchyTag)
+	for _, tag := range resp.Entries {
+		result[tag.ID] = &tag
+	}
+	return result, err
 }
 
-func (c *ConfigurationCenterDriven) GetLabelById(ctx context.Context, id string) (*configuration_center.GetLabelByIdRes, error) {
+func (c *ConfigurationCenterDriven) GetLabelById(ctx context.Context, id string) (*driven.GetLabelByIdRes, error) {
 	// return &configuration_center.GetLabelByIdRes{
 	// 	Name: "ffffbbb",
 	// }, nil
@@ -42,7 +58,7 @@ func (c *ConfigurationCenterDriven) GetLabelById(ctx context.Context, id string)
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
 		return nil, errorcode.Detail(errorcode.GetInfoSystemDetail, err.Error())
 	}
-	var res *configuration_center.GetLabelByIdRes
+	var res *driven.GetLabelByIdRes
 	if resp.StatusCode == http.StatusOK {
 		err = jsoniter.Unmarshal(body, &res)
 		if err != nil {
