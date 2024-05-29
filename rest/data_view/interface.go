@@ -72,10 +72,18 @@ type FormViewInfo struct {
 }
 
 type ViewField struct {
-	BusinessName  string `json:"business_name"`
-	TechnicalName string `json:"technical_name"`
-	DataType      string `json:"data_type"`
-	IsPrimary     bool   `json:"is_primary"`
+	BusinessName  string      `json:"business_name"`
+	TechnicalName string      `json:"technical_name"`
+	DataType      string      `json:"data_type"`
+	Property      SubjectProp `json:"property"`
+	IsPrimary     bool        `json:"is_primary"`
+}
+
+type SubjectProp struct {
+	ID       string `json:"id"`        //属性ID
+	Name     string `json:"name"`      //属性的名称
+	PathID   string `json:"path_id"`   //ID的路径
+	PathName string `json:"path_name"` //属性的名称路径
 }
 
 //endregion
