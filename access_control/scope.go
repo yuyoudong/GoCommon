@@ -248,7 +248,7 @@ type Normal struct {
 
 	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
 	DataUsingTypeScope      int32 `json:"general_config"`
-	TimestampBlacklist      int32 `json:"timestamp_blacklist"`
+	TimestampBlacklistScope int32 `json:"timestamp_blacklist"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
