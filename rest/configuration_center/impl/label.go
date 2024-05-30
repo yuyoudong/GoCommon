@@ -2,17 +2,18 @@ package impl
 
 import (
 	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
-	"io"
-	"net/http"
-	"strings"
 )
 
 func (c *ConfigurationCenterDriven) QueryDataGrade(ctx context.Context, id ...string) (map[string]*driven.HierarchyTag, error) {
@@ -28,8 +29,8 @@ func (c *ConfigurationCenterDriven) QueryDataGrade(ctx context.Context, id ...st
 		return nil, errorcode.Desc(errorcode.GetGradeLabelError)
 	}
 	result := make(map[string]*driven.HierarchyTag)
-	for _, tag := range resp.Entries {
-		result[tag.ID] = &tag
+	for i := range resp.Entries {
+		result[resp.Entries[i].ID] = &(resp.Entries[i])
 	}
 	return result, err
 }
