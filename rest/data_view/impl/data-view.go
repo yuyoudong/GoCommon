@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -113,4 +114,90 @@ func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, id ...string) ([]*d
 		return nil, err
 	}
 	return resp.Data, err
+}
+
+func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven.GetFormViewDetailsRes, error) {
+	errorMsg := "dataViewDriven GetDataViewDetails"
+
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s/details", d.baseURL, id)
+
+	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+
+	resp, err := d.httpClient.Do(request.WithContext(ctx))
+	if err != nil {
+		log.Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, err.Error())
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, err.Error())
+	}
+	var res *driven.GetFormViewDetailsRes
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		if err != nil {
+			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+			return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, err.Error())
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			res := new(errorcode.ErrorCodeFullInfo)
+			if err = jsoniter.Unmarshal(body, res); err != nil {
+				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
+				return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, err.Error())
+			}
+			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
+			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
+		} else {
+			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
+			return nil, errorcode.Desc(errorcode.GetDataViewDetailsError)
+		}
+	}
+}
+
+func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
+	errorMsg := "dataViewDriven GetDataViewField"
+
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+
+	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+
+	resp, err := d.httpClient.Do(request.WithContext(ctx))
+	if err != nil {
+		log.Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+	}
+	var res *driven.GetFieldsRes
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		if err != nil {
+			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+			return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			res := new(errorcode.ErrorCodeFullInfo)
+			if err = jsoniter.Unmarshal(body, res); err != nil {
+				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
+				return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+			}
+			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
+			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
+		} else {
+			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
+			return nil, errorcode.Desc(errorcode.GetDataViewFieldError)
+		}
+	}
 }
