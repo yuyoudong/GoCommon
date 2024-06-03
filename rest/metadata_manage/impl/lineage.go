@@ -3,7 +3,7 @@ package impl
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
-	metadata_manage "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
+	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
 	"net/http"
 )
 
@@ -13,7 +13,7 @@ type DrivenImpl struct {
 }
 
 // NewDrivenImpl 元数据服务的调用
-func NewDrivenImpl(httpClient *http.Client) metadata_manage.Driven {
+func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 	return &DrivenImpl{
 		baseURL:    base.Service.MetaDataHost,
 		httpClient: httpClient,
@@ -30,4 +30,15 @@ func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
 		return err
 	}
 	return resp.Error()
+}
+
+func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageReqParams) (*driven.QueryLineageResp, error) {
+	path := "/queryAdLineage/getAdLineage"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[base.CommonResponse[*driven.QueryLineageResp]](ctx, d.httpClient, http.MethodPost, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Data, nil
 }
