@@ -3,7 +3,18 @@ package standardization
 import "context"
 
 type Driven interface {
-	GetDataElementDetail(ctx context.Context, typeCode int, value ...string) ([]*DataResp, error)
+	GetDataElementDetailByCode(ctx context.Context, value ...string) ([]*DataResp, error)
+	GetDataElementDetailByID(ctx context.Context, value ...string) ([]*DataResp, error)
+}
+
+const (
+	IDType   = 1
+	CodeType = 2
+)
+
+type GetDataElementDetailReq struct {
+	IDS   string `query:"ids"`
+	Codes string `query:"codes"`
 }
 
 type DataResp struct {
