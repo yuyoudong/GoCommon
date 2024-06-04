@@ -21,11 +21,11 @@ func NewDriven(httpClient *http.Client) driven.Driven {
 }
 
 func (s StandardizationDriven) GetDataElementDetailByCode(ctx context.Context, value ...string) ([]*driven.DataResp, error) {
-	return s.getDataElementDetail(ctx, driven.IDType, value...)
+	return s.getDataElementDetail(ctx, driven.CodeType, value...)
 }
 
 func (s StandardizationDriven) GetDataElementDetailByID(ctx context.Context, value ...string) ([]*driven.DataResp, error) {
-	return s.getDataElementDetail(ctx, driven.CodeType, value...)
+	return s.getDataElementDetail(ctx, driven.IDType, value...)
 }
 
 // getDataElementDetail typeCode default：1，id匹配     2，code匹配
