@@ -76,12 +76,14 @@ type GetRelatedFieldInfoResp struct {
 }
 
 type SubjectFormViewInfo struct {
+	FormViewID    string              `json:"form_view_id"`
 	BusinessName  string              `json:"business_name"`
 	TechnicalName string              `json:"technical_name"`
 	Fields        []*SubjectViewField `json:"fields"`
 }
 
 type SubjectViewField struct {
+	ID            string       `json:"id"`
 	BusinessName  string       `json:"business_name"`
 	TechnicalName string       `json:"technical_name"`
 	DataType      string       `json:"data_type"`
