@@ -49,6 +49,7 @@ type ServiceConfig struct {
 	DataViewHost               string `env:"DATA_VIEW_HOST"`
 	MetaDataHost               string `env:"METADATA_HOST"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST"`
+	StandardizationHost        string `env:"STANDARDIZATION_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
@@ -61,4 +62,5 @@ func (s *ServiceConfig) initService() {
 	s.MetaDataHost = schema + "metadata-manage:80"
 	s.IndicatorManagement = schema + "indicator-management:8213"
 	s.DataApplicationServiceHost = schema + "data-application-service:8156"
+	s.StandardizationHost = schema + "standardization:80"
 }
