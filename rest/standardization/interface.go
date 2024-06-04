@@ -29,5 +29,6 @@ type DataResp struct {
 	DataRange     string `json:"data_range"`     // 值域
 	StdType       int    `json:"std_type"`       // 制定依据
 	DictID        string `json:"dict_id"`        // 码表id
-	DictName      string `json:"dict_name"`      // 码表中文名称
+	DictNameCN    string `json:"dict_name_cn"`   // 码表中文名称
+	DictNameEN    string `json:"dict_name_en"`   // 码表英文名称
 }
