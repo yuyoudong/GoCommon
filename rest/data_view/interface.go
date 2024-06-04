@@ -77,6 +77,8 @@ type GetRelatedFieldInfoResp struct {
 
 type SubjectFormViewInfo struct {
 	FormViewID    string              `json:"form_view_id"`
+	CatalogName   string              `json:"catalog_name"`
+	Schema        string              `json:"schema"`
 	BusinessName  string              `json:"business_name"`
 	TechnicalName string              `json:"technical_name"`
 	Fields        []*SubjectViewField `json:"fields"`
