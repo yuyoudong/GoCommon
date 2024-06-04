@@ -77,20 +77,22 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 	}
 	var reader io.Reader
 	header := make(http.Header)
-	switch {
-	case len(queryValues) > 0:
+	//处理query参数
+	if len(queryValues) > 0 {
 		path = path + "?" + queryValues.Encode()
-		fallthrough
-	case len(bodyValues) > 0:
-		bts, err := json.Marshal(args)
+	}
+	//处理body参数
+	if len(bodyValues) > 0 {
+		bts, err := json.Marshal(bodyValues)
 		if err != nil {
 			return nil, err
 		}
 		fmt.Printf("body:%v", string(bts))
-
 		reader = bytes.NewReader(bts)
 		header.Set("Content-Type", "application/json")
-	case len(formUrlEncoded) > 0:
+	}
+	//处理form-data参数
+	if len(formUrlEncoded) > 0 {
 		reader = strings.NewReader(formUrlEncoded.Encode())
 		header.Set("Content-Type", "application/x-www-form-urlencoded")
 	}
