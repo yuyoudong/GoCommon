@@ -1,0 +1,81 @@
+package v1
+
+import (
+	"path"
+
+	"github.com/gin-gonic/gin"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/audit"
+)
+
+// AuditLogger implements middleware.Middleware.
+func (m *Middleware) AuditLogger() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if m.auditLogger == audit.Discard() {
+			return
+		}
+
+		// check if the request from a user rather than an application.
+		if tokenType, exists := c.Get(interception.TokenType); !exists || tokenType != interception.TokenTypeUser {
+			return
+		}
+
+		// get user id from context
+		userID, err := interception.UserIDFromGinContext(c)
+		if err != nil {
+			c.Error(err)
+			return
+		}
+
+		// get the departments the user belongs to
+		user, err := m.configurationCenterDriven.GetUser(c, userID, configuration_center.GetUserOptions{
+			Fields: []configuration_center.Field{
+				configuration_center.FieldName,
+				configuration_center.FieldParentDeps,
+			},
+		})
+		if err != nil {
+			c.Error(err)
+			return
+		}
+
+		// create operator
+		operator := &audit.Operator{
+			Type:       audit.OperatorAuthenticatedUser,
+			ID:         user.ID,
+			Name:       user.Name,
+			Department: auditDepartmentsFromUserParentDeps(user.ParentDeps),
+			Agent:      audit.AgentFromRequest(c.Request),
+		}
+
+		// create new logger with operator
+		logger := m.auditLogger.WithOperator(operator)
+
+		// save operator into context
+		//  1. gin.Context
+		//  2. http.Request.Context
+		audit.SetCustomContext(c, logger)
+		c.Request.WithContext(audit.NewContext(c.Request.Context(), logger))
+	}
+}
+
+// auditDepartmentsFromUserParentDeps converts
+// []configuration_center.DepartmentPath to []audit.Department.
+func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.DepartmentPath) (auditDepartments []audit.Department) {
+	for _, userParentDep := range userParentDeps {
+		var ids, names []string
+		for _, d := range userParentDep {
+			ids, names = append(ids, d.ID), append(names, d.Name)
+		}
+
+		auditDepartment := audit.Department{
+			ID:   path.Join(ids...),
+			Name: path.Join(names...),
+		}
+
+		auditDepartments = append(auditDepartments, auditDepartment)
+	}
+	return
+}

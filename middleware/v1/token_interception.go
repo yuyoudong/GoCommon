@@ -2,17 +2,19 @@ package v1
 
 import (
 	"context"
+	"net/http"
+	"strings"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
-	"net/http"
-	"strings"
+
+	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 )
 
 func (m *Middleware) TokenInterception() gin.HandlerFunc {
@@ -56,6 +58,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		c.Set(interception.TokenType, interception.TokenTypeUser)
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
+		interception.SetGinContextWithUser(c, &interception.User{ID: userInfo.ID, Name: userInfo.Name})
 		c.Next()
 	}
 }
