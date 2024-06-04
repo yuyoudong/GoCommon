@@ -2,8 +2,9 @@ package configuration_center
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 )
 
 type Driven interface {
@@ -18,6 +19,7 @@ type Driven interface {
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
+	GetUser(ctx context.Context, id string, opts GetUserOptions) (*User, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -161,3 +163,39 @@ type GetLabelByIdRes struct {
 }
 
 //endregion
+
+// User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。
+type User struct {
+	// 用户 ID
+	ID string `json:"id,omitempty"`
+	// 用户显示名
+	Name string `json:"name,omitempty"`
+	// 用户所属的部门。因为用户可以属于多个部门，所以是个 slice。
+	ParentDeps []DepartmentPath `json:"parent_deps,omitempty"`
+}
+
+// DepartmentPath 定义用户部门的层级结构，由高到低。
+type DepartmentPath []Department
+
+// Department 定义部门对象。type 属性仅支持 department，可以忽略。
+type Department struct {
+	ID   string `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
+}
+
+// GetUserOptions 定义获取用户的选项。
+type GetUserOptions struct {
+	// 需要获取的 User 的字段列表
+	Fields []Field
+}
+
+// Field 定义对象的字段
+type Field string
+
+// 仅定义了需要用到的字段，需要其他字段时再补充。
+const (
+	// 用户显示名
+	FieldName Field = "name"
+	// 父部门信息
+	FieldParentDeps Field = "parent_deps"
+)
