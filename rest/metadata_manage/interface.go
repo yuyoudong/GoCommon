@@ -18,8 +18,8 @@ type QueryLineageResp struct {
 }
 
 type QueryLineageResult struct {
-	Nodes []LineageNode `json:"nodes"` // 图数据库中的点
-	Edges []LineageEdge `json:"edges"`
+	Nodes []*LineageNode `json:"nodes"` // 图数据库中的点
+	Edges []*LineageEdge `json:"edges"`
 }
 
 type LineageNode struct {
