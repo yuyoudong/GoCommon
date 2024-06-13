@@ -38,6 +38,8 @@ func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr str
 	switch method {
 	case http.MethodGet:
 		reqBody = nil
+	case http.MethodDelete:
+		reqBody = nil
 	case http.MethodPost:
 		jsonReq, err := jsoniter.Marshal(req)
 		if err != nil {

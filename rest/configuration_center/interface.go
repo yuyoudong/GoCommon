@@ -18,6 +18,8 @@ type Driven interface {
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
+	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
+	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -158,6 +160,29 @@ type GetLabelByIdRes struct {
 	Description string `json:"description"`  // 标签描述
 	LabelIcon   string `json:"icon"`         //  标签颜色
 	LabelPath   string `json:"name_display"` //  标签路径
+}
+
+//endregion
+
+// region GetProcessBindByAuditType
+
+type GetProcessBindByAuditTypeReq struct {
+	AuditType string `json:"audit_type" uri:"audit_type" binding:"required,VerifyNameEn"` // 审核类型
+}
+
+type GetProcessBindByAuditTypeRes struct {
+	ID          string `json:"id"`         // id
+	AuditType   string `json:"audit_type"` // 审核类型
+	ProcDefKey  string `json:"proc_def_key"`
+	ServiceType string `json:"service_type"`
+}
+
+//endregion
+
+// region DeleteProcessBindByAuditType
+
+type DeleteProcessBindByAuditTypeReq struct {
+	AuditType string `json:"audit_type" uri:"audit_type" binding:"required,VerifyNameEn"` // 审核类型
 }
 
 //endregion
