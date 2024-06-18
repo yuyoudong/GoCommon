@@ -87,7 +87,7 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 		if err != nil {
 			return nil, err
 		}
-		fmt.Printf("body:%v", string(bts))
+		fmt.Printf("base.NewRequest body:%v\n", string(bts))
 		reader = bytes.NewReader(bts)
 		header.Set("Content-Type", "application/json")
 	}

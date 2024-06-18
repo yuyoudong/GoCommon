@@ -25,7 +25,7 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 		log.Printf(err.Error()+"io.ReadAll", zap.Error(err))
 		return respData, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
-	log.Printf("call %s:%s response %s", method, url, string(body))
+	log.Printf("call %s:%s response %s\n", method, url, string(body))
 	//几种错误处理
 	if resp.StatusCode != http.StatusOK {
 		return respData, errorcode.Detail(errorcode.RequestFailedError, string(body))

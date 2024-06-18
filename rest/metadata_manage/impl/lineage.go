@@ -22,7 +22,7 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 
 // SendLineage 发送血缘到元数据平台
 func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
-	path := "/kafka/produce"
+	path := "/api/metadata-manage/v1/kafka/produce"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodPost, url, data)
