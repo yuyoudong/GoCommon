@@ -1,6 +1,7 @@
 package data_lineage
 
 import (
+	"context"
 	"gorm.io/gorm"
 	"reflect"
 )
@@ -14,10 +15,10 @@ func (c *LineageSender) SendLineageCreateMsg(db *gorm.DB) {
 				value := db.Statement.ReflectValue.Index(i)
 				models = append(models, value.Interface())
 			}
-			go c.SendModels(db.Statement.Context, ChangeOptionCreate, models...)
+			go c.SendModels(context.Background(), ChangeOptionCreate, models...)
 			return
 		}
-		go c.Send(db.Statement.Context, ChangeOptionCreate, db.Statement.Model)
+		go c.Send(context.Background(), ChangeOptionCreate, db.Statement.Model)
 	}
 }
 
@@ -30,10 +31,10 @@ func (c *LineageSender) SendLineageUpdateMsg(db *gorm.DB) {
 				value := db.Statement.ReflectValue.Index(i)
 				models = append(models, value.Interface())
 			}
-			go c.SendModels(db.Statement.Context, ChangeOptionUpdate, models...)
+			go c.SendModels(context.Background(), ChangeOptionUpdate, models...)
 			return
 		}
-		go c.Send(db.Statement.Context, ChangeOptionUpdate, db.Statement.Model)
+		go c.Send(context.Background(), ChangeOptionUpdate, db.Statement.Model)
 	}
 }
 
@@ -43,7 +44,7 @@ func (c *LineageSender) StageLineageDeleteMsg(db *gorm.DB) {
 		if _, ok := db.Statement.Model.(LineageOption); !ok {
 			return
 		}
-		go c.StageDeleteEntity(db.Statement.Context, db)
+		go c.StageDeleteEntity(context.Background(), db)
 	}
 }
 
@@ -53,7 +54,7 @@ func (c *LineageSender) SendLineageDeleteMsg(db *gorm.DB) {
 		if _, ok := db.Statement.Model.(LineageOption); !ok {
 			return
 		}
-		go c.SendDeleteEntity(db.Statement.Context, db)
+		go c.SendDeleteEntity(context.Background(), db)
 	}
 }
 

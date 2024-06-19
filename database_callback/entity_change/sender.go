@@ -3,6 +3,7 @@ package entity_change
 import (
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"runtime"
 	"time"
 
@@ -66,7 +67,7 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 		}
 	}()
 
-	table, ok := model.(schema.Tabler)
+	table, ok := isGormTabler(model)
 	if !ok {
 		fmt.Printf("model is not a graph entity, message:%v", model)
 		return
@@ -88,6 +89,26 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 			fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
 		}
 	}
+}
+
+func isGormTabler(model any) (schema.Tabler, bool) {
+	var data = model
+	mv := reflect.ValueOf(model)
+	for {
+		t, ok := data.(schema.Tabler)
+		if ok {
+			return t, ok
+		}
+		//如果是结构体，并且还不满足，那就真的不满足要求了
+		if mv.Kind() != reflect.Pointer {
+			return nil, false
+		}
+		//如果是指针，那就再退一步
+		if mv.Kind() == reflect.Pointer {
+			data = mv.Elem().Interface()
+		}
+	}
+	return nil, false
 }
 
 func (c *ChangeSender) IsEmpty() bool {
