@@ -19,7 +19,7 @@ import (
 
 const (
 	LineageEntityTypeTable     string = "table"     //血缘的数据表实体类
-	LineageEntityTypeField     string = "field"     //血缘的数据表字段
+	LineageEntityTypeField     string = "column"    //血缘的数据表字段
 	LineageEntityTypeIndicator string = "indicator" // //血缘的指标
 )
 

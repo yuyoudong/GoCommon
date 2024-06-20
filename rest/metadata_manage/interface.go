@@ -8,10 +8,10 @@ type Driven interface {
 }
 
 type QueryLineageReqParams struct {
-	ID        string `uri:"id"`
-	Type      string `uri:"type"`
+	ID        string `query:"id"`
+	Type      string `query:"type"`
 	Step      string `query:"step"`
-	Direction string `uri:"direction"`
+	Direction string `query:"direction"`
 }
 type QueryLineageResp struct {
 	Res QueryLineageResult `json:"res"`
@@ -35,8 +35,8 @@ type LineageNode struct {
 	} `json:"default_property"`
 	Tags       []string `json:"tags"`
 	Properties []struct {
-		Tag   string        `json:"tag"`
-		Props []LineageProp `json:"props"`
+		Tag   string         `json:"tag"`
+		Props []*LineageProp `json:"props"`
 	} `json:"properties"`
 }
 
