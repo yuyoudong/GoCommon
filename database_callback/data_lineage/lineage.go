@@ -55,7 +55,7 @@ type InfoFetcher interface { //判断是不是合法的model，返回布尔类�
 	GetInfoSystem(ctx context.Context, id string) (*InfoSystemInfo, error)
 	GetUserInfo(ctx context.Context, id string) (*UserInfo, error)
 	GetDatasourceInfo(ctx context.Context, id string) (*DataSource, error)
-	GetByRawSQL(ctx context.Context, sql string) ([]any, error)
+	GetByRawSQL(ctx context.Context, modelName string, sql string) ([]any, error)
 }
 
 // LineageOption 血缘监控的操作
@@ -173,7 +173,15 @@ func (c *LineageSender) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
 	if sql == "" {
 		return
 	}
-	models, err := c.fetcher.GetByRawSQL(ctx, toQuerySQL(sql))
+	tableName := ""
+	if db.Statement != nil && db.Statement.Schema != nil {
+		tableName = db.Statement.Schema.Table
+	}
+	if tableName == "" {
+		fmt.Printf("invalid schema in statement, can not find table name")
+		return
+	}
+	models, err := c.fetcher.GetByRawSQL(ctx, tableName, toQuerySQL(sql))
 	if err != nil {
 		fmt.Printf("query error %v", err.Error())
 		return

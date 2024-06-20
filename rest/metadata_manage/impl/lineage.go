@@ -33,10 +33,10 @@ func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
 }
 
 func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageReqParams) (*driven.QueryLineageResp, error) {
-	path := "/queryAdLineage/getAdLineage"
+	path := "/api/metadata-manage/v1/queryService/getAdLineage/:id/:type/:direction"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[base.CommonResponse[*driven.QueryLineageResp]](ctx, d.httpClient, http.MethodPost, url, req)
+	resp, err := base.Call[base.CommonResponse[*driven.QueryLineageResp]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err
 	}

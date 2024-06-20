@@ -8,10 +8,10 @@ type Driven interface {
 }
 
 type QueryLineageReqParams struct {
-	ID        string `query:"id" form:"id" binding:"required"`
-	Type      string `query:"type" form:"type" binding:"required"`
-	Step      string `query:"step" form:"step,default=5" binding:"omitempty"`
-	Direction string `query:"direction" form:"direction,default=forward" binding:"omitempty,oneof=forward reversely"`
+	ID        string `uri:"id"`
+	Type      string `uri:"type"`
+	Step      string `query:"step"`
+	Direction string `uri:"direction"`
 }
 type QueryLineageResp struct {
 	Res QueryLineageResult `json:"res"`
