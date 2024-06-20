@@ -21,6 +21,7 @@ type Driven interface {
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 }
+
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称

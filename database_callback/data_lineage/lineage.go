@@ -41,30 +41,32 @@ const (
 	ChangeOptionDelete = "delete"
 )
 
-// MessageSender 发送消息的，一般是MQ，抽象成接口，以防各个项目不同的MQ实现
-// 各个项目的实现应该将topic隐藏其中
-type MessageSender interface {
+// Processor 数据查询补充，发送接口，外部需要实现的唯一接口
+type Processor interface {
+	//QueryByID  根据ID查询出需要发送的对象, opt 是需要的具体的操作
+	QueryByID(ctx context.Context, model CallbackModel, opt string) (any, error)
+	//GetByRawSQL 根据给定的SQL语句查询出具体的对象
+	GetByRawSQL(ctx context.Context, modelName string, sql string) ([]any, error)
+	//Send 发送对象将对象发送到指定地方，可以使用MQ，可以使用http
 	Send(ctx context.Context, body any) error
 }
 
-// InfoFetcher 信息查询接口，每个项目自定义实现
-type InfoFetcher interface { //判断是不是合法的model，返回布尔类型
-	GetIndicatorInfo(ctx context.Context, id string) (*LineageIndicator, error) //查询指标信息，不需要的可以空实现
-	GetTableInfo(ctx context.Context, id string) (*TableInfo, error)
-	GetDepartmentInfo(ctx context.Context, id string) (*DepartmentInfo, error)
-	GetInfoSystem(ctx context.Context, id string) (*InfoSystemInfo, error)
-	GetUserInfo(ctx context.Context, id string) (*UserInfo, error)
-	GetDatasourceInfo(ctx context.Context, id string) (*DataSource, error)
-	GetByRawSQL(ctx context.Context, modelName string, sql string) ([]any, error)
+// CallbackModel 血缘监控作识别的对象
+type CallbackModel interface {
+	//EntityName 返回实体名称l, 格式是图谱
+	EntityName() string
+	//UniqueID  返回能唯一标识该对象的ID
+	UniqueID() string
+	//TableName
+	TableName() string
 }
 
-// LineageOption 血缘监控的操作
-type LineageOption interface {
-	EntityName() string //返回实体名称
-	Key() string
-	Create(ctx context.Context, fetcher InfoFetcher) (any, error)
-	Update(ctx context.Context, fetcher InfoFetcher) (any, error)
-	Delete(ctx context.Context, fetcher InfoFetcher) (any, error)
+// LineageCallback 变更消息发送处理逻辑
+type LineageCallback struct {
+	processor       Processor
+	stage           map[string]*StageModel
+	lock            *sync.RWMutex
+	lastRefreshTime int64
 }
 
 type StageModel struct {
@@ -73,30 +75,20 @@ type StageModel struct {
 	Models     []any
 }
 
-// LineageSender 变更消息发送处理逻辑
-type LineageSender struct {
-	sender          MessageSender
-	fetcher         InfoFetcher
-	stage           map[string]*StageModel
-	lock            *sync.RWMutex
-	lastRefreshTime int64
-}
-
-func NewLineageSender(s MessageSender, f InfoFetcher) database_callback.Register {
-	return &LineageSender{
-		sender:          s,
-		fetcher:         f,
+func NewLineageCallback(p Processor) database_callback.DataLineageCallback {
+	return &LineageCallback{
+		processor:       p,
 		stage:           make(map[string]*StageModel),
 		lock:            &sync.RWMutex{},
 		lastRefreshTime: time.Now().Unix(),
 	}
 }
 
-func (c *LineageSender) needRefresh() bool {
+func (c *LineageCallback) needRefresh() bool {
 	return time.Now().Unix()-c.lastRefreshTime > LineageCacheRefreshInterval
 }
 
-func (c *LineageSender) refresh() {
+func (c *LineageCallback) refresh() {
 	now := time.Now().Unix()
 	for _, s := range c.stage {
 		if now-s.CreateTime > LineageCacheRefreshInterval {
@@ -105,13 +97,13 @@ func (c *LineageSender) refresh() {
 	}
 }
 
-func (c *LineageSender) delete(id string) {
+func (c *LineageCallback) delete(id string) {
 	c.lock.Lock()
 	delete(c.stage, id)
 	c.lock.Unlock()
 }
 
-func (c *LineageSender) Cut(id string) []any {
+func (c *LineageCallback) Cut(id string) []any {
 	stageMode, ok := c.stage[id]
 	if !ok {
 		return nil
@@ -123,40 +115,27 @@ func (c *LineageSender) Cut(id string) []any {
 	return stageMode.Models
 }
 
-func content(ctx context.Context, fetcher InfoFetcher, model any, option string) (*Content, error) {
-	var ds []any
-	var err error
-	var d any
-
-	lineageOpt, ok := model.(LineageOption)
+func (c *LineageCallback) content(ctx context.Context, model any, option string) (*Content, error) {
+	lineageOpt, ok := model.(CallbackModel)
 	if !ok {
 		return nil, fmt.Errorf("this is not a lineage model")
 	}
-	if lineageOpt.Key() == "" {
+	if lineageOpt.UniqueID() == "" {
 		return nil, fmt.Errorf("this is not a valid lineage model")
 	}
-	switch option {
-	case ChangeOptionCreate:
-		d, err = lineageOpt.Create(ctx, fetcher)
-	case ChangeOptionUpdate:
-		d, err = lineageOpt.Update(ctx, fetcher)
-	case ChangeOptionDelete:
-		d, err = lineageOpt.Delete(ctx, fetcher)
-	default:
-		err = fmt.Errorf("invalid lineage %v option %v", lo.T2(json.Marshal(model)).A, option)
-	}
+	d, err := c.processor.QueryByID(ctx, lineageOpt, option)
 	if err != nil {
+		fmt.Printf("queryByID: error %v\n", err)
 		return nil, err
 	}
-	ds = append(ds, d)
 	return &Content{
 		Type:      option,
 		ClassName: lineageOpt.EntityName(),
-		Entities:  ds,
+		Entities:  []any{d},
 	}, nil
 }
 
-func (c *LineageSender) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
+func (c *LineageCallback) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
 	// gorm的使用主要有下面的几种方式：
 	//1. model, models
 	if db.Statement.ReflectValue.Kind() == reflect.Slice {
@@ -181,7 +160,7 @@ func (c *LineageSender) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
 		fmt.Printf("invalid schema in statement, can not find table name")
 		return
 	}
-	models, err := c.fetcher.GetByRawSQL(ctx, tableName, toQuerySQL(sql))
+	models, err := c.processor.GetByRawSQL(ctx, tableName, toQuerySQL(sql))
 	if err != nil {
 		fmt.Printf("query error %v", err.Error())
 		return
@@ -194,7 +173,7 @@ func (c *LineageSender) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
 	c.stage[stageObj.ID] = stageObj
 }
 
-func (c *LineageSender) SendDeleteEntity(ctx context.Context, db *gorm.DB) {
+func (c *LineageCallback) SendDeleteEntity(ctx context.Context, db *gorm.DB) {
 	if db.Statement.ReflectValue.Kind() == reflect.Slice {
 		for i := 0; i < db.Statement.ReflectValue.Len(); i++ {
 			value := db.Statement.ReflectValue.Index(0)
@@ -211,17 +190,17 @@ func (c *LineageSender) SendDeleteEntity(ctx context.Context, db *gorm.DB) {
 	c.SendModels(ctx, ChangeOptionDelete, models...)
 }
 
-func (c *LineageSender) sendStage(ctx context.Context, model any) {
-	lineageOpt, ok := model.(LineageOption)
+func (c *LineageCallback) sendStage(ctx context.Context, model any) {
+	lineageOpt, ok := model.(CallbackModel)
 	if !ok {
 		fmt.Printf("this is not a lineage model:%s\n", lo.T2(json.Marshal(model)).A)
 		return
 	}
-	if lineageOpt.Key() == "" {
+	if lineageOpt.UniqueID() == "" {
 		fmt.Printf("this is not a valid lineage model:%s\n", lo.T2(json.Marshal(model)).A)
 		return
 	}
-	key := util.MD5(lineageOpt.Key())
+	key := util.MD5(lineageOpt.UniqueID())
 	models := c.Cut(key)
 	if len(models) <= 0 {
 		fmt.Printf("this is not a valid lineage model key :%s\n", lo.T2(json.Marshal(model)).A)
@@ -230,38 +209,38 @@ func (c *LineageSender) sendStage(ctx context.Context, model any) {
 	c.SendModels(ctx, ChangeOptionDelete, models...)
 }
 
-func (c *LineageSender) stageModel(model any) {
-	lineageOpt, ok := model.(LineageOption)
+func (c *LineageCallback) stageModel(model any) {
+	lineageOpt, ok := model.(CallbackModel)
 	if !ok {
 		fmt.Printf("this is not a lineage model:%s\n", lo.T2(json.Marshal(model)).A)
 		return
 	}
-	if lineageOpt.Key() == "" {
+	if lineageOpt.UniqueID() == "" {
 		fmt.Printf("this is not a valid lineage model:%s\n", lo.T2(json.Marshal(model)).A)
 		return
 	}
 	stageObj := &StageModel{
-		ID:         lineageOpt.Key(),
+		ID:         lineageOpt.UniqueID(),
 		CreateTime: time.Now().Unix(),
 		Models:     []any{model},
 	}
 	c.stage[stageObj.ID] = stageObj
 }
 
-func (c *LineageSender) SendModels(ctx context.Context, option string, models ...any) {
+func (c *LineageCallback) SendModels(ctx context.Context, option string, models ...any) {
 	time.Sleep(LineageCommitWaitInterval)
 	for _, model := range models {
 		c.send(ctx, option, model)
 	}
 }
 
-func (c *LineageSender) Send(ctx context.Context, option string, model any) {
+func (c *LineageCallback) Send(ctx context.Context, option string, model any) {
 	time.Sleep(LineageCommitWaitInterval)
 	c.send(ctx, option, model)
 }
 
 // Send  发送血缘数据
-func (c *LineageSender) send(ctx context.Context, option string, model any) {
+func (c *LineageCallback) send(ctx context.Context, option string, model any) {
 	defer func() {
 		if e := recover(); e != nil {
 			if v, ok := e.(error); ok {
@@ -273,7 +252,7 @@ func (c *LineageSender) send(ctx context.Context, option string, model any) {
 		}
 	}()
 
-	data, err := content(ctx, c.fetcher, model, option)
+	data, err := c.content(ctx, model, option)
 	if err != nil {
 		log.Printf("query lineage error,%v\n", err)
 		return
@@ -286,12 +265,11 @@ func (c *LineageSender) send(ctx context.Context, option string, model any) {
 			Content: *data,
 		},
 	}
-	if err := c.sender.Send(ctx, msg); err != nil {
+	if err := c.processor.Send(ctx, msg); err != nil {
 		fmt.Printf("lineage send %s\n error %v\n", string(lo.T2(json.Marshal(msg)).A), err.Error())
 	} else {
-		log.Printf("lineage send :%s\n", string(lo.T2(json.Marshal(msg)).A))
+		fmt.Printf("lineage send :%s\n", string(lo.T2(json.Marshal(msg)).A))
 	}
-
 }
 
 func toQuerySQL(sql string) string {
