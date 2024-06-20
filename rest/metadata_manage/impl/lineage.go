@@ -2,8 +2,10 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
+	"encoding/json"
 	"net/http"
 )
 
@@ -36,9 +38,13 @@ func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageRe
 	path := "/api/metadata-manage/v1/queryService/getAdLineage/:id/:type/:direction"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[base.CommonResponse[*driven.QueryLineageResp]](ctx, d.httpClient, http.MethodGet, url, req)
+	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err
 	}
-	return resp.Data, nil
+	data := &driven.QueryLineageResp{}
+	if err := json.Unmarshal([]byte(resp.Data), &data.Res); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	}
+	return data, nil
 }
