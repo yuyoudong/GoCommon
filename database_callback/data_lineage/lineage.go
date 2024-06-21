@@ -57,7 +57,7 @@ type CallbackModel interface {
 	EntityName() string
 	//UniqueID  返回能唯一标识该对象的ID
 	UniqueID() string
-	//TableName
+	//TableName  返回对象所在的表的名称
 	TableName() string
 }
 

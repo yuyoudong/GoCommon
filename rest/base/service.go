@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"reflect"
+	"strings"
 )
 
 const schema = `http://`
@@ -32,6 +33,7 @@ func (s *ServiceConfig) Init() {
 		//设置环境变量
 		existEnvValue := os.Getenv(fieldTag)
 		if existEnvValue != "" {
+			existEnvValue = fixSchema(existEnvValue)
 			fmt.Printf("key %v using exists env: %v\n", fieldTag, existEnvValue)
 			sv.Field(i).SetString(existEnvValue)
 		}
@@ -65,4 +67,11 @@ func (s *ServiceConfig) initService() {
 	s.DataApplicationServiceHost = schema + "data-application-service:8156"
 	s.StandardizationHost = schema + "standardization:80"
 	s.WorkFlowRestHost = schema + "workflow-rest:9800"
+}
+
+func fixSchema(s string) string {
+	if strings.HasPrefix(s, schema) {
+		return s
+	}
+	return schema + s
 }
