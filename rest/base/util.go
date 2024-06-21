@@ -3,15 +3,17 @@ package base
 import (
 	"bytes"
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"errors"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
 	"io"
 	"net/http"
 	"strconv"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
@@ -29,8 +31,9 @@ func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
 	}
 }
 
+// DOWithToken 根据 context 设置 HTTP Header Authorization，发送 HTTP 请求
 func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr string, client *http.Client, req any) (int, []byte, error) {
-	token, err := util.GetToken(ctx)
+	auth, err := interception.AuthFromContext(ctx)
 	if err != nil {
 		return 0, nil, err
 	}
@@ -49,7 +52,7 @@ func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr str
 	}
 
 	request, _ := http.NewRequest(method, urlStr, reqBody)
-	request.Header.Set("Authorization", token)
+	request.Header.Set("Authorization", auth)
 
 	resp, err := client.Do(request.WithContext(ctx))
 	if err != nil {
