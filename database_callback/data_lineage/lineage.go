@@ -3,11 +3,9 @@ package data_lineage
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"encoding/json"
 	"fmt"
 	"github.com/samber/lo"
-	"gorm.io/gorm"
 	"log"
 	"reflect"
 	"regexp"
@@ -64,167 +62,18 @@ type CallbackModel interface {
 // LineageCallback 变更消息发送处理逻辑
 type LineageCallback struct {
 	processor       Processor
-	stage           map[string]*StageModel
+	stage           map[string]*CacheModel
 	lock            *sync.RWMutex
 	lastRefreshTime int64
-}
-
-type StageModel struct {
-	ID         string
-	CreateTime int64
-	Models     []any
 }
 
 func NewLineageCallback(p Processor) database_callback.DataLineageCallback {
 	return &LineageCallback{
 		processor:       p,
-		stage:           make(map[string]*StageModel),
+		stage:           make(map[string]*CacheModel),
 		lock:            &sync.RWMutex{},
 		lastRefreshTime: time.Now().Unix(),
 	}
-}
-
-func (c *LineageCallback) needRefresh() bool {
-	return time.Now().Unix()-c.lastRefreshTime > LineageCacheRefreshInterval
-}
-
-func (c *LineageCallback) refresh() {
-	now := time.Now().Unix()
-	for _, s := range c.stage {
-		if now-s.CreateTime > LineageCacheRefreshInterval {
-			c.delete(s.ID)
-		}
-	}
-}
-
-func (c *LineageCallback) delete(id string) {
-	c.lock.Lock()
-	delete(c.stage, id)
-	c.lock.Unlock()
-}
-
-func (c *LineageCallback) Cut(id string) []any {
-	stageMode, ok := c.stage[id]
-	if !ok {
-		return nil
-	}
-	c.delete(id)
-	if c.needRefresh() {
-		go c.refresh()
-	}
-	return stageMode.Models
-}
-
-func (c *LineageCallback) content(ctx context.Context, model any, option string) (*Content, error) {
-	lineageOpt, ok := model.(CallbackModel)
-	if !ok {
-		return nil, fmt.Errorf("this is not a lineage model")
-	}
-	if lineageOpt.UniqueID() == "" {
-		return nil, fmt.Errorf("this is not a valid lineage model")
-	}
-	d, err := c.processor.QueryByID(ctx, lineageOpt, option)
-	if err != nil {
-		fmt.Printf("queryByID: error %v\n", err)
-		return nil, err
-	}
-	return &Content{
-		Type:      option,
-		ClassName: lineageOpt.EntityName(),
-		Entities:  []any{d},
-	}, nil
-}
-
-func (c *LineageCallback) StageDeleteEntity(ctx context.Context, db *gorm.DB) {
-	// gorm的使用主要有下面的几种方式：
-	//1. model, models
-	if db.Statement.ReflectValue.Kind() == reflect.Slice {
-		for i := 0; i < db.Statement.ReflectValue.Len(); i++ {
-			value := db.Statement.ReflectValue.Index(0)
-			c.stageModel(value.Interface())
-		}
-	} else {
-		c.stageModel(db.Statement.Model)
-	}
-
-	//2. raw SQL
-	sql := db.Statement.ToSQL(func(tx *gorm.DB) *gorm.DB { return db })
-	if sql == "" {
-		return
-	}
-	tableName := ""
-	if db.Statement != nil && db.Statement.Schema != nil {
-		tableName = db.Statement.Schema.Table
-	}
-	if tableName == "" {
-		fmt.Printf("invalid schema in statement, can not find table name")
-		return
-	}
-	models, err := c.processor.GetByRawSQL(ctx, tableName, toQuerySQL(sql))
-	if err != nil {
-		fmt.Printf("query error %v", err.Error())
-		return
-	}
-	stageObj := &StageModel{
-		ID:         fmt.Sprintf("%p", db.Statement),
-		CreateTime: time.Now().Unix(),
-		Models:     models,
-	}
-	c.stage[stageObj.ID] = stageObj
-}
-
-func (c *LineageCallback) SendDeleteEntity(ctx context.Context, db *gorm.DB) {
-	if db.Statement.ReflectValue.Kind() == reflect.Slice {
-		for i := 0; i < db.Statement.ReflectValue.Len(); i++ {
-			value := db.Statement.ReflectValue.Index(0)
-			c.sendStage(ctx, value.Interface())
-		}
-	} else {
-		c.sendStage(ctx, db.Statement.Model)
-	}
-	//使用statement的指针取出model
-	models := c.Cut(fmt.Sprintf("%p", db.Statement))
-	if len(models) <= 0 {
-		return
-	}
-	c.SendModels(ctx, ChangeOptionDelete, models...)
-}
-
-func (c *LineageCallback) sendStage(ctx context.Context, model any) {
-	lineageOpt, ok := model.(CallbackModel)
-	if !ok {
-		fmt.Printf("this is not a lineage model:%s\n", lo.T2(json.Marshal(model)).A)
-		return
-	}
-	if lineageOpt.UniqueID() == "" {
-		fmt.Printf("this is not a valid lineage model:%s\n", lo.T2(json.Marshal(model)).A)
-		return
-	}
-	key := util.MD5(lineageOpt.UniqueID())
-	models := c.Cut(key)
-	if len(models) <= 0 {
-		fmt.Printf("this is not a valid lineage model key :%s\n", lo.T2(json.Marshal(model)).A)
-		return
-	}
-	c.SendModels(ctx, ChangeOptionDelete, models...)
-}
-
-func (c *LineageCallback) stageModel(model any) {
-	lineageOpt, ok := model.(CallbackModel)
-	if !ok {
-		fmt.Printf("this is not a lineage model:%s\n", lo.T2(json.Marshal(model)).A)
-		return
-	}
-	if lineageOpt.UniqueID() == "" {
-		fmt.Printf("this is not a valid lineage model:%s\n", lo.T2(json.Marshal(model)).A)
-		return
-	}
-	stageObj := &StageModel{
-		ID:         lineageOpt.UniqueID(),
-		CreateTime: time.Now().Unix(),
-		Models:     []any{model},
-	}
-	c.stage[stageObj.ID] = stageObj
 }
 
 func (c *LineageCallback) SendModels(ctx context.Context, option string, models ...any) {
@@ -272,6 +121,23 @@ func (c *LineageCallback) send(ctx context.Context, option string, model any) {
 	}
 }
 
+func (c *LineageCallback) content(ctx context.Context, model any, option string) (*Content, error) {
+	lineageOpt, ok := IsValidCallbackModel(model)
+	if !ok {
+		return nil, fmt.Errorf("this is not a lineage model")
+	}
+	d, err := c.processor.QueryByID(ctx, lineageOpt, option)
+	if err != nil {
+		fmt.Printf("queryByID: error %v\n", err.Error())
+		return nil, err
+	}
+	return &Content{
+		Type:      option,
+		ClassName: lineageOpt.EntityName(),
+		Entities:  []any{d},
+	}, nil
+}
+
 func toQuerySQL(sql string) string {
 	if sql == "" {
 		return ""
@@ -298,4 +164,70 @@ func toQuerySQL(sql string) string {
 		return updateReg1.ReplaceAllString(sql, "SELECT * FROM ")
 	}
 	return ""
+}
+
+func IsValidCallbackModel(model any) (CallbackModel, bool) {
+	object, ok := isCallbackModel(model)
+	if !ok {
+		return object, ok
+	}
+	if object.UniqueID() == "" {
+		fmt.Errorf("this is lineage model has a empty uniqueID: %v", printModel(model))
+		return object, false
+	}
+	return object, ok
+}
+
+func isCallbackModel(model any) (CallbackModel, bool) {
+	if model == nil {
+		fmt.Printf("this is not a empty lineage model:%s\n", printModel(model))
+		return nil, false
+	}
+	lineageOpt, ok := model.(CallbackModel)
+	if ok {
+		return lineageOpt, true
+	}
+	//如果不是，尝试下面的几种情况
+	mv := reflect.ValueOf(model)
+	mt := reflect.TypeOf(model)
+	if mv.Kind() == reflect.Struct {
+		emptyModel, ok := (reflect.New(mt).Interface()).(CallbackModel)
+		if ok {
+			return setPoniterValue(model, emptyModel)
+		}
+	}
+	for mv.Kind() == reflect.Pointer {
+		if mv.Kind() == reflect.Pointer {
+			obj := mv.Interface()
+			object, ok := obj.(CallbackModel)
+			if ok {
+				return object, true
+			}
+		}
+		if mv.Kind() == reflect.Struct {
+			emptyModel, ok := (reflect.New(mt).Interface()).(CallbackModel)
+			if ok {
+				return setPoniterValue(model, emptyModel)
+			}
+		}
+		//如果到了struct，那就真的不是了，放弃吧
+		if mv.Kind() == reflect.Struct {
+			break
+		}
+		mv = mv.Elem()
+	}
+	fmt.Printf("this is not a lineage model:%s\n", printModel(model))
+	return nil, false
+}
+
+func setPoniterValue(obj any, emptyModel CallbackModel) (CallbackModel, bool) {
+	bts, _ := json.Marshal(obj)
+	if err := json.Unmarshal(bts, &emptyModel); err != nil {
+		return emptyModel, false
+	}
+	return emptyModel, true
+}
+
+func printModel(model any) string {
+	return string(lo.T2(json.Marshal(model)).A)
 }

@@ -2,6 +2,9 @@ package data_lineage
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"github.com/samber/lo"
 	"gorm.io/gorm"
 	"reflect"
 )
@@ -17,8 +20,14 @@ func (c *LineageCallback) SendLineageCreateMsg(db *gorm.DB) {
 			}
 			go c.SendModels(context.Background(), ChangeOptionCreate, models...)
 			return
+
 		}
-		go c.Send(context.Background(), ChangeOptionCreate, db.Statement.Model)
+		//如果是struct，处理成指针
+		if db.Statement.ReflectValue.Kind() == reflect.Struct {
+			go c.Send(context.Background(), ChangeOptionCreate, db.Statement.ReflectValue.Interface())
+		}
+		//按照gorm的create源代码，走到这里应该是错的类型，不存在指针类型的
+		fmt.Printf("%v, is not a valid callback model", string(lo.T2(json.Marshal(db.Statement.ReflectValue.Interface())).A))
 	}
 }
 
@@ -34,7 +43,12 @@ func (c *LineageCallback) SendLineageUpdateMsg(db *gorm.DB) {
 			go c.SendModels(context.Background(), ChangeOptionUpdate, models...)
 			return
 		}
-		go c.Send(context.Background(), ChangeOptionUpdate, db.Statement.Model)
+		//如果是struct，处理成指针
+		if db.Statement.ReflectValue.Kind() == reflect.Struct {
+			go c.Send(context.Background(), ChangeOptionUpdate, db.Statement.ReflectValue.Interface())
+		}
+		//按照gorm的create源代码，走到这里应该是错的类型，不存在指针类型的
+		fmt.Printf("%v, is not a valid callback model", string(lo.T2(json.Marshal(db.Statement.ReflectValue.Interface())).A))
 	}
 }
 
