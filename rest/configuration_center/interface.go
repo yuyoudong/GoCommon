@@ -2,8 +2,9 @@ package configuration_center
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 )
 
 type Driven interface {
@@ -18,6 +19,7 @@ type Driven interface {
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
+	GetLabelByIds(ctx context.Context, ids string) (*GetLabelByIdsRes, error)
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 }
@@ -161,6 +163,10 @@ type GetLabelByIdRes struct {
 	Description string `json:"description"`  // 标签描述
 	LabelIcon   string `json:"icon"`         //  标签颜色
 	LabelPath   string `json:"name_display"` //  标签路径
+}
+
+type GetLabelByIdsRes struct {
+	Entries []*GetLabelByIdRes `json:"entries"` // 标签
 }
 
 //endregion
