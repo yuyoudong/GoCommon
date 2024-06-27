@@ -37,4 +37,5 @@ func (c *ChangeSender) RegisterCallback(client *gorm.DB) {
 	client.Callback().Create().Register("create_msg:after_save", c.SendEntityCreateMsg)
 	client.Callback().Update().Register("update_msg:after_update", c.SendEntityUpdateMsg)
 	client.Callback().Delete().Register("delete_msg:after_delete", c.SendEntityDeleteMsg)
+	client.Callback().Raw().Register("create_msg:after_save", c.SendEntityUpdateMsg)
 }
