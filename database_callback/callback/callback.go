@@ -22,8 +22,9 @@ const (
 )
 
 const (
-	ChanSize            = 10000 //暂存的记录总数
-	MaxSubGoRoutineSize = 10
+	ChanSize              = 10000 //暂存的记录总数
+	MaxSubGoRoutineSize   = 10
+	MaxCommitWaitInterval = 5
 )
 
 type DatabaseCallback struct {
@@ -109,7 +110,9 @@ func (d *DatabaseCallback) Entry(db *gorm.DB, operation, position string) {
 		db:          db,
 		StatementID: StatementID(db.Statement),
 		TableName:   tableName,
+		IsTx:        IsTx(db),
 		SQL:         sql,
+		Dest:        db.Statement.Dest,
 		Model:       db.Statement.Model,
 		Value:       db.Statement.ReflectValue,
 		OrmMethod:   operation,
@@ -131,6 +134,11 @@ func (d *DatabaseCallback) Run() {
 			if !ok {
 				fmt.Printf("close callback msg chan")
 				return
+			}
+			// 如果这个是事务，投进去再等等，等事务提交了再发
+			if data.IsTx && time.Now().Unix()-data.UpdatedAt.Unix() <= MaxCommitWaitInterval {
+				d.input(data)
+				continue
 			}
 			d.handle(data)
 		}

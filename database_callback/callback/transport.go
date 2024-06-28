@@ -36,10 +36,10 @@ func (t *Transporter) Handle(r *Record) {
 	models := make([]any, 0)
 	//获取model
 	if r.OrmMethod == ChangeOptionDelete {
-		if r.OrmMethod == ChangePositionBefore {
+		if r.OrmMethod == ChangePositionAfter {
 			models = t.stageCache.Cut(r.StatementID)
 		} else {
-			models = r.modelsFormSQL()
+			models = r.modelsFormBean()
 		}
 	} else {
 		if r.OrmMethod == ChangeOptionRaw {
@@ -81,12 +81,12 @@ func (t *Transporter) Send(ctx context.Context, r *Record, models ...any) {
 
 func content(ctx context.Context, transport Transport, r *Record, model any) (c *EntityMsgMessage, err error) {
 	var data any
-	if r.OrmMethod == ChangeOptionRaw {
+	if r.hasProcessed() {
 		data = model
 	} else {
 		lineageOpt, ok := IsValidCallbackModel(model)
 		if !ok {
-			return nil, fmt.Errorf("this is not a callback model")
+			return nil, fmt.Errorf("this is not a callback model: %v", printModel(model))
 		}
 		switch r.Operation {
 		case ChangeOptionCreate:
@@ -98,9 +98,11 @@ func content(ctx context.Context, transport Transport, r *Record, model any) (c 
 		}
 		if err != nil {
 			fmt.Printf("query callback mode: error %v\n", err.Error())
-			return nil, err
 		}
+		//加工失败也将数据发送过去，接收方应该合理过滤数据
+		data = model
 	}
+
 	return &EntityMsgMessage{
 		Header: EntityMsgMessageHeader{},
 		Payload: EntityMsgMessagePayload{

@@ -60,14 +60,25 @@ func NewDefaultAction(db *gorm.DB) DefaultAction {
 	}
 }
 
+func (d DefaultAction) basicQuery(ctx context.Context, data CallbackModel) (any, error) {
+	ds, err := queryFromSQL(ctx, d.db, genSelect(data))
+	if err != nil {
+		return nil, err
+	}
+	if len(ds) <= 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+	return ds[0], err
+}
+
 func (d DefaultAction) Create(ctx context.Context, data CallbackModel) (any, error) {
-	return queryFromSQL(ctx, d.db, genSelect(data))
+	return d.basicQuery(ctx, data)
 }
 
 func (d DefaultAction) Update(ctx context.Context, data CallbackModel) (any, error) {
-	return queryFromSQL(ctx, d.db, genSelect(data))
+	return d.basicQuery(ctx, data)
 }
 
 func (d DefaultAction) Delete(ctx context.Context, data CallbackModel) (any, error) {
-	return queryFromSQL(ctx, d.db, genSelect(data))
+	return d.basicQuery(ctx, data)
 }

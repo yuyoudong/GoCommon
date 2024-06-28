@@ -12,14 +12,17 @@ import (
 
 type Record struct {
 	db          *gorm.DB
+	IsTx        bool //是否是事务
+	Value       reflect.Value
+	Dest        any
+	Model       any
 	StatementID string
 	TableName   string
 	SQL         string
-	Model       any
-	Value       reflect.Value
 	OrmMethod   string // insert,update,delete,raw
 	Operation   string // insert,update,delete
 	Position    string // before, after
+	fromSQL     bool
 	UpdatedAt   time.Time
 }
 
@@ -28,6 +31,10 @@ func (r *Record) needStage() bool {
 		return r.OrmMethod == ChangePositionBefore
 	}
 	return false
+}
+
+func (r *Record) hasProcessed() bool {
+	return r.OrmMethod == ChangeOptionRaw || r.fromSQL
 }
 
 func (r *Record) modelsFormBean() []any {
@@ -39,13 +46,26 @@ func (r *Record) modelsFormBean() []any {
 		}
 		return models
 	}
-	//如果是struct，处理成指针
-	if r.Value.Kind() == reflect.Struct {
-		return []any{r.Value.Interface()}
+	//尝试从reflect_value寻找
+	valueModel := r.Value.Interface()
+	if _, valid := IsValidCallbackModel(r.Value.Interface()); valid {
+		return []any{valueModel}
+	}
+	//尝试从dest寻找
+	if _, valid := IsValidCallbackModel(r.Dest); valid {
+		return []any{r.Dest}
+	}
+	//尝试从model寻找
+	if _, valid := IsValidCallbackModel(r.Model); valid {
+		return []any{r.Dest}
+	}
+	//从SQl中获取
+	if r.Operation != ChangeOptionCreate {
+		return r.modelsFormSQL()
 	}
 	//按照gorm的create源代码，走到这里应该是错的类型，不存在指针类型的
 	fmt.Printf("%v, is not a valid callback model", string(lo.T2(json.Marshal(r.Value.Interface())).A))
-	return nil
+	return []any{}
 }
 
 func (r *Record) modelsFormSQL() []any {
@@ -59,5 +79,6 @@ func (r *Record) modelsFormSQL() []any {
 		fmt.Printf("SQL from %v to %v, query error %v", r.SQL, newSQL, err.Error())
 		return nil
 	}
-	return []any{data}
+	r.fromSQL = true
+	return data
 }

@@ -2,6 +2,7 @@ package callback
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"github.com/samber/lo"
@@ -80,7 +81,7 @@ func IsValidCallbackModel(model any) (CallbackModel, bool) {
 	if !ok {
 		return object, ok
 	}
-	if object.UniqueID() == "" {
+	if object.UniqueID() == "" || object.UniqueID() == "0" {
 		fmt.Errorf("this callback model has a empty uniqueID: %v", printModel(model))
 		return object, false
 	}
@@ -182,18 +183,19 @@ func extractTableName(sql string, db *gorm.DB) string {
 	return extractTableNameFromSQL(sql)
 }
 
-func queryFromSQL(ctx context.Context, db *gorm.DB, sql string) (any, error) {
+func queryFromSQL(ctx context.Context, db *gorm.DB, sql string) ([]any, error) {
 	ds := make([]map[string]any, 0)
 	if err := db.WithContext(ctx).Raw(sql).Scan(&ds).Error; err != nil {
 		return nil, err
 	}
-	result := make([]map[string]any, 0)
-	bts, _ := json.Marshal(ds)
-	if err := json.Unmarshal(bts, &result); err != nil {
-		return nil, err
+	results := make([]any, 0)
+	for _, d := range ds {
+		results = append(results, d)
 	}
-	if len(result) <= 0 {
-		return nil, gorm.ErrRecordNotFound
-	}
-	return result[0], nil
+	return results, nil
+}
+
+func IsTx(db *gorm.DB) bool {
+	_, ok := db.Statement.ConnPool.(*sql.Tx)
+	return ok
 }
