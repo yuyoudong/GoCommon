@@ -30,3 +30,9 @@ func Init(db *gorm.DB) {
 func Register(callbackModel CallbackModel, transports ...Transport) {
 	defaultDatabaseCallback.transporter.Register(callbackModel.TableName(), transports...)
 }
+
+func RegisterByTransport(transports Transport, callbackModels ...CallbackModel) {
+	for _, callbackModel := range callbackModels {
+		defaultDatabaseCallback.transporter.Register(callbackModel.TableName(), transports)
+	}
+}
