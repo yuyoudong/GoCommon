@@ -6,19 +6,17 @@ import (
 	"time"
 )
 
-const (
-	LineageCommitWaitInterval = 5 * time.Second
-)
-
 type Transporter struct {
 	stageCache *StageCache
 	rs         map[string][]Transport
+	ts         map[string]CallbackModel
 }
 
 func NewTransporter() Transporter {
 	return Transporter{
 		rs:         make(map[string][]Transport),
 		stageCache: NewStageCache(),
+		ts:         make(map[string]CallbackModel),
 	}
 }
 
@@ -27,39 +25,63 @@ func (t *Transporter) HasRegistered(name string) bool {
 	return ok
 }
 
-func (t *Transporter) Register(name string, rs ...Transport) {
+func (t *Transporter) UniqueKey(name string) string {
+	callbackModel, ok := t.ts[name]
+	if ok {
+		return callbackModel.UniqueKey()
+	}
+	fmt.Printf("invalid callback table name %v\n", name)
+	return "id"
+}
+
+func (t *Transporter) Register(callbackModel CallbackModel, rs ...Transport) {
+	name := callbackModel.TableName()
 	t.rs[name] = append(t.rs[name], rs...)
+	t.ts[name] = callbackModel
+}
+
+// GetCache 从缓存中获取
+func (t *Transporter) GetCache(statementID string) []DataModel {
+	models := t.stageCache.Cut(statementID)
+	results := make([]DataModel, 0)
+	for _, model := range models {
+		data, ok := model.(DataModel)
+		if ok {
+			results = append(results, data)
+		}
+	}
+	return results
+}
+
+// SetCache 缓存数据
+func (t *Transporter) SetCache(statementID string, dataModels []DataModel) {
+	ds := make([]any, 0)
+	for _, model := range dataModels {
+		ds = append(ds, model)
+	}
+	t.stageCache.Set(statementID, ds)
 }
 
 // Handle 处理下数据，发送
 func (t *Transporter) Handle(r *Record) {
-	models := make([]any, 0)
+	models := make([]DataModel, 0)
 	//获取model
-	if r.OrmMethod == ChangeOptionDelete {
-		if r.OrmMethod == ChangePositionAfter {
-			models = t.stageCache.Cut(r.StatementID)
-		} else {
-			models = r.modelsFormBean()
-		}
-	} else {
-		if r.OrmMethod == ChangeOptionRaw {
-			models = r.modelsFormSQL()
-		} else {
-			models = r.modelsFormBean()
-		}
+	models = r.DataModels
+	if len(models) == 0 && r.hasStage() {
+		models = t.GetCache(r.StatementID)
 	}
 	if len(models) <= 0 {
 		return
 	}
 	//如果是删除操作和raw操作，先stage再send
 	if r.needStage() {
-		t.stageCache.Set(r.StatementID, models)
+		t.SetCache(r.StatementID, models)
 		return
 	}
 	t.Send(context.Background(), r, models...)
 }
 
-func (t *Transporter) Send(ctx context.Context, r *Record, models ...any) {
+func (t *Transporter) Send(ctx context.Context, r *Record, models ...DataModel) {
 	ts := t.rs[r.TableName]
 	for _, transport := range ts {
 		for _, model := range models {
@@ -79,41 +101,28 @@ func (t *Transporter) Send(ctx context.Context, r *Record, models ...any) {
 	}
 }
 
-func content(ctx context.Context, transport Transport, r *Record, model any) (c *EntityMsgMessage, err error) {
-	var data any
-	if r.hasProcessed() {
-		data = model
-	} else {
-		lineageOpt, ok := IsValidCallbackModel(model)
-		if !ok {
-			return nil, fmt.Errorf("this is not a callback model: %v", printModel(model))
-		}
-		switch r.Operation {
-		case ChangeOptionCreate:
-			data, err = transport.Create(ctx, lineageOpt)
-		case ChangeOptionUpdate:
-			data, err = transport.Update(ctx, lineageOpt)
-		case ChangeOptionDelete:
-			data, err = transport.Delete(ctx, lineageOpt)
-		}
-		if err != nil {
-			fmt.Printf("query callback mode: error %v\n", err.Error())
-		}
-		//加工失败也将数据发送过去，接收方应该合理过滤数据
-		data = model
-	}
-
-	return &EntityMsgMessage{
+func content(ctx context.Context, transport Transport, r *Record, model DataModel) (c *EntityMsgMessage, err error) {
+	c = &EntityMsgMessage{
 		Header: EntityMsgMessageHeader{},
 		Payload: EntityMsgMessagePayload{
 			Type: transport.Name(),
-			Content: Content{
-				ClassName: transport.ClassName(r.TableName),
-				Type:      r.Operation,
-				TableName: r.TableName,
-				Entities:  []any{data},
-				UpdatedAt: r.UpdatedAt,
-			},
 		},
-	}, nil
+	}
+	processedModel, err := transport.Process(ctx, model, r.TableName, r.Operation)
+	if err != nil {
+		return nil, fmt.Errorf("this is not a callback model: %v", printModel(model))
+	}
+	//如果处理了，使用处理后的结构，如果没有处理，使用默认结构
+	if HasNotProcessed(model, processedModel) {
+		c.Payload.Content = DefaultContent{
+			Type:      r.Operation,
+			TableName: r.TableName,
+			Entities:  []any{model},
+			UpdatedAt: r.UpdatedAt,
+		}
+		return c, nil
+	}
+
+	c.Payload.Content = processedModel
+	return c, nil
 }

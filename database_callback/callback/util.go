@@ -20,12 +20,40 @@ func StatementID(s *gorm.Statement) string {
 func toSelectSQL(sql string) string {
 	op := sqlOperation(sql)
 	if op == ChangeOptionDelete {
-		return delete2select(sql)
+		return removeDeleteCondition(delete2select(sql))
 	}
 	if op == ChangeOptionUpdate {
-		return update2select(sql)
+		return removeDeleteCondition(update2select(sql))
 	}
 	return ""
+}
+
+// removeDeleteCondition 这个是针对当前情况的j简单处理
+func removeDeleteCondition(sql string) string {
+	lowerSQL := strings.ToLower(sql)
+	deleteIndex := strings.LastIndex(lowerSQL, "deleted_at")
+	whereIndex := strings.LastIndex(lowerSQL, "where")
+	if deleteIndex < 0 || whereIndex < 0 {
+		return sql
+	}
+	//select * from xxx where deleted_at=0
+	if !strings.Contains(lowerSQL, "and") && (deleteIndex > whereIndex) {
+		return strings.Split(lowerSQL, "where")[0]
+	}
+	//select * from xxx where deleted_at=0 and name='xx'
+	qs := strings.Split(lowerSQL, "where")
+	if len(qs) != 2 {
+		return sql
+	}
+	conditions := strings.Split(qs[1], "and")
+	newConditions := make([]string, 0)
+	for i := range conditions {
+		if strings.Contains(conditions[i], "deleted_at") {
+			continue
+		}
+		newConditions = append(newConditions, conditions[i])
+	}
+	return qs[0] + " where " + strings.Join(newConditions, " and ")
 }
 
 // update2select 单纯的更新操作
@@ -76,66 +104,24 @@ func delete2select(sql string) string {
 	return ""
 }
 
-func IsValidCallbackModel(model any) (CallbackModel, bool) {
-	object, ok := isCallbackModel(model)
-	if !ok {
-		return object, ok
-	}
-	if object.UniqueID() == "" || object.UniqueID() == "0" {
-		fmt.Errorf("this callback model has a empty uniqueID: %v", printModel(model))
-		return object, false
-	}
-	return object, ok
-}
-
-func isCallbackModel(model any) (CallbackModel, bool) {
-	if model == nil {
-		fmt.Printf("this is not a empty callback model:%s\n", printModel(model))
+func IsValidDataModel(model any, idKey string) (*DataModel, bool) {
+	bts, err := json.Marshal(model)
+	if err != nil {
 		return nil, false
 	}
-	lineageOpt, ok := model.(CallbackModel)
-	if ok {
-		return lineageOpt, true
+	dataModel := DataModel(make(map[string]any))
+	if err := json.Unmarshal(bts, &dataModel); err != nil {
+		return nil, false
 	}
-	//如果不是，尝试下面的几种情况
-	mv := reflect.ValueOf(model)
-	mt := reflect.TypeOf(model)
-	if mv.Kind() == reflect.Struct {
-		emptyModel, ok := (reflect.New(mt).Interface()).(CallbackModel)
-		if ok {
-			return setPointerValue(model, emptyModel)
-		}
+	value, ok := dataModel[idKey]
+	if !ok {
+		return nil, false
 	}
-	for mv.Kind() == reflect.Pointer {
-		if mv.Kind() == reflect.Pointer {
-			obj := mv.Interface()
-			object, ok := obj.(CallbackModel)
-			if ok {
-				return object, true
-			}
-		}
-		if mv.Kind() == reflect.Struct {
-			emptyModel, ok := (reflect.New(mt).Interface()).(CallbackModel)
-			if ok {
-				return setPointerValue(model, emptyModel)
-			}
-		}
-		//如果到了struct，那就真的不是了，放弃吧
-		if mv.Kind() == reflect.Struct {
-			break
-		}
-		mv = mv.Elem()
+	valueStr := fmt.Sprintf("%v", value)
+	if valueStr == "" || valueStr == "0" {
+		return nil, false
 	}
-	fmt.Printf("this is not a callback model:%s\n", printModel(model))
-	return nil, false
-}
-
-func setPointerValue(obj any, emptyModel CallbackModel) (CallbackModel, bool) {
-	bts, _ := json.Marshal(obj)
-	if err := json.Unmarshal(bts, &emptyModel); err != nil {
-		return emptyModel, false
-	}
-	return emptyModel, true
+	return &dataModel, true
 }
 
 func printModel(model any) string {
@@ -183,12 +169,12 @@ func extractTableName(sql string, db *gorm.DB) string {
 	return extractTableNameFromSQL(sql)
 }
 
-func queryFromSQL(ctx context.Context, db *gorm.DB, sql string) ([]any, error) {
+func queryFromSQL(ctx context.Context, db *gorm.DB, sql string) ([]DataModel, error) {
 	ds := make([]map[string]any, 0)
 	if err := db.WithContext(ctx).Raw(sql).Scan(&ds).Error; err != nil {
 		return nil, err
 	}
-	results := make([]any, 0)
+	results := make([]DataModel, 0)
 	for _, d := range ds {
 		results = append(results, d)
 	}
@@ -198,4 +184,40 @@ func queryFromSQL(ctx context.Context, db *gorm.DB, sql string) ([]any, error) {
 func IsTx(db *gorm.DB) bool {
 	_, ok := db.Statement.ConnPool.(*sql.Tx)
 	return ok
+}
+
+func HasCommited(connPool gorm.ConnPool) bool {
+	if tx, ok := connPool.(*sql.Tx); ok && tx != nil && !reflect.ValueOf(tx).IsNil() {
+		vtx := reflect.ValueOf(tx)
+		if vtx.Kind() == reflect.Pointer {
+			vtx = vtx.Elem()
+		}
+		if vtx.Kind() != reflect.Struct {
+			return false
+		}
+		field := vtx.FieldByName("done")
+		return field.Int() == 1
+	}
+	return false
+}
+
+func HasNotProcessed(before DataModel, after any) bool {
+	bts1, _ := json.Marshal(before)
+	bts2, _ := json.Marshal(after)
+	return len(bts1) == len(bts2) && string(bts1) == string(bts2)
+}
+
+func PrintModel(model any) string {
+	return string(lo.T2(json.Marshal(model)).A)
+}
+
+type QueryFromRawType interface {
+	CallbackModel
+}
+
+func QueryFromRaw[T QueryFromRawType](ctx context.Context, db *gorm.DB, idValue string) (dest T, err error) {
+	var callbackModel CallbackModel = dest
+	sql := fmt.Sprintf("select * from `%s` where %s='%s'", callbackModel.TableName(), callbackModel.UniqueKey(), idValue)
+	err = db.WithContext(ctx).Raw(sql).Unscoped().Take(&dest).Error
+	return dest, err
 }
