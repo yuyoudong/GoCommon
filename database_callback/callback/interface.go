@@ -6,7 +6,6 @@ import (
 )
 
 type Transport interface {
-	Name() string                                                                           //发送的数据所属的模块名称
 	Process(ctx context.Context, model DataModel, tableName, operation string) (any, error) //处理下数据,也可能不处理
 	Send(ctx context.Context, body any) error                                               //发送消息的方式
 }

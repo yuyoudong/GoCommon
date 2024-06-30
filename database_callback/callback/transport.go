@@ -8,13 +8,18 @@ import (
 
 type Transporter struct {
 	stageCache *StageCache
-	rs         map[string][]Transport
+	rs         map[string][]TransportModule
 	ts         map[string]CallbackModel
+}
+
+type TransportModule struct {
+	Name string
+	Transport
 }
 
 func NewTransporter() Transporter {
 	return Transporter{
-		rs:         make(map[string][]Transport),
+		rs:         make(map[string][]TransportModule),
 		stageCache: NewStageCache(),
 		ts:         make(map[string]CallbackModel),
 	}
@@ -34,7 +39,7 @@ func (t *Transporter) UniqueKey(name string) string {
 	return "id"
 }
 
-func (t *Transporter) Register(callbackModel CallbackModel, rs ...Transport) {
+func (t *Transporter) Register(callbackModel CallbackModel, rs ...TransportModule) {
 	name := callbackModel.TableName()
 	t.rs[name] = append(t.rs[name], rs...)
 	t.ts[name] = callbackModel
@@ -92,20 +97,20 @@ func (t *Transporter) Send(ctx context.Context, r *Record, models ...DataModel) 
 				return
 			}
 			timestamp := time.Now().UnixNano()
-			fmt.Printf("%v: %s: callback mode send :%s\n", timestamp, transport.Name(), printModel(msg))
+			fmt.Printf("%v: %s: callback mode send :%s\n", timestamp, transport.Name, printModel(msg))
 			err = transport.Send(ctx, msg)
 			if err != nil {
-				fmt.Printf("%v:  %s:  callback mode send error %v\n", timestamp, transport.Name(), err.Error())
+				fmt.Printf("%v:  %s:  callback mode send error %v\n", timestamp, transport.Name, err.Error())
 			}
 		}
 	}
 }
 
-func content(ctx context.Context, transport Transport, r *Record, model DataModel) (c *EntityMsgMessage, err error) {
+func content(ctx context.Context, transport TransportModule, r *Record, model DataModel) (c *EntityMsgMessage, err error) {
 	c = &EntityMsgMessage{
 		Header: EntityMsgMessageHeader{},
 		Payload: EntityMsgMessagePayload{
-			Type: transport.Name(),
+			Type: transport.Name,
 		},
 	}
 	processedModel, err := transport.Process(ctx, model, r.TableName, r.Operation)

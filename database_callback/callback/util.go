@@ -221,3 +221,12 @@ func QueryFromRaw[T QueryFromRawType](ctx context.Context, db *gorm.DB, idValue 
 	err = db.WithContext(ctx).Raw(sql).Unscoped().Take(&dest).Error
 	return dest, err
 }
+
+func QueryFromDB[T QueryFromRawType](ctx context.Context, db *gorm.DB, data DataModel) (T, error) {
+	emptyObj := *new(T)
+	id, ok := data[emptyObj.UniqueKey()]
+	if !ok {
+		return emptyObj, fmt.Errorf("invalid DataModel %v", PrintModel(data))
+	}
+	return QueryFromRaw[T](ctx, db, fmt.Sprintf("%v", id))
+}
