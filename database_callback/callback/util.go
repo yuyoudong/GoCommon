@@ -196,6 +196,16 @@ func HasCommited(connPool gorm.ConnPool) bool {
 			return false
 		}
 		field := vtx.FieldByName("done")
+		if !field.IsValid() {
+			return false
+		}
+		if !(field.Kind() == reflect.Int ||
+			field.Kind() == reflect.Int8 ||
+			field.Kind() == reflect.Int16 ||
+			field.Kind() == reflect.Int32 ||
+			field.Kind() == reflect.Int64) {
+			return false
+		}
 		return field.Int() == 1
 	}
 	return false
