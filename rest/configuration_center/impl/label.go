@@ -115,3 +115,44 @@ func (c *ConfigurationCenterDriven) GetLabelByIds(ctx context.Context, ids strin
 		}
 	}
 }
+
+func (c *ConfigurationCenterDriven) GetLabelByName(ctx context.Context, name string) (*driven.GetLabelByIdRes, error) {
+	errorMsg := "DrivenConfigurationCenter GetLabelByName"
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/grade-label/name/%s", c.baseURL, name)
+	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	resp, err := c.client.Do(request.WithContext(ctx))
+	if err != nil {
+		log.Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+	}
+	var res *driven.GetLabelByIdRes
+	fmt.Println(resp.StatusCode)
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		if err != nil {
+			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+			return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			res := new(errorcode.ErrorCodeFullInfo)
+			if err = jsoniter.Unmarshal(body, res); err != nil {
+				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
+				return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+			}
+			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
+			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
+		} else {
+			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
+			return nil, errorcode.Desc(errorcode.GetGradeLabelError)
+		}
+	}
+}

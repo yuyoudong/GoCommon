@@ -20,6 +20,7 @@ type Driven interface {
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
 	GetLabelByIds(ctx context.Context, ids string) (*GetLabelByIdsRes, error)
+	GetLabelByName(ctx context.Context, name string) (*GetLabelByIdRes, error)
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 }
