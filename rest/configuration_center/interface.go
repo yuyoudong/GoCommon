@@ -152,7 +152,7 @@ type HierarchyTag struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`
 	Icon        string `json:"icon"`
-	SortWeight  string `json:"sort_weight"`  //排序值
+	SortWeight  int    `json:"sort_weight"`  //排序值
 	Description string `json:"description"`  // 标签描述
 	LabelIcon   string `json:"icon"`         //  标签颜色
 	LabelPath   string `json:"name_display"` //  标签路径
@@ -165,7 +165,7 @@ type HierarchyTag struct {
 type GetLabelByIdRes struct {
 	ID          string `json:"id"`           // 标签id
 	Name        string `json:"name"`         // 标签名称
-	SortWeight  string `json:"sort_weight"`  //排序值
+	SortWeight  int    `json:"sort_weight"`  //排序值
 	Description string `json:"description"`  // 标签描述
 	LabelIcon   string `json:"icon"`         //  标签颜色
 	LabelPath   string `json:"name_display"` //  标签路径
