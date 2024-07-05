@@ -23,6 +23,7 @@ type Driven interface {
 	GetLabelByName(ctx context.Context, name string) (*GetLabelByIdRes, error)
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
+	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -195,6 +196,15 @@ type GetProcessBindByAuditTypeRes struct {
 
 type DeleteProcessBindByAuditTypeReq struct {
 	AuditType string `json:"audit_type" uri:"audit_type" binding:"required,VerifyNameEn"` // 审核类型
+}
+
+//endregion
+
+// region thirdPart Address
+
+type GetThirdPartyAddressRes struct {
+	Name string `json:"name"`
+	Addr string `json:"addr"`
 }
 
 //endregion
