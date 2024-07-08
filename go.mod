@@ -10,6 +10,7 @@ require (
 	github.com/google/wire v0.6.0
 	github.com/jinzhu/copier v0.4.0
 	github.com/json-iterator/go v1.1.12
+	github.com/mileusna/useragent v1.3.4
 	github.com/mitchellh/mapstructure v1.1.2
 	github.com/samber/lo v1.39.0
 	github.com/stretchr/testify v1.9.0
