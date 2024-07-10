@@ -3,6 +3,8 @@ package v1
 import (
 	"encoding/json"
 	"time"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 // DataViewQuery 定义一次对 DataView 的查询
@@ -11,9 +13,9 @@ type DataViewQuery struct {
 	Filters *DataViewQueryFilters `json:"filters,omitempty"`
 
 	// 过滤不早于这个时间戳，单位：毫秒
-	Start int `json:"start,omitempty"`
+	Start *v1.TimestampUnixMilli `json:"start,omitempty"`
 	// 过滤不晚于这个时间戳，单位：毫秒
-	End int `json:"end,omitempty"`
+	End *v1.TimestampUnixMilli `json:"end,omitempty"`
 
 	// 偏移量
 	Offset int `json:"offset,omitempty"`
