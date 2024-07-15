@@ -60,7 +60,9 @@ func (r *Record) modelsFormBean() []DataModel {
 				models = append(models, *dataModel)
 			}
 		}
-		return models
+		if len(models) > 0 {
+			return models
+		}
 	}
 	//尝试从reflect_value寻找
 	if r.Value.IsValid() {
