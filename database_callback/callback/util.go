@@ -1,6 +1,7 @@
 package callback
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -110,7 +111,10 @@ func IsValidDataModel(model any, idKey string) (*DataModel, bool) {
 		return nil, false
 	}
 	dataModel := DataModel(make(map[string]any))
-	if err := json.Unmarshal(bts, &dataModel); err != nil {
+	d := json.NewDecoder(bytes.NewReader(bts))
+	d.UseNumber()
+
+	if err := d.Decode(&dataModel); err != nil {
 		return nil, false
 	}
 	value, ok := dataModel[idKey]
