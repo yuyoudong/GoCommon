@@ -38,15 +38,15 @@ func removeDeleteCondition(sql string) string {
 		return sql
 	}
 	//select * from xxx where deleted_at=0
-	if !strings.Contains(lowerSQL, "and") && (deleteIndex > whereIndex) {
-		return strings.Split(lowerSQL, "where")[0]
+	if !strings.Contains(lowerSQL, " and ") && (deleteIndex > whereIndex) {
+		return strings.Split(lowerSQL, " where ")[0]
 	}
 	//select * from xxx where deleted_at=0 and name='xx'
-	qs := strings.Split(lowerSQL, "where")
+	qs := strings.Split(lowerSQL, " where ")
 	if len(qs) != 2 {
 		return sql
 	}
-	conditions := strings.Split(qs[1], "and")
+	conditions := strings.Split(qs[1], " and ")
 	newConditions := make([]string, 0)
 	for i := range conditions {
 		if strings.Contains(conditions[i], "deleted_at") {
