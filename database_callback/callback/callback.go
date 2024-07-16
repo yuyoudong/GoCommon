@@ -49,7 +49,6 @@ func NewDatabaseCallback(db *gorm.DB) *DatabaseCallback {
 	for i := 0; i < MaxSubGoRoutineSize; i++ {
 		callback.gc <- i
 	}
-	callback.RegisterCallback()
 	return callback
 }
 
