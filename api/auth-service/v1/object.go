@@ -1,0 +1,35 @@
+package v1
+
+// Object 定义资源
+type Object struct {
+	// 资源类型
+	Type ObjectType `json:"object_type,omitempty"`
+	// 资源 ID
+	ID string `json:"object_id,omitempty"`
+}
+
+// ObjectWithPermissions 定义资源及其权限
+type ObjectWithPermissions struct {
+	// 资源
+	Object `json:",inline"`
+	// 权限
+	Permissions []Permission `json:"permissions,omitempty"`
+}
+
+// ObjectType 定义资源类型
+type ObjectType string
+
+const (
+	// 主题域
+	ObjectDomain ObjectType = "domain"
+	// 数据目录
+	ObjectDataCatalog ObjectType = "data_catalog"
+	// 逻辑视图（数据表视图）
+	ObjectDataView ObjectType = "data_view"
+	// 接口
+	ObjectAPI ObjectType = "api"
+	// 行列规则（子视图）
+	ObjectSubView ObjectType = "sub_view"
+	// 指标
+	ObjectIndicator ObjectType = "indicator"
+)
