@@ -72,11 +72,12 @@ func (d *DrivenImpl) DeleteRelated(ctx context.Context, req *driven.DeleteRelate
 	}
 }
 
-func (d *DrivenImpl) QueryViewCount(ctx context.Context, flag string, id ...string) (*driven.QueryViewDetailBySubjectIDResp, error) {
+func (d *DrivenImpl) QueryViewCount(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryViewDetailBySubjectIDResp, error) {
 	path := "/api/internal/data-view/v1/subject-domain/logical-view/precision"
 	args := driven.QueryViewDetailBySubjectIDReq{
-		Flag: flag,
-		ID:   id,
+		Flag:       flag,
+		IsOperator: isOperator,
+		ID:         id,
 	}
 	url := d.baseURL + path
 	//处理参数
@@ -87,9 +88,9 @@ func (d *DrivenImpl) QueryViewCount(ctx context.Context, flag string, id ...stri
 	return &resp, err
 }
 
-func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
+func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
 	results := make(map[string]int64)
-	resp, err := d.QueryViewCount(ctx, flag, id...)
+	resp, err := d.QueryViewCount(ctx, flag, isOperator, id...)
 	if err != nil {
 		return results, err
 	}
