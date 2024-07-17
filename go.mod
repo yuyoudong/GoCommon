@@ -4,7 +4,7 @@ go 1.18
 
 require (
 	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2
-	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.7
+	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.5
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14
 	github.com/gin-gonic/gin v1.9.1
 	github.com/google/wire v0.6.0
