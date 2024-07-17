@@ -42,6 +42,7 @@ func (s *ServiceConfig) Init() {
 
 // ServiceConfig 服务地址注册
 type ServiceConfig struct {
+	AuthServiceHost            string `env:"AUTH_SERVICE_HOST"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST"`
 	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST"`
 	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST"`
