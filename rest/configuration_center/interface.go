@@ -214,7 +214,7 @@ type GetThirdPartyAddressRes struct {
 
 type Role struct {
 	ID     string `json:"id"`
-	name   string `json:"name"`
+	Name   string `json:"name"`
 	System int    `json:"system"`
 }
 
