@@ -1,3 +1,4 @@
 package built_in
 
-const ChangshaDataResourceManagementPlatform = 1
+const NormalPlatform = 1
+const CSDataResourceManagementPlatform = 2
