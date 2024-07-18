@@ -73,7 +73,7 @@ type LineageIndicator struct {
 	DepartmentName   string `json:"department_name"`
 	CreatedAt        int64  `json:"created_at"`
 	UpdatedAt        int64  `json:"updated_at"`
-	ColumnUIDS       string `json:"column_uids"` //引用的字段
+	ColumnUIDS       string `json:"column_uuids"` //引用的字段
 }
 
 // region fetcherModel

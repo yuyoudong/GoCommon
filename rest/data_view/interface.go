@@ -9,9 +9,11 @@ import (
 
 type Driven interface {
 	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
-	QueryViewCount(ctx context.Context, flag string, id ...string) (*QueryViewDetailBySubjectIDResp, error)
-	QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
-	QueryViewFieldInfo(ctx context.Context, id ...string) ([]FormViewInfo, error)
+	QueryViewCount(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryViewDetailBySubjectIDResp, error)
+	QueryViewCountInMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
+	QueryViewFieldInfo(ctx context.Context, id ...string) ([]*SubjectFormViewInfo, error)
+	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
+	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 }
 
 // region DeleteRelated
@@ -47,8 +49,9 @@ const (
 )
 
 type QueryViewDetailBySubjectIDReq struct {
-	Flag string   `json:"flag"` //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
-	ID   []string `json:"id"`   //业务域，业务对象ID
+	Flag       string   `json:"flag"`        //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
+	IsOperator bool     `json:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	ID         []string `json:"id"`          //业务域，业务对象ID
 }
 
 type QueryViewDetailBySubjectIDResp struct {
@@ -65,17 +68,104 @@ type DomainViewRelation struct {
 
 // region QueryViewFieldInfo
 
-type FormViewInfo struct {
-	BusinessName  string      `json:"business_name"`
-	TechnicalName string      `json:"technical_name"`
-	Fields        []ViewField `json:"fields"`
+type GetRelatedFieldInfoReq struct {
+	IDs string `query:"ids"`
 }
 
-type ViewField struct {
-	BusinessName  string `json:"business_name"`
-	TechnicalName string `json:"technical_name"`
-	DataType      string `json:"data_type"`
-	IsPrimary     bool   `json:"is_primary"`
+type GetRelatedFieldInfoResp struct {
+	Data []*SubjectFormViewInfo `json:"data"`
+}
+
+type SubjectFormViewInfo struct {
+	FormViewID    string              `json:"form_view_id"`
+	CatalogName   string              `json:"catalog_name"`
+	Schema        string              `json:"schema"`
+	BusinessName  string              `json:"business_name"`
+	TechnicalName string              `json:"technical_name"`
+	Fields        []*SubjectViewField `json:"fields"`
+}
+
+type SubjectViewField struct {
+	ID            string       `json:"id"`
+	BusinessName  string       `json:"business_name"`
+	TechnicalName string       `json:"technical_name"`
+	DataType      string       `json:"data_type"`
+	Property      *SubjectProp `json:"property"`
+	SubjectID     string       `json:"subject_id"`
+	IsPrimary     bool         `json:"is_primary"`
+}
+
+type SubjectProp struct {
+	ID       string `json:"id"`        //属性ID
+	Name     string `json:"name"`      //属性的名称
+	PathID   string `json:"path_id"`   //ID的路径
+	PathName string `json:"path_name"` //属性的名称路径
+}
+
+type GetFormViewDetailsRes struct {
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	DatasourceName        string `json:"datasource_name"`          // 数据源名称 （不可编辑）
+	Schema                string `json:"schema"`                   // 库名称  （不可编辑）
+	InfoSystem            string `json:"info_system"`              // 关联信息系统  （不可编辑）
+	Description           string `json:"description"`              // 描述
+	SubjectID             string `json:"subject_id"`               // 所属主题id
+	SubjectPathID         string `json:"subject_path_id"`          // 所属主题path id
+	Subject               string `json:"subject"`                  // 所属主题
+	DepartmentID          string `json:"department_id"`            // 所属部门id
+	Department            string `json:"department"`               // 所属部门
+	OwnerID               string `json:"owner_id"`                 // 数据Owner id
+	Owner                 string `json:"owner"`                    // 数据Owner
+	SceneAnalysisId       string `json:"scene_analysis_id"`        // 场景分析画布id
+	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
+	CreatedAt             int64  `json:"created_at"`               // 创建时间
+	CreatedByUser         string `json:"created_by"`               // 创建人
+	UpdatedAt             int64  `json:"updated_at"`               // 编辑时间
+	UpdatedByUser         string `json:"updated_by"`               // 编辑人
+}
+
+type GetFieldsRes struct {
+	FieldsRes             []*FieldsRes `json:"fields"`
+	LastPublishTime       int64        `json:"last_publish_time"`        // 最新发布时间（已发布）
+	TechnicalName         string       `json:"technical_name"`           // 表技术名称
+	BusinessName          string       `json:"business_name"`            // 表业务名称
+	Status                string       `json:"status"`                   // 表状态
+	EditStatus            string       `json:"edit_status"`              // 编辑状态
+	DatasourceId          string       `json:"datasource_id"`            // 数据源id
+	DatasourceType        string       `json:"datasource_type"`          // 数据源类型
+	ViewSourceCatalogName string       `json:"view_source_catalog_name"` // 视图源
+	ExploreJobId          string       `json:"explore_job_id"`           // 探查作业ID
+	ExploreJobVer         int          `json:"explore_job_version"`      // 探查作业版本
+	BusinessUpdateTime    string       `json:"business_update_time"`     // 业务更新时间
+}
+type FieldsRes struct {
+	ID                string  `json:"id"`                 // 列uuid
+	TechnicalName     string  `json:"technical_name"`     // 列技术名称
+	BusinessName      string  `json:"business_name"`      // 列业务名称
+	Status            string  `json:"status"`             // 列视图状态(扫描结果) 0：无变化、1：新增、2：删除
+	PrimaryKey        bool    `json:"primary_key"`        // 是否主键
+	DataType          string  `json:"data_type"`          // 数据类型
+	DataLength        int32   `json:"data_length"`        // 数据长度
+	DataAccuracy      int32   `json:"data_accuracy"`      // 数据精度（仅DECIMAL类型）
+	OriginalDataType  string  `json:"original_data_type"` // 原始数据类型
+	IsNullable        string  `json:"is_nullable"`        // 是否为空 (YES/NO)
+	BusinessTimestamp bool    `json:"business_timestamp"` // 是否业务时间字段
+	StandardCode      string  `json:"standard_code"`      // 数据标准code
+	Standard          string  `json:"standard"`           // 数据标准名称
+	StandardType      string  `json:"standard_type"`      // 数据标准类型
+	StandardTypeName  string  `json:"standard_type_name"` // 数据标准类型名称
+	StandardStatus    string  `json:"standard_status"`    // 数据标准状态
+	CodeTableID       string  `json:"code_table_id"`      // 码表ID
+	CodeTable         string  `json:"code_table"`         // 码表名称
+	CodeTableStatus   string  `json:"code_table_status"`  // 码表状态
+	AttributeID       *string `json:"attribute_id"`       // L5属性ID
+	AttributeName     string  `json:"attribute_name"`     // L5属性名称
+	LabelID           string  `json:"label_id"`           // 标签ID
+	LabelName         string  `json:"label_name"`         // 标签名称
+	LabelIcon         string  `json:"label_icon"`         // 标签颜色
+	LabelPath         string  `json:"label_path"`         //标签路径
+	ClassfityType     *int    `json:"classfity_type"`     // 属性分类
 }
 
 //endregion

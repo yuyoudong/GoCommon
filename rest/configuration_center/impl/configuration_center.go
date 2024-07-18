@@ -7,6 +7,8 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
@@ -21,21 +23,24 @@ import (
 )
 
 type ConfigurationCenterDriven struct {
-	baseURL string
-	client  *http.Client
+	baseURL  string
+	client   *http.Client
+	workflow workflow.WorkflowDriven
 }
 
 func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
-		client:  client,
-		baseURL: base.Service.ConfigurationCenterHost,
+		client:   client,
+		baseURL:  base.Service.ConfigurationCenterHost,
+		workflow: impl.NewWorkflowDriven(client, base.Service.WorkFlowRestHost),
 	}
 }
 
-func NewConfigurationCenterDriven(client *http.Client, configurationCenterUrl string) configuration_center.Driven {
+func NewConfigurationCenterDriven(client *http.Client, configurationCenterUrl string, workflowRestUrl string) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
-		client:  client,
-		baseURL: configurationCenterUrl,
+		client:   client,
+		baseURL:  configurationCenterUrl,
+		workflow: impl.NewWorkflowDriven(client, workflowRestUrl),
 	}
 }
 
@@ -122,6 +127,28 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
 		return false, errorcode.Desc(errorcode.GetRolesInfo)
 	}
+}
+
+// HasRoles 是否有其中角色之一，带token接口, 无需uid
+func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...string) (bool, error) {
+	var err error
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+
+	path := "/api/configuration-center/v1/users/roles"
+	url := c.baseURL + path
+	//处理参数
+	resp, err := base.Call[[]configuration_center.Role](ctx, c.client, http.MethodGet, url, base.EmptyArgs{})
+	if err != nil {
+		return false, err
+	}
+	rolesIDStr := strings.Join(roles, ",")
+	for _, role := range resp {
+		if strings.Contains(rolesIDStr, role.ID) {
+			return true, nil
+		}
+	}
+	return false, err
 }
 
 // GetInfoSystemsPrecision 批量查询
@@ -428,4 +455,60 @@ func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, pat
 		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, err.Error())
 	}
 	return res, nil
+}
+
+func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Context, auditType *configuration_center.GetProcessBindByAuditTypeReq) (res *configuration_center.GetProcessBindByAuditTypeRes, err error) {
+	errorMsg := "DrivenConfigurationCenter GetProcessBindByAuditType "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/audit-process/%s", c.baseURL, auditType.AuditType)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, auditType)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+	res = &configuration_center.GetProcessBindByAuditTypeRes{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
+	}
+	// 封装查绑定表后，调用workflow校验process_key的合法性
+	if res.ProcDefKey != "" {
+		// 若该类型未绑定审核流程，则不用校验
+		processDefinition, err := c.workflow.GetAuditProcessDefinition(ctx, res.ProcDefKey)
+		if err != nil {
+			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
+		}
+
+		if processDefinition.Key != res.ProcDefKey {
+			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
+		}
+	}
+
+	return res, nil
+
+}
+
+func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Context, auditType *configuration_center.DeleteProcessBindByAuditTypeReq) (err error) {
+	errorMsg := "DrivenConfigurationCenter GetProcessBindByAuditType "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/audit-process/%s", c.baseURL, auditType.AuditType)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodDelete, urlStr, c.client, auditType)
+	if err != nil {
+		return errorcode.Detail(errorcode.DeleteProcessBindByAuditTypeError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return errorcode.Detail(errorcode.DeleteProcessBindByAuditTypeError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+	return nil
+
 }

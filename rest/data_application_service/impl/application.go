@@ -21,11 +21,12 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 	}
 }
 
-func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, id ...string) (*driven.QueryDomainServicesResp, error) {
+func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
 	path := "/api/data-application-service/internal/v1/stats/subject-relation-count"
 	args := driven.QueryDomainServicesArgs{
-		Flag: flag,
-		ID:   id,
+		Flag:       flag,
+		IsOperator: isOperator,
+		ID:         id,
 	}
 	url := d.baseURL + path
 	//处理参数
@@ -36,9 +37,9 @@ func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, id ...
 	return &resp, err
 }
 
-func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
+func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
 	result := make(map[string]int64)
-	resp, err := d.QueryDomainServices(ctx, flag, id...)
+	resp, err := d.QueryDomainServices(ctx, flag, isOperator, id...)
 	if err != nil {
 		return result, err
 	}

@@ -2,14 +2,17 @@ package util
 
 import (
 	"context"
+	"runtime"
+	"strconv"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"runtime"
-	"strconv"
 )
 
+// Deprecated: Use GoCommon/interception's AuthFromContext or
+// BearerTokenFromContext instead.
 func ObtainToken(c context.Context) string {
 	value := c.Value(interception.Token)
 	if value == nil {
@@ -35,6 +38,8 @@ func ObtainUserInfo(ctx context.Context) (*middleware.User, error) {
 	return user, nil
 }
 
+// Deprecated: Use GoCommon/interception's AuthFromContext or
+// BearerTokenFromContext instead.
 func GetToken(ctx context.Context) (string, error) {
 	value := ctx.Value(interception.Token)
 	if value == nil {

@@ -1,0 +1,34 @@
+package standardization
+
+import "context"
+
+type Driven interface {
+	GetDataElementDetailByCode(ctx context.Context, value ...string) ([]*DataResp, error)
+	GetDataElementDetailByID(ctx context.Context, value ...string) ([]*DataResp, error)
+}
+
+const (
+	IDType   = 1
+	CodeType = 2
+)
+
+type GetDataElementDetailReq struct {
+	IDS   string `query:"ids"`
+	Codes string `query:"codes"`
+}
+
+type DataResp struct {
+	ID            string `json:"id"`             // 标准id
+	Code          string `json:"code"`           // 标准code
+	NameCn        string `json:"name_cn"`        // 标准中文名
+	NameEn        string `json:"name_en"`        // 标准英文名
+	DataType      int    `json:"data_type"`      // 数据类型
+	DataTypeName  string `json:"data_type_name"` // 数据类型名称
+	DataLength    int    `json:"data_length"`    // 数据长度
+	DataPrecision *int   `json:"data_precision"` // 数据精度
+	DataRange     string `json:"data_range"`     // 值域
+	StdType       int    `json:"std_type"`       // 制定依据
+	DictID        string `json:"dict_id"`        // 码表id
+	DictNameCN    string `json:"dict_name_cn"`   // 码表中文名称
+	DictNameEN    string `json:"dict_name_en"`   // 码表英文名称
+}

@@ -3,8 +3,8 @@ package data_application_service
 import "context"
 
 type Driven interface {
-	QueryDomainServices(ctx context.Context, flag string, id ...string) (*QueryDomainServicesResp, error)
-	QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
+	QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryDomainServicesResp, error)
+	QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
 }
 
 // region QueryDomainServices
@@ -16,8 +16,9 @@ const (
 )
 
 type QueryDomainServicesArgs struct {
-	Flag string   `json:"flag"` //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
-	ID   []string `json:"id"`   //业务域，业务对象ID
+	Flag       string   `json:"flag"`        //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
+	IsOperator bool     `json:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	ID         []string `json:"id"`          //业务域，业务对象ID
 }
 
 type QueryDomainServicesResp struct {

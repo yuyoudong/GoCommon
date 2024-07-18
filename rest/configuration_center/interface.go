@@ -2,13 +2,15 @@ package configuration_center
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 )
 
 type Driven interface {
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
+	HasRoles(ctx context.Context, roles ...string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
@@ -18,7 +20,13 @@ type Driven interface {
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	QueryDataGrade(ctx context.Context, id ...string) (map[string]*HierarchyTag, error)
 	GetLabelById(ctx context.Context, id string) (*GetLabelByIdRes, error)
+	GetLabelByIds(ctx context.Context, ids string) (*GetLabelByIdsRes, error)
+	GetLabelByName(ctx context.Context, name string) (*GetLabelByIdRes, error)
+	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
+	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
+	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 }
+
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称
@@ -132,12 +140,23 @@ type GetDepartmentByPathRes struct {
 
 //endregion
 
-//region QueryDataGrade
+// region QueryDataGrade
+
+type QueryDataGradeReq struct {
+	Ids string `uri:"ids"`
+}
+
+type QueryDataGradeResp struct {
+	Entries []HierarchyTag
+}
 
 type HierarchyTag struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Color string `json:"color"`
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Icon        string `json:"icon"`
+	SortWeight  int    `json:"sort_weight"`  //排序值
+	Description string `json:"description"`  // 标签描述
+	LabelPath   string `json:"name_display"` //  标签路径
 }
 
 //endregion
@@ -147,9 +166,56 @@ type HierarchyTag struct {
 type GetLabelByIdRes struct {
 	ID          string `json:"id"`           // 标签id
 	Name        string `json:"name"`         // 标签名称
+	SortWeight  int    `json:"sort_weight"`  //排序值
 	Description string `json:"description"`  // 标签描述
 	LabelIcon   string `json:"icon"`         //  标签颜色
 	LabelPath   string `json:"name_display"` //  标签路径
+}
+
+type GetLabelByIdsRes struct {
+	Entries []*GetLabelByIdRes `json:"entries"` // 标签
+}
+
+//endregion
+
+// region GetProcessBindByAuditType
+
+type GetProcessBindByAuditTypeReq struct {
+	AuditType string `json:"audit_type" uri:"audit_type" binding:"required,VerifyNameEn"` // 审核类型
+}
+
+type GetProcessBindByAuditTypeRes struct {
+	ID          string `json:"id"`         // id
+	AuditType   string `json:"audit_type"` // 审核类型
+	ProcDefKey  string `json:"proc_def_key"`
+	ServiceType string `json:"service_type"`
+}
+
+//endregion
+
+// region DeleteProcessBindByAuditType
+
+type DeleteProcessBindByAuditTypeReq struct {
+	AuditType string `json:"audit_type" uri:"audit_type" binding:"required,VerifyNameEn"` // 审核类型
+}
+
+//endregion
+
+// region thirdPart Address
+
+type GetThirdPartyAddressRes struct {
+	Name string `json:"name"`
+	Addr string `json:"addr"`
+}
+
+//endregion
+
+//region 查询用户的角色
+
+type Role struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	System int    `json:"system"`
 }
 
 //endregion

@@ -50,6 +50,18 @@ func Unique[T any](ds []T, fs ...func(T) string) []T {
 	return res
 }
 
+// GenMap 将数组ts，转换为，map[string]T的map，Key是方法
+func GenMap[D, S any](ds []S, key func(S) (string, D)) map[string]D {
+	r := make(map[string]D)
+	for i := range ds {
+		k, v := key(ds[i])
+		if k != "" {
+			r[k] = v
+		}
+	}
+	return r
+}
+
 // StringMap 将数组ts，转换为，map[string]T的map，Key是方法
 func StringMap[T any](ts []T, key func(T) string) map[string]T {
 	r := make(map[string]T)
