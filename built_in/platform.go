@@ -1,4 +1,10 @@
 package built_in
 
-const NormalPlatform = 1
-const CSDataResourceManagementPlatform = 2
+type Platform int32
+
+const (
+	NONE           Platform = 0
+	NormalPlatform Platform = 1 << (iota - 1)
+	DataResourceManagementPlatform
+	CognitiveApplicationPlatform
+)
