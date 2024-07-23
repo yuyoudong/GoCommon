@@ -42,6 +42,8 @@ func (s *ServiceConfig) Init() {
 
 // ServiceConfig 服务地址注册
 type ServiceConfig struct {
+	UserMgnHost                string `env:"USER_MANAGE_HOST"`
+	HydraAdminHost             string `env:"HYDRA_HOST"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST"`
 	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST"`
 	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST"`
@@ -56,6 +58,8 @@ type ServiceConfig struct {
 }
 
 func (s *ServiceConfig) initService() {
+	s.UserMgnHost = schema + "user-management-private:30980"
+	s.HydraAdminHost = schema + "hydra-admin:4445"
 	s.ConfigurationCenterHost = schema + "configuration-center:8133"
 	s.BusinessGroomingHost = schema + "business-grooming:8123"
 	s.TaskCenterHost = schema + "task-center:8143"

@@ -30,6 +30,7 @@ type Driven interface {
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称
+	OnlineStatus string `json:"online_status"`  //信息系统的状态，草稿，建设中，上线，已停用
 	Description  string `json:"description"`    // 信息系统描述
 	CreatedAt    int64  `json:"created_at"`     // 创建时间
 	CreatedByUID string `json:"created_by_uid"` // 创建用户ID
