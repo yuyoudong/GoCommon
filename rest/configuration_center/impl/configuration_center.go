@@ -482,10 +482,11 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 		// 若该类型未绑定审核流程，则不用校验
 		processDefinition, err := c.workflow.GetAuditProcessDefinition(ctx, res.ProcDefKey)
 		if err != nil {
-			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
+			return nil, errorcode.Desc(errorcode.AuditProcessNotExist, err.Error())
 		}
 
 		if processDefinition.Key != res.ProcDefKey {
+			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
 			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
 		}
 	}
