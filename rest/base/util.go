@@ -67,3 +67,35 @@ func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr str
 	}
 	return resp.StatusCode, body, nil
 }
+
+// DOWithOutToken 发送 HTTP 请求, 内部接口无token
+func DOWithOutToken(ctx context.Context, errorMsg string, method string, urlStr string, client *http.Client, req any) (int, []byte, error) {
+	var reqBody io.Reader
+	switch method {
+	case http.MethodGet:
+		reqBody = nil
+	case http.MethodDelete:
+		reqBody = nil
+	case http.MethodPost:
+		jsonReq, err := jsoniter.Marshal(req)
+		if err != nil {
+			return 0, nil, err
+		}
+		reqBody = bytes.NewReader(jsonReq)
+	}
+
+	request, _ := http.NewRequest(method, urlStr, reqBody)
+
+	resp, err := client.Do(request.WithContext(ctx))
+	if err != nil {
+		log.Error(errorMsg+"client.Do error", zap.Error(err))
+		return 0, nil, err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return 0, nil, err
+	}
+	return resp.StatusCode, body, nil
+}

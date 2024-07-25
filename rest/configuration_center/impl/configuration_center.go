@@ -464,7 +464,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, auditType)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, auditType)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
 	}
