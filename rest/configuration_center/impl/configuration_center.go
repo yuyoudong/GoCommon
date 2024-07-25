@@ -440,7 +440,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, pat
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, paths)
 
-	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, c.client, paths)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, c.client, paths)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, err.Error())
 	}
@@ -464,7 +464,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
 
-	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, auditType)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, auditType)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
 	}
@@ -482,7 +482,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 		// 若该类型未绑定审核流程，则不用校验
 		processDefinition, err := c.workflow.GetAuditProcessDefinition(ctx, res.ProcDefKey)
 		if err != nil {
-			return nil, errorcode.Desc(errorcode.AuditProcessNotExist, err.Error())
+			return nil, err
 		}
 
 		if processDefinition.Key != res.ProcDefKey {
@@ -502,7 +502,7 @@ func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Con
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
 
-	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodDelete, urlStr, c.client, auditType)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodDelete, urlStr, c.client, auditType)
 	if err != nil {
 		return errorcode.Detail(errorcode.DeleteProcessBindByAuditTypeError, err.Error())
 	}

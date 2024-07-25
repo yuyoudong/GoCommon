@@ -33,7 +33,7 @@ func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
 
 // DOWithToken 根据 context 设置 HTTP Header Authorization，发送 HTTP 请求
 func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr string, client *http.Client, req any) (int, []byte, error) {
-	auth, err := interception.AuthFromContext(ctx)
+	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return 0, nil, err
 	}

@@ -31,7 +31,7 @@ func (d *DrivenImpl) GetDataSubjectByPath(ctx context.Context, paths *data_subje
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, paths)
 
-	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, paths)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, paths)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
 	}
