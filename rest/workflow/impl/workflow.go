@@ -31,7 +31,7 @@ func (c *WorkflowDriven) GetAuditProcessDefinition(ctx context.Context, procDefK
 
 	log.Infof(errorMsg+" url:%s \n", urlStr)
 
-	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, nil)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, nil)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetAuditProcessDefinitionError, err.Error())
 	}
