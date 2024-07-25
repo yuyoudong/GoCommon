@@ -440,7 +440,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentByPath(ctx context.Context, pat
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, paths)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, c.client, paths)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, c.client, paths)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDepartmentByPathError, err.Error())
 	}
@@ -501,7 +501,7 @@ func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Con
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, auditType)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodDelete, urlStr, c.client, auditType)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodDelete, urlStr, c.client, auditType)
 	if err != nil {
 		return errorcode.Detail(errorcode.DeleteProcessBindByAuditTypeError, err.Error())
 	}
