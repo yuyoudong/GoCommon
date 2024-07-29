@@ -129,6 +129,28 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 	}
 }
 
+// HasRoles 是否有其中角色之一，带token接口, 无需uid
+func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...string) (bool, error) {
+	var err error
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+
+	path := "/api/configuration-center/v1/users/roles"
+	url := c.baseURL + path
+	//处理参数
+	resp, err := base.Call[[]configuration_center.Role](ctx, c.client, http.MethodGet, url, base.EmptyArgs{})
+	if err != nil {
+		return false, err
+	}
+	rolesIDStr := strings.Join(roles, ",")
+	for _, role := range resp {
+		if strings.Contains(rolesIDStr, role.ID) {
+			return true, nil
+		}
+	}
+	return false, err
+}
+
 // GetInfoSystemsPrecision 批量查询
 func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
@@ -460,10 +482,11 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 		// 若该类型未绑定审核流程，则不用校验
 		processDefinition, err := c.workflow.GetAuditProcessDefinition(ctx, res.ProcDefKey)
 		if err != nil {
-			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
+			return nil, err
 		}
 
 		if processDefinition.Key != res.ProcDefKey {
+			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
 			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
 		}
 	}

@@ -25,6 +25,8 @@ const (
 	ParamKeyTypeJson  = "json"
 )
 
+type EmptyArgs struct{}
+
 // NewRequest  根据参数，返回指定的
 func NewRequest(ctx context.Context, method, path string, args any) (*http.Request, error) {
 	value := reflect.ValueOf(args)
@@ -102,7 +104,11 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 	if err != nil {
 		return nil, err
 	}
-	newReq.Header.Set("Content-Type", header.Get("Content-Type"))
+	//Content-Type
+	contentType := header.Get("Content-Type")
+	if contentType != "" {
+		newReq.Header.Set("Content-Type", contentType)
+	}
 	// 添加认证信息
 	interception.SeAuthorizationIfEmpty(ctx, newReq.Header)
 	return newReq, nil

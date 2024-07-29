@@ -37,6 +37,12 @@ type DatabaseCallback struct {
 	lock        *sync.RWMutex
 }
 
+type RegisterItem struct {
+	Position string
+	Name     string
+	Fn       func(db *gorm.DB)
+}
+
 func NewDatabaseCallback(db *gorm.DB) *DatabaseCallback {
 	callback := &DatabaseCallback{
 		db:          db,
@@ -54,12 +60,17 @@ func NewDatabaseCallback(db *gorm.DB) *DatabaseCallback {
 
 // RegisterCallback 注册回调
 func (d *DatabaseCallback) RegisterCallback() {
-	d.db.Callback().Create().After("gorm:create").Register("create_record:after_save", d.afterSave)
-	d.db.Callback().Update().After("gorm:update").Register("update_record:after_update", d.afterUpdate)
-	d.db.Callback().Delete().Before("gorm:delete").Register("delete_record:before_delete", d.beforeDelete)
-	d.db.Callback().Delete().After("gorm:delete").Register("delete_record:after_delete", d.afterDelete)
-	d.db.Callback().Raw().After("gorm:raw").Register("raw_record:before_raw", d.beforeRaw)
-	d.db.Callback().Raw().After("gorm:raw").Register("raw_record:after_raw", d.afterRaw)
+	RegisterCallback(d.db)
+}
+
+// RegisterCallback 注册回调
+func RegisterCallback(db *gorm.DB) {
+	db.Callback().Create().After("gorm:create").Register("create_record:after_save", defaultDatabaseCallback.afterSave)
+	db.Callback().Update().After("gorm:update").Register("update_record:after_update", defaultDatabaseCallback.afterUpdate)
+	db.Callback().Delete().Before("gorm:delete").Register("delete_record:before_delete", defaultDatabaseCallback.beforeDelete)
+	db.Callback().Delete().After("gorm:delete").Register("delete_record:after_delete", defaultDatabaseCallback.afterDelete)
+	db.Callback().Raw().After("gorm:raw").Register("raw_record:before_raw", defaultDatabaseCallback.beforeRaw)
+	db.Callback().Raw().After("gorm:raw").Register("raw_record:after_raw", defaultDatabaseCallback.afterRaw)
 }
 func (d *DatabaseCallback) afterSave(client *gorm.DB) {
 	d.Entry(client, ChangeOptionCreate, ChangePositionAfter)

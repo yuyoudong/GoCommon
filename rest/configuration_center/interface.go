@@ -10,6 +10,7 @@ import (
 type Driven interface {
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
+	HasRoles(ctx context.Context, roles ...string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
@@ -29,6 +30,7 @@ type Driven interface {
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称
+	OnlineStatus string `json:"online_status"`  //信息系统的状态，草稿，建设中，上线，已停用
 	Description  string `json:"description"`    // 信息系统描述
 	CreatedAt    int64  `json:"created_at"`     // 创建时间
 	CreatedByUID string `json:"created_by_uid"` // 创建用户ID
@@ -205,6 +207,16 @@ type DeleteProcessBindByAuditTypeReq struct {
 type GetThirdPartyAddressRes struct {
 	Name string `json:"name"`
 	Addr string `json:"addr"`
+}
+
+//endregion
+
+//region 查询用户的角色
+
+type Role struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	System int    `json:"system"`
 }
 
 //endregion

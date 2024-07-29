@@ -3,12 +3,10 @@ package entity_change
 import (
 	"encoding/json"
 	"fmt"
-	"reflect"
 	"runtime"
 	"time"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/database_callback"
-	"gorm.io/gorm/schema"
 )
 
 /*
@@ -55,7 +53,7 @@ func NewEntityChangeCallback(s MessageSender) database_callback.EntityChangeCall
 
 // Remind 发送，这里的发送很简单，实际当数据很多的时候，比如批量插入，其实也只会一条消息。也就是和数据库的压力是一致的
 // 所有也就去掉了使用channel逻辑
-func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option string) {
+func (c *ChangeSender) Remind(tableName string, updateTime time.Time, option string) {
 	defer func() {
 		if e := recover(); e != nil {
 			if v, ok := e.(error); ok {
@@ -67,20 +65,15 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 		}
 	}()
 
-	table, ok := isGormTabler(model)
-	if !ok {
-		fmt.Printf("model is not a graph entity, message:%v", model)
-		return
-	}
-	graphs := c.sender.DestGraph(table.TableName())
+	graphs := c.sender.DestGraph(tableName)
 	for i := range graphs {
 		msg := &EntityMsgMessage{
 			Header: EntityMsgMessageHeader{},
 			Payload: EntityMsgMessagePayload{
 				Type:      option,
 				Graph:     graphs[i],
-				Name:      name,
-				Model:     model,
+				Name:      tableName,
+				Model:     struct{}{},
 				UpdatedAt: updateTime,
 			},
 		}
@@ -89,26 +82,6 @@ func (c *ChangeSender) Remind(model any, updateTime time.Time, name, option stri
 			fmt.Printf("send entity change %v to kafka error %v", msg, err.Error())
 		}
 	}
-}
-
-func isGormTabler(model any) (schema.Tabler, bool) {
-	var data = model
-	mv := reflect.ValueOf(model)
-	for {
-		t, ok := data.(schema.Tabler)
-		if ok {
-			return t, ok
-		}
-		//如果是结构体，并且还不满足，那就真的不满足要求了
-		if mv.Kind() != reflect.Pointer {
-			return nil, false
-		}
-		//如果是指针，那就再退一步
-		if mv.Kind() == reflect.Pointer {
-			data = mv.Elem().Interface()
-		}
-	}
-	return nil, false
 }
 
 func (c *ChangeSender) IsEmpty() bool {
