@@ -21,6 +21,19 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 	}
 }
 
+// GetIndicator implements indicator_management.Driven.
+func (d *DrivenImpl) GetIndicator(ctx context.Context, id string) (*driven.Indicator, error) {
+	const path = "/api/indicator-management/v1/indicator/:id"
+
+	args := &driven.GetIndicatorArgs{ID: id}
+
+	resp, err := base.Call[driven.Indicator](ctx, d.httpClient, http.MethodGet, d.baseURL+path, args)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
 func (d DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id ...string) (*driven.QueryDomainIndicatorsResp, error) {
 	path := "/api/internal/indicator-management/v1/indicator"
 	args := driven.QueryDomainIndicatorsArgs{
