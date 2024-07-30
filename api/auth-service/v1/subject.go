@@ -3,7 +3,7 @@ package v1
 // Subject 定义访问者
 type Subject struct {
 	// 访问者类型
-	Type string `json:"subject_type,omitempty"`
+	Type SubjectType `json:"subject_type,omitempty"`
 	// 访问者 ID
 	ID string `json:"subject_id,omitempty"`
 }
