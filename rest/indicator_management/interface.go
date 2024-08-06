@@ -25,6 +25,10 @@ type Indicator struct {
 	Name string `json:"name,omitempty"`
 	// 指标类型
 	IndicatorType IndicatorType `json:"indicator_type,omitempty"`
+	// Owner ID
+	OwnerID string `json:"owner_id,omitempty"`
+	// Owner 的显示名称
+	OwnerName string `json:"owner_name,omitempty"`
 }
 
 // 指标类型
