@@ -97,7 +97,7 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 
 	errorMsg := "DrivenConfigurationCenter GetRolesInfo "
 
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/roles/%s/%s", c.baseURL, rid, uid)
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/roles/%s/%s", c.baseURL, rid, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
 	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 	resp, err := c.client.Do(request)

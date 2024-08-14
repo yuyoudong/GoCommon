@@ -103,13 +103,14 @@ func (d *DrivenImpl) QueryViewCountInMap(ctx context.Context, flag string, isOpe
 	return results, nil
 }
 
-func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, id ...string) ([]*driven.SubjectFormViewInfo, error) {
+func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*driven.SubjectFormViewInfo, error) {
 	if len(id) <= 0 {
 		return make([]*driven.SubjectFormViewInfo, 0), nil
 	}
 	path := "/api/internal/data-view/v1/subject-domain/logic-view/fields"
 	args := driven.GetRelatedFieldInfoReq{
-		IDs: strings.Join(id, ","),
+		IsOperator: isOperator,
+		IDs:        strings.Join(id, ","),
 	}
 	url := d.baseURL + path
 	//处理参数
