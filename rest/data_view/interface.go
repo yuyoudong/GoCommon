@@ -69,7 +69,7 @@ type DomainViewRelation struct {
 // region QueryViewFieldInfo
 
 type GetRelatedFieldInfoReq struct {
-	IsOperator bool   `json:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	IsOperator bool   `query:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
 	IDs        string `query:"ids"`
 }
 
