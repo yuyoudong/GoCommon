@@ -16,6 +16,13 @@ type IndicatorAuthorizingRequest struct {
 	Status IndicatorAuthorizingRequestStatus `json:"status,omitempty"`
 }
 
+// IndicatorAuthorizingRequestWithReferences 定义指标授权申请及其引用的资源
+type IndicatorAuthorizingRequestWithReferences struct {
+	IndicatorAuthorizingRequest `json:",inline"`
+	// 指标授权索引用的资源列表，包括用户、部门等
+	References []ReferenceSource `json:"references,omitempty"`
+}
+
 // IndicatorAuthorizingRequestSpec 描述了逻辑视图授权申请是为哪些用户申请哪个逻
 // 辑视图、行列规则，执行哪些动作的授权。
 type IndicatorAuthorizingRequestSpec struct {
