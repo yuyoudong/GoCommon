@@ -11,7 +11,7 @@ type Driven interface {
 	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
 	QueryViewCount(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryViewDetailBySubjectIDResp, error)
 	QueryViewCountInMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
-	QueryViewFieldInfo(ctx context.Context, id ...string) ([]*SubjectFormViewInfo, error)
+	QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*SubjectFormViewInfo, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 }
@@ -69,7 +69,8 @@ type DomainViewRelation struct {
 // region QueryViewFieldInfo
 
 type GetRelatedFieldInfoReq struct {
-	IDs string `query:"ids"`
+	IsOperator bool   `json:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	IDs        string `query:"ids"`
 }
 
 type GetRelatedFieldInfoResp struct {
