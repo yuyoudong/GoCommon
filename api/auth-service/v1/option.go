@@ -38,3 +38,9 @@ func (opts *SubjectObjectsListOptions) MarshalQueryParameter() (string, error) {
 
 	return v.Encode(), nil
 }
+
+// IndicatorAuthorizingRequestGetOptions 定义获取指标授权申请的 query 参数
+type IndicatorAuthorizingRequestGetOptions struct {
+	// 是否获取指标授权申请所引用的资源
+	Reference bool `json:"reference,omitempty"`
+}
