@@ -18,6 +18,7 @@ const (
 	ConfigurationServiceInternalError = drivenPreCoder + "ConfigurationServiceInternalError"
 	GetDepartmentByPathError          = drivenPreCoder + "GetDepartmentByPathError"
 	GetDataSubjectByPathError         = drivenPreCoder + "GetDataSubjectByPathError"
+	GetDataSubjectByIDError           = drivenPreCoder + "GetDataSubjectByIDError"
 	GetAuditProcessDefinitionError    = drivenPreCoder + "GetAuditProcessDefinitionError"
 	GetGradeLabelError                = drivenPreCoder + "GetGradeLabelError"
 	GetProcessBindByAuditTypeError    = drivenPreCoder + "GetProcessBindByAuditTypeError"
