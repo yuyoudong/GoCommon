@@ -56,8 +56,6 @@ func (d *DrivenImpl) GetDataSubjectByID(ctx context.Context, ids []string) (res 
 
 	urlStr := fmt.Sprintf("%s/api/internal/data-subject/v1/subject-domain/precision", d.baseURL)
 
-	log.Infof(errorMsg+" url:%s \n req : %v", urlStr)
-
 	u, err = url.Parse(urlStr)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByIDError, err.Error())
@@ -65,6 +63,7 @@ func (d *DrivenImpl) GetDataSubjectByID(ctx context.Context, ids []string) (res 
 	u.RawQuery = url.Values{
 		"object_id": ids,
 	}.Encode()
+	log.Infof(errorMsg+" url:%s \n req : %v", u.String())
 	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, u.String(), d.httpClient, nil)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByIDError, err.Error())
