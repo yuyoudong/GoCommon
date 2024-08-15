@@ -63,7 +63,7 @@ func (d *DrivenImpl) GetDataSubjectByID(ctx context.Context, ids []string) (res 
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByIDError, err.Error())
 	}
 	u.RawQuery = url.Values{
-		"id": ids,
+		"object_id": ids,
 	}.Encode()
 	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, u.String(), d.httpClient, nil)
 	if err != nil {
