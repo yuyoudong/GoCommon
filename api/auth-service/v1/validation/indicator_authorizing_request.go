@@ -1,0 +1,36 @@
+package validation
+
+import (
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/sets"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/validation/field"
+)
+
+func ValidateIndicatorAuthorizingRequestCreate(req *v1.IndicatorAuthorizingRequest) (allErrs field.ErrorList) {
+	allErrs = append(allErrs, validateIndicatorAuthorizingRequestSpecCreate(&req.Spec, field.NewPath("spec"))...)
+	return
+}
+
+// indicator 所支持的 action
+var supportedIndicatorActions = sets.New(v1.ActionRead)
+
+const indicatorAuthorizingRequestSpecReasonMaxLength = 800
+
+func validateIndicatorAuthorizingRequestSpecCreate(spec *v1.IndicatorAuthorizingRequestSpec, fldPath *field.Path) (allErrs field.ErrorList) {
+	allErrs = append(allErrs, validateRequiredUUID(spec.ID, fldPath.Child("id"))...)
+
+	if len(spec.Policies) == 0 {
+		allErrs = append(allErrs, field.Required(fldPath.Child("policies"), ""))
+	}
+	for i, p := range spec.Policies {
+		allErrs = append(allErrs, validateSubjectPolicy(&p, fldPath.Child("policies").Index(i), &validateSubjectPolicyOptions{supportedActions: supportedIndicatorActions})...)
+	}
+
+	// requester_id
+	allErrs = append(allErrs, validateRequiredUUID(spec.RequesterID, fldPath.Child("requester_id"))...)
+
+	// reason
+	allErrs = append(allErrs, validateUTF8EncodedStringWithMaxLength(spec.Reason, indicatorAuthorizingRequestSpecReasonMaxLength, fldPath.Child("reason"))...)
+
+	return
+}
