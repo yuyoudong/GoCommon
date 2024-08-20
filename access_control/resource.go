@@ -81,6 +81,8 @@ const (
 	DataUsingType      Resource = 49 // 资产或目录类型
 	GetDataUsingType   Resource = 50 // 获取资产或目录类型
 	TimestampBlacklist Resource = 51 // 业务更新时间戳黑名单
+	DownloadTask       Resource = 52 // 下载任务
+	ExploreTask        Resource = 53 // 探查任务
 )
 
 func (i Resource) ToInt32() int32 {

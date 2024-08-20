@@ -7,6 +7,7 @@ import (
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 
@@ -39,7 +40,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			return
 		}
 
-		if info.VisitorID == info.ClientID {
+		if info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App {
 			c.Set(interception.Token, tokenID)
 			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
 			c.Set(interception.TokenType, interception.TokenTypeClient)

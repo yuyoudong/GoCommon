@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"reflect"
+	"strings"
 )
 
 const schema = `http://`
@@ -32,6 +33,7 @@ func (s *ServiceConfig) Init() {
 		//设置环境变量
 		existEnvValue := os.Getenv(fieldTag)
 		if existEnvValue != "" {
+			existEnvValue = fixSchema(existEnvValue)
 			fmt.Printf("key %v using exists env: %v\n", fieldTag, existEnvValue)
 			sv.Field(i).SetString(existEnvValue)
 		}
@@ -40,6 +42,8 @@ func (s *ServiceConfig) Init() {
 
 // ServiceConfig 服务地址注册
 type ServiceConfig struct {
+	UserMgnHost                string `env:"USER_MANAGE_HOST"`
+	HydraAdminHost             string `env:"HYDRA_HOST"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST"`
 	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST"`
 	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST"`
@@ -49,9 +53,13 @@ type ServiceConfig struct {
 	DataViewHost               string `env:"DATA_VIEW_HOST"`
 	MetaDataHost               string `env:"METADATA_HOST"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST"`
+	StandardizationHost        string `env:"STANDARDIZATION_HOST"`
+	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
+	s.UserMgnHost = schema + "user-management-private:30980"
+	s.HydraAdminHost = schema + "hydra-admin:4445"
 	s.ConfigurationCenterHost = schema + "configuration-center:8133"
 	s.BusinessGroomingHost = schema + "business-grooming:8123"
 	s.TaskCenterHost = schema + "task-center:8143"
@@ -61,4 +69,13 @@ func (s *ServiceConfig) initService() {
 	s.MetaDataHost = schema + "metadata-manage:80"
 	s.IndicatorManagement = schema + "indicator-management:8213"
 	s.DataApplicationServiceHost = schema + "data-application-service:8156"
+	s.StandardizationHost = schema + "standardization:80"
+	s.WorkFlowRestHost = schema + "workflow-rest:9800"
+}
+
+func fixSchema(s string) string {
+	if strings.HasPrefix(s, schema) {
+		return s
+	}
+	return schema + s
 }

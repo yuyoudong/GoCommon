@@ -11,6 +11,7 @@ type Middleware interface {
 	AccessControl(resource access_control.Resource) gin.HandlerFunc
 	MultipleAccessControl(resources ...access_control.Resource) gin.HandlerFunc
 	AccessControlWithAccessType(accessType access_control.AccessType, resource access_control.Resource) gin.HandlerFunc
+	AccessControlSkipTypeClient(resource access_control.Resource) gin.HandlerFunc
 	// 记录审计日志
 	AuditLogger() gin.HandlerFunc
 }

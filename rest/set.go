@@ -6,6 +6,7 @@ import (
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
+	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	"github.com/google/wire"
 )
 
@@ -16,4 +17,5 @@ var Set = wire.NewSet(
 	configuration_center_impl.NewConfigurationCenterDrivenByService,
 	data_application_service_impl.NewDrivenImpl,
 	data_view_impl.NewDataViewDriven,
+	standardization_impl.NewDriven,
 )

@@ -9,9 +9,9 @@ import (
 
 type Driven interface {
 	DeleteRelated(ctx context.Context, req *DeleteRelatedReq) error
-	QueryViewCount(ctx context.Context, flag string, id ...string) (*QueryViewDetailBySubjectIDResp, error)
-	QueryViewCountInMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
-	QueryViewFieldInfo(ctx context.Context, id ...string) ([]*SubjectFormViewInfo, error)
+	QueryViewCount(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryViewDetailBySubjectIDResp, error)
+	QueryViewCountInMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
+	QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*SubjectFormViewInfo, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 }
@@ -49,8 +49,9 @@ const (
 )
 
 type QueryViewDetailBySubjectIDReq struct {
-	Flag string   `json:"flag"` //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
-	ID   []string `json:"id"`   //业务域，业务对象ID
+	Flag       string   `json:"flag"`        //如果是all, 返回所有的数量；如果是count, 返回下面数组的数量,  如果是total ，只返回总的数量即可
+	IsOperator bool     `json:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	ID         []string `json:"id"`          //业务域，业务对象ID
 }
 
 type QueryViewDetailBySubjectIDResp struct {
@@ -68,7 +69,8 @@ type DomainViewRelation struct {
 // region QueryViewFieldInfo
 
 type GetRelatedFieldInfoReq struct {
-	IDs string `query:"ids"`
+	IsOperator bool   `query:"is_operator"` //如果为true，表示该用户是数据运营角色或者数据开发角色，这时展示所有的视图数据
+	IDs        string `query:"ids"`
 }
 
 type GetRelatedFieldInfoResp struct {
@@ -76,12 +78,16 @@ type GetRelatedFieldInfoResp struct {
 }
 
 type SubjectFormViewInfo struct {
+	FormViewID    string              `json:"form_view_id"`
+	CatalogName   string              `json:"catalog_name"`
+	Schema        string              `json:"schema"`
 	BusinessName  string              `json:"business_name"`
 	TechnicalName string              `json:"technical_name"`
 	Fields        []*SubjectViewField `json:"fields"`
 }
 
 type SubjectViewField struct {
+	ID            string       `json:"id"`
 	BusinessName  string       `json:"business_name"`
 	TechnicalName string       `json:"technical_name"`
 	DataType      string       `json:"data_type"`

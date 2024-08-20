@@ -7,18 +7,23 @@ const (
 
 // Driven error
 const (
-	drivenPreCoder                   = drivenModelName + "."
-	GetRolesInfo                     = drivenPreCoder + "GetRolesInfo"
-	GetInfoSystemDetail              = drivenPreCoder + "GetInfoSystemDetail"
-	GetAccessPermissionFailure       = drivenPreCoder + "GetAccessPermissionFailure"
-	GetDepartmentList                = drivenPreCoder + "GetDepartmentList"
-	GetDepartmentPrecision           = drivenPreCoder + "GetDepartmentPrecision"
-	SceneAnalysisDrivenError         = drivenPreCoder + "SceneAnalysisDrivenError"
-	SceneAnalysisDrivenGetSceneError = drivenPreCoder + "SceneAnalysisDrivenGetSceneError"
-	GetDepartmentByPathError         = drivenPreCoder + "GetDepartmentByPathError"
-	GetDataSubjectByPathError        = drivenPreCoder + "GetDataSubjectByPathError"
-	GetAuditProcessDefinitionError   = drivenPreCoder + "GetAuditProcessDefinitionError"
-	GetGradeLabelError               = drivenPreCoder + "GetGradeLabelError"
+	drivenPreCoder                    = drivenModelName + "."
+	GetRolesInfo                      = drivenPreCoder + "GetRolesInfo"
+	GetInfoSystemDetail               = drivenPreCoder + "GetInfoSystemDetail"
+	GetAccessPermissionFailure        = drivenPreCoder + "GetAccessPermissionFailure"
+	GetDepartmentList                 = drivenPreCoder + "GetDepartmentList"
+	GetDepartmentPrecision            = drivenPreCoder + "GetDepartmentPrecision"
+	SceneAnalysisDrivenError          = drivenPreCoder + "SceneAnalysisDrivenError"
+	SceneAnalysisDrivenGetSceneError  = drivenPreCoder + "SceneAnalysisDrivenGetSceneError"
+	ConfigurationServiceInternalError = drivenPreCoder + "ConfigurationServiceInternalError"
+	GetDepartmentByPathError          = drivenPreCoder + "GetDepartmentByPathError"
+	GetDataSubjectByPathError         = drivenPreCoder + "GetDataSubjectByPathError"
+	GetDataSubjectByIDError           = drivenPreCoder + "GetDataSubjectByIDError"
+	GetAuditProcessDefinitionError    = drivenPreCoder + "GetAuditProcessDefinitionError"
+	GetGradeLabelError                = drivenPreCoder + "GetGradeLabelError"
+	GetProcessBindByAuditTypeError    = drivenPreCoder + "GetProcessBindByAuditTypeError"
+	DeleteProcessBindByAuditTypeError = drivenPreCoder + "DeleteProcessBindByAuditTypeError"
+	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -76,6 +81,26 @@ var drivenErrorMap = ErrorCode{
 	GetGradeLabelError: {
 		Description: "获取分级标签信息错误",
 		Solution:    "请重试",
+	},
+	ConfigurationServiceInternalError: {
+		Description: "配置中心服务调用失败",
+		Cause:       "",
+		Solution:    "请重试或检查服务状态",
+	},
+	GetProcessBindByAuditTypeError: {
+		Description: "调用配置中心服务获取绑定信息失败",
+		Cause:       "",
+		Solution:    "请重试或检查服务状态",
+	},
+	DeleteProcessBindByAuditTypeError: {
+		Description: "调用配置中心服务删除绑定信息失败",
+		Cause:       "",
+		Solution:    "请重试或检查服务状态",
+	},
+	AuditProcessNotExist: {
+		Description: "调用配置中心服务获取到的绑定信息与workflow不一致",
+		Cause:       "",
+		Solution:    "请检查检查服务状态以及确定绑定流程是否正确",
 	},
 }
 
