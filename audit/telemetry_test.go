@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/common"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span/field"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span/log"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span/runtime"
@@ -107,17 +108,17 @@ var _ log.Logger = &fakeSampleLogger{}
 func TestNewTelemetryLoggerOrDiscard(t *testing.T) {
 	tests := []struct {
 		name      string
-		config    *Config
+		config    *common.TelemetryConf
 		assertion assert.ValueAssertionFunc
 	}{
 		{
 			name:      "success",
-			config:    &Config{Enabled: true},
+			config:    &common.TelemetryConf{AuditEnabled: true},
 			assertion: assert.NotNil,
 		},
 		{
 			name:      "discard",
-			config:    &Config{},
+			config:    &common.TelemetryConf{},
 			assertion: assert.Nil,
 		},
 	}

@@ -5,6 +5,7 @@ import (
 	"time"
 
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/common"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter/ar_log"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter/public"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter/resource"
@@ -23,15 +24,15 @@ type telemetryLogger struct {
 
 // NewTelemetryLoggerOrDiscard returns a telemetry logger. If auditing is
 // disabled, this returns a Logger that discards all audit records.
-func NewTelemetryLoggerOrDiscard(config *Config) Logger {
-	if !config.Enabled {
+func NewTelemetryLoggerOrDiscard(config *common.TelemetryConf) Logger {
+	if !config.AuditEnabled {
 		return Discard()
 	}
 
-	public.SetServiceInfo(config.ServiceInfo.Name, config.ServiceInfo.Version, config.ServiceInfo.Instance)
+	public.SetServiceInfo(config.ServerName, config.ServerVersion, "")
 
 	client := public.NewHTTPClient(
-		public.WithAnyRobotURL(config.Endpoint),
+		public.WithAnyRobotURL(config.AuditUrl),
 		public.WithCompression(1), public.WithTimeout(time.Second),
 		public.WithRetry(true, 5*time.Second, 30*time.Second, time.Minute),
 	)
