@@ -39,11 +39,17 @@ type QueryFilter struct {
 	// 计日志。
 	OperatorDepartments []string `json:"operator_departments,omitempty"`
 	// 非空时，过滤用户代理 IP 包含指定字符串的审计日志
-	OperatorAgentIP string `json:"operator_agent_ip,omitempty"`
+	//
+	// 指定多个字符串时，过滤用户代理 IP 包含任意指定字符串的审计日志
+	OperatorAgentIP []string `json:"operator_agent_ip,omitempty"`
 	// 非空时，过滤描述包含指定字符串的审计日志
-	Description string `json:"description,omitempty"`
+	//
+	// 指定多个字符串时，过滤描述包含任意指定字符串的审计日志
+	Description []string `json:"description,omitempty"`
 	// 非空时，过滤详情包含指定字符串的审计日志
-	Detail string `json:"detail,omitempty"`
+	//
+	// 指定多个字符串时，过滤详情包含任意指定字符串的审计日志
+	Detail []string `json:"detail,omitempty"`
 }
 
 // TimeRange 定义一段时间，闭区间
