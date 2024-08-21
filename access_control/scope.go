@@ -98,6 +98,7 @@ const (
 	TimestampBlacklistScope Scope = -70 // 业务更新时间戳黑名单
 	DownloadTaskScope       Scope = -71 // 下载任务
 	ExploreTaskScope        Scope = -72 // 探查任务
+	CompletionScope         Scope = -73 // 业务名称补全
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -181,6 +182,7 @@ type ScopeTransfer struct {
 	TimestampBlacklistScope int32 `type:"-70"`
 	DownloadTaskScope       int32 `type:"-71"`
 	ExploreTaskScope        int32 `type:"-72"`
+	CompletionScope         int32 `type:"-73"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -255,6 +257,7 @@ type Normal struct {
 	TimestampBlacklistScope int32 `json:"timestamp_blacklist"`
 	DownloadTaskScope       int32 `json:"download_task"`
 	ExploreTaskScope        int32 `json:"explore_task"`
+	CompletionScope         int32 `json:"completion"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
