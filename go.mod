@@ -4,7 +4,7 @@ go 1.18
 
 require (
 	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2
-	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.7-0.20240808100946-56a9e8e4a130
+	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.7-0.20240821085353-5986410021c0
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span v0.0.0-20230810142120-0347b9c65c14
 	github.com/gin-gonic/gin v1.9.1
@@ -41,6 +41,7 @@ require (
 	github.com/go-playground/universal-translator v0.18.1 // indirect
 	github.com/go-playground/validator/v10 v10.14.0 // indirect
 	github.com/goccy/go-json v0.10.2 // indirect
+	github.com/google/uuid v1.3.1 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/klauspost/cpuid/v2 v2.2.4 // indirect
@@ -77,6 +78,7 @@ require (
 	golang.org/x/crypto v0.18.0 // indirect
 	golang.org/x/exp v0.0.0-20220303212507-bbda1eaf7a17 // indirect
 	golang.org/x/net v0.20.0 // indirect
+	golang.org/x/sync v0.6.0 // indirect
 	golang.org/x/sys v0.16.0 // indirect
 	golang.org/x/text v0.14.0 // indirect
 	google.golang.org/protobuf v1.30.0 // indirect
