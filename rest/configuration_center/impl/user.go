@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	"go.uber.org/zap"
 
@@ -31,7 +32,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 		log.Error("parse configuration-center base url fail", zap.Error(err), zap.String("baseURL", c.baseURL))
 		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center base url fail"))
 	}
-	base = base.JoinPath("api/configuration-center/v1/users", id)
+	base.Path = path.Join(base.Path, "api/configuration-center/v1/users", id)
 
 	// create request
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
@@ -42,8 +43,8 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	}
 
 	// set header authorization
-	if token, err := interception.TokenFromContext(ctx); err == nil {
-		req.Header.Set("Authorization", token)
+	if token, err := interception.BearerTokenFromContext(ctx); err == nil {
+		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", token))
 	}
 
 	// send request
