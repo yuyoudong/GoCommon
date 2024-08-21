@@ -44,9 +44,63 @@ var agentWebUserAgentNameSet = sets.New(
 const (
 	// 生成接口
 	OperationGenerateAPI Operation = "generate_api"
+	// 注册接口
+	OperationRegisterAPI Operation = "register_api"
+	// 修改接口
+	OperationUpdateAPI Operation = "update_api"
+	// 设置接口权限
+	OperationSetAPIAuthorization Operation = "set_api_authorization"
+	// 发布接口
+	OperationPublicAPI Operation = "public_api"
+	// 删除接口
+	OperationDeleteAPI Operation = "delete_api"
+	// 查看接口调用信息
+	OperationGetAPIAuthInfo Operation = "get_api_auth_info"
 )
 
-// operationNameMap 是 Operation 和名称之间的映射关系
-var operationNameMap = map[Operation]string{
-	OperationGenerateAPI: "生成接口",
+// Operation 的简体中文名称
+const (
+	// 未知操作
+	OperationSimplifiedChineseNameUnknown string = "未知操作"
+
+	// 生成接口
+	OperationSimplifiedChineseNameGenerateAPI string = "生成接口"
+	// 注册接口
+	OperationSimplifiedChineseNameRegisterAPI string = "注册接口"
+	// 修改接口
+	OperationSimplifiedChineseNameUpdateAPI string = "修改接口"
+	// 设置接口权限
+	OperationSimplifiedChineseNameSetAPIAuthorization string = "设置接口权限"
+	// 发布接口
+	OperationSimplifiedChineseNamePublicAPI string = "发布接口"
+	// 删除接口
+	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
+	// 查看接口调用信息
+	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
+)
+
+// operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
+var operationSimplifiedChineseNameMap = map[Operation]string{
+	// 生成接口
+	OperationGenerateAPI: OperationSimplifiedChineseNameGenerateAPI,
+	// 注册接口
+	OperationRegisterAPI: OperationSimplifiedChineseNameRegisterAPI,
+	// 修改接口
+	OperationUpdateAPI: OperationSimplifiedChineseNameUpdateAPI,
+	// 设置接口权限
+	OperationSetAPIAuthorization: OperationSimplifiedChineseNameSetAPIAuthorization,
+	// 发布接口
+	OperationPublicAPI: OperationSimplifiedChineseNamePublicAPI,
+	// 删除接口
+	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
+	// 查看接口调用信息
+	OperationGetAPIAuthInfo: OperationSimplifiedChineseNameGetAPIAuthInfo,
+}
+
+func (o Operation) SimplifiedChineseName() string {
+	n, ok := operationSimplifiedChineseNameMap[o]
+	if !ok {
+		return OperationSimplifiedChineseNameUnknown
+	}
+	return n
 }
