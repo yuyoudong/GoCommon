@@ -5,9 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/audit"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/audit"
 )
 
 // AuditLogger implements middleware.Middleware.
@@ -42,8 +43,8 @@ func (m *Middleware) AuditLogger() gin.HandlerFunc {
 		}
 
 		// create operator
-		operator := &audit.Operator{
-			Type:       audit.OperatorAuthenticatedUser,
+		operator := &v1.Operator{
+			Type:       v1.OperatorAuthenticatedUser,
 			ID:         user.ID,
 			Name:       user.Name,
 			Department: auditDepartmentsFromUserParentDeps(user.ParentDeps),
@@ -63,14 +64,14 @@ func (m *Middleware) AuditLogger() gin.HandlerFunc {
 
 // auditDepartmentsFromUserParentDeps converts
 // []configuration_center.DepartmentPath to []audit.Department.
-func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.DepartmentPath) (auditDepartments []audit.Department) {
+func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.DepartmentPath) (auditDepartments []v1.Department) {
 	for _, userParentDep := range userParentDeps {
 		var ids, names []string
 		for _, d := range userParentDep {
 			ids, names = append(ids, d.ID), append(names, d.Name)
 		}
 
-		auditDepartment := audit.Department{
+		auditDepartment := v1.Department{
 			ID:   path.Join(ids...),
 			Name: path.Join(names...),
 		}
