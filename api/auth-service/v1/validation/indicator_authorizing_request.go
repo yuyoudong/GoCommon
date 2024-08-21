@@ -17,7 +17,7 @@ var supportedIndicatorActions = sets.New(v1.ActionRead)
 const indicatorAuthorizingRequestSpecReasonMaxLength = 800
 
 func validateIndicatorAuthorizingRequestSpecCreate(spec *v1.IndicatorAuthorizingRequestSpec, fldPath *field.Path) (allErrs field.ErrorList) {
-	allErrs = append(allErrs, validateRequiredUUID(spec.ID, fldPath.Child("id"))...)
+	allErrs = append(allErrs, validateRequiredSonyflakeID(spec.ID, fldPath.Child("id"))...)
 
 	if len(spec.Policies) == 0 {
 		allErrs = append(allErrs, field.Required(fldPath.Child("policies"), ""))

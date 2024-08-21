@@ -2,9 +2,11 @@ package validation
 
 import (
 	"fmt"
+	"strconv"
 	"unicode/utf8"
 
 	"github.com/google/uuid"
+	"github.com/sony/sonyflake"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/validation/field"
 )
@@ -43,5 +45,27 @@ func validateUTF8EncodedStringWithMaxLength(s string, maxLength int, fldPath *fi
 		allErrs = append(allErrs, field.TooLong(fldPath, s, maxLength))
 	}
 
+	return
+}
+
+// sonyflake id 的 bit 长度
+const BitLenSonyflakeID = sonyflake.BitLenTime + sonyflake.BitLenSequence + sonyflake.BitLenMachineID
+
+// validateRequiredSonyflakeID 验证指定字符串非空且是一个合法的 sonyflake id
+func validateRequiredSonyflakeID(id string, fldPath *field.Path) (allErrs field.ErrorList) {
+	if id == "" {
+		allErrs = append(allErrs, field.Required(fldPath, ""))
+		return
+	}
+
+	allErrs = append(allErrs, validateSonyflakeID(id, fldPath)...)
+	return
+}
+
+// validateSonyflakeID 验证指定字符串是一个合法的 sonyflake id
+func validateSonyflakeID(id string, fldPath *field.Path) (allErrs field.ErrorList) {
+	if _, err := strconv.ParseUint(id, 10, BitLenSonyflakeID); err != nil {
+		allErrs = append(allErrs, field.Invalid(fldPath, id, fmt.Sprintf("%s 必须是一个有效的 sonyflake id", id)))
+	}
 	return
 }

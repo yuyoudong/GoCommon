@@ -24,7 +24,7 @@ func TestValidateIndicatorAuthorizingRequestCreate(t *testing.T) {
 			args: args{
 				req: &v1.IndicatorAuthorizingRequest{
 					Spec: v1.IndicatorAuthorizingRequestSpec{
-						ID: "00000000-0000-0000-0000-000000000000",
+						ID: "525948083410872251",
 						Policies: []v1.SubjectPolicy{
 							{
 								Subject: v1.Subject{
@@ -82,7 +82,7 @@ func TestValidateIndicatorAuthorizingRequestCreate(t *testing.T) {
 
 func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 	const (
-		indicatorID = "00000000-0000-0000-0000-000000000000"
+		indicatorID = "525948083410872251"
 
 		userID0 = "00000000-0000-1111-0000-000000000000"
 		userID1 = "00000000-0000-1111-1111-000000000000"
@@ -164,7 +164,7 @@ func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 						{
 							Subject: v1.Subject{
 								Type: v1.SubjectUser,
-								ID:   indicatorID,
+								ID:   userID0,
 							},
 							Actions: []v1.Action{
 								v1.ActionRead,

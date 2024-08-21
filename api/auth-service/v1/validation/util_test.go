@@ -1,6 +1,7 @@
 package validation
 
 import (
+	"strconv"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -108,6 +109,73 @@ func Test_validateUTF8EncodedStringWithMaxLength(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := validateUTF8EncodedStringWithMaxLength(tt.args.s, tt.args.maxLength, tt.args.fldPath)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
+// 2 ^ 63 - 1
+const uint64_2_63 uint64 = 1 << 63
+
+func Test_validateRequiredSonyflakeID(t *testing.T) {
+	type args struct {
+		id      string
+		fldPath *field.Path
+	}
+	tests := []struct {
+		name string
+		args args
+		want field.ErrorList
+	}{
+		{
+			name: "valid",
+			args: args{id: strconv.FormatUint(uint64_2_63-1, 10), fldPath: fldPathTest},
+		},
+		{
+			name: "missing",
+			args: args{fldPath: fldPathTest},
+			want: field.ErrorList{{Type: field.ErrorTypeRequired, BadValue: "", Field: fldPathTest.String()}},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := validateRequiredSonyflakeID(tt.args.id, fldPathTest)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
+func Test_validateSonyflakeID(t *testing.T) {
+
+	type args struct {
+		id      string
+		fldPath *field.Path
+	}
+	tests := []struct {
+		name string
+		args args
+		want field.ErrorList
+	}{
+		{
+			name: "2^63-1",
+			args: args{id: strconv.FormatUint(uint64_2_63-1, 10), fldPath: fldPathTest},
+		},
+		{
+			name: "2^63",
+			args: args{id: strconv.FormatUint(uint64_2_63, 10), fldPath: fldPathTest},
+			want: field.ErrorList{
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    fldPathTest.String(),
+					BadValue: strconv.FormatUint(uint64_2_63, 10),
+					Detail:   "9223372036854775808 必须是一个有效的 sonyflake id",
+				},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := validateSonyflakeID(tt.args.id, tt.args.fldPath)
 			assert.Equal(t, tt.want, got)
 		})
 	}
