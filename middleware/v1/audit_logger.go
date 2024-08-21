@@ -13,8 +13,13 @@ import (
 
 // AuditLogger implements middleware.Middleware.
 func (m *Middleware) AuditLogger() gin.HandlerFunc {
+	return AuditLogger(m.auditLogger, m.configurationCenterDriven)
+}
+
+// AuditLogger 返回配置审计日志日志器的 gin 中间件
+func AuditLogger(logger audit.Logger, configurationCenter configuration_center.Driven) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		if m.auditLogger == audit.Discard() {
+		if logger == audit.Discard() {
 			return
 		}
 
@@ -31,7 +36,7 @@ func (m *Middleware) AuditLogger() gin.HandlerFunc {
 		}
 
 		// get the departments the user belongs to
-		user, err := m.configurationCenterDriven.GetUser(c, userID, configuration_center.GetUserOptions{
+		user, err := configurationCenter.GetUser(c, userID, configuration_center.GetUserOptions{
 			Fields: []configuration_center.Field{
 				configuration_center.FieldName,
 				configuration_center.FieldParentDeps,
@@ -52,7 +57,7 @@ func (m *Middleware) AuditLogger() gin.HandlerFunc {
 		}
 
 		// create new logger with operator
-		logger := m.auditLogger.WithOperator(operator)
+		logger := logger.WithOperator(operator)
 
 		// save operator into context
 		//  1. gin.Context
