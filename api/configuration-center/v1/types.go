@@ -4,6 +4,7 @@ import (
 	"time"
 
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	meta "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 // AuditEventQuery 定义对 AuditEvent 的查询。
@@ -57,11 +58,11 @@ type TimeRange struct {
 	// Unix 时间戳，单位：毫秒。
 	//
 	// 非空时，不早于指定时间
-	Start int `json:"start,omitempty"`
+	Start *meta.TimestampUnixMilli `json:"start,omitempty"`
 	// Unix 时间戳，单位：毫秒。
 	//
 	// 非空时，不晚于指定时间
-	End int `json:"end,omitempty"`
+	End *meta.TimestampUnixMilli `json:"end,omitempty"`
 }
 
 // AuditEventList 定义审计日志列表
