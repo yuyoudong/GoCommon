@@ -67,7 +67,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	// check response status code
 	if resp.StatusCode != http.StatusOK {
 		log.Error("call api fail", zap.String("method", req.Method), zap.Stringer("url", req.URL), zap.String("status", resp.Status), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "call api %s %s fail, status: %s, body: %s", req.Method, req.URL, resp.Status, body))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(nil, "call api %s %s fail, status: %s, body: %s", req.Method, req.URL, resp.Status, body))
 	}
 
 	// decode response body
@@ -96,7 +96,11 @@ func (e *detailError) String() string {
 }
 
 func newDetail(err error, msgAndArgs ...any) *detailError {
-	return &detailError{Err: err.Error(), Message: messageFromMsgAndArgs(msgAndArgs)}
+	de := &detailError{Message: messageFromMsgAndArgs(msgAndArgs)}
+	if err != nil {
+		de.Err = err.Error()
+	}
+	return de
 }
 
 func messageFromMsgAndArgs(msgAndArgs ...any) string {
