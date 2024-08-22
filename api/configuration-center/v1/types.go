@@ -67,8 +67,6 @@ type TimeRange struct {
 
 // AuditEventList 定义审计日志列表
 type AuditEventList struct {
-	// 过滤条件
-	Query AuditEventQuery `json:",inline"`
 	// 审计日志列表
 	Entries []AuditEvent `json:"entries,omitempty"`
 	// 满足过滤条件的审计日志的总数
