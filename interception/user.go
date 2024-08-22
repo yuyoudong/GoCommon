@@ -1,6 +1,8 @@
 package interception
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -9,6 +11,11 @@ const contextKeyUser = "GoCommon/interception.User"
 type User struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
+}
+
+// NewContextWithUser 生成一个包含 User 的 context.Context
+func NewContextWithUser(parent context.Context, t string) context.Context {
+	return context.WithValue(parent, contextKeyUser, t)
 }
 
 func SetGinContextWithUser(c *gin.Context, u *User) {
