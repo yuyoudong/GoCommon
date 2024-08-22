@@ -63,7 +63,7 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 		//  1. gin.Context
 		//  2. http.Request.Context
 		audit.SetCustomContext(c, logger)
-		c.Request.WithContext(audit.NewContext(c.Request.Context(), logger))
+		c.Request = c.Request.WithContext(audit.NewContext(c.Request.Context(), logger))
 	}
 }
 
