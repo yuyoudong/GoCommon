@@ -23,11 +23,6 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 			return
 		}
 
-		// check if the request from a user rather than an application.
-		if tokenType, exists := c.Get(interception.TokenType); !exists || tokenType != interception.TokenTypeUser {
-			return
-		}
-
 		// get user id from context
 		userID, err := interception.UserIDFromGinContext(c)
 		if err != nil {
