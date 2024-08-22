@@ -14,8 +14,8 @@ type User struct {
 }
 
 // NewContextWithUser 生成一个包含 User 的 context.Context
-func NewContextWithUser(parent context.Context, t string) context.Context {
-	return context.WithValue(parent, contextKeyUser, t)
+func NewContextWithUser(parent context.Context, u *User) context.Context {
+	return context.WithValue(parent, contextKeyUser, u)
 }
 
 func SetGinContextWithUser(c *gin.Context, u *User) {
