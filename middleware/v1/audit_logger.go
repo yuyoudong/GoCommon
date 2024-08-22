@@ -23,23 +23,11 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 			return
 		}
 
-		// get user id from context
-		userID, err := interception.UserIDFromGinContext(c)
+		// get user from configuration center
+		user, err := userFromContextWithClient(c, configurationCenter)
 		if err != nil {
 			c.Error(err)
-			return
-		}
-
-		// get the departments the user belongs to
-		user, err := configurationCenter.GetUser(c, userID, configuration_center.GetUserOptions{
-			Fields: []configuration_center.Field{
-				configuration_center.FieldName,
-				configuration_center.FieldParentDeps,
-			},
-		})
-		if err != nil {
-			c.Error(err)
-			return
+			user = &configuration_center.User{ID: "unknown", Name: "Unknown"}
 		}
 
 		// create operator
@@ -79,4 +67,27 @@ func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.De
 		auditDepartments = append(auditDepartments, auditDepartment)
 	}
 	return
+}
+
+// userFromContextWithClient returns user with it's name and the departments who
+// belongs to.
+func userFromContextWithClient(c *gin.Context, client configuration_center.Driven) (*configuration_center.User, error) {
+	// get user id from context
+	userID, err := interception.UserIDFromGinContext(c)
+	if err != nil {
+		return nil, err
+	}
+
+	// get the departments the user belongs to
+	user, err := client.GetUser(c, userID, configuration_center.GetUserOptions{
+		Fields: []configuration_center.Field{
+			configuration_center.FieldName,
+			configuration_center.FieldParentDeps,
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return user, nil
 }
