@@ -51,6 +51,10 @@ const (
 
 	// 比较操作符：等于
 	OperationEqual Operation = "=="
+	// 比较操作符：相似
+	OperationLike Operation = "like"
+	// 比较操作符：属于
+	OperationIn Operation = "in"
 )
 
 // ValueFrom 定义值的来源
