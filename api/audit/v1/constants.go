@@ -58,6 +58,8 @@ const (
 	OperationGetAPIAuthInfo Operation = "get_api_auth_info"
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask Operation = "create_data_download_task"
+	// 数据下载
+	OperationDataDownload Operation = "data_download"
 )
 
 // Operation 的简体中文名称
@@ -81,6 +83,8 @@ const (
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
 	// 创建数据下载任务
 	OperationSimplifiedChineseNameCreateDataDownloadTask string = "创建数据下载任务"
+	// 下载数据
+	OperationSimplifiedChineseNameDataDownload string = "下载数据"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -101,6 +105,8 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationGetAPIAuthInfo: OperationSimplifiedChineseNameGetAPIAuthInfo,
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask: OperationSimplifiedChineseNameCreateDataDownloadTask,
+	// 下载数据
+	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
 }
 
 func (o Operation) SimplifiedChineseName() string {
