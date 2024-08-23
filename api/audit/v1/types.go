@@ -1,5 +1,7 @@
 package v1
 
+import "encoding/json"
+
 // Level 定义日志级别
 type Level string
 
@@ -20,9 +22,9 @@ type Record struct {
 	Operation Operation `json:"operation,omitempty"`
 	// 操作对象，必须是一个已存在对象。按此规则，新建操作不应该使用 SourceObject
 	// 而是应该使用 TargetObject
-	SourceObject ResourceObject `json:"source_object,omitempty"`
+	SourceObject json.RawMessage `json:"source_object,omitempty"`
 	// 目标对象，SourceObject 对象被操作后的更新结果，例如：重命名业务表将产生一个新的 TargetObject
-	TargetObject ResourceObject `json:"target_object,omitempty"`
+	TargetObject json.RawMessage `json:"target_object,omitempty"`
 }
 
 // Operator 定义了操作者，操作者可以是用户或应用账号

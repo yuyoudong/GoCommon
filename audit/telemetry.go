@@ -1,6 +1,7 @@
 package audit
 
 import (
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -74,12 +75,19 @@ func (l *telemetryLogger) WithOperator(operator *audit.Operator) LogSink {
 // generateRecord returns a audit record based on operation, source object and
 // target object.
 func (l *telemetryLogger) generateRecord(operation audit.Operation, source, target audit.ResourceObject) *audit.Record {
+	var sourceJSON, targetJSON []byte
+	if source != nil {
+		sourceJSON, _ = json.Marshal(source)
+	}
+	if target != nil {
+		targetJSON, _ = json.Marshal(target)
+	}
 	return &audit.Record{
 		Description:  l.generateSimplifiedChineseDescription(operation, source, target),
 		Operator:     l.operator,
 		Operation:    operation,
-		SourceObject: source,
-		TargetObject: target,
+		SourceObject: sourceJSON,
+		TargetObject: targetJSON,
 	}
 }
 
