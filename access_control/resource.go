@@ -83,6 +83,7 @@ const (
 	TimestampBlacklist Resource = 51 // 业务更新时间戳黑名单
 	DownloadTask       Resource = 52 // 下载任务
 	ExploreTask        Resource = 53 // 探查任务
+	Completion         Resource = 54 // 业务名称补全
 )
 
 func (i Resource) ToInt32() int32 {

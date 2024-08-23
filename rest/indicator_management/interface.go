@@ -5,9 +5,50 @@ import (
 )
 
 type Driven interface {
+	// 获取指定 ID 的指标
+	GetIndicator(ctx context.Context, id string) (*Indicator, error)
 	QueryDomainIndicators(ctx context.Context, flag string, id ...string) (*QueryDomainIndicatorsResp, error)
 	QueryDomainIndicatorCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
 }
+
+// region GetIndicator
+
+// 指标
+//
+// TODO: 补充缺少的字段
+type Indicator struct {
+	// ID
+	ID string `json:"id,omitempty"`
+	// 编码
+	Code string `json:"code,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
+	// 指标类型
+	IndicatorType IndicatorType `json:"indicator_type,omitempty"`
+	// Owner ID
+	OwnerID string `json:"owner_id,omitempty"`
+	// Owner 的显示名称
+	OwnerName string `json:"owner_name,omitempty"`
+}
+
+// 指标类型
+type IndicatorType string
+
+const (
+	// 原子指标
+	IndicatorAtomic IndicatorType = "atomic"
+	// 衍生指标
+	IndicatorDerived IndicatorType = "derived"
+	// 复合指标
+	IndicatorComposite IndicatorType = "composite"
+)
+
+type GetIndicatorArgs struct {
+	// 指标 ID，获取这个 ID 的指标
+	ID string `uri:"id"`
+}
+
+// endregion
 
 // region QueryDomainIndicators
 

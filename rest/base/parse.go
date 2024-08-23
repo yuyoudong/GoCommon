@@ -3,8 +3,6 @@ package base
 import (
 	"bytes"
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -13,6 +11,9 @@ import (
 	"reflect"
 	"strings"
 	"unicode"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 const (
@@ -108,11 +109,8 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 	if contentType != "" {
 		newReq.Header.Set("Content-Type", contentType)
 	}
-	//set token
-	token := util.ObtainToken(ctx)
-	if token != "" {
-		newReq.Header.Set("Authorization", token)
-	}
+	// 添加认证信息
+	interception.SeAuthorizationIfEmpty(ctx, newReq.Header)
 	return newReq, nil
 }
 
