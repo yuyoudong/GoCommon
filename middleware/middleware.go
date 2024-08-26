@@ -18,8 +18,7 @@ type User struct {
 	Name string `json:"name"`
 }
 
-// var PathResourceMap = make(map[string]string)
-var PathResourceMap map[string]string
+var PathResourceMap = make(map[string]string)
 var PathDisableList []string = []string{"/api/configuration-center/v1/apps"}
 var PathEnableList []string = []string{
 	"/api/demand-management",
