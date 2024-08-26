@@ -84,6 +84,7 @@ const (
 	DownloadTask       Resource = 52 // 下载任务
 	ExploreTask        Resource = 53 // 探查任务
 	Completion         Resource = 54 // 业务名称补全
+	Apps               Resource = 55 // 集成应用管理
 )
 
 func (i Resource) ToInt32() int32 {

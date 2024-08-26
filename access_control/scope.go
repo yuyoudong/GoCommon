@@ -99,6 +99,7 @@ const (
 	DownloadTaskScope       Scope = -71 // 下载任务
 	ExploreTaskScope        Scope = -72 // 探查任务
 	CompletionScope         Scope = -73 // 业务名称补全
+	AppsScope               Scope = -74 // 集成应用管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -183,6 +184,7 @@ type ScopeTransfer struct {
 	DownloadTaskScope       int32 `type:"-71"`
 	ExploreTaskScope        int32 `type:"-72"`
 	CompletionScope         int32 `type:"-73"`
+	AppsScope               int32 `type:"-74"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -258,6 +260,7 @@ type Normal struct {
 	DownloadTaskScope       int32 `json:"download_task"`
 	ExploreTaskScope        int32 `json:"explore_task"`
 	CompletionScope         int32 `json:"completion"`
+	AppsScope               int32 `json:"apps"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
