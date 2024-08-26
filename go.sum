@@ -32,8 +32,8 @@ cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RX
 cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2 h1:k129t18WdcYQB4v1eWQAVuQ89lgfgjLyGID8PIHvv5Q=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2/go.mod h1:jDAkgOgNwpDQ5FSH1jadOMK7YZ6HL7Z5d8BW4zBgHOY=
-devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.7 h1:fFdlgEp0p9exjkEC5ScoUnzoOVWHKziNU2yLkOLTCk8=
-devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.1.7/go.mod h1:jjjKDx9WdAIBbC5cPdFlFCUGE0rvnT8XqK6971sxcBs=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.5 h1:EQVUr9W+KKu7DOtfqNCo5ZySDZUD9wwwr61gXPC/vEU=
+devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.5/go.mod h1:tkscb/9Cd4Uj5AmIudQx66vD8LgLpm9CI6nZjjaG5wo=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9 h1:soAr+jyRFuwnWch5NzDsC/zv/1rElGK3mGlI0No2Bbo=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9/go.mod h1:GBCGHicLdqVaQb6ji7qBgFNgtgaJkJfpIhD5DkDQa+Q=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14 h1:r2xyJ0b3b4nbC+QTU7UTBVc2hjgCrWSxHWxkqka4iRs=
@@ -267,6 +267,8 @@ github.com/google/subcommands v1.2.0/go.mod h1:ZjhPrFU+Olkh9WazFPsl27BQ4UPiG37m3
 github.com/google/uuid v1.1.1/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/google/uuid v1.1.2/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/google/uuid v1.3.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/google/wire v0.6.0 h1:HBkoIh4BdSxoyo9PveV8giw7ZsaBOvzWKfcg/6MrVwI=
 github.com/google/wire v0.6.0/go.mod h1:F4QhpQ9EDIdJ1Mbop/NZBRB+5yrR6qg3BnctaoUk6NA=
 github.com/googleapis/gax-go/v2 v2.0.4/go.mod h1:0Wqv26UfaUD9n4G6kQubkQ+KchISgw+vpHVxEJEs9eg=
@@ -476,6 +478,8 @@ github.com/sirupsen/logrus v1.6.0/go.mod h1:7uNnSEd1DgxDLC74fIahvMZmmYsHGZGEOFrf
 github.com/sirupsen/logrus v1.8.1/go.mod h1:yWOB1SBYBC5VeMP7gHvWumXLIWorT60ONWic61uBYv0=
 github.com/smartystreets/assertions v1.13.1 h1:Ef7KhSmjZcK6AVf9YbJdvPYG9avaF0ZxudX+ThRdWfU=
 github.com/smartystreets/goconvey v1.8.0 h1:Oi49ha/2MURE0WexF052Z0m+BNSGirfjg5RL+JXWq3w=
+github.com/sony/sonyflake v1.2.0 h1:Pfr3A+ejSg+0SPqpoAmQgEtNDAhc2G1SUYk205qVMLQ=
+github.com/sony/sonyflake v1.2.0/go.mod h1:LORtCywH/cq10ZbyfhKrHYgAUGH7mOBa76enV9txy/Y=
 github.com/spaolacci/murmur3 v0.0.0-20180118202830-f09979ecbc72/go.mod h1:JwIasOWyU6f++ZhiEuf87xNszmSA2myDM2Kzu9HwQUA=
 github.com/spaolacci/murmur3 v1.1.0 h1:7c1g84S4BPRrfL5Xrdp6fOJ206sU9y293DDHaoy0bLI=
 github.com/spaolacci/murmur3 v1.1.0/go.mod h1:JwIasOWyU6f++ZhiEuf87xNszmSA2myDM2Kzu9HwQUA=
