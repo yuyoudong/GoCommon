@@ -1,4 +1,4 @@
-package v1
+package anyrobot
 
 import (
 	uniqueryV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/anyrobot/uniquery/v1"
