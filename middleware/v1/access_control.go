@@ -2,6 +2,9 @@ package v1
 
 import (
 	"context"
+	"net/http"
+	"strings"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
@@ -9,7 +12,6 @@ import (
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 	"github.com/gin-gonic/gin"
-	"net/http"
 )
 
 func (m *Middleware) AccessControl(resource access_control.Resource) gin.HandlerFunc {
@@ -29,6 +31,39 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 				userId = user.ID
 			}
 		}
+
+		// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
+		v, exists := c.Get(interception.TokenType)
+		if exists {
+			vType, ok := v.(int)
+			if ok && vType == interception.TokenTypeClient {
+				var resource string
+				for _, url := range middleware.PathDisableList {
+					if strings.HasPrefix(c.Request.URL.Path, url) {
+						ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
+						return
+					}
+				}
+
+				for _, url := range middleware.PathEnableList {
+					if strings.HasPrefix(c.Request.URL.Path, url) {
+						resource = middleware.PathResourceMap[url]
+					}
+				}
+				pass, err := m.distributeAccessType2(newCtx, userId, resource)
+				if err != nil {
+					ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
+					return
+				}
+				if !pass {
+					ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
+					return
+				}
+				c.Next()
+				return
+			}
+		}
+
 		pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
 		if err != nil {
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
@@ -41,6 +76,10 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 
 		c.Next()
 	}
+}
+
+func (m *Middleware) distributeAccessType2(ctx context.Context, userid string, resource string) (bool, error) {
+	return m.configurationCenterDriven.HasAppsAccessPermission(ctx, userid, resource)
 }
 
 func (m *Middleware) distributeAccessType(ctx context.Context, userid string, method string, resource access_control.Resource) (bool, error) {
