@@ -21,6 +21,22 @@ func New(base *url.URL, client *http.Client) *ClientSet {
 	}
 }
 
+// NewForConfig creates a new ClientSEet for the given config.
+func NewForConfig(config *Config) (*ClientSet, error) {
+	return NewForConfigAndClient(config, http.DefaultClient)
+}
+
+// NewForConfigAndClient creates a new ClientSet for the given config and http
+// client.
+func NewForConfigAndClient(config *Config, client *http.Client) (*ClientSet, error) {
+	// parse anyrobot server address
+	u, err := url.Parse(config.Server)
+	if err != nil {
+		return nil, err
+	}
+	return New(u, client), nil
+}
+
 // NewClientForBaseService 根据 rest/base.Service 创建客户端
 func NewClientForBaseService(client *http.Client) (*ClientSet, error) {
 	// parse anyrobot host url
