@@ -24,6 +24,7 @@ var PathEnableList []string = []string{
 	"/api/demand-management",
 	"/api/task-center/v1",
 	"/api/business-grooming/v1",
+	"/api/data-subject/v1",
 	"/api/standardization/v1",
 	"/api/data-view/v1",
 	"/api/configuration-center/v1",
@@ -33,7 +34,8 @@ func init() {
 	PathResourceMap["/api/demand-management"] = "demand_task"
 	PathResourceMap["/api/task-center/v1"] = "demand_task"
 	PathResourceMap["/api/business-grooming/v1"] = "business_grooming"
-	PathResourceMap["/api/standardization/v1/dataelemen"] = "standardization"
+	PathResourceMap["/api/standardization/v1"] = "standardization"
+	PathResourceMap["/api/data-subject/v1"] = "standardization"
 	PathResourceMap["/api/data-view/v1"] = "resource_management"
 	PathResourceMap["/api/configuration-center/v1"] = "configuration_center"
 }
