@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	"strconv"
 	"strings"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/anyrobot/uniquery/v1"
@@ -19,7 +20,7 @@ type DataViewsGetter interface {
 }
 
 type DataViewInterface interface {
-	Get(ctx context.Context, ids []string, query *v1.DataViewQuery) (*v1.ViewUniResponse, error)
+	Get(ctx context.Context, ids []int, query *v1.DataViewQuery) (*v1.ViewUniResponse, error)
 }
 
 type DataViewClient struct {
@@ -36,9 +37,13 @@ func NewDataViewClient(base *url.URL, client *http.Client) *DataViewClient {
 // Get implements DataViewInterface.
 //
 // TODO: 识别 AnyRobot 返回的结构化错误
-func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataViewQuery) (result *v1.ViewUniResponse, err error) {
+func (c *DataViewClient) Get(ctx context.Context, ids []int, query *v1.DataViewQuery) (result *v1.ViewUniResponse, err error) {
 	base := *c.base
-	base.Path = path.Join(base.Path, strings.Join(ids, ","))
+	var idsStr []string
+	for _, id := range ids {
+		idsStr = append(idsStr, strconv.Itoa(id))
+	}
+	base.Path = path.Join(base.Path, strings.Join(idsStr, ","))
 
 	var body []byte
 
