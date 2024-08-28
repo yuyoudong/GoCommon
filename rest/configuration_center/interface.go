@@ -25,6 +25,7 @@ type Driven interface {
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
+	GetUsingType(ctx context.Context) (int, error)
 }
 
 type GetInfoSystemByIdsRes struct {

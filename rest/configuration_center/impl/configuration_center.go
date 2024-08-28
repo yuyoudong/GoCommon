@@ -513,3 +513,32 @@ func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Con
 	return nil
 
 }
+
+type GetDataUsingTypeRes struct {
+	Using int `json:"using" example:"1,2"`
+}
+
+func (c *ConfigurationCenterDriven) GetUsingType(ctx context.Context) (t int, err error) {
+	errorMsg := "DrivenConfigurationCenter GetUsingType "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/data/using", c.baseURL)
+
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, nil)
+	if err != nil {
+		return 0, err
+	}
+
+	if statusCode != http.StatusOK {
+		return 0, err
+	}
+
+	res := &GetDataUsingTypeRes{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return 0, err
+	}
+	return res.Using, nil
+
+}
