@@ -91,15 +91,17 @@ const (
 	BusinessDiagnosisScope   Scope = -64 // 业务诊断
 	AuthServiceScope         Scope = -65 // 权限服务
 
-	CodeGenerationRuleScope Scope = -66 // 编码生成规则 47
-	CodeScope               Scope = -67 // 编码生成规则 48
-	DataUsingTypeScope      Scope = -68 // 资源类型管理
-	GetDataUsingTypeScope   Scope = -69 // 获取资源类型管理
-	TimestampBlacklistScope Scope = -70 // 业务更新时间戳黑名单
-	DownloadTaskScope       Scope = -71 // 下载任务
-	ExploreTaskScope        Scope = -72 // 探查任务
-	CompletionScope         Scope = -73 // 业务名称补全
-	AppsScope               Scope = -74 // 集成应用管理
+	CodeGenerationRuleScope    Scope = -66 // 编码生成规则 47
+	CodeScope                  Scope = -67 // 编码生成规则 48
+	DataUsingTypeScope         Scope = -68 // 资源类型管理
+	GetDataUsingTypeScope      Scope = -69 // 获取资源类型管理
+	TimestampBlacklistScope    Scope = -70 // 业务更新时间戳黑名单
+	DownloadTaskScope          Scope = -71 // 下载任务
+	ExploreTaskScope           Scope = -72 // 探查任务
+	CompletionScope            Scope = -73 // 业务名称补全
+	ApplicationManagementScope Scope = -74 // 应用管理
+	AppsScope                  Scope = -75 // 集成应用管理
+
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -178,13 +180,14 @@ type ScopeTransfer struct {
 	BusinessDiagnosisScope   int32 `type:"-64"` // 业务诊断
 	AuthServiceScope         int32 `type:"-65"` // 权限服务
 
-	CodeGenerationRuleScope int32 `type:"-66"`
-	DataUsingTypeScope      int32 `type:"-68"`
-	TimestampBlacklistScope int32 `type:"-70"`
-	DownloadTaskScope       int32 `type:"-71"`
-	ExploreTaskScope        int32 `type:"-72"`
-	CompletionScope         int32 `type:"-73"`
-	AppsScope               int32 `type:"-74"`
+	CodeGenerationRuleScope    int32 `type:"-66"`
+	DataUsingTypeScope         int32 `type:"-68"`
+	TimestampBlacklistScope    int32 `type:"-70"`
+	DownloadTaskScope          int32 `type:"-71"`
+	ExploreTaskScope           int32 `type:"-72"`
+	CompletionScope            int32 `type:"-73"`
+	ApplicationManagementScope int32 `type:"-74"`
+	AppsScope                  int32 `type:"-75"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -254,13 +257,14 @@ type Normal struct {
 	BusinessDiagnosisScope   int32 `json:"business_diagnosis_scope"` // 业务诊断
 	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
 
-	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
-	DataUsingTypeScope      int32 `json:"general_config"`
-	TimestampBlacklistScope int32 `json:"timestamp_blacklist"`
-	DownloadTaskScope       int32 `json:"download_task"`
-	ExploreTaskScope        int32 `json:"explore_task"`
-	CompletionScope         int32 `json:"completion"`
-	AppsScope               int32 `json:"apps"`
+	CodeGenerationRuleScope    int32 `json:"code_generation_rule"`
+	DataUsingTypeScope         int32 `json:"general_config"`
+	TimestampBlacklistScope    int32 `json:"timestamp_blacklist"`
+	DownloadTaskScope          int32 `json:"download_task"`
+	ExploreTaskScope           int32 `json:"explore_task"`
+	CompletionScope            int32 `json:"completion"`
+	ApplicationManagementScope int32 `json:"application_management"`
+	AppsScope                  int32 `json:"apps"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
