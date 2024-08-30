@@ -44,13 +44,12 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 						return
 					}
 				}
-
 				for _, url := range middleware.PathEnableList {
 					if strings.HasPrefix(c.Request.URL.Path, url) {
 						resource = middleware.PathResourceMap[url]
 					}
 				}
-				pass, err := m.distributeAccessType2(newCtx, userId, resource)
+				pass, err := m.distributeAppsAccessType(newCtx, userId, resource)
 				if err != nil {
 					ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
 					return
@@ -78,7 +77,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 	}
 }
 
-func (m *Middleware) distributeAccessType2(ctx context.Context, userid string, resource string) (bool, error) {
+func (m *Middleware) distributeAppsAccessType(ctx context.Context, userid string, resource string) (bool, error) {
 	return m.configurationCenterDriven.HasAppsAccessPermission(ctx, userid, resource)
 }
 

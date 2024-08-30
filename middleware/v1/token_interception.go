@@ -40,8 +40,13 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		}
 
 		if info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App {
-			appinfo, _ := m.userMgm.GetAppInfo(newCtx, info.VisitorID)
-			userInfo := &middleware.User{ID: info.VisitorID, Name: appinfo.Name}
+			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
+			if err != nil {
+				log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
+				return
+			}
+			userInfo := &middleware.User{ID: appinfo.ID, Name: appinfo.Name}
 			c.Set(interception.InfoName, userInfo)
 			c.Set(interception.Token, tokenID)
 			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
