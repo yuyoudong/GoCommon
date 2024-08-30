@@ -1,0 +1,16 @@
+package middleware
+
+import (
+	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
+	ccImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
+	hydraImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
+	"github.com/google/wire"
+)
+
+var Set = wire.NewSet(
+	hydraImpl.NewHydraByService,
+	user_management.NewUserMgntByService,
+	ccImpl.NewConfigurationCenterDrivenByService,
+	middlewareImpl.NewMiddleware,
+)

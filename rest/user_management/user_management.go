@@ -2,6 +2,7 @@ package user_management
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
@@ -62,6 +63,10 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 	})
 
 	return usermgnt
+}
+
+func NewUserMgntByService(httpClient httpclient.HTTPClient) DrivenUserMgnt {
+	return NewUserMgnt(httpClient, base.Service.UserMgnHost)
 }
 
 // GetAccessorIDsByUserID 获取指定用户的访问令牌

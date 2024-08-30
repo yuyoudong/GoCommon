@@ -3,6 +3,7 @@ package impl
 import (
 	"bytes"
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	Ihydra "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
@@ -63,6 +64,10 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 	})
 
 	return h
+}
+
+func NewHydraByService(client *http.Client) Ihydra.Hydra {
+	return NewHydra(client, base.Service.HydraAdminHost)
 }
 
 // Introspect token内省
