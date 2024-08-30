@@ -1,4 +1,4 @@
-package middleware
+package set
 
 import (
 	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
@@ -8,7 +8,8 @@ import (
 	"github.com/google/wire"
 )
 
-var Set = wire.NewSet(
+// Middleware 中间件的Set
+var Middleware = wire.NewSet(
 	hydraImpl.NewHydraByService,
 	user_management.NewUserMgntByService,
 	ccImpl.NewConfigurationCenterDrivenByService,
