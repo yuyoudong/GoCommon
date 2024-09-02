@@ -27,6 +27,7 @@ type Driven interface {
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	HasAppsAccessPermission(ctx context.Context, uid string, resource string) (bool, error)
 	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
+	GetUsingType(ctx context.Context) (int, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
