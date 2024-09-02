@@ -56,7 +56,7 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 			"id_card": Ihydra.IDCard,
 		}
 		h = &hydra{
-			adminAddress:   fmt.Sprintf("http://%s", hydraAdmin),
+			adminAddress:   hydraAdmin,
 			client:         client,
 			visitorTypeMap: visitorTypeMap,
 			accountTypeMap: accountTypeMap,
