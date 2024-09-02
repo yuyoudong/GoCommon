@@ -5,16 +5,18 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
 )
 
 func (c *ConfigurationCenterDriven) GetAppsByAccountId(ctx context.Context, id string) (*driven.Apps, error) {
-	errorMsg := "DrivenConfigurationCenter GetLabelById"
+	errorMsg := "DrivenConfigurationCenter GetAppsByAccountId"
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/apps/account/%s", c.baseURL, id)
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
 	// request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
@@ -22,20 +24,20 @@ func (c *ConfigurationCenterDriven) GetAppsByAccountId(ctx context.Context, id s
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+		return nil, errorcode.Detail(errorcode.GetAppsError, err.Error())
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+		return nil, errorcode.Detail(errorcode.GetAppsError, err.Error())
 	}
 	var res *driven.Apps
 	if resp.StatusCode == http.StatusOK {
 		err = jsoniter.Unmarshal(body, &res)
 		if err != nil {
 			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
-			return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+			return nil, errorcode.Detail(errorcode.GetAppsError, err.Error())
 		}
 		return res, nil
 	} else {
@@ -43,13 +45,61 @@ func (c *ConfigurationCenterDriven) GetAppsByAccountId(ctx context.Context, id s
 			res := new(errorcode.ErrorCodeFullInfo)
 			if err = jsoniter.Unmarshal(body, res); err != nil {
 				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
-				return nil, errorcode.Detail(errorcode.GetGradeLabelError, err.Error())
+				return nil, errorcode.Detail(errorcode.GetAppsError, err.Error())
 			}
 			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetGradeLabelError)
+			return nil, errorcode.Desc(errorcode.GetAppsError)
 		}
 	}
+}
+
+func (c *ConfigurationCenterDriven) HasAppsAccessPermission(ctx context.Context, appsId string, resource string) (bool, error) {
+	var err error
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/apps/access-control", c.baseURL)
+	query := map[string]string{
+		"user_id":  appsId,
+		"resource": resource,
+	}
+
+	params := make([]string, 0, len(query))
+	for k, v := range query {
+		params = append(params, k+"="+v)
+	}
+	if len(params) > 0 {
+		urlStr = urlStr + "?" + strings.Join(params, "&")
+	}
+
+	fmt.Println(urlStr)
+	request, _ := http.NewRequest("GET", urlStr, nil)
+
+	// request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	resp, err := c.client.Do(request.WithContext(ctx))
+	fmt.Println(resp.StatusCode)
+	if err != nil {
+		log.WithContext(ctx).Error("DrivenConfigurationCenter HasAppsAccessPermission client.Do error", zap.Error(err))
+		return false, errorcode.Detail(errorcode.GetAccessPermissionFailure, err)
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error("DrivenConfigurationCenter HasAppsAccessPermission io.ReadAll error", zap.Error(err))
+		return false, errorcode.Detail(errorcode.GetAccessPermissionFailure, err)
+	}
+	var has bool
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &has)
+		if err != nil {
+			log.WithContext(ctx).Error("DrivenConfigurationCenter HasAppsAccessPermission jsoniter.Unmarshal error", zap.Error(err))
+			return false, errorcode.Detail(errorcode.GetAccessPermissionFailure, err)
+		}
+		fmt.Println(has)
+		return has, nil
+	}
+	return false, nil
 }
