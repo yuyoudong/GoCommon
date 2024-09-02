@@ -36,6 +36,7 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 		check := m.checkAppsAccessPermission(c, newCtx, userId)
 		if check {
 			c.Next()
+			return
 		}
 
 		pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
@@ -88,6 +89,7 @@ func (m *Middleware) MultipleAccessControl(resources ...access_control.Resource)
 		check := m.checkAppsAccessPermission(c, newCtx, userId)
 		if check {
 			c.Next()
+			return
 		}
 
 		for _, resource := range resources {
@@ -129,6 +131,7 @@ func (m *Middleware) AccessControlWithAccessType(accessType access_control.Acces
 		check := m.checkAppsAccessPermission(c, newCtx, userId)
 		if check {
 			c.Next()
+			return
 		}
 
 		pass, err := m.configurationCenterDriven.HasAccessPermission(newCtx, userId, accessType, resource)
