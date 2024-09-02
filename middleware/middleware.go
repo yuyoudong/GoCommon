@@ -27,6 +27,10 @@ var PathEnableList []string = []string{
 	"/api/data-subject/v1",
 	"/api/standardization/v1",
 	"/api/data-view/v1",
+	"/api/indicator-management/v1",
+	"/api/data-application-service/v1",
+	"/data-application-gateway",
+	"/api/data-catalog/v1",
 	"/api/configuration-center/v1",
 }
 
@@ -37,5 +41,9 @@ func init() {
 	PathResourceMap["/api/standardization/v1"] = "standardization"
 	PathResourceMap["/api/data-subject/v1"] = "standardization"
 	PathResourceMap["/api/data-view/v1"] = "resource_management"
+	PathResourceMap["/api/indicator-management/v1"] = "resource_management"
+	PathResourceMap["/api/data-application-service/v1"] = "resource_management"
+	PathResourceMap["/data-application-gateway"] = "resource_management"
+	PathResourceMap["/api/data-catalog/v1"] = "resource_management"
 	PathResourceMap["/api/configuration-center/v1"] = "configuration_center"
 }
