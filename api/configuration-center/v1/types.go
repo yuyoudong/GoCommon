@@ -82,9 +82,11 @@ type AuditEvent struct {
 	// 操作者的显示名称
 	OperatorName string `json:"operator_name,omitempty"`
 	// 操作者所属的部门的完整路径列表
-	OperatorDepartments string `json:"operator_departments,omitempty"`
+	OperatorDepartments []string `json:"operator_departments,omitempty"`
 	// 操作者代理的 IP
 	OperatorAgentIP string `json:"operator_agent_ip,omitempty"`
+	// 操作类型
+	Operation audit.Operation `json:"operation,omitempty"`
 	// 描述
 	Description string `json:"description,omitempty"`
 	// 详情，具体定义，每种资源不同
