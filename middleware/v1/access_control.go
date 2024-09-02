@@ -33,34 +33,9 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 		}
 
 		// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
-		v, exists := c.Get(interception.TokenType)
-		if exists {
-			vType, ok := v.(int)
-			if ok && vType == interception.TokenTypeClient {
-				var resource string
-				for _, url := range middleware.PathDisableList {
-					if strings.HasPrefix(c.Request.URL.Path, url) {
-						ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
-						return
-					}
-				}
-				for _, url := range middleware.PathEnableList {
-					if strings.HasPrefix(c.Request.URL.Path, url) {
-						resource = middleware.PathResourceMap[url]
-					}
-				}
-				pass, err := m.distributeAppsAccessType(newCtx, userId, resource)
-				if err != nil {
-					ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
-					return
-				}
-				if !pass {
-					ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
-					return
-				}
-				c.Next()
-				return
-			}
+		check := m.checkAppsAccessPermission(c, newCtx, userId)
+		if check {
+			c.Next()
 		}
 
 		pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
@@ -75,10 +50,6 @@ func (m *Middleware) AccessControl(resource access_control.Resource) gin.Handler
 
 		c.Next()
 	}
-}
-
-func (m *Middleware) distributeAppsAccessType(ctx context.Context, userid string, resource string) (bool, error) {
-	return m.configurationCenterDriven.HasAppsAccessPermission(ctx, userid, resource)
 }
 
 func (m *Middleware) distributeAccessType(ctx context.Context, userid string, method string, resource access_control.Resource) (bool, error) {
@@ -112,6 +83,13 @@ func (m *Middleware) MultipleAccessControl(resources ...access_control.Resource)
 				userId = user.ID
 			}
 		}
+
+		// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
+		check := m.checkAppsAccessPermission(c, newCtx, userId)
+		if check {
+			c.Next()
+		}
+
 		for _, resource := range resources {
 			pass, err := m.distributeAccessType(newCtx, userId, c.Request.Method, resource)
 			if err != nil {
@@ -146,6 +124,13 @@ func (m *Middleware) AccessControlWithAccessType(accessType access_control.Acces
 				userId = user.ID
 			}
 		}
+
+		// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
+		check := m.checkAppsAccessPermission(c, newCtx, userId)
+		if check {
+			c.Next()
+		}
+
 		pass, err := m.configurationCenterDriven.HasAccessPermission(newCtx, userId, accessType, resource)
 		if err != nil {
 			c.Writer.WriteHeader(http.StatusBadRequest)
@@ -178,4 +163,42 @@ func (m *Middleware) AccessControlSkipTypeClient(resource access_control.Resourc
 		c.Next()
 	}
 
+}
+
+func (m *Middleware) checkAppsAccessPermission(c *gin.Context, newCtx context.Context, userId string) bool {
+	// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
+	var err error
+	v, exists := c.Get(interception.TokenType)
+	if exists {
+		vType, ok := v.(int)
+		if ok && vType == interception.TokenTypeClient {
+			var resource string
+			for _, url := range middleware.PathDisableList {
+				if strings.HasPrefix(c.Request.URL.Path, url) {
+					ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
+					return true
+				}
+			}
+			for _, url := range middleware.PathEnableList {
+				if strings.HasPrefix(c.Request.URL.Path, url) {
+					resource = middleware.PathResourceMap[url]
+				}
+			}
+			pass, err := m.distributeAppsAccessType(newCtx, userId, resource)
+			if err != nil {
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
+				return true
+			}
+			if !pass {
+				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
+				return true
+			}
+			return true
+		}
+	}
+	return false
+}
+
+func (m *Middleware) distributeAppsAccessType(ctx context.Context, userid string, resource string) (bool, error) {
+	return m.configurationCenterDriven.HasAppsAccessPermission(ctx, userid, resource)
 }
