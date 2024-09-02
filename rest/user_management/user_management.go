@@ -2,16 +2,17 @@ package user_management
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"sync"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"errors"
-	"fmt"
 	"github.com/mitchellh/mapstructure"
 	"go.uber.org/zap"
-	"strings"
-	"sync"
 )
 
 type orgNameIDInfo struct {
@@ -66,7 +67,7 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 }
 
 func NewUserMgntByService(httpClient httpclient.HTTPClient) DrivenUserMgnt {
-	return NewUserMgnt(httpClient, base.Service.UserMgnHost)
+	return NewUserMgnt(httpClient, base.Removechema(base.Service.UserMgnHost))
 }
 
 // GetAccessorIDsByUserID 获取指定用户的访问令牌

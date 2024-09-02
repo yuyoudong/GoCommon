@@ -3,17 +3,18 @@ package impl
 import (
 	"bytes"
 	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"sync"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	Ihydra "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"errors"
-	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
-	"io"
-	"net/http"
-	"sync"
 )
 
 type hydra struct {
@@ -56,7 +57,7 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 			"id_card": Ihydra.IDCard,
 		}
 		h = &hydra{
-			adminAddress:   hydraAdmin,
+			adminAddress:   fmt.Sprintf("http://%s", hydraAdmin),
 			client:         client,
 			visitorTypeMap: visitorTypeMap,
 			accountTypeMap: accountTypeMap,
@@ -67,7 +68,7 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 }
 
 func NewHydraByService(client *http.Client) Ihydra.Hydra {
-	return NewHydra(client, base.Service.HydraAdminHost)
+	return NewHydra(client, base.Removechema(base.Service.HydraAdminHost))
 }
 
 // Introspect token内省
