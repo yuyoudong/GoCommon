@@ -11,6 +11,10 @@ import (
 type AuditEventQuery struct {
 	// 过滤条件
 	Filter *QueryFilter `json:"filter,omitempty"`
+	// 排序条件
+	Sort QuerySort `json:"sort,omitempty"`
+	// 排序方向
+	Direction SortDirection `json:"direction,omitempty"`
 	// 偏移量，默认为 0。
 	Offset int `json:"offset,omitempty"`
 	// 期望返回的数量上限，默认为 10。
@@ -64,6 +68,24 @@ type TimeRange struct {
 	// 非空时，不晚于指定时间
 	End *meta.TimestampUnixMilli `json:"end,omitempty"`
 }
+
+// 排序条件
+type QuerySort string
+
+const (
+	// 根据审计时间发生的时间排序
+	QuerySortTimestamp QuerySort = "timestamp"
+)
+
+// 排序方向
+type SortDirection string
+
+const (
+	// 升序
+	Ascending SortDirection = "asc"
+	// 降序
+	Descending SortDirection = "desc"
+)
 
 // AuditEventList 定义审计日志列表
 type AuditEventList struct {
