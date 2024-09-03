@@ -17,6 +17,11 @@ type DataViewQuery struct {
 	// 过滤不晚于这个时间戳，单位：毫秒
 	End *v1.TimestampUnixMilli `json:"end,omitempty"`
 
+	// 排序字段，默认是 @timestamp
+	Sort Sort `json:"sort,omitempty"`
+	// 排序结果方向，可选 asc、desc。默认 desc
+	Direction Direction `json:"direction,omitempty"`
+
 	// 偏移量
 	Offset int `json:"offset,omitempty"`
 	// 单页返回的数量
@@ -67,6 +72,21 @@ const (
 	ValueFromField ValueFrom = "field"
 	// 引用自用户
 	ValueFromUser ValueFrom = "user"
+)
+
+// 排序字段
+type Sort string
+
+const (
+	SortTimestamp Sort = "@timestamp"
+)
+
+// 排序结果方向
+type Direction string
+
+const (
+	Ascending  Direction = "asc"
+	Descending Direction = "desc"
 )
 
 // DataViewQueryFormat 定义对 DataView 查询的格式
