@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"github.com/gin-gonic/gin"
 )
 
@@ -14,8 +15,9 @@ type Middleware interface {
 }
 
 type User struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID       string                     `json:"id"`
+	Name     string                     `json:"name"`
+	OrgInfos []*user_management.DepInfo `json:"org_info"`
 }
 
 var PathResourceMap = make(map[string]string)

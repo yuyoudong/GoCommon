@@ -55,13 +55,13 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			c.Next()
 			return
 		}
-		name, _, err := m.userMgm.GetUserNameByUserID(newCtx, info.VisitorID)
+		name, _, depInfos, err := m.userMgm.GetUserNameByUserID(newCtx, info.VisitorID)
 		if err != nil {
 			log.WithContext(c.Request.Context()).Error("userMgm GetUserNameByUserID err", zap.Error(err))
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetUserInfoFailure))
 			return
 		}
-		userInfo := &middleware.User{ID: info.VisitorID, Name: name}
+		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos}
 		c.Set(interception.InfoName, userInfo)
 		c.Set(interception.Token, tokenID)
 		c.Set(interception.TokenType, interception.TokenTypeUser)
