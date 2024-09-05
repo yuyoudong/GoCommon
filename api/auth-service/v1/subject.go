@@ -18,4 +18,6 @@ const (
 	SubjectDepartment SubjectType = "department"
 	// 角色
 	SubjectRole SubjectType = "role"
+	// 应用
+	SubjectAPP SubjectType = "app"
 )

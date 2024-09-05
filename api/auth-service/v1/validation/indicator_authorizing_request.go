@@ -24,6 +24,7 @@ func validateIndicatorAuthorizingRequestSpecCreate(spec *v1.IndicatorAuthorizing
 	}
 	for i, p := range spec.Policies {
 		allErrs = append(allErrs, validateSubjectPolicy(&p, fldPath.Child("policies").Index(i), &validateSubjectPolicyOptions{supportedActions: supportedIndicatorActions})...)
+		allErrs = append(allErrs, ValidateSubjectTypeAndObjectType(p.Type, v1.ObjectIndicator, fldPath.Child("policies").Index(i).Child("subject_type"))...)
 	}
 
 	// requester_id
