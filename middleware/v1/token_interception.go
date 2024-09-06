@@ -41,6 +41,9 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			return
 		}
 
+		// 保存 Bearer token 用于身份认证
+		interception.SetGinContextWithBearerToken(c, token)
+
 		if info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App {
 			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
 			if err != nil {
