@@ -5,16 +5,18 @@ import (
 	"net/http"
 	"strings"
 
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func (m *Middleware) TokenInterception() gin.HandlerFunc {
@@ -47,6 +49,8 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 				return
 			}
 			userInfo := &middleware.User{ID: appinfo.ID, Name: appinfo.Name}
+			// 保存访问者到 Context 用于鉴权
+			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID})
 			c.Set(interception.InfoName, userInfo)
 			c.Set(interception.Token, tokenID)
 			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
@@ -62,6 +66,8 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			return
 		}
 		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos}
+		// 保存访问者到 Context 用于鉴权
+		interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectUser, ID: userInfo.ID})
 		c.Set(interception.InfoName, userInfo)
 		c.Set(interception.Token, tokenID)
 		c.Set(interception.TokenType, interception.TokenTypeUser)
