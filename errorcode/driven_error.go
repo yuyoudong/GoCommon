@@ -25,6 +25,7 @@ const (
 	DeleteProcessBindByAuditTypeError = drivenPreCoder + "DeleteProcessBindByAuditTypeError"
 	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
 	GetAppsError                      = drivenPreCoder + "GetAppsError"
+	UsersRolesFailure                 = drivenPreCoder + "UsersRolesFailure"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -106,6 +107,9 @@ var drivenErrorMap = ErrorCode{
 	GetAppsError: {
 		Description: "获取应用信息错误",
 		Solution:    "请重试",
+	},
+	UsersRolesFailure: {
+		Description: "获取当前用户所拥有的角色列表失败",
 	},
 }
 

@@ -28,6 +28,8 @@ type Driven interface {
 	HasAppsAccessPermission(ctx context.Context, uid string, resource string) (bool, error)
 	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
 	GetUsingType(ctx context.Context) (int, error)
+	//UsersRoles 返回当前用户拥有的角色列表
+	UsersRoles(ctx context.Context) ([]Role, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -214,6 +216,17 @@ type GetThirdPartyAddressRes struct {
 //endregion
 
 //region 查询用户的角色
+
+// 角色 ID
+const (
+	UserRoleID_TCSystemMgm             = "00001f64-209f-4260-91f8-c61c6f820136"
+	UserRoleID_DataOwner               = "00002fb7-1e54-4ce1-bc02-626cb1f85f62"
+	UserRoleID_DataButler              = "00003148-fbbf-4879-988d-54af7c98c7ed"
+	UserRoleID_DataOperatingEngineer   = "00004606-f318-450f-bc53-f0720b27acff"
+	UserRoleID_DataDevelopmentEngineer = "00005871-cedd-4216-bde0-94ced210e898"
+	UserRoleID_Normal                  = "0000663b-46a9-45e4-b6f7-a6bd8c18bd46"
+	userRoleID_ApplicationDeveloper    = "00007030-4e75-4c5e-aa56-f1bdf7044791"
+)
 
 type Role struct {
 	ID     string `json:"id"`
