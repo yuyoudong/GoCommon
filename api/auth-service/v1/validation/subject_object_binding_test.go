@@ -55,35 +55,14 @@ func TestValidateSubjectTypeAndObjectType(t *testing.T) {
 		{
 			st: v1.SubjectAPP,
 			ot: v1.ObjectDataView,
-			want: field.ErrorList{
-				{
-					Type:     field.ErrorTypeInvalid,
-					Field:    "test",
-					BadValue: v1.SubjectAPP,
-					Detail:   "不支持授权资源 data_view 给访问者 app"},
-			},
 		},
 		{
 			st: v1.SubjectAPP,
 			ot: v1.ObjectIndicator,
-			want: field.ErrorList{
-				{
-					Type:     field.ErrorTypeInvalid,
-					Field:    "test",
-					BadValue: v1.SubjectAPP,
-					Detail:   "不支持授权资源 indicator 给访问者 app"},
-			},
 		},
 		{
 			st: v1.SubjectAPP,
 			ot: v1.ObjectSubView,
-			want: field.ErrorList{
-				{
-					Type:     field.ErrorTypeInvalid,
-					Field:    "test",
-					BadValue: v1.SubjectAPP,
-					Detail:   "不支持授权资源 sub_view 给访问者 app"},
-			},
 		},
 	}
 	for _, tt := range tests {

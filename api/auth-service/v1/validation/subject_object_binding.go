@@ -17,6 +17,9 @@ type subjectTypeObjectTypeBinding struct {
 // supportedSubjectTypeObjectTypeBindings 定义支持的访问者类型和资源类型的关系
 var supportedSubjectTypeObjectTypeBindings = sets.New(
 	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectAPI},
+	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectDataView},
+	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectIndicator},
+	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectSubView},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectDataView},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectIndicator},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectSubView},
