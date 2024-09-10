@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"path"
 	"strconv"
 	"strings"
 
@@ -552,6 +554,52 @@ func (c *ConfigurationCenterDriven) UsersRoles(ctx context.Context) ([]configura
 	}
 
 	return roles, nil
+}
+
+// GetRoleIDs implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) GetRoleIDs(ctx context.Context, userID string) (roleIDs []string, err error) {
+	// url := fmt.Sprintf("%s/api/internal/configuration-center/v1/role-ids", c.baseURL)
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/internal/configuration-center/v1/role-ids")
+	// url query
+	query := make(url.Values)
+	query.Add("user_id", userID)
+	base.RawQuery = query.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get role ids fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	if err := json.Unmarshal(body, &roleIDs); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return roleIDs, nil
 }
 
 type GetDataUsingTypeRes struct {

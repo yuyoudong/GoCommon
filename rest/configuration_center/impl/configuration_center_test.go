@@ -71,6 +71,22 @@ func TestConfigurationCenterDriven_UsersRoles(t *testing.T) {
 	}
 }
 
+func TestConfigurationCenterDriven_GetRoleIDs(t *testing.T) {
+	const (
+		baseURL = "http://10.4.133.148"
+		userID  = "41646000-5329-11ef-9021-629b89708d2f"
+	)
+	driven := &ConfigurationCenterDriven{baseURL: baseURL, client: http.DefaultClient}
+	roleIDs, err := driven.GetRoleIDs(context.Background(), userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range roleIDs {
+		t.Logf("role id: %s", id)
+	}
+	t.Logf("round %d role id(s)", len(roleIDs))
+}
+
 func newHTTPResponseForJSON(t *testing.T, code int, data any) *http.Response {
 	var body io.Reader
 	switch v := data.(type) {

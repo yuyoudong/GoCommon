@@ -31,6 +31,8 @@ type Driven interface {
 	//UsersRoles 返回当前用户拥有的角色列表
 	UsersRoles(ctx context.Context) ([]Role, error)
 	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
+	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
+	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
