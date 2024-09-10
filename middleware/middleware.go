@@ -17,6 +17,7 @@ type Middleware interface {
 type User struct {
 	ID       string                     `json:"id"`
 	Name     string                     `json:"name"`
+	UserType int                        `json:"user_type"`
 	OrgInfos []*user_management.DepInfo `json:"org_info"`
 }
 

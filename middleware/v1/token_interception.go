@@ -51,7 +51,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
 				return
 			}
-			userInfo := &middleware.User{ID: appinfo.ID, Name: appinfo.Name}
+			userInfo := &middleware.User{ID: appinfo.ID, Name: appinfo.Name, UserType: interception.TokenTypeClient}
 			// 保存访问者到 Context 用于鉴权
 			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID})
 			c.Set(interception.InfoName, userInfo)
@@ -68,7 +68,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetUserInfoFailure))
 			return
 		}
-		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos}
+		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos, UserType: interception.TokenTypeUser}
 		// 保存访问者到 Context 用于鉴权
 		interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectUser, ID: userInfo.ID})
 		c.Set(interception.InfoName, userInfo)
