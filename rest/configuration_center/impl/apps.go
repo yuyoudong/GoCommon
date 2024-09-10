@@ -109,7 +109,7 @@ func (c *ConfigurationCenterDriven) HasAccessPermissionApps(ctx context.Context)
 	var err error
 	ctx, span := af_trace.StartInternalSpan(ctx)
 	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/apps", c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/apps?only_developer=true", c.baseURL)
 
 	fmt.Println(urlStr)
 	request, _ := http.NewRequest("GET", urlStr, nil)
