@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
@@ -102,4 +103,40 @@ func (c *ConfigurationCenterDriven) HasAppsAccessPermission(ctx context.Context,
 		return has, nil
 	}
 	return false, nil
+}
+
+func (c *ConfigurationCenterDriven) HasAccessPermissionApps(ctx context.Context) (*driven.AppList, error) {
+	var err error
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/apps", c.baseURL)
+
+	fmt.Println(urlStr)
+	request, _ := http.NewRequest("GET", urlStr, nil)
+
+	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	resp, err := c.client.Do(request.WithContext(ctx))
+	fmt.Println(resp.StatusCode)
+	if err != nil {
+		log.WithContext(ctx).Error("DrivenConfigurationCenter HasAccessPermissionApps client.Do error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetAppListFailure, err)
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error("DrivenConfigurationCenter HasAccessPermissionApps io.ReadAll error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetAppListFailure, err)
+	}
+	var has *driven.AppList
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &has)
+		if err != nil {
+			log.WithContext(ctx).Error("DrivenConfigurationCenter HasAccessPermissionApps jsoniter.Unmarshal error", zap.Error(err))
+			return nil, errorcode.Detail(errorcode.GetAppListFailure, err)
+		}
+		fmt.Println(has)
+		return has, nil
+	}
+	return nil, errorcode.Detail(errorcode.GetAppListFailure, err)
 }

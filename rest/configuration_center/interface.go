@@ -30,6 +30,7 @@ type Driven interface {
 	GetUsingType(ctx context.Context) (int, error)
 	//UsersRoles 返回当前用户拥有的角色列表
 	UsersRoles(ctx context.Context) ([]Role, error)
+	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -252,3 +253,16 @@ type Apps struct {
 }
 
 //endregion
+type AppList struct {
+	Entries    []Apps `json:"entries"`
+	TotalCount int    `json:"total_count"`
+}
+
+func (a *AppList) CheckAppIDExists(id string) bool {
+	for _, v := range a.Entries {
+		if v.ID == id {
+			return true
+		}
+	}
+	return false
+}

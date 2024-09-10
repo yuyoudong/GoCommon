@@ -11,6 +11,7 @@ const (
 	GetRolesInfo                      = drivenPreCoder + "GetRolesInfo"
 	GetInfoSystemDetail               = drivenPreCoder + "GetInfoSystemDetail"
 	GetAccessPermissionFailure        = drivenPreCoder + "GetAccessPermissionFailure"
+	GetAppListFailure                 = drivenPreCoder + "GetAppListFailure"
 	GetDepartmentList                 = drivenPreCoder + "GetDepartmentList"
 	GetDepartmentPrecision            = drivenPreCoder + "GetDepartmentPrecision"
 	SceneAnalysisDrivenError          = drivenPreCoder + "SceneAnalysisDrivenError"
@@ -32,6 +33,11 @@ var drivenErrorMap = ErrorCode{
 
 	GetAccessPermissionFailure: {
 		Description: "配置中心获取访问权限失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetAppListFailure: {
+		Description: "配置中心获取应用列表失败",
 		Cause:       "",
 		Solution:    "",
 	},
