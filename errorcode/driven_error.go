@@ -24,6 +24,7 @@ const (
 	GetProcessBindByAuditTypeError    = drivenPreCoder + "GetProcessBindByAuditTypeError"
 	DeleteProcessBindByAuditTypeError = drivenPreCoder + "DeleteProcessBindByAuditTypeError"
 	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
+	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -101,6 +102,11 @@ var drivenErrorMap = ErrorCode{
 		Description: "调用配置中心服务获取到的绑定信息与workflow不一致",
 		Cause:       "",
 		Solution:    "请检查检查服务状态以及确定绑定流程是否正确",
+	},
+	GenerateCodeError: {
+		Description: "配置中心生成编码规则失败",
+		Cause:       "",
+		Solution:    "",
 	},
 }
 
