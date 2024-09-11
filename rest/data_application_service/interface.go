@@ -5,6 +5,8 @@ import "context"
 type Driven interface {
 	QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryDomainServicesResp, error)
 	QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
+	// ServiceOwnerID 返回指定接口服务的 OwnerID
+	ServiceOwnerID(ctx context.Context, id string) (string, error)
 }
 
 // region QueryDomainServices
