@@ -242,3 +242,37 @@ func (d *DrivenImpl) GetSubViewIDs(ctx context.Context, opts *driven.GetSubViewI
 
 	return result, nil
 }
+
+// GetSubViewLogicViewID implements data_view.Driven.
+func (d *DrivenImpl) GetSubViewLogicViewID(ctx context.Context, id string) (string, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, fmt.Sprintf("%s/api/internal/data-view/v1/sub-views/%s/logic_view_id", d.baseURL, id), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return "", errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return "", errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get sub view's logic view id fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return "", errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var result string
+	if err := json.Unmarshal(body, &result); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return "", errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
+}

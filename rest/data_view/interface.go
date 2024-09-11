@@ -16,6 +16,8 @@ type Driven interface {
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 	// 获取子视图（行列规则）ID 列表
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)
+	// 获取子视图（行列规则）所属逻辑视图的 ID
+	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
 }
 
 // region DeleteRelated
