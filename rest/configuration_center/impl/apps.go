@@ -2,18 +2,22 @@ package impl
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"path"
 	"strings"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
 )
 
 func (c *ConfigurationCenterDriven) GetAppsByAccountId(ctx context.Context, id string) (*driven.Apps, error) {
@@ -139,4 +143,48 @@ func (c *ConfigurationCenterDriven) HasAccessPermissionApps(ctx context.Context)
 		return has, nil
 	}
 	return nil, errorcode.Detail(errorcode.GetAppListFailure, err)
+}
+
+// GetApplication implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) GetApplication(ctx context.Context, id string) (*driven.Apps, error) {
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/configuration-center/v1/apps", id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// authorization
+	interception.SeAuthorizationIfEmpty(ctx, req.Header)
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get application fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	result := &driven.Apps{}
+	if err := json.Unmarshal(body, result); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
 }

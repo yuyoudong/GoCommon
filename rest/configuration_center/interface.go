@@ -33,6 +33,8 @@ type Driven interface {
 	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
 	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
 	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
+	// 获取应用
+	GetApplication(ctx context.Context, id string) (*Apps, error)
 	// 获取应用列表，指定应用开发者
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
 }
