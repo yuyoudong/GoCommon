@@ -11,3 +11,9 @@ type Policy struct {
 	// 效果
 	PolicyEffect PolicyEffect `json:"policy_effect,omitempty"`
 }
+
+// PolicyListOptions 定义获取 Policy 列表的参数
+type PolicyListOptions struct {
+	// 访问者，非空时返回访问者属于指定值的 Policy 列表
+	Subjects []Subject `json:"subjects,omitempty"`
+}
