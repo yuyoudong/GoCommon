@@ -1,0 +1,79 @@
+package v1
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"path"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
+)
+
+type AuthServiceInternalV1Interface interface {
+	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)
+}
+
+type AuthServiceInternalV1Client struct {
+	base   *url.URL
+	client *http.Client
+}
+
+func NewInternalForBase(client *http.Client) (AuthServiceInternalV1Interface, error) {
+	base, err := url.Parse(base.Service.AuthServiceHost)
+	if err != nil {
+		return nil, err
+	}
+	base.Path = path.Join(base.Path, "/api/internal/auth-service/v1")
+
+	return &AuthServiceInternalV1Client{base: base, client: client}, nil
+}
+
+// ListPolicies implements AuthServiceInternalV1Interface.
+func (c *AuthServiceInternalV1Client) ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error) {
+	ctx, span := trace.StartInternalSpan(ctx)
+	defer span.End()
+
+	// endpoint
+	base := *c.base
+	// path
+	base.Path = path.Join(base.Path, "policies")
+	// query
+	query := base.Query()
+	for _, s := range opts.Subjects {
+		query.Add("subject", fmt.Sprintf("%s:%s", s.Type, s.ID))
+	}
+	base.RawQuery = query.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.DoRequestError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.ReadResponseError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewListPoliciesFailure(resp.StatusCode, body)
+	}
+
+	var result []v1.Policy
+	if err := json.Unmarshal(body, &result); err != nil {
+		return nil, errorcode.NewUnmarshalResponseError(err, body)
+	}
+
+	return result, nil
+}
