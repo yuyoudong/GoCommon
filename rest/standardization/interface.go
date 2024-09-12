@@ -32,6 +32,9 @@ type DataResp struct {
 	DictID        string `json:"dict_id"`        // 码表id
 	DictNameCN    string `json:"dict_name_cn"`   // 码表中文名称
 	DictNameEN    string `json:"dict_name_en"`   // 码表英文名称
+	DictState     string `json:"dict_state"`     // 码表状态
+	DictDeleted   bool   `json:"dict_deleted"`   // 码表状态
+
 }
 
 type StandardDictResp struct {
