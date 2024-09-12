@@ -45,6 +45,22 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		interception.SetGinContextWithBearerToken(c, token)
 
 		if info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App {
+
+			// 根据名称判断是不是虚拟化引擎的内部账号，如果是，后面不检查权限
+			client_name, err := m.hydra.GetClientNameById(newCtx, info.VisitorID)
+			if err != nil {
+				log.WithContext(c.Request.Context()).Error("TokenInterception GetUserFromHydarWrong", zap.Error(err))
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.HydraException))
+				return
+			}
+			if client_name == middleware.VirtualEngineApp {
+				c.Set(interception.Token, tokenID)
+				c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
+				c.Set(interception.TokenType, interception.TokenTypeClient)
+				c.Next()
+				return
+			}
+
 			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
 			if err != nil {
 				log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))

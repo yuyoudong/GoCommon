@@ -153,14 +153,14 @@ func (m *Middleware) AccessControlWithAccessType(accessType access_control.Acces
 func (m *Middleware) AccessControlSkipTypeClient(resource access_control.Resource) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		// 如果 TokenType 是 Client，即请求源自 APP 允许访问。
-		// v, exists := c.Get(interception.TokenType)
-		// if exists {
-		// 	vType, ok := v.(int)
-		// 	if ok && vType == interception.TokenTypeClient {
-		// 		c.Next()
-		// 		return
-		// 	}
-		// }
+		v, exists := c.Get(interception.TokenType)
+		if exists {
+			vType, ok := v.(int)
+			if ok && vType == interception.TokenTypeClient {
+				c.Next()
+				return
+			}
+		}
 
 		m.AccessControl(resource)(c)
 		c.Next()

@@ -21,6 +21,8 @@ type User struct {
 	OrgInfos []*user_management.DepInfo `json:"org_info"`
 }
 
+const VirtualEngineApp = "af-virtual-engine-gateway"
+
 var PathResourceMap = make(map[string]string)
 var PathDisableList []string = []string{"/api/configuration-center/v1/apps"}
 var PathEnableList []string = []string{
