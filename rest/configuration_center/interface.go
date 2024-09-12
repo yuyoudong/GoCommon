@@ -33,6 +33,8 @@ type Driven interface {
 	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
 	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
 	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
+	// 获取应用列表，指定应用开发者
+	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -256,4 +258,12 @@ func (a *AppList) CheckAppIDExists(id string) bool {
 		}
 	}
 	return false
+}
+
+// 应用，仅包含部分字段，需要时再补充缺少的字段
+type Application struct {
+	// ID
+	ID string `json:"id,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
 }
