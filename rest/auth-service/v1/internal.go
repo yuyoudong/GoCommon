@@ -15,7 +15,9 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 )
 
+// auth-service 内部接口的客户端
 type AuthServiceInternalV1Interface interface {
+	// 获取权限策略列表
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)
 }
 
