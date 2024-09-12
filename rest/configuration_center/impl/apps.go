@@ -165,25 +165,25 @@ func (c *ConfigurationCenterDriven) GetApplication(ctx context.Context, id strin
 
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, errorcode.Detail(errorcode.DoRequestError, err.Error())
 	}
 	defer resp.Body.Close()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error("read http response body fail", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+		return nil, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
 
 	if resp.StatusCode != http.StatusOK {
 		log.Error("get application fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+		return nil, errorcode.NewGetApplicationFailure(id, resp.StatusCode, body)
 	}
 
 	result := &driven.Apps{}
 	if err := json.Unmarshal(body, result); err != nil {
 		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+		return nil, errorcode.NewUnmarshalResponseError(err, body)
 	}
 
 	return result, nil
