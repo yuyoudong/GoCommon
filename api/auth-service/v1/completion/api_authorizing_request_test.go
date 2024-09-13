@@ -1,0 +1,48 @@
+package completion
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+)
+
+func TestCompleteAPIAuthorizingRequestSpec(t *testing.T) {
+	const (
+		userID0 = "00000000-0000-0000-0000-000000000000"
+		userID1 = "00000000-0000-0000-1111-000000000000"
+	)
+	type args struct {
+		spec        *v1.APIAuthorizingRequestSpec
+		requesterID string
+	}
+	tests := []struct {
+		name string
+		args args
+		want *v1.APIAuthorizingRequestSpec
+	}{
+		{
+			name: "补全 RequesterID",
+			args: args{
+				spec:        &v1.APIAuthorizingRequestSpec{},
+				requesterID: userID0,
+			},
+			want: &v1.APIAuthorizingRequestSpec{RequesterID: userID0},
+		},
+		{
+			name: "不会修改已指定的 RequesterID",
+			args: args{
+				spec:        &v1.APIAuthorizingRequestSpec{RequesterID: userID0},
+				requesterID: userID1,
+			},
+			want: &v1.APIAuthorizingRequestSpec{RequesterID: userID0},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			CompleteAPIAuthorizingRequestSpec(tt.args.spec, tt.args.requesterID)
+			assert.Equal(t, tt.want, tt.args.spec)
+		})
+	}
+}
