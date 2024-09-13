@@ -9,7 +9,9 @@ import (
 
 	"go.uber.org/zap"
 
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -26,6 +28,40 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 		baseURL:    base.Service.DataApplicationServiceHost,
 		httpClient: httpClient,
 	}
+}
+
+// Service implements data_application_service.Driven.
+func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error) {
+	url := fmt.Sprintf("%s/api/data-application-service/v1/services/%s", d.baseURL, id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// authorization
+	interception.SeAuthorizationIfEmpty(ctx, req.Header)
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewGetApplicationFailure(id, resp.StatusCode, body)
+	}
+
+	result := &v1.Service{}
+	if err := json.Unmarshal(body, &result); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
 }
 
 func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {

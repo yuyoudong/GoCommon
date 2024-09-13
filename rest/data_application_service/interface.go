@@ -1,8 +1,14 @@
 package data_application_service
 
-import "context"
+import (
+	"context"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1"
+)
 
 type Driven interface {
+	// Service 返回指定 ID 的接口服务
+	Service(ctx context.Context, id string) (*v1.Service, error)
 	QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryDomainServicesResp, error)
 	QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
 	// ServiceOwnerID 返回指定接口服务的 OwnerID
