@@ -12,9 +12,9 @@ const (
 	// 获取策略列表失败
 	ListPoliciesFailure = authServicePreCoder + "ListPoliciesFailure"
 	// 资源授权申请的申请者缺少角色：应用开发者
-	RequesterWithoutRoleApplicationDeveloper = authServicePreCoder + ".RequesterWithoutRoleApplicationDeveloper"
+	RequesterWithoutRoleApplicationDeveloper = authServicePreCoder + "RequesterWithoutRoleApplicationDeveloper"
 	// 资源授权申请的申请者不是应用的应用开发者
-	RequesterIsNotApplicationDeveloper = authServicePreCoder + ".RequesterIsNotApplicationDeveloper"
+	RequesterIsNotApplicationDeveloper = authServicePreCoder + "RequesterIsNotApplicationDeveloper"
 )
 
 var authServiceErrorMap = ErrorCode{
