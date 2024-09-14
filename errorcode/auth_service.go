@@ -11,11 +11,21 @@ const authServicePreCoder = "ServiceCall.AuthService."
 const (
 	// 获取策略列表失败
 	ListPoliciesFailure = authServicePreCoder + "ListPoliciesFailure"
+	// 资源授权申请的申请者缺少角色：应用开发者
+	RequesterWithoutRoleApplicationDeveloper = authServicePreCoder + ".RequesterWithoutRoleApplicationDeveloper"
+	// 资源授权申请的申请者不是应用的应用开发者
+	RequesterIsNotApplicationDeveloper = authServicePreCoder + ".RequesterIsNotApplicationDeveloper"
 )
 
 var authServiceErrorMap = ErrorCode{
 	ListPoliciesFailure: {
 		Description: "获取策略列表失败",
+	},
+	RequesterWithoutRoleApplicationDeveloper: {
+		Description: "申请者缺少角色：应用开发者",
+	},
+	RequesterIsNotApplicationDeveloper: {
+		Description: "申请者不是应用的开发者",
 	},
 }
 
