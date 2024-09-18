@@ -36,6 +36,7 @@ const (
 	AuthenticationFailure                 = publicPreCoder + "AuthenticationFailure"
 	GetUserInfoFailure                    = publicPreCoder + "GetUserInfoFailure"
 	GetAppInfoFailure                     = publicPreCoder + "GetAppInfoFailure"
+	GetProtonAppInfoFailure               = publicPreCoder + "GetProtonAppInfoFailure"
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
@@ -101,6 +102,11 @@ var publicErrorMap = ErrorCode{
 	},
 	GetAppInfoFailure: {
 		Description: "获取应用信息失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetProtonAppInfoFailure: {
+		Description: "获取部署控制台应用信息失败",
 		Cause:       "",
 		Solution:    "",
 	},
