@@ -486,7 +486,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 			return nil, err
 		}
 
-		if processDefinition.Key != res.ProcDefKey {
+		if processDefinition == nil || processDefinition.Key != res.ProcDefKey || processDefinition.Type != res.AuditType || processDefinition.Effectivity > 0 {
 			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
 			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
 		}
@@ -555,7 +555,7 @@ func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, cou
 	}
 	log.Info("request", zap.ByteString("body", requestBodyJSON))
 
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/code-generation-rules/%s/generation", id, c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/code-generation-rules/%s/generation", c.baseURL, id)
 
 	statusCode, body, err := base.DOWithToken(ctx, msg, http.MethodPost, urlStr, c.client, requestBodyJSON)
 	if err != nil {
