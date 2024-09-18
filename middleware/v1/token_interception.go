@@ -61,13 +61,30 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 				return
 			}
 
+			var id, name string
+			// 查看是否是AF应用中创建的账号
 			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
 			if err != nil {
 				log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
 				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
 				return
 			}
-			userInfo := &middleware.User{ID: appinfo.ID, Name: appinfo.Name, UserType: interception.TokenTypeClient}
+			id = appinfo.ID
+			name = appinfo.Name
+
+			// 如果应用没有查到就是proton部署控制台建的账号
+			if appinfo.ID == "" {
+				userInfo, err := m.userMgm.GetAppInfo(c, info.VisitorID)
+				if err != nil {
+					log.WithContext(c.Request.Context()).Error("TokenInterception userMgm GetAppInfo", zap.Error(err))
+					ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
+					return
+				}
+				id = userInfo.ID
+				name = userInfo.Name
+			}
+
+			userInfo := &middleware.User{ID: id, Name: name, UserType: interception.TokenTypeClient}
 			// 保存访问者到 Context 用于鉴权
 			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID})
 			c.Set(interception.InfoName, userInfo)
