@@ -21,7 +21,9 @@ type ApplicationExample struct {
 	// 描述
 	Description string `json:"description,omitempty"`
 	// 所属应用领域
-	Field ApplicationField `json:"field,omitempty"`
+	FieldType string `json:"field,omitempty"`
+	// 其他所属领域，当所属领域填写 99 时必填
+	FieldDescription string `json:"field_description,omitempty"`
 	// 所属部门的 ID
 	DepartmentID string `json:"department_id,omitempty"`
 	// 所属部门的名称，由服务端设置，不可修改
@@ -45,41 +47,6 @@ type ApplicationExample struct {
 	// 回此字段
 	AuditRejection string `json:"audit_rejection,omitempty"`
 }
-
-// 应用领域
-type ApplicationField struct {
-	ID ApplicationFieldID `json:"id,omitempty"`
-	// 描述，仅当应用案例为“其他”时有值。
-	Description string `json:"description,omitempty"`
-}
-
-// 应用领域 ID
-type ApplicationFieldID int
-
-const (
-	ApplicationFieldID_信用服务 ApplicationFieldID = iota + 1
-	ApplicationFieldID_医疗卫生
-	ApplicationFieldID_社保就业
-	ApplicationFieldID_公共安全
-	ApplicationFieldID_城建住房
-	ApplicationFieldID_交通运输
-	ApplicationFieldID_教育文化
-	ApplicationFieldID_科技创新
-	ApplicationFieldID_资源能源
-	ApplicationFieldID_生态环境
-	ApplicationFieldID_工业农业
-	ApplicationFieldID_商贸流通
-	ApplicationFieldID_财税金融
-	ApplicationFieldID_安全生产
-	ApplicationFieldID_市场监管
-	ApplicationFieldID_社会救助
-	ApplicationFieldID_法律服务
-	ApplicationFieldID_生活服务
-	ApplicationFieldID_气象服务
-	ApplicationFieldID_地理空间
-	ApplicationFieldID_机构团体
-	ApplicationFieldID_其他
-)
 
 // 应用案例对某个资源的引用
 //
