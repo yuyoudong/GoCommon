@@ -565,7 +565,7 @@ func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, cou
 	log.WithContext(ctx).Info("response", zap.Int("statusCode", statusCode), zap.ByteString("body", body))
 
 	if statusCode != http.StatusOK {
-		return nil, errorcode.Detail(errorcode.GenerateCodeError, base.StatusCodeNotOK(msg, statusCode, body).Error())
+		return nil, base.StatusCodeNotOK(msg, statusCode, body)
 	}
 
 	list := &configuration_center.CodeList{}

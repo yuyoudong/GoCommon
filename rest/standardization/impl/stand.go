@@ -71,7 +71,7 @@ func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []strin
 		return nil, errorcode.Detail(errorcode.GetStandardDictError, err.Error())
 	}
 	if statusCode != http.StatusOK {
-		return nil, errorcode.Detail(errorcode.GetStandardDictError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+		return nil, base.StatusCodeNotOK(errorMsg, statusCode, body)
 	}
 
 	var standardDetail driven.StandardDictResp
