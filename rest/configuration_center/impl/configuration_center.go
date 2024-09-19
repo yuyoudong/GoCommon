@@ -12,6 +12,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
+	"encoding/json"
 	"errors"
 	"fmt"
 	jsoniter "github.com/json-iterator/go"
@@ -485,7 +486,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 			return nil, err
 		}
 
-		if processDefinition.Key != res.ProcDefKey {
+		if processDefinition == nil || processDefinition.Key != res.ProcDefKey || processDefinition.Type != res.AuditType || processDefinition.Effectivity > 0 {
 			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
 			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
 		}
@@ -541,4 +542,39 @@ func (c *ConfigurationCenterDriven) GetUsingType(ctx context.Context) (t int, er
 	}
 	return res.Using, nil
 
+}
+
+func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, count int) (*configuration_center.CodeList, error) {
+	msg := "DrivenConfigurationCenter Generate "
+	if count == 0 {
+		return &configuration_center.CodeList{TotalCount: 0}, nil
+	}
+	requestBodyJSON, err := json.Marshal(&GenerateRequest{Count: count})
+	if err != nil {
+		return nil, err
+	}
+	log.Info("request", zap.ByteString("body", requestBodyJSON))
+
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/code-generation-rules/%s/generation", c.baseURL, id)
+
+	statusCode, body, err := base.DOWithToken(ctx, msg, http.MethodPost, urlStr, c.client, requestBodyJSON)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GenerateCodeError, err.Error())
+	}
+
+	log.WithContext(ctx).Info("response", zap.Int("statusCode", statusCode), zap.ByteString("body", body))
+
+	if statusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK(msg, statusCode, body)
+	}
+
+	list := &configuration_center.CodeList{}
+	if err := json.Unmarshal(body, list); err != nil {
+		return nil, err
+	}
+	return list, nil
+}
+
+type GenerateRequest struct {
+	Count int `json:"count,omitempty"`
 }

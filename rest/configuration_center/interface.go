@@ -26,6 +26,7 @@ type Driven interface {
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
+	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 }
 
 type GetInfoSystemByIdsRes struct {
@@ -219,5 +220,23 @@ type Role struct {
 	Name   string `json:"name"`
 	System int    `json:"system"`
 }
+
+//endregion
+
+//region Generate 编码列表
+
+type CodeList struct {
+	// 编码列表
+	Entries []string `json:"entries,omitempty"`
+	// 编码的数量
+	TotalCount int `json:"total_count,omitempty"`
+}
+
+const (
+	GenerateCodeIdDataView        = "13daf448-d9c4-11ee-81aa-005056b4b3fc"
+	GenerateCodeIdDataCatalog     = "28fa2073-2b5f-4ab5-9630-c73800fed3e5"
+	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
+	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
+)
 
 //endregion
