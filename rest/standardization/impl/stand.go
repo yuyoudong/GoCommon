@@ -30,7 +30,7 @@ func (s StandardizationDriven) GetDataElementDetailByID(ctx context.Context, val
 
 // getDataElementDetail typeCode default：1，id匹配     2，code匹配
 func (s StandardizationDriven) getDataElementDetail(ctx context.Context, typeCode int, value ...string) ([]*driven.DataResp, error) {
-	path := "/api/standardization/v1/dataelement/query/list"
+	path := "/api/standardization/v1/dataelement/internal/query/list"
 	args := driven.GetDataElementDetailReq{
 		IDS: strings.Join(value, ","),
 	}
