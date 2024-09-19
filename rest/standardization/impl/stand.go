@@ -55,7 +55,7 @@ func (s StandardizationDriven) getDataElementDetail(ctx context.Context, typeCod
 
 func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []string) (data map[string]driven.DictResp, err error) {
 	errorMsg := "DrivenStandardizationRepo GetStandardDict "
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict/queryByIds", s.baseURL)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict/internal/queryByIds", s.baseURL)
 	bodyReq := map[string][]string{
 		"ids": ids,
 	}
