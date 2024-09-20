@@ -34,5 +34,5 @@ type GetApplicationFailureDetail struct {
 }
 
 func NewGetApplicationFailure(id string, statusCode int, body []byte) error {
-	return Detail(GetAccessPermissionFailure, &GetApplicationFailureDetail{ID: id, StatusCode: statusCode, Body: body})
+	return Detail(GetApplicationFailure, &GetApplicationFailureDetail{ID: id, StatusCode: statusCode, Body: body})
 }
