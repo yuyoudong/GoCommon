@@ -99,3 +99,93 @@ func DOWithOutToken(ctx context.Context, errorMsg string, method string, urlStr 
 	}
 	return resp.StatusCode, body, nil
 }
+
+func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, req any, res any, code string) error {
+	auth, err := interception.AuthFromContextCompatible(ctx)
+	if err != nil {
+		return errorcode.Detail(code, err.Error())
+	}
+	var reqBody io.Reader
+	switch method {
+	case http.MethodGet:
+		reqBody = nil
+	case http.MethodDelete:
+		reqBody = nil
+	case http.MethodPost:
+		jsonReq, err := jsoniter.Marshal(req)
+		if err != nil {
+			log.WithContext(ctx).Error(errorMsg+" json.Marshal error", zap.Error(err))
+			return errorcode.Detail(code, err.Error())
+		}
+		reqBody = bytes.NewReader(jsonReq)
+	}
+
+	request, _ := http.NewRequest(method, urlStr, reqBody)
+	request.Header.Set("Authorization", auth)
+
+	resp, err := client.Do(request.WithContext(ctx))
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
+		return errorcode.Detail(code, err.Error())
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return errorcode.Detail(code, err.Error())
+	}
+	if resp.StatusCode != http.StatusOK {
+		return errorcode.Detail(code, StatusCodeNotOK(errorMsg, resp.StatusCode, body).Error())
+	}
+
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return errorcode.Detail(code, err.Error())
+	}
+	return nil
+}
+
+func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, req any, res any) (err error) {
+	auth, err := interception.AuthFromContextCompatible(ctx)
+	if err != nil {
+		return
+	}
+	var reqBody io.Reader
+	switch method {
+	case http.MethodGet:
+		reqBody = nil
+	case http.MethodDelete:
+		reqBody = nil
+	case http.MethodPost:
+		jsonReq, err := jsoniter.Marshal(req)
+		if err != nil {
+			log.WithContext(ctx).Error(errorMsg+" json.Marshal error", zap.Error(err))
+			return err
+		}
+		reqBody = bytes.NewReader(jsonReq)
+	}
+
+	request, _ := http.NewRequest(method, urlStr, reqBody)
+	request.Header.Set("Authorization", auth)
+
+	resp, err := client.Do(request.WithContext(ctx))
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
+		return
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return
+	}
+	if resp.StatusCode != http.StatusOK {
+		return StatusCodeNotOK(errorMsg, resp.StatusCode, body)
+	}
+
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return
+	}
+	return nil
+}

@@ -2,7 +2,7 @@ package errorcode
 
 // Model Name
 const (
-	drivenModelName = "Driven"
+	drivenModelName = "Common.Driven"
 )
 
 // Driven error
@@ -25,7 +25,7 @@ const (
 	DeleteProcessBindByAuditTypeError = drivenPreCoder + "DeleteProcessBindByAuditTypeError"
 	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
 	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
-	GetStandardDictError              = drivenPreCoder + "." + "GetStandardDictError"
+	GetStandardDictError              = drivenPreCoder + "GetStandardDictError"
 )
 
 var drivenErrorMap = ErrorCode{
