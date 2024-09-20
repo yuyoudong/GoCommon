@@ -35,7 +35,7 @@ func (s StandardizationDriven) GetDataElementDetailByID(ctx context.Context, val
 
 // getDataElementDetail typeCode default：1，id匹配     2，code匹配
 func (s StandardizationDriven) getDataElementDetail(ctx context.Context, typeCode int, value ...string) ([]*driven.DataResp, error) {
-	path := "/api/standardization/v1/dataelement/query/list"
+	path := "/api/standardization/v1/dataelement/internal/query/list"
 	args := driven.GetDataElementDetailReq{
 		IDS: strings.Join(value, ","),
 	}
@@ -55,7 +55,7 @@ func (s StandardizationDriven) getDataElementDetail(ctx context.Context, typeCod
 
 func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []string) (data map[string]driven.DictResp, err error) {
 	errorMsg := "DrivenStandardizationRepo GetStandardDict "
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict/queryByIds", s.baseURL)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict/internal/queryByIds", s.baseURL)
 	bodyReq := map[string][]string{
 		"ids": ids,
 	}
