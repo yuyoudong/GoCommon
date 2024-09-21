@@ -134,6 +134,7 @@ func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, me
 		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
 		return errorcode.Detail(code, err.Error())
 	}
+	log.Infof(errorMsg+" body:%s \n ", body)
 	if resp.StatusCode != http.StatusOK {
 		return errorcode.Detail(code, StatusCodeNotOK(errorMsg, resp.StatusCode, body).Error())
 	}
@@ -179,6 +180,7 @@ func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg stri
 		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
 		return
 	}
+	log.Infof(errorMsg+" body:%s \n ", body)
 	if resp.StatusCode != http.StatusOK {
 		return StatusCodeNotOK(errorMsg, resp.StatusCode, body)
 	}

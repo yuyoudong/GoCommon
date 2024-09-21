@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"net/http"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
@@ -55,6 +56,7 @@ func (d *DrivenImpl) GetServicesDataView(ctx context.Context, serviceId string) 
 	errorMsg := "ApplicationServiceDriven GetServicesDataView "
 	url := d.baseURL + "/api/data-application-service/frontend/v1/services/" + serviceId + "/data-view"
 	res := &driven.GetServicesDataViewRes{}
+	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
@@ -65,6 +67,7 @@ func (d *DrivenImpl) GetDataViewServices(ctx context.Context, dataViewId string)
 	errorMsg := "ApplicationServiceDriven GetDataViewServices "
 	url := d.baseURL + "/api/data-application-service/frontend/v1/data-view/" + dataViewId + "/services"
 	res := &driven.GetDataViewServicesRes{}
+	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
