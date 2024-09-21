@@ -59,14 +59,9 @@ func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []strin
 	bodyReq := map[string][]string{
 		"ids": ids,
 	}
-	jsonReq, err := jsoniter.Marshal(bodyReq)
-	if err != nil {
-		log.WithContext(ctx).Error(errorMsg+" jsoniter.Marshal error", zap.Error(err))
-		return data, errorcode.Detail(errorcode.GetStandardDictError, err.Error())
-	}
-	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,jsonReq :%s,", errorMsg, urlStr, jsonReq)
+	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, jsonReq)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetStandardDictError, err.Error())
 	}

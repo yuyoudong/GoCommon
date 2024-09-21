@@ -549,15 +549,10 @@ func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, cou
 	if count == 0 {
 		return &configuration_center.CodeList{TotalCount: 0}, nil
 	}
-	requestBodyJSON, err := json.Marshal(&GenerateRequest{Count: count})
-	if err != nil {
-		return nil, err
-	}
-	log.Info("request", zap.ByteString("body", requestBodyJSON))
-
 	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/code-generation-rules/%s/generation", c.baseURL, id)
+	log.Info("ConfigurationCenterDriven Generate request", zap.Int("count", count), zap.String("url", urlStr))
 
-	statusCode, body, err := base.DOWithToken(ctx, msg, http.MethodPost, urlStr, c.client, requestBodyJSON)
+	statusCode, body, err := base.DOWithToken(ctx, msg, http.MethodPost, urlStr, c.client, &GenerateRequest{Count: count})
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GenerateCodeError, err.Error())
 	}
