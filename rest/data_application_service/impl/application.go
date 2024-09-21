@@ -53,7 +53,7 @@ func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, f
 }
 func (d *DrivenImpl) GetServicesDataView(ctx context.Context, serviceId string) (*driven.GetServicesDataViewRes, error) {
 	errorMsg := "ApplicationServiceDriven GetServicesDataView "
-	url := d.baseURL + "/api/application-service/frontend/v1/services/" + serviceId + "/data-view"
+	url := d.baseURL + "/api/data-application-service/frontend/v1/services/" + serviceId + "/data-view"
 	res := &driven.GetServicesDataViewRes{}
 	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
@@ -63,7 +63,7 @@ func (d *DrivenImpl) GetServicesDataView(ctx context.Context, serviceId string) 
 }
 func (d *DrivenImpl) GetDataViewServices(ctx context.Context, dataViewId string) (*driven.GetDataViewServicesRes, error) {
 	errorMsg := "ApplicationServiceDriven GetDataViewServices "
-	url := d.baseURL + "/api/application-service/frontend/v1/data-view/" + dataViewId + "/services"
+	url := d.baseURL + "/api/data-application-service/frontend/v1/data-view/" + dataViewId + "/services"
 	res := &driven.GetDataViewServicesRes{}
 	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
