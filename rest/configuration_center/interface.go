@@ -37,6 +37,7 @@ type Driven interface {
 	GetApplication(ctx context.Context, id string) (*Apps, error)
 	// 获取应用列表，指定应用开发者
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
+	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -269,3 +270,21 @@ type Application struct {
 	// 名称
 	Name string `json:"name,omitempty"`
 }
+
+//region Generate 编码列表
+
+type CodeList struct {
+	// 编码列表
+	Entries []string `json:"entries,omitempty"`
+	// 编码的数量
+	TotalCount int `json:"total_count,omitempty"`
+}
+
+const (
+	GenerateCodeIdDataView        = "13daf448-d9c4-11ee-81aa-005056b4b3fc"
+	GenerateCodeIdDataCatalog     = "28fa2073-2b5f-4ab5-9630-c73800fed3e5"
+	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
+	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
+)
+
+//endregion

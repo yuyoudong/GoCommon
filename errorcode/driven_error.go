@@ -2,7 +2,7 @@ package errorcode
 
 // Model Name
 const (
-	drivenModelName = "Driven"
+	drivenModelName = "Common.Driven"
 )
 
 // Driven error
@@ -27,6 +27,8 @@ const (
 	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
 	GetAppsError                      = drivenPreCoder + "GetAppsError"
 	UsersRolesFailure                 = drivenPreCoder + "UsersRolesFailure"
+	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
+	GetStandardDictError              = drivenPreCoder + "GetStandardDictError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -116,6 +118,16 @@ var drivenErrorMap = ErrorCode{
 	},
 	UsersRolesFailure: {
 		Description: "获取当前用户所拥有的角色列表失败",
+	},
+	GenerateCodeError: {
+		Description: "配置中心生成编码规则失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetStandardDictError: {
+		Description: "获取数据标准码表失败",
+		Cause:       "",
+		Solution:    "检查standardization-backend服务",
 	},
 }
 
