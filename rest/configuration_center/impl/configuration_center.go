@@ -2,6 +2,19 @@ package impl
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"path"
+	"strconv"
+	"strings"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
@@ -12,15 +25,6 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"encoding/json"
-	"errors"
-	"fmt"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
-	"io"
-	"net/http"
-	"strconv"
-	"strings"
 )
 
 type ConfigurationCenterDriven struct {
@@ -513,6 +517,131 @@ func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Con
 	}
 	return nil
 
+}
+
+// UsersRoles implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) UsersRoles(ctx context.Context) ([]configuration_center.Role, error) {
+	url := fmt.Sprintf("%s/api/configuration-center/v1/users/roles", c.baseURL)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	interception.SeAuthorizationIfEmpty(ctx, req.Header)
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get user roles fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var roles []configuration_center.Role
+	if err := json.Unmarshal(body, &roles); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return roles, nil
+}
+
+// GetRoleIDs implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) GetRoleIDs(ctx context.Context, userID string) (roleIDs []string, err error) {
+	// url := fmt.Sprintf("%s/api/internal/configuration-center/v1/role-ids", c.baseURL)
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/internal/configuration-center/v1/role-ids")
+	// url query
+	query := make(url.Values)
+	query.Add("user_id", userID)
+	base.RawQuery = query.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get role ids fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	if err := json.Unmarshal(body, &roleIDs); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return roleIDs, nil
+}
+
+// ListApplicationsByDeveloperID implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) ListApplicationsByDeveloperID(ctx context.Context, id string) ([]configuration_center.Application, error) {
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/internal/configuration-center/v1/apps/application-developer", id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("list application  fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var result []configuration_center.Application
+	if err := json.Unmarshal(body, &result); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
 }
 
 type GetDataUsingTypeRes struct {

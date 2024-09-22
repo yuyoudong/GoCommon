@@ -76,16 +76,17 @@ const (
 	BusinessDiagnosis   Resource = 45 // 业务诊断
 	AuthService         Resource = 46 // 权限服务
 
-	CodeGenerationRule Resource = 47 // 编码生成规则
-	Code               Resource = 48 // 编码
-	DataUsingType      Resource = 49 // 资产或目录类型
-	GetDataUsingType   Resource = 50 // 获取资产或目录类型
-	TimestampBlacklist Resource = 51 // 业务更新时间戳黑名单
-	DownloadTask       Resource = 52 // 下载任务
-	ExploreTask        Resource = 53 // 探查任务
-	Completion         Resource = 54 // 业务名称补全
-
+	CodeGenerationRule    Resource = 47 // 编码生成规则
+	Code                  Resource = 48 // 编码
+	DataUsingType         Resource = 49 // 资产或目录类型
+	GetDataUsingType      Resource = 50 // 获取资产或目录类型
+	TimestampBlacklist    Resource = 51 // 业务更新时间戳黑名单
+	DownloadTask          Resource = 52 // 下载任务
+	ExploreTask           Resource = 53 // 探查任务
+	Completion            Resource = 54 // 业务名称补全
 	ApplicationManagement Resource = 55 // 应用管理
+	Apps                  Resource = 56 // 集成应用管理
+
 )
 
 func (i Resource) ToInt32() int32 {

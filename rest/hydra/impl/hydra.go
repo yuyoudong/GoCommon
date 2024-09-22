@@ -155,3 +155,48 @@ func (h *hydra) Introspect(ctx context.Context, token string) (info Ihydra.Token
 
 	return
 }
+
+// 获取账号名称
+func (h *hydra) GetClientNameById(ctx context.Context, id string) (clientName string, err error) {
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+	target := fmt.Sprintf("%v/admin/clients/%v", h.adminAddress, id)
+	//resp, err := h.client.Post(target, "application/x-www-form-urlencoded",
+	//	bytes.NewReader([]byte(fmt.Sprintf("token=%v", token))))
+	req, err := http.NewRequest(http.MethodGet, target, nil)
+	if err != nil {
+		log.WithContext(ctx).Error("GetClient NewRequest", zap.Error(err))
+		return
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := h.client.Do(req.WithContext(ctx))
+	if err != nil {
+		log.WithContext(ctx).Error("GetClient Post", zap.Error(err))
+		return
+	}
+
+	defer func() {
+		closeErr := resp.Body.Close()
+		if closeErr != nil {
+			//common.NewLogger().Errorln(closeErr)
+			log.WithContext(ctx).Error("GetClient resp.Body.Close", zap.Error(closeErr))
+
+		}
+	}()
+
+	body, err := io.ReadAll(resp.Body)
+	if (resp.StatusCode < http.StatusOK) || (resp.StatusCode >= http.StatusMultipleChoices) {
+		err = errors.New(string(body))
+		return
+	}
+
+	respParam := make(map[string]interface{})
+	err = jsoniter.Unmarshal(body, &respParam)
+	if err != nil {
+		return
+	}
+
+	// 访问者名称
+	clientName = respParam["client_name"].(string)
+	return
+}

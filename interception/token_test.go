@@ -69,3 +69,64 @@ func TestBearerTokenFromContext(t *testing.T) {
 		})
 	}
 }
+
+func TestBearerTokenFromContextCompatible(t *testing.T) {
+	type args struct {
+		ctx context.Context
+	}
+	tests := []struct {
+		name    string
+		args    args
+		want    string
+		wantErr error
+	}{
+		{
+			name: "set by NewContextWithBearerToken",
+			args: args{ctx: NewContextWithBearerToken(context.Background(), "BEARER_TOKEN_NewContextWithBearerToken")},
+			want: "BEARER_TOKEN_NewContextWithBearerToken",
+		},
+		{
+			name: "set by SetGinContextWithBearerToken",
+			args: args{ctx: newGinContextWith(SetGinContextWithBearerToken, "BEARER_TOKEN_SetGinContextWithBearerToken")},
+			want: "BEARER_TOKEN_SetGinContextWithBearerToken",
+		},
+		{
+			name: "set by NewContextWithAuth",
+			args: args{ctx: NewContextWithAuth(context.Background(), "Bearer BEARER_TOKEN_NewContextWithAuth")},
+			want: "BEARER_TOKEN_NewContextWithAuth",
+		},
+		{
+			name: "set by SetGinContextWithAuth",
+			args: args{ctx: newGinContextWith(SetGinContextWithAuth, "Bearer BEARER_TOKEN_SetGinContextWithAuth")},
+			want: "BEARER_TOKEN_SetGinContextWithAuth",
+		},
+		{
+			name: "set by context.WithValue BearerToken",
+			args: args{ctx: context.WithValue(context.Background(), Token, "BEARER_TOKEN_WITH_VALUE_BEARER_TOKEN")},
+			want: "BEARER_TOKEN_WITH_VALUE_BEARER_TOKEN",
+		},
+		{
+			name: "set by context.WithValue Authorization",
+			args: args{ctx: context.WithValue(context.Background(), Token, "Bearer BEARER_TOKEN_WITH_VALUE_AUTHORIZATION")},
+			want: "BEARER_TOKEN_WITH_VALUE_AUTHORIZATION",
+		},
+		{
+			name:    "not found",
+			args:    args{ctx: context.Background()},
+			wantErr: ErrNotExist,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := BearerTokenFromContextCompatible(tt.args.ctx)
+			assert.Equal(t, tt.want, got)
+			assert.ErrorIs(t, err, tt.wantErr)
+		})
+	}
+}
+
+func newGinContextWith[T any](setter func(*gin.Context, T), value T) *gin.Context {
+	c, _ := gin.CreateTestContext(nil)
+	setter(c, value)
+	return c
+}

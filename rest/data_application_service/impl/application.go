@@ -2,11 +2,19 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
 
+	"go.uber.org/zap"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 type DrivenImpl struct {
@@ -20,6 +28,40 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 		baseURL:    base.Service.DataApplicationServiceHost,
 		httpClient: httpClient,
 	}
+}
+
+// Service implements data_application_service.Driven.
+func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error) {
+	url := fmt.Sprintf("%s/api/data-application-service/v1/services/%s", d.baseURL, id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// authorization
+	interception.SeAuthorizationIfEmpty(ctx, req.Header)
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewGetApplicationFailure(id, resp.StatusCode, body)
+	}
+
+	result := &v1.Service{}
+	if err := json.Unmarshal(body, &result); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
 }
 
 func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
@@ -51,6 +93,43 @@ func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, f
 		result[node.SubjectDomainID] = node.RelationServiceNum
 	}
 	return result, nil
+}
+
+// ServiceOwnerID implements data_application_service.Driven.
+func (d *DrivenImpl) ServiceOwnerID(ctx context.Context, id string) (string, error) {
+	// return base.Call[string](ctx, d.httpClient, http.MethodGet, fmt.Sprintf("%s/api/data-application-service/internal/v1/services/%s/owner_id", d.baseURL, id), nil)
+	url := fmt.Sprintf("%s/api/data-application-service/internal/v1/services/%s/owner_id", d.baseURL, id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return "", errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return "", errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return "", errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get user roles fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return "", errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var ownerID string
+	if err := json.Unmarshal(body, &ownerID); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return "", errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return ownerID, nil
 }
 func (d *DrivenImpl) GetServicesDataView(ctx context.Context, serviceId string) (*driven.GetServicesDataViewRes, error) {
 	errorMsg := "ApplicationServiceDriven GetServicesDataView "

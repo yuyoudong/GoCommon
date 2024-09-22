@@ -14,6 +14,10 @@ type Driven interface {
 	QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*SubjectFormViewInfo, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
+	// 获取子视图（行列规则）ID 列表
+	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)
+	// 获取子视图（行列规则）所属逻辑视图的 ID
+	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
 }
 
 // region DeleteRelated
@@ -170,3 +174,8 @@ type FieldsRes struct {
 }
 
 //endregion
+
+type GetSubViewIDsOptions struct {
+	// 逻辑视图 ID，非空时返回属于这个逻辑视图的子视图（行列规则）ID 列表
+	LogicViewID string
+}

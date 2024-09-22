@@ -1,5 +1,7 @@
 package errorcode
 
+import "encoding/json"
+
 func init() {
 	RegisterErrorCode(baseErrorMap)
 }
@@ -35,4 +37,15 @@ var baseErrorMap = ErrorCode{
 		Description: "解析服务返回值错误",
 		Solution:    "请检查服务和返回值",
 	},
+}
+
+type UnmarshalResponseErrorDetail struct {
+	// error json.Unmarshal return
+	Error string `json:"error,omitempty"`
+	// response body was unmarshal by json
+	Body json.RawMessage `json:"body,omitempty"`
+}
+
+func NewUnmarshalResponseError(err error, responseBody []byte) error {
+	return Detail(UnmarshalResponseError, &UnmarshalResponseErrorDetail{Error: err.Error(), Body: responseBody})
 }

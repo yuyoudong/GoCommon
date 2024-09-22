@@ -4,7 +4,7 @@ import "context"
 
 // DrivenUserMgnt 服务处理接口
 type DrivenUserMgnt interface {
-	GetUserNameByUserID(ctx context.Context, userID string) (name string, isNormalUser bool, err error)
+	GetUserNameByUserID(ctx context.Context, userID string) (name string, isNormalUser bool, depInfos []*DepInfo, err error)
 	GetUserRolesByUserID(ctx context.Context, userID string) (roleTypes []RoleType, err error)
 	GetDepAllUsers(ctx context.Context, depID string) (userIDs []string, err error)
 	GetDepAllUserInfos(ctx context.Context, depID string) (userInfos []UserInfo, err error)
@@ -127,4 +127,9 @@ type DepartmentParentInfo struct {
 	ID        string
 	Name      string
 	ParentDep []DepartmentInfo
+}
+
+type DepInfo struct {
+	OrgCode string `json:"org_code"`
+	OrgName string `json:"org_name"`
 }

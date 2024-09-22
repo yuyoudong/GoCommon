@@ -25,10 +25,20 @@ type Driven interface {
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
+	HasAppsAccessPermission(ctx context.Context, uid string, resource string) (bool, error)
+	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
 	GetUsingType(ctx context.Context) (int, error)
+	//UsersRoles 返回当前用户拥有的角色列表
+	UsersRoles(ctx context.Context) ([]Role, error)
+	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
+	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
+	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
+	// 获取应用
+	GetApplication(ctx context.Context, id string) (*Apps, error)
+	// 获取应用列表，指定应用开发者
+	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 }
-
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
 	Name         string `json:"name"`           // 信息系统名称
@@ -222,6 +232,44 @@ type Role struct {
 }
 
 //endregion
+
+//region 应用授权信息
+type Apps struct {
+	ID             string   `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                                // 应用ID
+	Name           string   `json:"name" example:"name"`                                                                                              // 应用名称
+	Description    string   `json:"description" example:"description"`                                                                                // 应用描述
+	AccountName    string   `json:"account_name" example:"account_name"`                                                                              // 账号名称
+	AccountID      string   `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
+	AuthorityScope []string `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
+	CreatedAt      int64    `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
+	CreatedName    string   `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
+	UpdatedAt      int64    `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
+	UpdatedName    string   `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
+
+}
+
+//endregion
+type AppList struct {
+	Entries    []Apps `json:"entries"`
+	TotalCount int    `json:"total_count"`
+}
+
+func (a *AppList) CheckAppIDExists(id string) bool {
+	for _, v := range a.Entries {
+		if v.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+// 应用，仅包含部分字段，需要时再补充缺少的字段
+type Application struct {
+	// ID
+	ID string `json:"id,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
+}
 
 //region Generate 编码列表
 

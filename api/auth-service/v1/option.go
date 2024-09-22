@@ -44,3 +44,9 @@ type IndicatorAuthorizingRequestGetOptions struct {
 	// 是否获取指标授权申请所引用的资源
 	Reference bool `json:"reference,omitempty"`
 }
+
+// APIAuthorizingRequestGetOptions 定义获取接口授权申请的 query 参数
+type APIAuthorizingRequestGetOptions struct {
+	// 是否获取接口授权申请所引用的资源
+	Reference bool `json:"reference,omitempty"`
+}

@@ -11,6 +11,7 @@ const (
 	GetRolesInfo                      = drivenPreCoder + "GetRolesInfo"
 	GetInfoSystemDetail               = drivenPreCoder + "GetInfoSystemDetail"
 	GetAccessPermissionFailure        = drivenPreCoder + "GetAccessPermissionFailure"
+	GetAppListFailure                 = drivenPreCoder + "GetAppListFailure"
 	GetDepartmentList                 = drivenPreCoder + "GetDepartmentList"
 	GetDepartmentPrecision            = drivenPreCoder + "GetDepartmentPrecision"
 	SceneAnalysisDrivenError          = drivenPreCoder + "SceneAnalysisDrivenError"
@@ -24,6 +25,8 @@ const (
 	GetProcessBindByAuditTypeError    = drivenPreCoder + "GetProcessBindByAuditTypeError"
 	DeleteProcessBindByAuditTypeError = drivenPreCoder + "DeleteProcessBindByAuditTypeError"
 	AuditProcessNotExist              = drivenPreCoder + "AuditProcessNotExist"
+	GetAppsError                      = drivenPreCoder + "GetAppsError"
+	UsersRolesFailure                 = drivenPreCoder + "UsersRolesFailure"
 	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
 	GetStandardDictError              = drivenPreCoder + "GetStandardDictError"
 )
@@ -32,6 +35,11 @@ var drivenErrorMap = ErrorCode{
 
 	GetAccessPermissionFailure: {
 		Description: "配置中心获取访问权限失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetAppListFailure: {
+		Description: "配置中心获取应用列表失败",
 		Cause:       "",
 		Solution:    "",
 	},
@@ -103,6 +111,13 @@ var drivenErrorMap = ErrorCode{
 		Description: "调用配置中心服务获取到的绑定信息与workflow不一致",
 		Cause:       "",
 		Solution:    "请检查检查服务状态以及确定绑定流程是否正确",
+	},
+	GetAppsError: {
+		Description: "获取应用信息错误",
+		Solution:    "请重试",
+	},
+	UsersRolesFailure: {
+		Description: "获取当前用户所拥有的角色列表失败",
 	},
 	GenerateCodeError: {
 		Description: "配置中心生成编码规则失败",

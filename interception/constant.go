@@ -1,5 +1,8 @@
 package interception
 
+// Deprecated: Use middleware/v1.NewContextWithUser to create a new context
+// including given user. User middleware/v1.UserFromContext to get user from
+// context.
 const InfoName = "info"
 
 // Deprecated: To distinguish HTTP Header Authorization from Bearer Token, use
