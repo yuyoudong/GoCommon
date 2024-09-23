@@ -12,7 +12,6 @@ type Driven interface {
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	HasRoles(ctx context.Context, roles ...string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
-	GetInfoSystemsPrecisionInternal(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)

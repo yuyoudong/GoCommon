@@ -158,17 +158,8 @@ func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...strin
 
 // GetInfoSystemsPrecision 批量查询
 func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/info-system/precision", c.baseURL)
-	return c.getInfoSystemsPrecision(ctx, ids, urlStr)
-}
-func (c *ConfigurationCenterDriven) GetInfoSystemsPrecisionInternal(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
-	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/info-system/precision", c.baseURL)
-	return c.getInfoSystemsPrecision(ctx, ids, urlStr)
-
-}
-func (c *ConfigurationCenterDriven) getInfoSystemsPrecision(ctx context.Context, ids []string, urlStr string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
-
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/info-system/precision", c.baseURL)
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
 		params = append(params, "ids="+id)
