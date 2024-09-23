@@ -7,6 +7,7 @@ import (
 type Driven interface {
 	GetDataSubjectByPath(ctx context.Context, paths *GetDataSubjectByPathReq) (res *GetDataSubjectByPathRes, err error)
 	GetDataSubjectByID(ctx context.Context, ids []string) (res *DataSubjectListObject, err error)
+	GetSubjectList(ctx context.Context, parentId, subjectType string) (*DataSubjectListRes, error)
 }
 
 //region GetDataSubjectByPath
