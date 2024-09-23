@@ -29,6 +29,7 @@ const (
 	UsersRolesFailure                 = drivenPreCoder + "UsersRolesFailure"
 	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
 	GetStandardDictError              = drivenPreCoder + "GetStandardDictError"
+	GetSubjectListError               = drivenPreCoder + "GetSubjectListError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -128,6 +129,11 @@ var drivenErrorMap = ErrorCode{
 		Description: "获取数据标准码表失败",
 		Cause:       "",
 		Solution:    "检查standardization-backend服务",
+	},
+	GetSubjectListError: {
+		Description: "获取data-subject列表数据失败",
+		Cause:       "",
+		Solution:    "检查data-subject服务",
 	},
 }
 

@@ -100,7 +100,7 @@ func DOWithOutToken(ctx context.Context, errorMsg string, method string, urlStr 
 	return resp.StatusCode, body, nil
 }
 
-func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, req any, res any, code string) error {
+func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) error {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return errorcode.Detail(code, err.Error())
@@ -112,7 +112,7 @@ func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, me
 	case http.MethodDelete:
 		reqBody = nil
 	case http.MethodPost:
-		jsonReq, err := jsoniter.Marshal(req)
+		jsonReq, err := jsoniter.Marshal(postReq)
 		if err != nil {
 			log.WithContext(ctx).Error(errorMsg+" json.Marshal error", zap.Error(err))
 			return errorcode.Detail(code, err.Error())
@@ -146,7 +146,7 @@ func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, me
 	return nil
 }
 
-func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, req any, res any) (err error) {
+func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return
@@ -158,7 +158,7 @@ func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg stri
 	case http.MethodDelete:
 		reqBody = nil
 	case http.MethodPost:
-		jsonReq, err := jsoniter.Marshal(req)
+		jsonReq, err := jsoniter.Marshal(postReq)
 		if err != nil {
 			log.WithContext(ctx).Error(errorMsg+" json.Marshal error", zap.Error(err))
 			return err

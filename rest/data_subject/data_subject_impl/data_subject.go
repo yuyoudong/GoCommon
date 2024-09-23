@@ -80,3 +80,32 @@ func (d *DrivenImpl) GetDataSubjectByID(ctx context.Context, ids []string) (res 
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetSubjectList(ctx context.Context, parentId, subjectType string) (*data_subject.DataSubjectListRes, error) {
+	var res = &data_subject.DataSubjectListRes{}
+
+	// 至少获取一次，如果已经获取到的主题域数量小于总数，则继续获取
+	for offset := 1; offset == 1 || len(res.Entries) < res.TotalCount; offset++ {
+		pageRes, err := d.GetSubjectListWithOffset(ctx, parentId, subjectType, offset)
+		if err != nil {
+			return nil, err
+		}
+		res.Entries, res.TotalCount = append(res.Entries, pageRes.Entries...), pageRes.TotalCount
+	}
+
+	return res, nil
+}
+
+func (d *DrivenImpl) GetSubjectListWithOffset(ctx context.Context, parentId, subjectType string, offset int) (*data_subject.DataSubjectListRes, error) {
+	errorMsg := "DrivenDataSubject GetSubjectList "
+	urlStr := fmt.Sprintf("%s/api/data-subject/v1/subject-domains?parent_id=%s&type=%s&is_all=true&need_count=true&offset=%d", d.baseURL, parentId, subjectType, offset)
+	log.Infof(errorMsg+"%s", urlStr)
+
+	res := &data_subject.DataSubjectListRes{}
+
+	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, urlStr, nil, res)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}
