@@ -158,8 +158,16 @@ func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...strin
 
 // GetInfoSystemsPrecision 批量查询
 func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
-	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
 	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/info-system/precision", c.baseURL)
+	return c.getInfoSystemsPrecision(ctx, ids, urlStr)
+}
+func (c *ConfigurationCenterDriven) GetInfoSystemsPrecisionInternal(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/info-system/precision", c.baseURL)
+	return c.getInfoSystemsPrecision(ctx, ids, urlStr)
+
+}
+func (c *ConfigurationCenterDriven) getInfoSystemsPrecision(ctx context.Context, ids []string, urlStr string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
+	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
 
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
@@ -170,7 +178,6 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 	}
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))

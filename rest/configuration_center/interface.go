@@ -12,6 +12,7 @@ type Driven interface {
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
 	HasRoles(ctx context.Context, roles ...string) (bool, error)
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
+	GetInfoSystemsPrecisionInternal(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
@@ -233,7 +234,7 @@ type Role struct {
 
 //endregion
 
-//region 应用授权信息
+// region 应用授权信息
 type Apps struct {
 	ID             string   `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                                // 应用ID
 	Name           string   `json:"name" example:"name"`                                                                                              // 应用名称
@@ -248,7 +249,7 @@ type Apps struct {
 
 }
 
-//endregion
+// endregion
 type AppList struct {
 	Entries    []Apps `json:"entries"`
 	TotalCount int    `json:"total_count"`
