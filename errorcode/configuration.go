@@ -1,6 +1,10 @@
 package errorcode
 
-import "encoding/json"
+import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"encoding/json"
+	"go.uber.org/zap"
+)
 
 func init() {
 	RegisterErrorCode(configurationCenterErrorMap)
@@ -34,5 +38,6 @@ type GetApplicationFailureDetail struct {
 }
 
 func NewGetApplicationFailure(id string, statusCode int, body []byte) error {
+	log.Error("NewGetApplicationFailure http status error", zap.String("id", id), zap.Int("status", statusCode), zap.String("body", string(body)))
 	return Detail(GetApplicationFailure, &GetApplicationFailureDetail{ID: id, StatusCode: statusCode, Body: body})
 }
