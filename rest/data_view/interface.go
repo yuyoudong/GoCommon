@@ -124,6 +124,7 @@ type GetFormViewDetailsRes struct {
 	Owner                 string `json:"owner"`                    // 数据Owner
 	SceneAnalysisId       string `json:"scene_analysis_id"`        // 场景分析画布id
 	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
+	PublishAt             int64  `json:"publish_at"`               // 发布时间
 	CreatedAt             int64  `json:"created_at"`               // 创建时间
 	CreatedByUser         string `json:"created_by"`               // 创建人
 	UpdatedAt             int64  `json:"updated_at"`               // 编辑时间
