@@ -87,6 +87,8 @@ const (
 	ApplicationManagement Resource = 55 // 应用管理
 	Apps                  Resource = 56 // 集成应用管理
 
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubView Resource = 57
 )
 
 func (i Resource) ToInt32() int32 {

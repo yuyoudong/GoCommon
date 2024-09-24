@@ -102,6 +102,8 @@ const (
 	ApplicationManagementScope Scope = -74 // 应用管理
 	AppsScope                  Scope = -75 // 集成应用管理
 
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewsScope Scope = -76
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -188,6 +190,9 @@ type ScopeTransfer struct {
 	CompletionScope            int32 `type:"-73"`
 	ApplicationManagementScope int32 `type:"-74"`
 	AppsScope                  int32 `type:"-75"`
+
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewScope int32 `type:"-76"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -265,6 +270,9 @@ type Normal struct {
 	CompletionScope            int32 `json:"completion"`
 	ApplicationManagementScope int32 `json:"application_management"`
 	AppsScope                  int32 `json:"apps"`
+
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewScope int32 `json:"auth_service_sub_view"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
