@@ -108,6 +108,8 @@ const (
 	AuthServiceLogicViewAuthorizingRequestScope = -77
 	// 权限服务 - 指标授权申请
 	AuthServiceIndicatorAuthorizingRequestScope = -78
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope = -78
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -201,6 +203,8 @@ type ScopeTransfer struct {
 	AuthServiceLogicViewAuthorizingRequestScope int32 `type:"-77"`
 	// 权限服务 - 指标授权申请
 	AuthServiceIndicatorAuthorizingRequestScope int32 `type:"-78"`
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope int32 `type:"-79"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -285,6 +289,8 @@ type Normal struct {
 	AuthServiceLogicViewAuthorizingRequestScope int32 `json:"auth_service_logic_view_authorizing_request"`
 	// 权限服务 - 指标授权申请
 	AuthServiceIndicatorAuthorizingRequestScope int32 `json:"auth_service_indicator_authorizing_request"`
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope int32 `json:"auth_service_api_authorizing_request"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

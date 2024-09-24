@@ -93,6 +93,8 @@ const (
 	AuthServiceLogicViewAuthorizingRequest Resource = 58
 	// 权限服务 - 指标授权申请
 	AuthServiceIndicatorAuthorizingRequest Resource = 59
+	// 授权服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequest Resource = 60
 )
 
 func (i Resource) ToInt32() int32 {
