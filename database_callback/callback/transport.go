@@ -96,11 +96,11 @@ func (t *Transporter) Send(ctx context.Context, r *Record, models ...DataModel) 
 				fmt.Printf("query callback model error,%v\n", err)
 				return
 			}
-			timestamp := time.Now().UnixNano()
-			fmt.Printf("%v: %s: callback mode send :%s\n", timestamp, transport.Name, printModel(msg))
+			nowTimeFmt := time.Now().Format("2006-01-02 15:04:05")
+			fmt.Printf("%v: %s: callback mode send :%s\n", nowTimeFmt, transport.Name, printModel(msg))
 			err = transport.Send(ctx, msg)
 			if err != nil {
-				fmt.Printf("%v:  %s:  callback mode send error %v\n", timestamp, transport.Name, err.Error())
+				fmt.Printf("%v:  %s:  callback mode send error %v\n", nowTimeFmt, transport.Name, err.Error())
 			}
 		}
 	}

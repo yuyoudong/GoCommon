@@ -151,6 +151,7 @@ func sqlOperation(sql string) string {
 }
 
 func extractTableNameFromSQL(sql string) string {
+	sql = strings.ReplaceAll(sql, "`", "") //去掉`的影响
 	// 它假设表名紧跟在"FROM"（对于DELETE）或操作之后（对于INSERT/UPDATE），并且没有别名或复杂的子查询
 	re := regexp.MustCompile(`(?i)(?:FROM|INSERT INTO|UPDATE) (\w+)`)
 	matches := re.FindAllStringSubmatch(sql, -1)
@@ -192,6 +193,7 @@ func IsTx(db *gorm.DB) bool {
 
 func HasCommited(connPool gorm.ConnPool) bool {
 	if tx, ok := connPool.(*sql.Tx); ok && tx != nil && !reflect.ValueOf(tx).IsNil() {
+		fmt.Printf("tx pointer: %p", tx)
 		vtx := reflect.ValueOf(tx)
 		if vtx.Kind() == reflect.Pointer {
 			vtx = vtx.Elem()
@@ -203,11 +205,7 @@ func HasCommited(connPool gorm.ConnPool) bool {
 		if !field.IsValid() {
 			return false
 		}
-		if !(field.Kind() == reflect.Int ||
-			field.Kind() == reflect.Int8 ||
-			field.Kind() == reflect.Int16 ||
-			field.Kind() == reflect.Int32 ||
-			field.Kind() == reflect.Int64) {
+		if field.Kind() != reflect.Int32 {
 			return false
 		}
 		return field.Int() == 1
