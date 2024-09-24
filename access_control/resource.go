@@ -89,6 +89,8 @@ const (
 
 	// 权限服务 - 子视图（行列规则）
 	AuthServiceSubView Resource = 57
+	// 权限服务 - 逻辑视图授权申请
+	AuthServiceLogicViewAuthorizingRequest Resource = 58
 )
 
 func (i Resource) ToInt32() int32 {
