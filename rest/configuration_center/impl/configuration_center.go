@@ -130,7 +130,7 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 		return false, errorcode.Detail(errorcode.GetRolesInfo, errors.New("403 UserNotHavePermission"))
 	} else {
 		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
-		return false, errorcode.Desc(errorcode.GetRolesInfo)
+		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
 	}
 }
 
@@ -199,7 +199,7 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -249,7 +249,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -291,7 +291,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcesByType(ctx context.Context, da
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -332,7 +332,7 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -371,7 +371,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, reqPa
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDepartmentList)
+			return nil, errorcode.Desc(errorcode.GetDepartmentList, errors.New("http status error: "+resp.Status))
 		}
 	}
 
@@ -424,7 +424,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDepartmentPrecision)
+			return nil, errorcode.Desc(errorcode.GetDepartmentPrecision, errors.New("http status error: "+resp.Status))
 		}
 	}
 
