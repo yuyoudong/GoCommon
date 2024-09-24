@@ -106,6 +106,8 @@ const (
 	AuthServiceSubViewsScope Scope = -76
 	// 权限服务 - 逻辑视图授权申请
 	AuthServiceLogicViewAuthorizingRequestScope = -77
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope = -78
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -197,6 +199,8 @@ type ScopeTransfer struct {
 	AuthServiceSubViewScope int32 `type:"-76"`
 	// 权限服务 - 逻辑视图授权申请
 	AuthServiceLogicViewAuthorizingRequestScope int32 `type:"-77"`
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope int32 `type:"-78"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -279,6 +283,8 @@ type Normal struct {
 	AuthServiceSubViewScope int32 `json:"auth_service_sub_view"`
 	// 权限服务 - 逻辑视图授权申请
 	AuthServiceLogicViewAuthorizingRequestScope int32 `json:"auth_service_logic_view_authorizing_request"`
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope int32 `json:"auth_service_indicator_authorizing_request"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
