@@ -3,6 +3,7 @@ package impl
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -70,7 +71,7 @@ func (d *DrivenImpl) DeleteRelated(ctx context.Context, req *driven.DeleteRelate
 		return errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 	} else {
 		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
-		return errorcode.Desc(errorcode.CascadeDeleteSubjectDomainViewRelatedError)
+		return errorcode.Desc(errorcode.CascadeDeleteSubjectDomainViewRelatedError, errors.New("http status error: "+resp.Status))
 	}
 }
 
@@ -161,7 +162,7 @@ func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDataViewDetailsError)
+			return nil, errorcode.Desc(errorcode.GetDataViewDetailsError, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -204,7 +205,7 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDataViewFieldError)
+			return nil, errorcode.Desc(errorcode.GetDataViewFieldError, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
