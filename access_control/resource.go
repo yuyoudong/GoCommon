@@ -97,6 +97,8 @@ const (
 	AuthServiceAPIAuthorizingRequest Resource = 60
 	// 授权服务 - 策略详情
 	AuthServicePolicy Resource = 61
+
+	ExceptSystemMgm Resource = 61 // 泛指非系统管理资源
 )
 
 func (i Resource) ToInt32() int32 {
