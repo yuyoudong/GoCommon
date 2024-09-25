@@ -159,7 +159,7 @@ func (d *DrivenImpl) InternalGetServiceDetail(ctx context.Context, id string) (*
 	url := d.baseURL + "/api/internal/data-application-service/v1/services/" + id
 	res := &v1.Service{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	err := base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
 	}
