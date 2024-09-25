@@ -112,3 +112,58 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		c.Next()
 	}
 }
+
+// ShouldTokenInterception implements middleware.Middleware.
+func (m *Middleware) ShouldTokenInterception() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		ctx, span := af_trace.StartInternalSpan(c)
+		defer span.End()
+
+		auth := c.GetHeader("Authorization")
+		if auth == "" {
+			return
+		}
+		interception.SetGinContextWithAuth(c, auth)
+
+		if !strings.HasPrefix(auth, "Bearer ") {
+			return
+		}
+		bearerToken := strings.TrimPrefix(auth, "Bearer ")
+		interception.SetGinContextWithBearerToken(c, bearerToken)
+
+		info, err := m.hydra.Introspect(ctx, bearerToken)
+		if err != nil || !info.Active {
+			span.RecordError(err)
+			return
+		}
+
+		switch {
+		// 访问者是一个应用
+		case info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App:
+			// 根据名称判断是不是虚拟化引擎的内部账号，如果是，后面不检查权限
+			name, err := m.hydra.GetClientNameById(ctx, info.VisitorID)
+			if err != nil {
+				span.RecordError(err)
+				return
+			}
+			if name == middleware.VirtualEngineApp {
+				// TODO: 添加方法，根据 Context 判断请求是否来自虚拟化引擎
+				return
+			}
+			// 获取 hydra 账号对应的 AnyFabric 应用
+			app, err := m.configurationCenterDriven.GetAppsByAccountId(ctx, info.VisitorID)
+			// 未找到对应的 AnyFabric 时，返回的 err 为 nil，app.ID 为 空
+			if err != nil || app.ID == "" {
+				span.RecordError(err)
+				return
+			}
+			// 保存访问者到 Context 用于鉴权
+			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: app.ID})
+
+		// 访问者是一个用户
+		default:
+			// 保存访问者到 Context 用于鉴权
+			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectUser, ID: info.VisitorID})
+		}
+	}
+}
