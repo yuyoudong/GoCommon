@@ -1,13 +1,23 @@
 package middleware
 
 import (
+	"github.com/gin-gonic/gin"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
-	"github.com/gin-gonic/gin"
 )
 
 type Middleware interface {
 	TokenInterception() gin.HandlerFunc
+	// ShouldTokenInterception 尝试 token interception，即使失败不终止
+	// gin.Context 处理 request
+	//
+	// 经过此中间件的 gin.Context 支持：
+	//
+	//  - 通过 interception.AuthFromContext 获取 HTTP Header Authorization 用于身份认证
+	//  - 通过 interception.BearerTokenFromContext 获取 Bearer Token 用于身份认证
+	//  - 通过 interception.AuthServiceSubjectFromContext 获取 auth-service Subject 用于鉴权
+	ShouldTokenInterception() gin.HandlerFunc
 	AccessControl(resource access_control.Resource) gin.HandlerFunc
 	MultipleAccessControl(resources ...access_control.Resource) gin.HandlerFunc
 	AccessControlWithAccessType(accessType access_control.AccessType, resource access_control.Resource) gin.HandlerFunc
