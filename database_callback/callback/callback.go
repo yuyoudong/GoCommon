@@ -23,7 +23,7 @@ const (
 const (
 	ChanSize                   = 10000 //暂存的记录总数
 	MaxSubGoRoutineSize        = 10
-	MaxCommitWaitCheckInterval = 10 * time.Second
+	MaxCommitWaitCheckInterval = 5 * time.Second
 	CommitCheckInterval        = 1 * time.Millisecond
 )
 
