@@ -24,7 +24,7 @@ const (
 	ChanSize                   = 10000 //暂存的记录总数
 	MaxSubGoRoutineSize        = 10
 	MaxCommitWaitCheckInterval = 10 * time.Second
-	CommitCheckInterval        = 10 * time.Millisecond
+	CommitCheckInterval        = 1 * time.Millisecond
 )
 
 type DatabaseCallback struct {
@@ -163,9 +163,8 @@ func (d *DatabaseCallback) handle(record *Record) {
 	i := <-d.gc
 	go func() {
 		//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
-		if txResult := d.WaitTx(record); !txResult || record.db.Error != nil {
-			return
-		}
+		//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
+		d.WaitTx(record)
 		d.transporter.Handle(record)
 		d.gc <- i
 	}()
@@ -178,7 +177,10 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 	}
 	timeout := time.NewTimer(MaxCommitWaitCheckInterval)
 	ti := time.NewTimer(CommitCheckInterval)
-	defer func() { timeout.Stop() }()
+	defer func() {
+		timeout.Stop()
+		ti.Stop()
+	}()
 
 	sch := make(chan any, 500)
 	lock := d.InGroup(r.ID, sch)
