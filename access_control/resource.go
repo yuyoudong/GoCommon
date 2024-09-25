@@ -95,6 +95,8 @@ const (
 	AuthServiceIndicatorAuthorizingRequest Resource = 59
 	// 授权服务 - 接口授权申请
 	AuthServiceAPIAuthorizingRequest Resource = 60
+	// 授权服务 - 策略详情
+	AuthServicePolicy Resource = 61
 )
 
 func (i Resource) ToInt32() int32 {
