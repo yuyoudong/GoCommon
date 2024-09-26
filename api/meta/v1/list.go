@@ -13,9 +13,9 @@ type ListOptions struct {
 	// 每页显示的数量
 	Limit int `json:"limit,omitempty" form:"limit"`
 	// 排序所用字段
-	Sort string
+	Sort string `json:"sort,omitempty" form:"sort"`
 	// 排序的方向
-	Direction Direction
+	Direction Direction `json:"direction,omitempty" form:"direction"`
 }
 
 // 排序方向
