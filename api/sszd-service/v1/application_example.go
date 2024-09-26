@@ -87,3 +87,16 @@ const (
 	// 未上报
 	ApplicationUnreported ApplicationExampleStatus = "Unreported"
 )
+
+// 获取应用案例列表的选项
+type ApplicationExampleListOptions struct {
+	meta.ListOptions
+	// 返回指定来源的应用案例
+	Source ApplicationExampleSource `json:"source,omitempty" form:"source"`
+	// 非空时，过滤名称包含指定值的应用案例，模糊匹配
+	Name string `json:"name,omitempty" form:"name"`
+	// 非空时，过滤指定状态的应用案例
+	Status ApplicationExampleStatus `json:"status,omitempty" form:"status"`
+	// 非空时，过滤属于指定部门及其子部门的应用案例
+	DepartmentID string `json:"department_id,omitempty" form:"department_id"`
+}
