@@ -127,10 +127,10 @@ func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, isOperator bool, id
 func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven.GetFormViewDetailsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewDetails"
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s/details", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s/details", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	//request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
