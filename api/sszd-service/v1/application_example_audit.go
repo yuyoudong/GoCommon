@@ -20,6 +20,9 @@ type ApplicationExampleAudit struct {
 	CreationTimestamp time.Time `json:"creation_timestamp,omitempty"`
 }
 
+// 应用案例审核列表
+type ApplicationExampleAuditList meta.List[ApplicationExampleAudit]
+
 // 应用案例审核类型
 type ApplicationExampleAuditType string
 
