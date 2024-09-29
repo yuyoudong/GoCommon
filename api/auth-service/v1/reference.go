@@ -2,10 +2,20 @@ package v1
 
 // ReferenceSource 定义引用的资源。有且只有一个属性会被设置。
 type ReferenceSource struct {
+	// application 代表引用的应用
+	Application *ApplicationSource `json:"application,omitempty"`
 	// department 代表引用的部门
 	Department *DepartmentSource `json:"department,omitempty"`
 	// user 代表引用的用户
 	User *UserSource `json:"user,omitempty"`
+}
+
+// ApplicationSource 定义引用的应用
+type ApplicationSource struct {
+	// ID
+	ID string `json:"id,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
 }
 
 // UserSource 定义引用的用户

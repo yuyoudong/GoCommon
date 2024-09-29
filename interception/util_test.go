@@ -28,7 +28,7 @@ func TestSeAuthorizationIfEmpty(t *testing.T) {
 		{
 			name: "NewContextWithBearerToken",
 			ctx:  NewContextWithBearerToken(context.Background(), "BEARER_TOKEN_0000"),
-			want: "BEARER_TOKEN_0000",
+			want: "Bearer BEARER_TOKEN_0000",
 		},
 		{
 			name: "NewContextWithBearerToken",
@@ -37,7 +37,7 @@ func TestSeAuthorizationIfEmpty(t *testing.T) {
 				SetGinContextWithBearerToken(c, "BEARER_TOKEN_1111")
 				return c
 			}(),
-			want: "BEARER_TOKEN_1111",
+			want: "Bearer BEARER_TOKEN_1111",
 		},
 		{
 			name: "NewContextWithAuth",

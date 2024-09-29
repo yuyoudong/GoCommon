@@ -2,6 +2,7 @@ package interception
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
@@ -16,7 +17,7 @@ func SeAuthorizationIfEmpty(ctx context.Context, h http.Header) {
 	}
 
 	if t, err := BearerTokenFromContext(ctx); err == nil {
-		h.Set("Authorization", t)
+		h.Set("Authorization", fmt.Sprintf("Bearer %s", t))
 		return
 	}
 

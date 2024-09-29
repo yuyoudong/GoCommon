@@ -7,7 +7,14 @@ import (
 )
 
 var supportedSubjectTypes = sets.New(
+	v1.SubjectAPP,
 	v1.SubjectUser,
+)
+var supportedObjectTypes = sets.New(
+	v1.ObjectAPI,
+	v1.ObjectDataView,
+	v1.ObjectIndicator,
+	v1.ObjectSubView,
 )
 var supportedActions = sets.New(
 	v1.ActionDownload,
@@ -20,10 +27,10 @@ type validateSubjectPolicyOptions struct {
 }
 
 func validateSubjectPolicy(policy *v1.SubjectPolicy, fldPath *field.Path, opts *validateSubjectPolicyOptions) (allErrs field.ErrorList) {
-	// 当前仅支持 user，不支持 role，domain
+	// 当前仅支持 app, user，不支持 role，domain
 	if policy.Subject.Type == "" {
 		allErrs = append(allErrs, field.Required(fldPath.Child("subject_type"), ""))
-	} else if policy.Subject.Type != v1.SubjectUser {
+	} else if !supportedSubjectTypes.Has(policy.Type) {
 		allErrs = append(allErrs, field.NotSupported(fldPath.Child("subject_type"), policy.Subject.Type, sets.List(supportedSubjectTypes)))
 	}
 

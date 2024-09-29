@@ -25,11 +25,33 @@ func Test_validateSubjectPolicy(t *testing.T) {
 		want field.ErrorList
 	}{
 		{
-			name: "valid",
+			name: "supported subject type user",
 			args: args{
 				policy: &v1.SubjectPolicy{
 					Subject: v1.Subject{
 						Type: v1.SubjectUser,
+						ID:   userID0,
+					},
+					Actions: []v1.Action{
+						v1.ActionRead,
+						v1.ActionDownload,
+					},
+				},
+				fldPath: fldPathTest,
+				opts: &validateSubjectPolicyOptions{
+					supportedActions: sets.New(
+						v1.ActionRead,
+						v1.ActionDownload,
+					),
+				},
+			},
+		},
+		{
+			name: "supported subject type app",
+			args: args{
+				policy: &v1.SubjectPolicy{
+					Subject: v1.Subject{
+						Type: v1.SubjectAPP,
 						ID:   userID0,
 					},
 					Actions: []v1.Action{
@@ -98,7 +120,7 @@ func Test_validateSubjectPolicy(t *testing.T) {
 					Type:     field.ErrorTypeNotSupported,
 					Field:    "test.subject_type",
 					BadValue: v1.SubjectRole,
-					Detail:   "test.subject_type 必须是 user",
+					Detail:   "test.subject_type 必须是 app, user 中的一个",
 				},
 			},
 		},
@@ -128,7 +150,7 @@ func Test_validateSubjectPolicy(t *testing.T) {
 					Type:     field.ErrorTypeNotSupported,
 					Field:    "test.subject_type",
 					BadValue: v1.SubjectDepartment,
-					Detail:   "test.subject_type 必须是 user",
+					Detail:   "test.subject_type 必须是 app, user 中的一个",
 				},
 			},
 		},

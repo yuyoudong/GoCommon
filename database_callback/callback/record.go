@@ -11,6 +11,7 @@ import (
 )
 
 type Record struct {
+	ID          string //DB的ID，同一个事务内部，ID一致
 	db          *gorm.DB
 	IsTx        bool          //是否是事务
 	Value       reflect.Value //gorm.statement.ReflectValue
@@ -93,7 +94,7 @@ func (r *Record) modelsFormBean() []DataModel {
 func (r *Record) modelsFormSQL() []DataModel {
 	newSQL := toSelectSQL(r.SQL)
 	if newSQL == "" || r.TableName == "" {
-		fmt.Printf("can not find table name or invalid SQL from %v to %v,record: %v", r.SQL, newSQL, printModel(r))
+		fmt.Printf("can not find table name or invalid SQL from %v to %v,record: %v\n", r.SQL, newSQL, printModel(r))
 		return nil
 	}
 	data, err := queryFromSQL(context.Background(), r.db, newSQL)

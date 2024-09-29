@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"gorm.io/gorm"
 	"runtime"
-	"sync"
 	"time"
 )
 
@@ -24,17 +23,17 @@ const (
 const (
 	ChanSize                   = 10000 //暂存的记录总数
 	MaxSubGoRoutineSize        = 10
-	MaxCommitWaitCheckInterval = 10 * time.Second
-	CommitCheckInterval        = 500 * time.Millisecond
+	MaxCommitWaitCheckInterval = 5 * time.Second
+	CommitCheckInterval        = 1 * time.Millisecond
 )
 
 type DatabaseCallback struct {
 	db          *gorm.DB
+	txGroups    txGroups
 	transporter Transporter
 	workerSize  int
 	rc          chan *Record
 	gc          chan int
-	lock        *sync.RWMutex
 }
 
 type RegisterItem struct {
@@ -46,11 +45,11 @@ type RegisterItem struct {
 func NewDatabaseCallback(db *gorm.DB) *DatabaseCallback {
 	callback := &DatabaseCallback{
 		db:          db,
+		txGroups:    NewTxGroups(),
 		transporter: NewTransporter(),
 		rc:          make(chan *Record, ChanSize),
 		workerSize:  MaxSubGoRoutineSize,
 		gc:          make(chan int, MaxSubGoRoutineSize),
-		lock:        &sync.RWMutex{},
 	}
 	for i := 0; i < MaxSubGoRoutineSize; i++ {
 		callback.gc <- i
@@ -123,6 +122,7 @@ func (d *DatabaseCallback) Entry(db *gorm.DB, ormMethod, position string) {
 		return
 	}
 	record := &Record{
+		ID:          fmt.Sprintf("%p", d.db),
 		db:          d.db,
 		StatementID: StatementID(db.Statement),
 		TableName:   tableName,
@@ -162,31 +162,52 @@ func (d *DatabaseCallback) Run() {
 func (d *DatabaseCallback) handle(record *Record) {
 	i := <-d.gc
 	go func() {
+		//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
+		//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
 		d.WaitTx(record)
 		d.transporter.Handle(record)
 		d.gc <- i
 	}()
 }
 
-func (d *DatabaseCallback) WaitTx(r *Record) {
+// WaitTx 等待事务结束，如果true代表可以继续执行下去，如果不是，代表不可以执行下去
+func (d *DatabaseCallback) WaitTx(r *Record) bool {
 	if !r.IsTx {
-		return
+		return true
 	}
 	timeout := time.NewTimer(MaxCommitWaitCheckInterval)
-	ticker := time.NewTicker(CommitCheckInterval)
+	ti := time.NewTimer(CommitCheckInterval)
 	defer func() {
 		timeout.Stop()
-		ticker.Stop()
+		ti.Stop()
 	}()
+
+	sch := make(chan any, 500)
+	lock := d.InGroup(r.ID, sch)
+
+	defer func() {
+		d.CloseGroup(r.ID)
+	}()
+
 	for {
 		select {
+		case _, ok := <-sch:
+			if !ok {
+				return false
+			}
+			return true
 		case <-timeout.C:
-			fmt.Printf("record not commitedstate %v; ", printModel(r))
-			return
-		case <-ticker.C:
+			fmt.Printf("record not commitedstate %v;\n", printModel(r.DataModels))
+			d.CloseGroup(r.ID)
+			return false
+		case <-ti.C:
+			lock.Lock()
 			hasCommited := HasCommited(r.ConnPool)
+			lock.Unlock()
+
 			if hasCommited {
-				return
+				d.ReleaseGroup(r.ID)
+				return true
 			}
 		}
 	}

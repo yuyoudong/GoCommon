@@ -2,6 +2,19 @@ package impl
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"path"
+	"strconv"
+	"strings"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
@@ -12,14 +25,6 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"errors"
-	"fmt"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
-	"io"
-	"net/http"
-	"strconv"
-	"strings"
 )
 
 type ConfigurationCenterDriven struct {
@@ -125,7 +130,7 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 		return false, errorcode.Detail(errorcode.GetRolesInfo, errors.New("403 UserNotHavePermission"))
 	} else {
 		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
-		return false, errorcode.Desc(errorcode.GetRolesInfo)
+		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
 	}
 }
 
@@ -154,8 +159,7 @@ func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...strin
 // GetInfoSystemsPrecision 批量查询
 func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/info-system/precision", c.baseURL)
-
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/info-system/precision", c.baseURL)
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
 		params = append(params, "ids="+id)
@@ -165,7 +169,6 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 	}
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
@@ -196,7 +199,7 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -246,7 +249,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -288,7 +291,7 @@ func (c *ConfigurationCenterDriven) GetDataSourcesByType(ctx context.Context, da
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -329,7 +332,7 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail)
+			return nil, errorcode.Desc(errorcode.GetInfoSystemDetail, errors.New("http status error: "+resp.Status))
 		}
 	}
 }
@@ -368,7 +371,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, reqPa
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDepartmentList)
+			return nil, errorcode.Desc(errorcode.GetDepartmentList, errors.New("http status error: "+resp.Status))
 		}
 	}
 
@@ -421,7 +424,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentPrecision(ctx context.Context, 
 			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 		} else {
 			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
-			return nil, errorcode.Desc(errorcode.GetDepartmentPrecision)
+			return nil, errorcode.Desc(errorcode.GetDepartmentPrecision, errors.New("http status error: "+resp.Status))
 		}
 	}
 
@@ -485,7 +488,7 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 			return nil, err
 		}
 
-		if processDefinition.Key != res.ProcDefKey {
+		if processDefinition == nil || processDefinition.Key != res.ProcDefKey || processDefinition.Type != res.AuditType || processDefinition.Effectivity > 0 {
 			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
 			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
 		}
@@ -512,6 +515,131 @@ func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Con
 	}
 	return nil
 
+}
+
+// UsersRoles implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) UsersRoles(ctx context.Context) ([]configuration_center.Role, error) {
+	url := fmt.Sprintf("%s/api/configuration-center/v1/users/roles", c.baseURL)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	interception.SeAuthorizationIfEmpty(ctx, req.Header)
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get user roles fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var roles []configuration_center.Role
+	if err := json.Unmarshal(body, &roles); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return roles, nil
+}
+
+// GetRoleIDs implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) GetRoleIDs(ctx context.Context, userID string) (roleIDs []string, err error) {
+	// url := fmt.Sprintf("%s/api/internal/configuration-center/v1/role-ids", c.baseURL)
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/internal/configuration-center/v1/role-ids")
+	// url query
+	query := make(url.Values)
+	query.Add("user_id", userID)
+	base.RawQuery = query.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("get role ids fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	if err := json.Unmarshal(body, &roleIDs); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return roleIDs, nil
+}
+
+// ListApplicationsByDeveloperID implements configuration_center.Driven.
+func (c *ConfigurationCenterDriven) ListApplicationsByDeveloperID(ctx context.Context, id string) ([]configuration_center.Application, error) {
+	base, err := url.Parse(c.baseURL)
+	if err != nil {
+		log.Error("parse configuration-center url fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	// url path
+	base.Path = path.Join(base.Path, "/api/internal/configuration-center/v1/apps/application-developer", id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		log.Error("create http request fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("read http response body fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Error("list application  fail", zap.Int("statusCode", resp.StatusCode), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UsersRolesFailure, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	var result []configuration_center.Application
+	if err := json.Unmarshal(body, &result); err != nil {
+		log.Error("decode response body fail", zap.Error(err), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(body)})
+	}
+
+	return result, nil
 }
 
 type GetDataUsingTypeRes struct {
@@ -541,4 +669,34 @@ func (c *ConfigurationCenterDriven) GetUsingType(ctx context.Context) (t int, er
 	}
 	return res.Using, nil
 
+}
+
+func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, count int) (*configuration_center.CodeList, error) {
+	msg := "DrivenConfigurationCenter Generate "
+	if count == 0 {
+		return &configuration_center.CodeList{TotalCount: 0}, nil
+	}
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/code-generation-rules/%s/generation", c.baseURL, id)
+	log.Info("ConfigurationCenterDriven Generate request", zap.Int("count", count), zap.String("url", urlStr))
+
+	statusCode, body, err := base.DOWithToken(ctx, msg, http.MethodPost, urlStr, c.client, &GenerateRequest{Count: count})
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GenerateCodeError, err.Error())
+	}
+
+	log.WithContext(ctx).Info("response", zap.Int("statusCode", statusCode), zap.ByteString("body", body))
+
+	if statusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK(msg, statusCode, body)
+	}
+
+	list := &configuration_center.CodeList{}
+	if err := json.Unmarshal(body, list); err != nil {
+		return nil, err
+	}
+	return list, nil
+}
+
+type GenerateRequest struct {
+	Count int `json:"count,omitempty"`
 }

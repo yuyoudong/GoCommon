@@ -1,10 +1,11 @@
 package errorcode
 
 import (
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agcodes"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agerrors"
 	"fmt"
 	"regexp"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agcodes"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agerrors"
 )
 
 // Model Name
@@ -34,6 +35,8 @@ const (
 	HydraException                        = publicPreCoder + "HydraException"
 	AuthenticationFailure                 = publicPreCoder + "AuthenticationFailure"
 	GetUserInfoFailure                    = publicPreCoder + "GetUserInfoFailure"
+	GetAppInfoFailure                     = publicPreCoder + "GetAppInfoFailure"
+	GetProtonAppInfoFailure               = publicPreCoder + "GetProtonAppInfoFailure"
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
@@ -94,6 +97,16 @@ var publicErrorMap = ErrorCode{
 	},
 	GetUserInfoFailure: {
 		Description: "获取用户信息失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetAppInfoFailure: {
+		Description: "获取应用信息失败",
+		Cause:       "",
+		Solution:    "",
+	},
+	GetProtonAppInfoFailure: {
+		Description: "获取部署控制台应用信息失败",
 		Cause:       "",
 		Solution:    "",
 	},

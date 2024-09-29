@@ -91,16 +91,25 @@ const (
 	BusinessDiagnosisScope   Scope = -64 // 业务诊断
 	AuthServiceScope         Scope = -65 // 权限服务
 
-	CodeGenerationRuleScope Scope = -66 // 编码生成规则 47
-	CodeScope               Scope = -67 // 编码生成规则 48
-	DataUsingTypeScope      Scope = -68 // 资源类型管理
-	GetDataUsingTypeScope   Scope = -69 // 获取资源类型管理
-	TimestampBlacklistScope Scope = -70 // 业务更新时间戳黑名单
-	DownloadTaskScope       Scope = -71 // 下载任务
-	ExploreTaskScope        Scope = -72 // 探查任务
-	CompletionScope         Scope = -73 // 业务名称补全
-
+	CodeGenerationRuleScope    Scope = -66 // 编码生成规则 47
+	CodeScope                  Scope = -67 // 编码生成规则 48
+	DataUsingTypeScope         Scope = -68 // 资源类型管理
+	GetDataUsingTypeScope      Scope = -69 // 获取资源类型管理
+	TimestampBlacklistScope    Scope = -70 // 业务更新时间戳黑名单
+	DownloadTaskScope          Scope = -71 // 下载任务
+	ExploreTaskScope           Scope = -72 // 探查任务
+	CompletionScope            Scope = -73 // 业务名称补全
 	ApplicationManagementScope Scope = -74 // 应用管理
+	AppsScope                  Scope = -75 // 集成应用管理
+
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewsScope Scope = -76
+	// 权限服务 - 逻辑视图授权申请
+	AuthServiceLogicViewAuthorizingRequestScope = -77
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope = -78
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope = -78
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -179,14 +188,23 @@ type ScopeTransfer struct {
 	BusinessDiagnosisScope   int32 `type:"-64"` // 业务诊断
 	AuthServiceScope         int32 `type:"-65"` // 权限服务
 
-	CodeGenerationRuleScope int32 `type:"-66"`
-	DataUsingTypeScope      int32 `type:"-68"`
-	TimestampBlacklistScope int32 `type:"-70"`
-	DownloadTaskScope       int32 `type:"-71"`
-	ExploreTaskScope        int32 `type:"-72"`
-	CompletionScope         int32 `type:"-73"`
-
+	CodeGenerationRuleScope    int32 `type:"-66"`
+	DataUsingTypeScope         int32 `type:"-68"`
+	TimestampBlacklistScope    int32 `type:"-70"`
+	DownloadTaskScope          int32 `type:"-71"`
+	ExploreTaskScope           int32 `type:"-72"`
+	CompletionScope            int32 `type:"-73"`
 	ApplicationManagementScope int32 `type:"-74"`
+	AppsScope                  int32 `type:"-75"`
+
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewScope int32 `type:"-76"`
+	// 权限服务 - 逻辑视图授权申请
+	AuthServiceLogicViewAuthorizingRequestScope int32 `type:"-77"`
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope int32 `type:"-78"`
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope int32 `type:"-79"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -256,14 +274,23 @@ type Normal struct {
 	BusinessDiagnosisScope   int32 `json:"business_diagnosis_scope"` // 业务诊断
 	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
 
-	CodeGenerationRuleScope int32 `json:"code_generation_rule"`
-	DataUsingTypeScope      int32 `json:"general_config"`
-	TimestampBlacklistScope int32 `json:"timestamp_blacklist"`
-	DownloadTaskScope       int32 `json:"download_task"`
-	ExploreTaskScope        int32 `json:"explore_task"`
-	CompletionScope         int32 `json:"completion"`
-
+	CodeGenerationRuleScope    int32 `json:"code_generation_rule"`
+	DataUsingTypeScope         int32 `json:"general_config"`
+	TimestampBlacklistScope    int32 `json:"timestamp_blacklist"`
+	DownloadTaskScope          int32 `json:"download_task"`
+	ExploreTaskScope           int32 `json:"explore_task"`
+	CompletionScope            int32 `json:"completion"`
 	ApplicationManagementScope int32 `json:"application_management"`
+	AppsScope                  int32 `json:"apps"`
+
+	// 权限服务 - 子视图（行列规则）
+	AuthServiceSubViewScope int32 `json:"auth_service_sub_view"`
+	// 权限服务 - 逻辑视图授权申请
+	AuthServiceLogicViewAuthorizingRequestScope int32 `json:"auth_service_logic_view_authorizing_request"`
+	// 权限服务 - 指标授权申请
+	AuthServiceIndicatorAuthorizingRequestScope int32 `json:"auth_service_indicator_authorizing_request"`
+	// 权限服务 - 接口授权申请
+	AuthServiceAPIAuthorizingRequestScope int32 `json:"auth_service_api_authorizing_request"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
