@@ -56,6 +56,7 @@ type ServiceConfig struct {
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST"`
 	StandardizationHost        string `env:"STANDARDIZATION_HOST"`
 	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST"`
+	DocAuditRest               string `env:"DOC_AUDIT_REST"`
 }
 
 func (s *ServiceConfig) initService() {
@@ -73,6 +74,7 @@ func (s *ServiceConfig) initService() {
 	s.DataApplicationServiceHost = schema + "data-application-service:8156"
 	s.StandardizationHost = schema + "standardization:80"
 	s.WorkFlowRestHost = schema + "workflow-rest:9800"
+	s.DocAuditRest = schema + "doc-audit-rest:9800"
 }
 
 func fixSchema(s string) string {
