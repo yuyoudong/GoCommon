@@ -54,6 +54,12 @@ type ApplicationExampleResourceReference struct {
 	Type ApplicationExampleResourceType `json:"type,omitempty"`
 	// 资源 ID
 	ID string `json:"id,omitempty"`
+	// 资源名称
+	Name string `json:"name,omitempty"`
+	// 资源描述
+	Description string `json:"description,omitempty"`
+	// 资源所属部门及其上级部门的完整路径
+	DepartmentPath string `json:"department_path,omitempty"`
 }
 
 // 应用案例所引用资源的类型
