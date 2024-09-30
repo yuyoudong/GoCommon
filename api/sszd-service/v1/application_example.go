@@ -49,12 +49,24 @@ type ApplicationExample struct {
 }
 
 // 应用案例对某个资源的引用
-//
-// TODO: 可能在数据资源上报需求完成后重新定义
 type ApplicationExampleResourceReference struct {
-	Type string `json:"type,omitempty"`
-	ID   string `json:"id,omitempty"`
+	// 资源类型
+	Type ApplicationExampleResourceType `json:"type,omitempty"`
+	// 资源 ID
+	ID string `json:"id,omitempty"`
 }
+
+// 应用案例所引用资源的类型
+type ApplicationExampleResourceType string
+
+const (
+	// 接口
+	ApplicationExampleResourceAPI ApplicationExampleResourceType = "API"
+	// 数据库
+	ApplicationExampleResourceDB ApplicationExampleResourceType = "DB"
+	// 文件
+	ApplicationExampleResourceFile ApplicationExampleResourceType = "File"
+)
 
 // 应用案例的来源
 type ApplicationExampleSource string
