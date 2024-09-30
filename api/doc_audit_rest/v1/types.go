@@ -11,6 +11,8 @@ type Apply struct {
 	// ID
 	ID string `json:"id,omitempty"`
 	// TODO: biz 是什么？可能是申请（还是审核？）类型
+	BizID string `json:"biz_id,omitempty"`
+	// TODO: biz 是什么？可能是申请（还是审核？）类型
 	BizType BizType `json:"biz_type,omitempty"`
 	// TODO：添加描述信息
 	ProcInstID string `json:"proc_inst_id,omitempty"`
