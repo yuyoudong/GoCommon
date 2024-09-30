@@ -18,6 +18,8 @@ type Apply struct {
 	ApplyTime time.Time `json:"apply_time,omitempty"`
 	// 状态
 	AuditStatus AuditStatus `json:"audit_status,omitempty"`
+	// 审核消息
+	AuditMsg string `json:"audit_msg,omitempty"`
 }
 
 // TODO: 明确定义，biz 是什么，有什么用
