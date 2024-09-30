@@ -13,6 +13,7 @@ type DocAuditRestV1Interface interface {
 	HTTPClient() *http.Client
 
 	ApplysGetter
+	DocAuditGetter
 }
 
 type DocAuditRestV1Client struct {
@@ -25,6 +26,11 @@ var _ DocAuditRestV1Interface = &DocAuditRestV1Client{}
 // Applys implements DocAuditRestV1Interface.
 func (c *DocAuditRestV1Client) Applys() ApplyInterface {
 	return newApplys(c)
+}
+
+// DocAudit implements DocAuditRestV1Interface.
+func (c *DocAuditRestV1Client) DocAudit() DocAuditInterface {
+	return newDocAudit(c)
 }
 
 func New(base *url.URL, client *http.Client) *DocAuditRestV1Client {
