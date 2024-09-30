@@ -25,10 +25,10 @@ type applys struct {
 var _ ApplyInterface = &applys{}
 
 func newApplys(c *DocAuditRestV1Client) *applys {
-	b := c.Base()
+	b := *c.Base()
 	b.Path = path.Join(b.Path, "applys")
 	return &applys{
-		base:   b,
+		base:   &b,
 		client: c.HTTPClient(),
 	}
 }
