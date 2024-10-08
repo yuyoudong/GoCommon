@@ -12,6 +12,7 @@ type DocAuditGetter interface {
 
 type DocAuditInterface interface {
 	BizGetter
+	HistoriesGetter
 }
 
 type docAudit struct {
@@ -28,6 +29,11 @@ func newDocAudit(c *DocAuditRestV1Client) *docAudit {
 // Biz implements DocAuditInterface.
 func (c *docAudit) Biz() BizInterface {
 	return newBiz(c)
+}
+
+// Histories implements DocAuditInterface.
+func (c *docAudit) Histories() HistoryInterface {
+	return newHistory(c)
 }
 
 var _ DocAuditInterface = &docAudit{}
