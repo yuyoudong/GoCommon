@@ -12,8 +12,8 @@ type ApplicationExampleAudit struct {
 	ID string `json:"id,omitempty"`
 	// 类型
 	Type ApplicationExampleAuditType `json:"type,omitempty"`
-	// 被审核的应用案例
-	ApplicationExample ApplicationExample `json:"application_example,omitempty"`
+	// 被审核的应用案例。因为是引用所以使用指针
+	ApplicationExample *ApplicationExample `json:"application_example,omitempty"`
 	// 状态
 	Status ApplicationExampleAuditStatus `json:"status,omitempty"`
 	// 创建时间
