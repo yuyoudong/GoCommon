@@ -17,7 +17,7 @@ type TasksGetter interface {
 }
 
 type TaskInterface interface {
-	List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.TaskList, error)
+	List(ctx context.Context, opts *v1.TaskListOptions) (*v1.TaskList, error)
 }
 
 type task struct {
@@ -32,11 +32,11 @@ func newTask(c *docAudit) *task {
 }
 
 // List implements TaskInterface.
-func (c *task) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.TaskList, error) {
+func (c *task) List(ctx context.Context, opts *v1.TaskListOptions) (*v1.TaskList, error) {
 	// create http request
 	b := *c.base
 	if opts != nil {
-		b.RawQuery = queryForApplyListOptions(opts).Encode()
+		b.RawQuery = queryForTaskListOptions(opts).Encode()
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, b.String(), http.NoBody)
 	if err != nil {

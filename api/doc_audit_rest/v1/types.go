@@ -92,3 +92,12 @@ type Task struct {
 //
 // TODO: 与 Apply 相似，需要明确资源定义
 type TaskList meta.List[Task]
+
+// 获取 Task 列表的参数
+type TaskListOptions struct {
+	meta.ListOptions
+	// 非空时返回属于指定 Type
+	Type []BizType `json:"type,omitempty"`
+	// 非空时返回指定状态
+	Status AuditStatus `json:"status,omitempty"`
+}

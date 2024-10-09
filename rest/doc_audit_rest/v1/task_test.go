@@ -29,7 +29,7 @@ func Test_tasks_List(t *testing.T) {
 
 	ctx := interception.NewContextWithBearerToken(context.Background(), bearerToken)
 
-	opts := &v1.ApplyListOptions{
+	opts := &v1.TaskListOptions{
 		ListOptions: meta.ListOptions{
 			// Offset: 50,
 			// Limit: 50,
