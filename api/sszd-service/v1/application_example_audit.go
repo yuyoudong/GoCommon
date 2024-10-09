@@ -40,6 +40,8 @@ type ApplicationExampleAuditStatus string
 const (
 	// 待上报
 	Pending ApplicationExampleAuditStatus = "Pending"
+	// 审核中
+	Auditing ApplicationExampleAuditStatus = "Auditing"
 	// 已通过
 	Approved ApplicationExampleAuditStatus = "Approved"
 	// 已拒绝
