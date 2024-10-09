@@ -5,6 +5,7 @@ import "context"
 type Driven interface {
 	GetDataElementDetailByCode(ctx context.Context, value ...string) ([]*DataResp, error)
 	GetDataElementDetailByID(ctx context.Context, value ...string) ([]*DataResp, error)
+	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
 }
 
 const (
@@ -28,7 +29,25 @@ type DataResp struct {
 	DataPrecision *int   `json:"data_precision"` // 数据精度
 	DataRange     string `json:"data_range"`     // 值域
 	StdType       int    `json:"std_type"`       // 制定依据
-	DictID        string `json:"dict_id"`        // 码表id
-	DictNameCN    string `json:"dict_name_cn"`   // 码表中文名称
-	DictNameEN    string `json:"dict_name_en"`   // 码表英文名称
+	State         string `json:"state"`
+	Deleted       bool   `json:"deleted"`
+	DictID        string `json:"dict_id"`      // 码表id
+	DictNameCN    string `json:"dict_name_cn"` // 码表中文名称
+	DictNameEN    string `json:"dict_name_en"` // 码表英文名称
+	DictState     string `json:"dict_state"`   // 码表状态
+	DictDeleted   bool   `json:"dict_deleted"` // 码表状态
+
+}
+
+type StandardDictResp struct {
+	Code        string     `json:"code"`
+	Description string     `json:"description"`
+	Data        []DictResp `json:"data"`
+}
+
+type DictResp struct {
+	ID      string `json:"id"`
+	NameZh  string `json:"ch_name"`
+	State   string `json:"state"`
+	Deleted bool   `json:"deleted"`
 }

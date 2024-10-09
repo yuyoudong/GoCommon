@@ -83,3 +83,10 @@ func fixSchema(s string) string {
 	}
 	return schema + s
 }
+
+func Removechema(s string) string {
+	if strings.HasPrefix(s, schema) {
+		return strings.TrimPrefix(s, schema)
+	}
+	return s
+}

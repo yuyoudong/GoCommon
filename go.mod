@@ -20,6 +20,7 @@ require (
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.40.0
 	go.opentelemetry.io/otel v1.15.1
 	go.opentelemetry.io/otel/sdk v1.11.2
+	go.uber.org/mock v0.4.0
 	go.uber.org/zap v1.24.0
 	gorm.io/gorm v1.24.5
 	k8s.io/apimachinery v0.23.4

@@ -214,7 +214,13 @@ func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 					Type:     field.ErrorTypeNotSupported,
 					Field:    "test.policies[0].subject_type",
 					BadValue: v1.SubjectRole,
-					Detail:   "test.policies[0].subject_type 必须是 user",
+					Detail:   "test.policies[0].subject_type 必须是 app, user 中的一个",
+				},
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "test.policies[0].subject_type",
+					BadValue: v1.SubjectRole,
+					Detail:   "不支持授权资源 indicator 给访问者 role",
 				},
 				{
 					Type:     field.ErrorTypeRequired,

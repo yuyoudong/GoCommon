@@ -2,15 +2,17 @@ package user_management
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"sync"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	af_trace "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"errors"
-	"fmt"
 	"github.com/mitchellh/mapstructure"
 	"go.uber.org/zap"
-	"strings"
-	"sync"
 )
 
 type orgNameIDInfo struct {
@@ -64,6 +66,10 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 	return usermgnt
 }
 
+func NewUserMgntByService(httpClient httpclient.HTTPClient) DrivenUserMgnt {
+	return NewUserMgnt(httpClient, base.Removechema(base.Service.UserMgnHost))
+}
+
 // GetAccessorIDsByUserID 获取指定用户的访问令牌
 func (u *usermgntSvc) GetAccessorIDsByUserID(ctx context.Context, userID string) (accessorIDs []string, err error) {
 	target := fmt.Sprintf("%s/v1/users/%s/accessor_ids", u.baseURL, userID)
@@ -83,14 +89,14 @@ func (u *usermgntSvc) GetAccessorIDsByUserID(ctx context.Context, userID string)
 }
 
 // GetUserNameByUserID 通过用户id获取用户名
-func (u *usermgntSvc) GetUserNameByUserID(ctx context.Context, userID string) (name string, isNormalUser bool, err error) {
-	fields := "roles,name"
+func (u *usermgntSvc) GetUserNameByUserID(ctx context.Context, userID string) (name string, isNormalUser bool, depInfos []*DepInfo, err error) {
+	fields := "roles,name,parent_deps"
 	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, fields)
 	respParam, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserNameByUserID failed:%v, url:%v", err, target)
 		log.WithContext(ctx).Error("GetUserNameByUserID failed", zap.Error(err), zap.String("url", target))
-		return "", false, err
+		return "", false, nil, err
 	}
 	info := respParam.([]interface{})[0]
 	name = info.(map[string]interface{})["name"].(string)
@@ -101,6 +107,19 @@ func (u *usermgntSvc) GetUserNameByUserID(ctx context.Context, userID string) (n
 			break
 		}
 	}
+
+	parentDeps := info.(map[string]interface{})["parent_deps"].([]interface{})
+	for _, parentDep := range parentDeps {
+		deps := parentDep.([]interface{})
+		if len(deps) > 0 {
+			depInfos = append(depInfos,
+				&DepInfo{
+					OrgCode: deps[len(deps)-1].(map[string]interface{})["id"].(string),
+					OrgName: deps[len(deps)-1].(map[string]interface{})["name"].(string),
+				})
+		}
+	}
+
 	return
 }
 
