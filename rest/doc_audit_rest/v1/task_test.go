@@ -2,6 +2,7 @@ package v1
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"testing"
@@ -48,13 +49,12 @@ func Test_tasks_List(t *testing.T) {
 		},
 	}
 
-	applyList, err := c.DocAudit().Tasks().List(ctx, opts)
+	result, err := c.DocAudit().Tasks().List(ctx, opts)
 	if err != nil {
 		t.Skip(err)
 		return
 	}
 
-	for i, apply := range applyList.Entries {
-		t.Logf("apply[%02d]: %s", i, apply.ID)
-	}
+	resultJSON, _ := json.MarshalIndent(result, "", "  ")
+	t.Logf("result: %s", resultJSON)
 }

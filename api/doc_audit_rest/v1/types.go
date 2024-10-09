@@ -59,3 +59,36 @@ type ApplyListOptions struct {
 	// 非空时返回指定状态
 	Status AuditStatus `json:"status,omitempty"`
 }
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/tasks 返回数据的 .apply_detail
+//
+// 可能代表申请或审核的详情
+//
+// TODO: 明确资源定义
+type ApplyDetail struct {
+	Process ApplyDetailProcess `json:"process,omitempty"`
+}
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/tasks 返回数据的 .apply_detail.process
+//
+// TODO: 明确资源定义
+type ApplyDetailProcess struct {
+	ApplyID string `json:"apply_id,omitempty"`
+}
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/tasks 返回的数据
+//
+// TODO: 与 Apply 相似，需要明确资源定义
+type Task struct {
+	// ID
+	ID string `json:"id,omitempty"`
+	// BizType
+	BizType BizType `json:"biz_type,omitempty"`
+	// Apply Detail
+	ApplyDetail ApplyDetail `json:"apply_detail,omitempty"`
+}
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/tasks 返回的数据
+//
+// TODO: 与 Apply 相似，需要明确资源定义
+type TaskList meta.List[Task]

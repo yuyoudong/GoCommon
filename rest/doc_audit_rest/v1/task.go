@@ -17,7 +17,7 @@ type TasksGetter interface {
 }
 
 type TaskInterface interface {
-	List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.ApplyList, error)
+	List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.TaskList, error)
 }
 
 type task struct {
@@ -32,7 +32,7 @@ func newTask(c *docAudit) *task {
 }
 
 // List implements TaskInterface.
-func (c *task) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.ApplyList, error) {
+func (c *task) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.TaskList, error) {
 	// create http request
 	b := *c.base
 	if opts != nil {
@@ -63,11 +63,11 @@ func (c *task) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.ApplyLi
 	}
 
 	// parse http response
-	var applyList v1.ApplyList
-	if err := json.Unmarshal(body, &applyList); err != nil {
+	result := &v1.TaskList{}
+	if err := json.Unmarshal(body, result); err != nil {
 		// TODO: Define errorcode
 		return nil, err
 	}
 
-	return &applyList, nil
+	return result, nil
 }
