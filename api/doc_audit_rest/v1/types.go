@@ -86,6 +86,12 @@ type Task struct {
 	BizType BizType `json:"biz_type,omitempty"`
 	// Apply Detail
 	ApplyDetail ApplyDetail `json:"apply_detail,omitempty"`
+	// TODO：添加描述信息
+	ProcInstID string `json:"proc_inst_id,omitempty"`
+	// TODO: 确认定义，可能代表 Apply 的创建时间
+	ApplyTime time.Time `json:"apply_time,omitempty"`
+	// 状态
+	AuditStatus AuditStatus `json:"audit_status,omitempty"`
 }
 
 // 代表 GET /api/doc-audit-rest/v1/doc-audit/tasks 返回的数据
@@ -111,6 +117,12 @@ type History struct {
 	BizType BizType `json:"biz_type,omitempty"`
 	// Apply Detail
 	ApplyDetail ApplyDetail `json:"apply_detail,omitempty"`
+	// TODO：添加描述信息
+	ProcInstID string `json:"proc_inst_id,omitempty"`
+	// TODO: 确认定义，可能代表 Apply 的创建时间
+	ApplyTime time.Time `json:"apply_time,omitempty"`
+	// 状态
+	AuditStatus AuditStatus `json:"audit_status,omitempty"`
 }
 
 // 代表 GET /api/doc-audit-rest/v1/doc-audit/historys 返回的数据
