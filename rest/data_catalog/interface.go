@@ -4,10 +4,13 @@ import "context"
 
 type Driven interface {
 	QueryCatalogSimple(ctx context.Context, catalogID string) (*QueryCatalogSimpleResp, error)
-	QueryCatalogDetail(ctx context.Context, catalogID string) (*QueryCatalogDetailResp, error)
+	//GetDataCatalogDetail 获取目录详情
+	GetDataCatalogDetail(ctx context.Context, catalogID string) (*GetDataCatalogDetailResp, error)
 	QueryCatalogByPage(ctx context.Context, req *QueryCatalogByPageReq) (*QueryCatalogByPageResp, error)
-	QueryCatalogColumns(ctx context.Context, catalogID string) (*QueryCatalogColumnsResp, error)
-	QueryCatalogMount(ctx context.Context, catalogID string) (*QueryCatalogMountResp, error)
+	//GetDataCatalogColumnList  获取目录的信息项
+	GetDataCatalogColumnList(ctx context.Context, catalogID string) (*GetDataCatalogColumnsRes, error)
+	//GetDataCatalogMountList  获取目录挂载的列表
+	GetDataCatalogMountList(ctx context.Context, catalogID string) (*GetDataCatalogMountListRes, error)
 }
 
 type QueryCatalogIDReq struct {
@@ -23,14 +26,72 @@ type QueryCatalogSimpleResp struct {
 	ResourceType int32  `json:"resource_type"`
 }
 
-type QueryCatalogDetailResp struct {
-	CatalogID    string `json:"catalog_id"`
-	Title        string `json:"title"`
-	Code         string `json:"code"`
-	ReportStage  int    `json:"report_stage"`
-	OrgCode      string `json:"org_code"`
-	ResourceType int32  `json:"resource_type"`
+// region GetDataCatalogDetail
+
+type GetDataCatalogDetailResp struct {
+	ID               string `json:"id"`                                          //数据目录的ID
+	Name             string `json:"name" binding:"required,VerifyNameStandard"`  // 数据资源目录名称
+	Code             string `json:"code"`                                        // 目录编码
+	SourceDepartment string `json:"source_department" binding:"omitempty,uuid"`  // 数据资源来源部门
+	ResourceType     int8   `json:"resource_type" binding:"omitempty,oneof=1 2"` // 资源类型 1逻辑视图 2 接口
+	DepartmentInfo
+	InfoSystemInfo
+	CategoryInfos      []*CategoryInfo `json:"category_infos"`                                             //自定义类目
+	SubjectInfo        []*SubjectInfo  `json:"subject_info"`                                               // 所属主题
+	AppSceneClassify   int8            `json:"app_scene_classify"  binding:"omitempty"`                    // 应用场景分类
+	DataRelatedMatters string          `json:"data_related_matters"  binding:"required"`                   // 数据所属事项
+	DataRange          int32           `json:"data_range" binding:"omitempty,oneof=1 2 3"`                 // 数据范围：字典DM_DATA_SJFW，01全市 02市直 03区县
+	UpdateCycle        int32           `json:"update_cycle" binding:"omitempty,min=1,max=9"`               // 更新频率 参考数据字典：GXZQ，1不定时 2实时 3每日 4每周 5每月 6每季度 7每半年 8每年 9其他
+	DataClassify       int32           `json:"data_classify" binding:"required"`                           // 数据分级
+	Description        string          `json:"description" binding:"omitempty,VerifyDescription,max=1000"` // 数据资源目录描述
+	SharedOpenInfo                     //共享开放信息
+	MoreInfo                           //更多信息
+	PublishStatus      string          `json:"publish_status"` // 发布状态
+	PublishAt          int64           `json:"publish_at"`     // 发布时间
+	OnlineStatus       string          `json:"online_status"`  // 上线状态
+	OnlineTime         int64           `json:"online_time"`    // 上线时间
+	CreatedAt          int64           `json:"created_at"`     // 创建时间
+	UpdatedAt          int64           `json:"updated_at"`     // 编辑时间
 }
+
+type SharedOpenInfo struct {
+	SharedType      int8   `json:"shared_type" binding:"required,oneof=1 2 3"`                                                        // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
+	SharedCondition string `json:"shared_condition" binding:"required_unless=SharedType 1,omitempty,VerifyDescription,min=1,max=255"` // 共享条件
+	OpenType        int8   `json:"open_type" binding:"required,oneof=1 2"`                                                            // 开放属性 1 向公众开放 2 不向公众开放
+	OpenCondition   string `json:"open_condition" binding:"omitempty,VerifyDescription,max=255"`                                      // 开放条件
+	SharedMode      int8   `json:"shared_mode" binding:"required_unless=SharedType 3,omitempty,oneof=1 2 3"`                          // 共享方式 1 共享平台方式 2 邮件方式 3 介质方式
+}
+
+type MoreInfo struct {
+	PhysicalDeletion *int8  `json:"physical_deletion" binding:"omitempty,oneof=0 1"`       // 挂接实体资源是否存在物理删除(1 是 ; 0 否)
+	SyncMechanism    int8   `json:"sync_mechanism" binding:"omitempty,oneof=1 2"`          // 数据归集机制(1 增量 ; 2 全量)
+	SyncFrequency    string `json:"sync_frequency" binding:"omitempty,VerifyNameStandard"` // 同步频率
+	PublishFlag      *int8  `json:"publish_flag" binding:"required,omitempty,oneof=0 1"`   // 是否发布到超市 (1 是 ; 0 否)
+}
+
+type SubjectInfo struct {
+	SubjectID   string `json:"subject_id"`   // 所属主题id
+	SubjectName string `json:"subject"`      // 所属主题
+	SubjectPath string `json:"subject_path"` // 所属主题路径
+}
+type DepartmentInfo struct {
+	DepartmentID   string `json:"department_id"`   // 所属部门id
+	Department     string `json:"department"`      // 所属部门
+	DepartmentPath string `json:"department_path"` // 所属部门路径
+}
+type InfoSystemInfo struct {
+	InfoSystemID string `json:"info_system_id"` // 信息系统id
+	InfoSystem   string `json:"info_system"`    // 关联信息系统
+}
+
+type CategoryInfo struct {
+	CategoryID     string `json:"category_id"`      // 资源属性分类id
+	Category       string `json:"category"`         // 资源属性分类
+	CategoryNodeID string `json:"category_node_id"` // 资源属性分类节点id
+	CategoryNode   string `json:"category_node"`    // 资源属性分类节点
+}
+
+//endregion
 
 type QueryCatalogByPageReq struct {
 	Offset    *int    `query:"offset"`    // 页码，默认1
@@ -41,6 +102,56 @@ type QueryCatalogByPageReq struct {
 
 type QueryCatalogByPageResp struct{}
 
-type QueryCatalogColumnsResp struct{}
+// region  GetDataCatalogColumns
 
-type QueryCatalogMountResp struct{}
+type GetDataCatalogColumnsRes struct {
+	Columns []*ColumnInfoRes `json:"columns"` // 关联信息项
+}
+type ColumnInfoRes struct {
+	ColumnInfo
+	StandardCode     string `json:"standard_code"`      // 数据标准code
+	Standard         string `json:"standard"`           // 数据标准名称
+	StandardType     int    `json:"standard_type"`      // 数据标准类型
+	StandardTypeName string `json:"standard_type_name"` // 数据标准类型名称
+	StandardStatus   string `json:"standard_status"`    // 数据标准状态
+	CodeTable        string `json:"code_table"`         // 码表名称
+	CodeTableStatus  string `json:"code_table_status"`  // 码表状态
+}
+
+type ColumnInfo struct {
+	ID            string `json:"id" form:"id" uri:"id" binding:"omitempty,VerifyModelID"`
+	BusinessName  string `json:"business_name" binding:"required,min=1,max=255"`      // 信息项业务名称
+	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255"`     // 信息项技术名称
+	StandardCode  string `json:"standard_code"`                                       // 关联数据标准code
+	CodeTableID   string `json:"code_table_id"`                                       // 关联码表IDe
+	DataFormat    *int32 `json:"data_format" binding:"omitempty,oneof=0 1 2 3 4 5 6"` // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
+	//DataType        string `json:"data_type" binding:"required"`                                                            // 数据类型 数字型 字符型 日期型 日期时间型 时间戳型 布尔型 其他
+	DataLength      *int32 `json:"data_length" binding:"omitempty,gte=0,lte=65535"`                                         // 数据长度
+	DataRange       string `json:"data_range" binding:"omitempty,VerifyNameStandard"`                                       // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
+	SharedType      int8   `json:"shared_type" binding:"required,oneof=1 2 3"`                                              // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
+	SharedCondition string `json:"shared_condition" binding:"required_unless=SharedType 1,VerifyDescription,min=1,max=255"` // 共享条件
+	OpenType        int8   `json:"open_type" binding:"required,oneof=1 2"`                                                  // 开放属性 1 向公众开放 2 不向公众开放
+	OpenCondition   string `json:"open_condition" binding:"omitempty,VerifyDescription,max=255"`                            // 开放条件
+	ClassifiedFlag  *int8  `json:"classified_flag" binding:"required,oneof=0 1"`                                            // 是否涉密属性(1 是 ; 0 否)
+	SensitiveFlag   *int8  `json:"sensitive_flag" binding:"required,oneof=0 1"`                                             // 是否敏感属性(1 是 ; 0 否)
+	TimestampFlag   *int8  `json:"timestamp_flag" binding:"required,oneof=0 1"`                                             // 是否时间戳(1 是 ; 0 否)
+	PrimaryFlag     *int8  `json:"primary_flag" binding:"required,oneof=0 1"`                                               // 是否主键(1 是 ; 0 否)
+}
+
+//endregion
+
+type GetDataCatalogMountListRes struct {
+	MountResource []*MountResourceRes `json:"mount_resource"` // 挂载资源
+}
+
+type MountResourceRes struct {
+	ResourceType   int8   `json:"resource_type" binding:"required,oneof=1 2"` // 挂接资源类型 1逻辑视图 2 接口
+	ResourceID     string `json:"resource_id" binding:"required,uuid"`        // 挂接资源ID
+	Name           string `json:"name"`
+	Code           string `json:"code"`            // 统一编目编码
+	DepartmentId   string `json:"department_id"`   // 所属部门id
+	Department     string `json:"department"`      // 所属部门
+	DepartmentPath string `json:"department_path"` // 所属部门路径
+	PublishAt      int64  `json:"publish_at"`      // 发布时间
+	Status         int8   `json:"status"`          // 视图状态,1正常,2删除
+}

@@ -700,3 +700,18 @@ func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, cou
 type GenerateRequest struct {
 	Count int `json:"count,omitempty"`
 }
+
+// GetGlobalConfig  获取配置中心全局配置通用接口
+func (c *ConfigurationCenterDriven) GetGlobalConfig(ctx context.Context, key string) (string, error) {
+	const path = "/api/configuration-center/v1/config-value"
+
+	args := &configuration_center.GetConfigValueReq{
+		Key: key,
+	}
+
+	resp, err := base.Call[configuration_center.GetConfigValueRes](ctx, c.client, http.MethodGet, c.baseURL+path, args)
+	if err != nil {
+		return "", err
+	}
+	return resp.Value, nil
+}

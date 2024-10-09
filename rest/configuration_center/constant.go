@@ -21,3 +21,9 @@ const (
 	UserNormal UserStatus = 1
 	UserDelete UserStatus = 2
 )
+
+// sszd-open  省市直达开关枚举
+const (
+	SSZDOpenTrue  = "true"
+	SSZDOpenFalse = "false"
+)

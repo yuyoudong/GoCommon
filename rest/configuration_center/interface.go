@@ -38,6 +38,8 @@ type Driven interface {
 	// 获取应用列表，指定应用开发者
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
+	// GetGlobalConfig  获取配置中心全局配置通用接口
+	GetGlobalConfig(ctx context.Context, key string) (string, error)
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id
@@ -286,5 +288,18 @@ const (
 	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
 	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
 )
+
+//endregion
+
+// region   GetGlobalConfig
+
+type GetConfigValueReq struct {
+	Key string `query:"key"` // 配置表中对应的key
+}
+
+type GetConfigValueRes struct {
+	Key   string `json:"key" example:"AISampleDataShow"` // 配置表中的key的值
+	Value string `json:"value" example:"YES"`            // 配置表中的value的值
+}
 
 //endregion
