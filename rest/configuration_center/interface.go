@@ -40,6 +40,9 @@ type Driven interface {
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 	// GetGlobalConfig  获取配置中心全局配置通用接口
 	GetGlobalConfig(ctx context.Context, key string) (string, error)
+
+	// PutGlobalConfig  修改配置中心全局配置通用接口
+	PutGlobalConfig(ctx context.Context, key, value string) error
 }
 type GetInfoSystemByIdsRes struct {
 	ID           string `json:"id"`             // 信息系统业务id

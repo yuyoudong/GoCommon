@@ -715,3 +715,18 @@ func (c *ConfigurationCenterDriven) GetGlobalConfig(ctx context.Context, key str
 	}
 	return resp.Value, nil
 }
+
+// PutGlobalConfig 修改配置中心全局配置通用接口
+func (c *ConfigurationCenterDriven) PutGlobalConfig(ctx context.Context, key, value string) error {
+	const path = "/api/configuration-center/v1/config-value"
+
+	args := &configuration_center.GetConfigValueRes{
+		Key:   key,
+		Value: value,
+	}
+
+	if _, err := base.Call[any](ctx, c.client, http.MethodPut, c.baseURL+path, args); err != nil {
+		return err
+	}
+	return nil
+}
