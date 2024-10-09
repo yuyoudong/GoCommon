@@ -24,6 +24,9 @@ func (rt *debuggingRoundTripper) RoundTrip(req *http.Request) (resp *http.Respon
 	underlying := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}
 
 	resp, err = underlying.RoundTrip(req)
+	if err != nil {
+		return
+	}
 
 	if b, err := httputil.DumpResponse(resp, true); err != nil {
 		rt.t.Errorf("dump http response fail: %v", err)

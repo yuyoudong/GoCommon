@@ -40,6 +40,24 @@ func queryForApplyListOptions(opts *v1.ApplyListOptions) (q url.Values) {
 	return
 }
 
+func queryForHistoryListOptions(opts *v1.HistoryListOptions) (q url.Values) {
+	q = queryForListOptions(&opts.ListOptions)
+
+	if len(opts.Type) > 0 {
+		var typeStrings []string
+		for _, t := range opts.Type {
+			typeStrings = append(typeStrings, string(t))
+		}
+		q.Add("type", strings.Join(typeStrings, ","))
+	}
+
+	if opts.Status != "" {
+		q.Add("status", string(opts.Status))
+	}
+
+	return
+}
+
 func queryForTaskListOptions(opts *v1.TaskListOptions) (q url.Values) {
 	q = queryForListOptions(&opts.ListOptions)
 

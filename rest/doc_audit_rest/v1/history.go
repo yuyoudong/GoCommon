@@ -18,7 +18,7 @@ type HistoriesGetter interface {
 }
 
 type HistoryInterface interface {
-	List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.ApplyList, error)
+	List(ctx context.Context, opts *v1.HistoryListOptions) (*v1.HistoryList, error)
 }
 
 type history struct {
@@ -33,11 +33,11 @@ func newHistory(c *docAudit) *history {
 }
 
 // List implements HistoryInterface.
-func (c *history) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.ApplyList, error) {
+func (c *history) List(ctx context.Context, opts *v1.HistoryListOptions) (*v1.HistoryList, error) {
 	// create http request
 	b := *c.base
 	if opts != nil {
-		b.RawQuery = queryForApplyListOptions(opts).Encode()
+		b.RawQuery = queryForHistoryListOptions(opts).Encode()
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, b.String(), http.NoBody)
 	if err != nil {
@@ -66,7 +66,7 @@ func (c *history) List(ctx context.Context, opts *v1.ApplyListOptions) (*v1.Appl
 		// TODO: Define errorcode
 		return nil, fmt.Errorf("list histories failed: statusCode=%d, body=%s", resp.StatusCode, body)
 	}
-	result := &v1.ApplyList{}
+	result := &v1.HistoryList{}
 	if err := json.Unmarshal(body, result); err != nil {
 		// TODO: Define errorcode
 		return nil, err

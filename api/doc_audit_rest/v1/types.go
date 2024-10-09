@@ -101,3 +101,28 @@ type TaskListOptions struct {
 	// 非空时返回指定状态
 	Status AuditStatus `json:"status,omitempty"`
 }
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/historys 返回的数据
+//
+// TODO: 与 Apply 相似，需要明确资源定义
+type History struct {
+	ID string `json:"id,omitempty"`
+	// BizType
+	BizType BizType `json:"biz_type,omitempty"`
+	// Apply Detail
+	ApplyDetail ApplyDetail `json:"apply_detail,omitempty"`
+}
+
+// 代表 GET /api/doc-audit-rest/v1/doc-audit/historys 返回的数据
+//
+// TODO: 与 Apply 相似，需要明确资源定义
+type HistoryList meta.List[History]
+
+// 获取 History 列表的参数
+type HistoryListOptions struct {
+	meta.ListOptions
+	// 非空时返回属于指定 Type
+	Type []BizType `json:"type,omitempty"`
+	// 非空时返回指定状态
+	Status AuditStatus `json:"status,omitempty"`
+}

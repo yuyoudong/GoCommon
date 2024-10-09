@@ -2,12 +2,12 @@ package v1
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"testing"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/doc_audit_rest/v1"
-	meta "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 )
 
@@ -28,11 +28,7 @@ func Test_history_List(t *testing.T) {
 
 	ctx := interception.NewContextWithBearerToken(context.Background(), bearerToken)
 
-	opts := &v1.ApplyListOptions{
-		ListOptions: meta.ListOptions{
-			Offset: 50,
-			Limit:  50,
-		},
+	opts := &v1.HistoryListOptions{
 		Type: []v1.BizType{
 			"af-data-catalog-publish",
 			"af-data-catalog-online",
@@ -48,13 +44,12 @@ func Test_history_List(t *testing.T) {
 		},
 	}
 
-	applyList, err := c.DocAudit().Histories().List(ctx, opts)
+	result, err := c.DocAudit().Histories().List(ctx, opts)
 	if err != nil {
 		t.Skip(err)
 		return
 	}
 
-	for i, apply := range applyList.Entries {
-		t.Logf("apply[%02d]: %s", i, apply.ID)
-	}
+	resultJSON, _ := json.MarshalIndent(result, "", "  ")
+	t.Logf("result: %s", resultJSON)
 }
