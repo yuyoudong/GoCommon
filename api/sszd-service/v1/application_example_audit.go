@@ -46,6 +46,8 @@ const (
 	Approved ApplicationExampleAuditStatus = "Approved"
 	// 已拒绝
 	Rejected ApplicationExampleAuditStatus = "Rejected"
+	// 已撤销
+	Undone ApplicationExampleAuditStatus = "Undone"
 )
 
 // 获取应用案例审核列表的选项
