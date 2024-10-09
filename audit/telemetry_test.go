@@ -2,6 +2,7 @@ package audit
 
 import (
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 
@@ -238,4 +239,55 @@ func Test_telemetryLogger_generateSimplifiedChineseDescription(t *testing.T) {
 			assert.Equal(t, tt.want, l.generateSimplifiedChineseDescription(tt.args.operation, tt.args.source, tt.args.target))
 		})
 	}
+}
+
+type resourceAPIForTesting struct {
+	ID             string `json:"id,omitempty"`
+	Name           string `json:"name,omitempty"`
+	OwnerName      string `json:"owner_name,omitempty"`
+	SubjectPath    string `json:"subject_path,omitempty"`
+	DepartmentPath string `json:"department_path,omitempty"`
+}
+
+// GetName implements v1.ResourceObject.
+func (r *resourceAPIForTesting) GetName() string {
+	return r.Name
+}
+
+var _ audit.ResourceObject = &resourceAPIForTesting{}
+
+func TestReal(t *testing.T) {
+	config := &common.TelemetryConf{AuditUrl: "http://10.4.119.160/api/feed_ingester/v1/jobs/job-12d627fb523d7362/events", AuditEnabled: true}
+	operator := &audit.Operator{
+		Type: audit.OperatorAuthenticatedUser,
+		ID:   "01917e7a-8019-7364-bb24-5b39d9f57e45",
+		Name: "Remilia Scarlet",
+		Department: []audit.Department{
+			{
+				ID:   "01907b6d-9511-7dd5-8599-566a82034379/01907b6d-9511-7ddf-ad3f-c4b6a84fc0fc",
+				Name: "東方幻想鄉/紅魔館",
+			},
+		},
+		Agent: &audit.Agent{
+			Type: audit.AgentWeb,
+			IP:   "1.2.3.4",
+			IPs: []string{
+				"1.2.3.4",
+				"1.2.3.5",
+				"1.2.3.6",
+				"1.2.3.7",
+			},
+		},
+	}
+	logger := NewTelemetryLoggerOrDiscard(config).WithOperator(operator)
+	logger.Info(audit.OperationRegisterAPI, nil, &resourceAPIForTesting{
+		ID:             "01917e76-2c13-742e-803b-a87f579c7771",
+		Name:           "test-0823-1725",
+		OwnerName:      "Flandre Scarlet",
+		SubjectPath:    "二次元/東方幻想鄉",
+		DepartmentPath: "東方幻想鄉/紅魔館",
+	})
+
+	// wait for sending log to anyrobot
+	time.Sleep(time.Second)
 }

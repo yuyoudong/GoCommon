@@ -67,9 +67,3 @@ type AgentType string
 
 // Operation 定义了可唯一标识的操作动作
 type Operation string
-
-// ResourceObject 定义了被操作的资源对象
-type ResourceObject interface {
-	// GetName 返回资源的名称
-	GetName() string
-}
