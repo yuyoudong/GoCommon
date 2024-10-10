@@ -106,6 +106,14 @@ const (
 	ApplicationUnreported ApplicationExampleStatus = "Unreported"
 )
 
+// 删除应用案例的选项
+type ApplicationExampleDeleteOptions struct {
+	// 从指定源删除应用案例
+	//  local：从本地删除应用案例，在省平台存在的应用案例不能从本地删除。如果应用案例是从本地上报到省平台的，则需要先从省平台删除，才可以从本地删
+	//  province：从省平台删除应用案例。只有本地上报到省平台的应用案例，可以从省平台删除。从省平台删除后，本地依然存在。
+	Source ApplicationExampleSource `json:"source,omitempty"`
+}
+
 // 获取应用案例列表的选项
 type ApplicationExampleListOptions struct {
 	meta.ListOptions
