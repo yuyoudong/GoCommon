@@ -20,8 +20,18 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 }
 
 func (d *DrivenImpl) QueryCatalogSimple(ctx context.Context, catalogID string) (*driven.QueryCatalogSimpleResp, error) {
-	//TODO implement me
-	panic("implement me")
+	data, err := d.GetDataCatalogDetail(ctx, catalogID)
+	if err != nil {
+		return nil, err
+	}
+	return &driven.QueryCatalogSimpleResp{
+		CatalogID:    data.ID,
+		Title:        data.Name,
+		Code:         data.Code,
+		ReportStage:  1,
+		OrgCode:      data.DepartmentID,
+		ResourceType: int32(data.ResourceType),
+	}, nil
 }
 
 func (d *DrivenImpl) GetDataCatalogDetail(ctx context.Context, catalogID string) (*driven.GetDataCatalogDetailResp, error) {
@@ -37,11 +47,6 @@ func (d *DrivenImpl) GetDataCatalogDetail(ctx context.Context, catalogID string)
 	}
 	resp.ID = catalogID
 	return &resp, nil
-}
-
-func (d *DrivenImpl) QueryCatalogByPage(ctx context.Context, req *driven.QueryCatalogByPageReq) (*driven.QueryCatalogByPageResp, error) {
-	//TODO implement me
-	panic("implement me")
 }
 
 func (d *DrivenImpl) GetDataCatalogColumnList(ctx context.Context, catalogID string) (*driven.GetDataCatalogColumnsRes, error) {

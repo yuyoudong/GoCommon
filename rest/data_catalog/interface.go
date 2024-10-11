@@ -6,7 +6,6 @@ type Driven interface {
 	QueryCatalogSimple(ctx context.Context, catalogID string) (*QueryCatalogSimpleResp, error)
 	//GetDataCatalogDetail 获取目录详情
 	GetDataCatalogDetail(ctx context.Context, catalogID string) (*GetDataCatalogDetailResp, error)
-	QueryCatalogByPage(ctx context.Context, req *QueryCatalogByPageReq) (*QueryCatalogByPageResp, error)
 	//GetDataCatalogColumnList  获取目录的信息项
 	GetDataCatalogColumnList(ctx context.Context, catalogID string) (*GetDataCatalogColumnsRes, error)
 	//GetDataCatalogMountList  获取目录挂载的列表
@@ -34,6 +33,7 @@ type GetDataCatalogDetailResp struct {
 	Code             string `json:"code"`                                        // 目录编码
 	SourceDepartment string `json:"source_department" binding:"omitempty,uuid"`  // 数据资源来源部门
 	ResourceType     int8   `json:"resource_type" binding:"omitempty,oneof=1 2"` // 资源类型 1逻辑视图 2 接口
+	ReportInfo
 	DepartmentInfo
 	InfoSystemInfo
 	CategoryInfos      []*CategoryInfo `json:"category_infos"`                                             //自定义类目
@@ -52,6 +52,17 @@ type GetDataCatalogDetailResp struct {
 	OnlineTime         int64           `json:"online_time"`    // 上线时间
 	CreatedAt          int64           `json:"created_at"`     // 创建时间
 	UpdatedAt          int64           `json:"updated_at"`     // 编辑时间
+}
+type ReportInfo struct {
+	DataDomain            int32  `json:"data_domain" binding:"omitempty,min=1,max=27"`                                              // 数据所属领域
+	DataLevel             int32  `json:"data_level"  binding:"omitempty,min=1,max=4"`                                               // 数据所在层级
+	TimeRange             string `json:"time_range" `                                                                               // 数据时间范围
+	ProviderChannel       int32  `json:"provider_channel" binding:"omitempty,min=1,max=3"`                                          // 提供渠道
+	AdministrativeCode    int32  `json:"administrative_code" binding:"omitempty,ValidateAdministrativeCode"`                        // 行政区划代码
+	CentralDepartmentCode int32  `json:"central_department_code" binding:"omitempty,min=2,max=99"`                                  // 中央业务指导部门代码
+	ProcessingLevel       string `json:"processing_level" binding:"omitempty,oneof=sjjgcd01 sjjgcd02 sjjgcd03 sjjgcd04 sjjgcd05 0"` // 数据加工程度
+	CatalogTag            int32  `json:"catalog_tag"  binding:"omitempty,min=1,max=50"`                                             // 目录 标签
+	IsElectronicProof     bool   `json:"is_electronic_proof,default=true" default:"true"`                                           // 是否电子证明编码
 }
 
 type SharedOpenInfo struct {
@@ -119,23 +130,25 @@ type ColumnInfoRes struct {
 }
 
 type ColumnInfo struct {
-	ID            string `json:"id" form:"id" uri:"id" binding:"omitempty,VerifyModelID"`
-	BusinessName  string `json:"business_name" binding:"required,min=1,max=255"`      // 信息项业务名称
-	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255"`     // 信息项技术名称
-	StandardCode  string `json:"standard_code"`                                       // 关联数据标准code
-	CodeTableID   string `json:"code_table_id"`                                       // 关联码表IDe
-	DataFormat    *int32 `json:"data_format" binding:"omitempty,oneof=0 1 2 3 4 5 6"` // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
-	//DataType        string `json:"data_type" binding:"required"`                                                            // 数据类型 数字型 字符型 日期型 日期时间型 时间戳型 布尔型 其他
-	DataLength      *int32 `json:"data_length" binding:"omitempty,gte=0,lte=65535"`                                         // 数据长度
-	DataRange       string `json:"data_range" binding:"omitempty,VerifyNameStandard"`                                       // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
-	SharedType      int8   `json:"shared_type" binding:"required,oneof=1 2 3"`                                              // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
-	SharedCondition string `json:"shared_condition" binding:"required_unless=SharedType 1,VerifyDescription,min=1,max=255"` // 共享条件
-	OpenType        int8   `json:"open_type" binding:"required,oneof=1 2"`                                                  // 开放属性 1 向公众开放 2 不向公众开放
-	OpenCondition   string `json:"open_condition" binding:"omitempty,VerifyDescription,max=255"`                            // 开放条件
-	ClassifiedFlag  *int8  `json:"classified_flag" binding:"required,oneof=0 1"`                                            // 是否涉密属性(1 是 ; 0 否)
-	SensitiveFlag   *int8  `json:"sensitive_flag" binding:"required,oneof=0 1"`                                             // 是否敏感属性(1 是 ; 0 否)
-	TimestampFlag   *int8  `json:"timestamp_flag" binding:"required,oneof=0 1"`                                             // 是否时间戳(1 是 ; 0 否)
-	PrimaryFlag     *int8  `json:"primary_flag" binding:"required,oneof=0 1"`                                               // 是否主键(1 是 ; 0 否)
+	ID                string `json:"id" form:"id" uri:"id"`
+	BusinessName      string `json:"business_name"`       // 信息项业务名称
+	TechnicalName     string `json:"technical_name"`      // 信息项技术名称
+	StandardCode      string `json:"standard_code"`       // 关联数据标准code
+	CodeTableID       string `json:"code_table_id"`       // 关联码表IDe
+	DataFormat        *int32 `json:"data_format"`         // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
+	DataLength        *int32 `json:"data_length"`         // 数据长度
+	DataRange         string `json:"data_range"`          // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
+	SharedType        int8   `json:"shared_type"`         // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
+	SharedCondition   string `json:"shared_condition"`    // 共享条件
+	OpenType          int8   `json:"open_type"`           // 开放属性 1 无条件开 2 有条件开 3 不予开
+	OpenCondition     string `json:"open_condition"`      // 开放条件
+	ClassifiedFlag    *int8  `json:"classified_flag"`     // 是否涉密属性(1 是 ; 0 否)
+	SensitiveFlag     *int8  `json:"sensitive_flag"`      // 是否敏感属性(1 是 ; 0 否)
+	TimestampFlag     *int8  `json:"timestamp_flag"`      // 是否时间戳(1 是 ; 0 否)
+	PrimaryFlag       *int8  `json:"primary_flag"`        // 是否主键(1 是 ; 0 否)
+	SourceSystem      string `json:"source_system"`       // 来源系统
+	SourceSystemLevel int32  `json:"source_system_level"` // 来源系统分级 1 自建自用 2 国直(国家部委统一平台) 3省直(省级统一平台) 4市直(市级统一平台) 5县直(县级统一平台)
+	InfoItemLevel     int32  `json:"info_item_level"`     // 信息项分级 1级 2级 3级 4级
 }
 
 //endregion
@@ -145,8 +158,7 @@ type GetDataCatalogMountListRes struct {
 }
 
 type MountResourceRes struct {
-	ResourceType   int8   `json:"resource_type" binding:"required,oneof=1 2"` // 挂接资源类型 1逻辑视图 2 接口
-	ResourceID     string `json:"resource_id" binding:"required,uuid"`        // 挂接资源ID
+	MountResource
 	Name           string `json:"name"`
 	Code           string `json:"code"`            // 统一编目编码
 	DepartmentId   string `json:"department_id"`   // 所属部门id
@@ -154,4 +166,28 @@ type MountResourceRes struct {
 	DepartmentPath string `json:"department_path"` // 所属部门路径
 	PublishAt      int64  `json:"publish_at"`      // 发布时间
 	Status         int8   `json:"status"`          // 视图状态,1正常,2删除
+}
+type MountResource struct {
+	ResourceType int8   `json:"resource_type"` // 挂接资源类型 1逻辑视图 2 接口
+	ResourceID   string `json:"resource_id"`   // 挂接资源ID
+	//上报属性
+	SchedulingInfo         // 调度信息
+	RequestFormat  string  `json:"request_format"`  // 服务请求报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
+	ResponseFormat string  `json:"response_format"` // 服务响应报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
+	RequestBody    []*Body `json:"request_body"`    // 请求体
+	ResponseBody   []*Body `json:"response_body"`   // 响应体
+}
+
+type SchedulingInfo struct {
+	SchedulingPlan int32  `json:"scheduling_plan" ` // 调度计划 1 一次性、2按分钟、3按天、4按周、5按月
+	Interval       int32  `json:"interval"`         // 间隔
+	Time           string `json:"time"`             // 时间
+}
+
+type Body struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`        //参数名
+	Type       string `json:"type"`        //int32 int64 float double byte binary date date-time boolean
+	IsArray    bool   `json:"is_array"`    //是否数组
+	HasContent bool   `json:"has_content"` //是否有内容
 }
