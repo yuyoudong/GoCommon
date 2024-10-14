@@ -47,8 +47,7 @@ type ApplicationExample struct {
 	Status ApplicationExampleStatus `json:"status,omitempty"`
 	// 创建时间
 	CreationTimestamp time.Time `json:"creation_timestamp,omitempty"`
-	// 审核拒绝意见，由服务端设置。仅当设置了 audit_rejection 参数时，服务端会返
-	// 回此字段
+	// 审核拒绝意见，由服务端设置
 	AuditRejection string `json:"audit_rejection,omitempty"`
 }
 
