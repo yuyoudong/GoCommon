@@ -19,7 +19,7 @@ type Driven interface {
 	// 获取子视图（行列规则）所属逻辑视图的 ID
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
 	// GetLogicViewReportInfo 获取逻辑视图上报信息
-	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoReq) (*GetLogicViewReportInfoRes, error)
+	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error)
 }
 
 // region DeleteRelated
