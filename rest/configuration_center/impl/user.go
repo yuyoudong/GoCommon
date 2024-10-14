@@ -12,7 +12,7 @@ import (
 	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	// "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
