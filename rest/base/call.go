@@ -12,7 +12,17 @@ import (
 	"net/http"
 )
 
-func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) error {
+func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
+	auth, err := interception.AuthFromContextCompatible(ctx)
+	if err != nil {
+		return
+	}
+	return callWithTokenNoCode(ctx, client, errorMsg, method, urlStr, postReq, res, auth)
+}
+func CallWithTokenInternal(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
+	return callWithTokenNoCode(ctx, client, errorMsg, method, urlStr, postReq, res, "")
+}
+func callWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) error {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return errorcode.Detail(code, err.Error())

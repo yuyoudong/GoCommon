@@ -282,7 +282,7 @@ func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.Get
 	url := d.baseURL + "/api/internal/data-view/v1/logic-view/report-info"
 	res := &driven.GetLogicViewReportInfoRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodPost, url, req, res)
+	err := base.CallWithTokenInternal(ctx, d.httpClient, errorMsg, http.MethodPost, url, req, res)
 	if err != nil {
 		return res, err
 	}
