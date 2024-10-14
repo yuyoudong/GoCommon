@@ -277,3 +277,14 @@ func (d *DrivenImpl) GetSubViewLogicViewID(ctx context.Context, id string) (stri
 
 	return result, nil
 }
+func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.GetLogicViewReportInfoReq) (*driven.GetLogicViewReportInfoRes, error) {
+	errorMsg := "dataViewDriven GetLogicViewReportInfo "
+	url := d.baseURL + "/api/internal/data-view/v1/logic-view/report-info"
+	res := &driven.GetLogicViewReportInfoRes{}
+	log.Infof(errorMsg+" url:%s \n ", url)
+	err := base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodPost, url, req, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
+}

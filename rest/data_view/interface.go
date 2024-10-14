@@ -18,6 +18,8 @@ type Driven interface {
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)
 	// 获取子视图（行列规则）所属逻辑视图的 ID
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
+	// GetLogicViewReportInfo 获取逻辑视图上报信息
+	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoReq) (*GetLogicViewReportInfoRes, error)
 }
 
 // region DeleteRelated
@@ -180,3 +182,23 @@ type GetSubViewIDsOptions struct {
 	// 逻辑视图 ID，非空时返回属于这个逻辑视图的子视图（行列规则）ID 列表
 	LogicViewID string
 }
+
+// region GetLogicViewReportInfo
+
+type GetLogicViewReportInfoReq struct {
+	GetLogicViewReportInfoBody `param_type:"body"`
+}
+type GetLogicViewReportInfoBody struct {
+	FieldIds []string `json:"field_id" form:"field_id" binding:"required,dive,uuid"`
+}
+type ReportInfo struct {
+	FieldTechnicalName string `json:"field_technical_name"`
+	DatasourceSchema   string `json:"datasource_schema"`
+	DatasourceId       string `json:"datasource_id"`
+}
+
+type GetLogicViewReportInfoRes struct {
+	ReportInfos map[string]*ReportInfo `json:"report_infos"`
+}
+
+//endregion
