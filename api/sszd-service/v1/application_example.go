@@ -61,6 +61,8 @@ type ApplicationExampleResourceReference struct {
 	Name string `json:"name,omitempty"`
 	// 资源描述
 	Description string `json:"description,omitempty"`
+	// 数据资源所属数据资源目录的名称
+	CatalogName string `json:"catalog_name,omitempty"`
 	// 资源所属部门及其上级部门的完整路径
 	DepartmentPath string `json:"department_path,omitempty"`
 }
