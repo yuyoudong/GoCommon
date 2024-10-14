@@ -27,7 +27,11 @@ type ApplicationExample struct {
 	// 所属部门的 ID
 	DepartmentID string `json:"department_id,omitempty"`
 	// 所属部门的名称，由服务端设置，不可修改
+	//
+	// Deprecated: Use DepartmentPath instead.
 	DepartmentName string `json:"department_name,omitempty"`
+	// 所属部门及其上级部门的路径，由服务端设置，不可修改
+	DepartmentPath string `json:"department_path,omitempty"`
 	// 业务事项（业务流程）的 ID
 	ProcessID string `json:"process_id,omitempty"`
 	// 业务事项的名称，由服务端设置，不可修改
