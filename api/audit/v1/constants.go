@@ -62,6 +62,18 @@ const (
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
+	// 创建维度模型
+	OperationCreateDimensionModel Operation = "create_dimension_model"
+	// 编辑维度模型
+	OperationUpdateDimensionModel Operation = "update_dimension_model"
+	// 删除维度模型
+	OperationDeleteDimensionModel Operation = "delete_dimension_model"
+	// 创建指标
+	OperationCreateIndicator Operation = "create_indicator"
+	// 编辑指标
+	OperationUpdateIndicator Operation = "update_indicator"
+	// 删除指标
+	OperationDeleteIndicator Operation = "delete_indicator"
 )
 
 // Operation 的简体中文名称
@@ -89,6 +101,18 @@ const (
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除数据下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载数据"
+	// 创建维度模型
+	OperationSimplifiedChineseNameCreateDimensionModel string = "创建维度模型"
+	// 编辑维度模型
+	OperationSimplifiedChineseNameUpdateDimensionModel string = "编辑维度模型"
+	// 删除维度模型
+	OperationSimplifiedChineseNameDeleteDimensionModel string = "删除维度模型"
+	// 创建指标
+	OperationSimplifiedChineseNameCreateIndicator string = "创建指标"
+	// 编辑指标
+	OperationSimplifiedChineseNameUpdateIndicator string = "编辑指标"
+	// 删除指标
+	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -113,6 +137,18 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 创建维度模型
+	OperationCreateDimensionModel: OperationSimplifiedChineseNameCreateDimensionModel,
+	// 编辑维度模型
+	OperationUpdateDimensionModel: OperationSimplifiedChineseNameUpdateDimensionModel,
+	// 删除维度模型
+	OperationDeleteDimensionModel: OperationSimplifiedChineseNameDeleteDimensionModel,
+	// 创建指标
+	OperationCreateIndicator: OperationSimplifiedChineseNameCreateIndicator,
+	// 编辑指标
+	OperationUpdateIndicator: OperationSimplifiedChineseNameUpdateIndicator,
+	// 删除指标
+	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 }
 
 func (o Operation) SimplifiedChineseName() string {
