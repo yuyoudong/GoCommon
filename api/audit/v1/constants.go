@@ -74,6 +74,8 @@ const (
 	OperationUpdateIndicator Operation = "update_indicator"
 	// 删除指标
 	OperationDeleteIndicator Operation = "delete_indicator"
+	// 查询指标结果
+	OperationQueryIndicatorResult Operation = "query_indicator"
 )
 
 // Operation 的简体中文名称
@@ -113,6 +115,8 @@ const (
 	OperationSimplifiedChineseNameUpdateIndicator string = "编辑指标"
 	// 删除指标
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
+	// 查询指标结果
+	OperationSimplifiedChineseNameQueryIndicatorResult string = "查询指标数据"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -149,6 +153,8 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationUpdateIndicator: OperationSimplifiedChineseNameUpdateIndicator,
 	// 删除指标
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
+	// 查询指标结果
+	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
 }
 
 func (o Operation) SimplifiedChineseName() string {
