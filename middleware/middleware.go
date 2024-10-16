@@ -1,9 +1,12 @@
 package middleware
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
+	deploywebservice "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/deploy_web_service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 )
 
@@ -24,7 +27,10 @@ type Middleware interface {
 	AccessControlSkipTypeClient(resource access_control.Resource) gin.HandlerFunc
 	// 记录审计日志
 	AuditLogger() gin.HandlerFunc
+	CreateProductAuthorizationValidator(product, module string, graceDays int, inspector LicenseValidator) gin.HandlerFunc
 }
+
+type LicenseValidator func(ctx context.Context, license *deploywebservice.LicenseInfo) (isValid bool, message string)
 
 type User struct {
 	ID       string                     `json:"id"`

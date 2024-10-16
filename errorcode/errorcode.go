@@ -40,6 +40,7 @@ const (
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
+	ProductNoValidAuthorization           = publicPreCoder + "ProductNoValidAuthorization"
 
 	ContextNotHaveToken    = publicPreCoder + "ContextNotHaveToken"
 	ContextNotHaveUserInfo = publicPreCoder + "ContextNotHaveUserInfo"
@@ -124,6 +125,11 @@ var publicErrorMap = ErrorCode{
 		Description: "客户端token必须携带userId",
 		Cause:       "",
 		Solution:    "请重试",
+	},
+	ProductNoValidAuthorization: {
+		Description: "产品无有效授权码",
+		Cause:       "未授权或授权未激活/已过期/已失效",
+		Solution:    "请重新添加有效许可证并激活",
 	},
 	ContextNotHaveToken: {
 		Description: "上下文中没有令牌",

@@ -10,6 +10,7 @@ import (
 	data_catalog_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog/impl"
 	data_subject_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_subject/data_subject_impl"
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
+	deploywebservice "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/deploy_web_service"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
 	scene_analysis_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis/impl"
@@ -33,4 +34,5 @@ var Rest = wire.NewSet(
 	scene_analysis_impl.NewSceneAnalysisDriven,
 	workflow_impl.NewWorkflowDriven,
 	virtual_engine_impl.NewDrivenImpl,
+	deploywebservice.NewDeployWebServiceDriven,
 )
