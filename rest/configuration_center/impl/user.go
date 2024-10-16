@@ -74,7 +74,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	var users []*configuration_center.User
 	if err := json.Unmarshal(body, &users); err != nil {
 		span.RecordError(err)
-		log.Error("decode response body fail", zap.Error(err), zap.Any("target", user), zap.ByteString("body", body))
+		log.Error("decode response body fail", zap.Error(err), zap.Any("target", users), zap.ByteString("body", body))
 		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", users))
 	}
 	if len(users) > 0 {
