@@ -4,13 +4,15 @@ go 1.18
 
 require (
 	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2
-	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.5
+	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.7-0.20240821085353-5986410021c0
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14
+	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span v0.0.0-20230810142120-0347b9c65c14
 	github.com/gin-gonic/gin v1.9.1
 	github.com/google/uuid v1.6.0
 	github.com/google/wire v0.6.0
 	github.com/jinzhu/copier v0.4.0
 	github.com/json-iterator/go v1.1.12
+	github.com/mileusna/useragent v1.3.4
 	github.com/mitchellh/mapstructure v1.1.2
 	github.com/samber/lo v1.39.0
 	github.com/sony/sonyflake v1.2.0
@@ -21,11 +23,11 @@ require (
 	go.uber.org/mock v0.4.0
 	go.uber.org/zap v1.24.0
 	gorm.io/gorm v1.24.5
+	k8s.io/apimachinery v0.23.4
 )
 
 require (
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9 // indirect
-	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span v0.0.0-20230810142120-0347b9c65c14 // indirect
 	github.com/bytedance/sonic v1.9.1 // indirect
 	github.com/cenkalti/backoff/v4 v4.2.0 // indirect
 	github.com/chenzhuoyu/base64x v0.0.0-20221115062448-fe3a3abad311 // indirect
@@ -76,11 +78,13 @@ require (
 	go.uber.org/multierr v1.8.0 // indirect
 	golang.org/x/arch v0.3.0 // indirect
 	golang.org/x/crypto v0.18.0 // indirect
-	golang.org/x/exp v0.0.0-20220303212507-bbda1eaf7a17 // indirect
+	golang.org/x/exp v0.0.0-20221026153812-7603692ada89 // indirect
 	golang.org/x/net v0.20.0 // indirect
 	golang.org/x/sys v0.16.0 // indirect
 	golang.org/x/text v0.14.0 // indirect
 	google.golang.org/protobuf v1.30.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
+	k8s.io/klog/v2 v2.40.1 // indirect
+	k8s.io/utils v0.0.0-20220706174534-f6158b442e7c // indirect
 )

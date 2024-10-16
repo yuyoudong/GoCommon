@@ -57,6 +57,8 @@ type ServiceConfig struct {
 	StandardizationHost        string `env:"STANDARDIZATION_HOST"`
 	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST"`
 	DocAuditRest               string `env:"DOC_AUDIT_REST"`
+	// AnyRobot host, such as https://anyrobot.example.org
+	AnyRobotHost string `env:"ANYROBOT_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
