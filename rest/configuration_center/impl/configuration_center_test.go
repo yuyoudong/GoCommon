@@ -82,9 +82,10 @@ func TestConfigurationCenterDriven_UsersRoles(t *testing.T) {
 }
 
 func TestConfigurationCenterDriven_GetRoleIDs(t *testing.T) {
-	const (
-		baseURL = "http://10.4.133.148"
-		userID  = "41646000-5329-11ef-9021-629b89708d2f"
+	// testdata
+	var (
+		baseURL = loadRequiredEnv(t, "TEST_BASE_URL")
+		userID  = loadRequiredEnv(t, "TEST_USER_ID")
 	)
 	driven := &ConfigurationCenterDriven{baseURL: baseURL, client: http.DefaultClient}
 	roleIDs, err := driven.GetRoleIDs(context.Background(), userID)
@@ -98,9 +99,10 @@ func TestConfigurationCenterDriven_GetRoleIDs(t *testing.T) {
 }
 
 func TestConfigurationCenterDriven_ListApplicationsByDeveloperID(t *testing.T) {
-	const (
-		baseURL = "http://10.4.133.148"
-		userID  = "41646000-5329-11ef-9021-629b89708d2f"
+	// testdata
+	var (
+		baseURL = loadRequiredEnv(t, "TEST_BASE_URL")
+		userID  = loadRequiredEnv(t, "TEST_USER_ID")
 	)
 	driven := &ConfigurationCenterDriven{baseURL: baseURL, client: http.DefaultClient}
 	applications, err := driven.ListApplicationsByDeveloperID(context.Background(), userID)

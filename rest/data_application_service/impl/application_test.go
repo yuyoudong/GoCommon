@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"net/http"
+	"os"
 	"testing"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
@@ -11,10 +12,10 @@ import (
 
 func TestDrivenImpl_Service(t *testing.T) {
 	// testdata
-	const (
-		baseURL     = "https://10.4.133.148"
-		bearerToken = "ory_at_7RJnzhKQ4RFdWM2cHD30ZCrraWD9Jx3ROXr6I_vjr0M.rY5JgKaEjQquR9w84UZw9H5nNXoFqzwt42pfZoVP_gs"
-		serviceID   = "4e300e5a-8073-4d84-9b44-9e6028063470"
+	var (
+		baseURL     = loadRequiredEnv(t, "TEST_BASE_URL")
+		bearerToken = loadRequiredEnv(t, "TEST_BEARER_TOKEN")
+		serviceID   = loadRequiredEnv(t, "TEST_SERVICE_ID")
 	)
 
 	// context
@@ -32,4 +33,14 @@ func TestDrivenImpl_Service(t *testing.T) {
 	}
 
 	t.Logf("service: %+v", s)
+}
+
+func loadRequiredEnv(t *testing.T, key string) string {
+	t.Helper()
+
+	v, ok := os.LookupEnv(key)
+	if !ok {
+		t.Skipf("required env %q is missing", key)
+	}
+	return v
 }
