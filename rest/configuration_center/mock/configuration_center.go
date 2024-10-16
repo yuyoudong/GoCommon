@@ -744,6 +744,45 @@ func (c *MockDrivenGetThirdPartyAddrCall) DoAndReturn(f func(context.Context, st
 	return c
 }
 
+// GetUser mocks base method.
+func (m *MockDriven) GetUser(arg0 context.Context, arg1 string, arg2 configuration_center.GetUserOptions) (*configuration_center.User, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUser", arg0, arg1, arg2)
+	ret0, _ := ret[0].(*configuration_center.User)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUser indicates an expected call of GetUser.
+func (mr *MockDrivenMockRecorder) GetUser(arg0, arg1, arg2 any) *MockDrivenGetUserCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUser", reflect.TypeOf((*MockDriven)(nil).GetUser), arg0, arg1, arg2)
+	return &MockDrivenGetUserCall{Call: call}
+}
+
+// MockDrivenGetUserCall wrap *gomock.Call
+type MockDrivenGetUserCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetUserCall) Return(arg0 *configuration_center.User, arg1 error) *MockDrivenGetUserCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetUserCall) Do(f func(context.Context, string, configuration_center.GetUserOptions) (*configuration_center.User, error)) *MockDrivenGetUserCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetUserCall) DoAndReturn(f func(context.Context, string, configuration_center.GetUserOptions) (*configuration_center.User, error)) *MockDrivenGetUserCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // GetUsingType mocks base method.
 func (m *MockDriven) GetUsingType(arg0 context.Context) (int, error) {
 	m.ctrl.T.Helper()

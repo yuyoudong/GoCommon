@@ -109,6 +109,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		c.Set(interception.TokenType, interception.TokenTypeUser)
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
+		interception.SetGinContextWithUser(c, &interception.User{ID: userInfo.ID, Name: userInfo.Name})
 		c.Next()
 	}
 }
