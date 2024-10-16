@@ -71,14 +71,17 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	}
 
 	// decode response body
-	var user configuration_center.User
-	if err := json.Unmarshal(body, &user); err != nil {
+	var users []*configuration_center.User
+	if err := json.Unmarshal(body, &users); err != nil {
 		span.RecordError(err)
 		log.Error("decode response body fail", zap.Error(err), zap.Any("target", user), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", user))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", users))
+	}
+	if len(users) > 0 {
+		return users[0], nil
 	}
 
-	return &user, nil
+	return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(nil, "user %s not existed", id))
 }
 
 type detailError struct {
