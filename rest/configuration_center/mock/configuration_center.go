@@ -432,6 +432,45 @@ func (c *MockDrivenGetDepartmentPrecisionCall) DoAndReturn(f func(context.Contex
 	return c
 }
 
+// GetGlobalConfig mocks base method.
+func (m *MockDriven) GetGlobalConfig(arg0 context.Context, arg1 string) (string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetGlobalConfig", arg0, arg1)
+	ret0, _ := ret[0].(string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetGlobalConfig indicates an expected call of GetGlobalConfig.
+func (mr *MockDrivenMockRecorder) GetGlobalConfig(arg0, arg1 any) *MockDrivenGetGlobalConfigCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalConfig", reflect.TypeOf((*MockDriven)(nil).GetGlobalConfig), arg0, arg1)
+	return &MockDrivenGetGlobalConfigCall{Call: call}
+}
+
+// MockDrivenGetGlobalConfigCall wrap *gomock.Call
+type MockDrivenGetGlobalConfigCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetGlobalConfigCall) Return(arg0 string, arg1 error) *MockDrivenGetGlobalConfigCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetGlobalConfigCall) Do(f func(context.Context, string) (string, error)) *MockDrivenGetGlobalConfigCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetGlobalConfigCall) DoAndReturn(f func(context.Context, string) (string, error)) *MockDrivenGetGlobalConfigCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // GetInfoSystemsPrecision mocks base method.
 func (m *MockDriven) GetInfoSystemsPrecision(arg0 context.Context, arg1 []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	m.ctrl.T.Helper()
@@ -1018,6 +1057,44 @@ func (c *MockDrivenListApplicationsByDeveloperIDCall) Do(f func(context.Context,
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockDrivenListApplicationsByDeveloperIDCall) DoAndReturn(f func(context.Context, string) ([]configuration_center.Application, error)) *MockDrivenListApplicationsByDeveloperIDCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// PutGlobalConfig mocks base method.
+func (m *MockDriven) PutGlobalConfig(arg0 context.Context, arg1, arg2 string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PutGlobalConfig", arg0, arg1, arg2)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// PutGlobalConfig indicates an expected call of PutGlobalConfig.
+func (mr *MockDrivenMockRecorder) PutGlobalConfig(arg0, arg1, arg2 any) *MockDrivenPutGlobalConfigCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PutGlobalConfig", reflect.TypeOf((*MockDriven)(nil).PutGlobalConfig), arg0, arg1, arg2)
+	return &MockDrivenPutGlobalConfigCall{Call: call}
+}
+
+// MockDrivenPutGlobalConfigCall wrap *gomock.Call
+type MockDrivenPutGlobalConfigCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenPutGlobalConfigCall) Return(arg0 error) *MockDrivenPutGlobalConfigCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenPutGlobalConfigCall) Do(f func(context.Context, string, string) error) *MockDrivenPutGlobalConfigCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenPutGlobalConfigCall) DoAndReturn(f func(context.Context, string, string) error) *MockDrivenPutGlobalConfigCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
