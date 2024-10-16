@@ -130,25 +130,30 @@ type ColumnInfoRes struct {
 }
 
 type ColumnInfo struct {
-	ID                string `json:"id" form:"id" uri:"id"`
-	BusinessName      string `json:"business_name"`       // 信息项业务名称
-	TechnicalName     string `json:"technical_name"`      // 信息项技术名称
-	StandardCode      string `json:"standard_code"`       // 关联数据标准code
-	CodeTableID       string `json:"code_table_id"`       // 关联码表IDe
-	DataFormat        *int32 `json:"data_format"`         // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
-	DataLength        *int32 `json:"data_length"`         // 数据长度
-	DataRange         string `json:"data_range"`          // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
-	SharedType        int8   `json:"shared_type"`         // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
-	SharedCondition   string `json:"shared_condition"`    // 共享条件
-	OpenType          int8   `json:"open_type"`           // 开放属性 1 无条件开 2 有条件开 3 不予开
-	OpenCondition     string `json:"open_condition"`      // 开放条件
-	ClassifiedFlag    *int8  `json:"classified_flag"`     // 是否涉密属性(1 是 ; 0 否)
-	SensitiveFlag     *int8  `json:"sensitive_flag"`      // 是否敏感属性(1 是 ; 0 否)
-	TimestampFlag     *int8  `json:"timestamp_flag"`      // 是否时间戳(1 是 ; 0 否)
-	PrimaryFlag       *int8  `json:"primary_flag"`        // 是否主键(1 是 ; 0 否)
-	SourceSystem      string `json:"source_system"`       // 来源系统
-	SourceSystemLevel int32  `json:"source_system_level"` // 来源系统分级 1 自建自用 2 国直(国家部委统一平台) 3省直(省级统一平台) 4市直(市级统一平台) 5县直(县级统一平台)
-	InfoItemLevel     int32  `json:"info_item_level"`     // 信息项分级 1级 2级 3级 4级
+	ID              string `json:"id" form:"id" uri:"id"`
+	BusinessName    string `json:"business_name"`    // 信息项业务名称
+	TechnicalName   string `json:"technical_name"`   // 信息项技术名称
+	SourceID        string `json:"source_id"`        // 来源id
+	StandardCode    string `json:"standard_code"`    // 关联数据标准code
+	CodeTableID     string `json:"code_table_id"`    // 关联码表IDe
+	DataFormat      *int32 `json:"data_format"`      // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
+	DataLength      *int32 `json:"data_length"`      // 数据长度
+	DataRange       string `json:"data_range" `      // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
+	SharedType      int8   `json:"shared_type" `     // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
+	SharedCondition string `json:"shared_condition"` // 共享条件
+	OpenType        int8   `json:"open_type"`        // 开放属性 1 无条件开 2 有条件开 3 不予开
+	OpenCondition   string `json:"open_condition"`   // 开放条件
+	ClassifiedFlag  *int8  `json:"classified_flag"`  // 是否涉密属性(1 是 ; 0 否)
+	SensitiveFlag   *int8  `json:"sensitive_flag"`   // 是否敏感属性(1 是 ; 0 否)
+	TimestampFlag   *int8  `json:"timestamp_flag"`   // 是否时间戳(1 是 ; 0 否)
+	PrimaryFlag     *int8  `json:"primary_flag"`     // 是否主键(1 是 ; 0 否)
+
+	//上报属性
+	SourceTechnicalName string `json:"source_technical_name,omitempty"` // 来源技术名称
+	SourceSystemId      string `json:"source_system_id,omitempty"`      // 来源系统id
+	SourceSystemSchema  string `json:"source_system_schema,omitempty"`  // 来源系统
+	SourceSystemLevel   int32  `json:"source_system_level,omitempty"`   // 来源系统分级 1 自建自用 2 国直(国家部委统一平台) 3省直(省级统一平台) 4市直(市级统一平台) 5县直(县级统一平台)
+	InfoItemLevel       int32  `json:"info_item_level,omitempty"`       // 信息项分级 1级 2级 3级 4级
 }
 
 //endregion
