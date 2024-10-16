@@ -24,6 +24,10 @@ type ApplicationExample struct {
 	FieldType string `json:"field,omitempty"`
 	// 其他所属领域，当所属领域填写 99 时必填
 	FieldDescription string `json:"field_description,omitempty"`
+	// 所属应用的 ID
+	ApplicationID string `json:"application_id,omitempty"`
+	// 所属应用的名称，由服务端设置，不可修改
+	ApplicationName string `json:"application_name,omitempty"`
 	// 所属部门的 ID
 	DepartmentID string `json:"department_id,omitempty"`
 	// 所属部门的名称，由服务端设置，不可修改
