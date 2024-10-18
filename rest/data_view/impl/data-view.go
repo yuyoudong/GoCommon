@@ -16,6 +16,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
@@ -287,4 +288,44 @@ func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.Get
 		return res, err
 	}
 	return res, nil
+}
+
+// GetLogicViewTotalCount 获取逻辑视图总数
+func (d *DrivenImpl) GetLogicViewTotalCount(ctx context.Context) (count int64, err error) {
+	// 构建请求URL
+	url := d.baseURL + "/api/internal/data-view/v1/logic-view/count"
+	// 创建请求
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		log.Error("GetTotalCount http.NewRequest", zap.Error(err))
+		return
+	}
+	// 发送请求
+	resp, err := d.httpClient.Do(req.WithContext(ctx))
+	if err != nil {
+		log.Error("GetTotalCount (*http.Client).Get", zap.Error(err))
+		return
+	}
+	// 请求状态未成功
+	if resp.StatusCode != http.StatusOK {
+		// 解析错误响应
+		errResBody, perr := util.ParseResBody[errorcode.ErrorCodeFullInfo](resp)
+		if perr != nil {
+			log.Error("GetTotalCount util.ParseResBody ", zap.Error(perr))
+			err = perr
+			return
+		}
+		// 返回错误响应
+		log.Error("HTTP Request failed: ", zap.Error(errResBody))
+		err = errResBody
+		return
+	}
+	// 解析成功响应
+	body, err := util.ParseResBody[int64](resp)
+	if err != nil {
+		log.Error("GetTotalCount util.ParseResBody ", zap.Error(err))
+	} else {
+		count = *body
+	}
+	return
 }

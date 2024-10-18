@@ -1,6 +1,7 @@
 package errorcode
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 
@@ -149,6 +150,11 @@ type ErrorCodeFullInfo struct {
 	Cause       string      `json:"cause"`
 	Solution    string      `json:"solution"`
 	Detail      interface{} `json:"detail,omitempty"`
+}
+
+func (e *ErrorCodeFullInfo) Error() string {
+	data, _ := json.Marshal(e)
+	return string(data)
 }
 
 type ErrorCodeInfo struct {

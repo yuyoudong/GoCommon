@@ -20,6 +20,8 @@ type Driven interface {
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
 	// GetLogicViewReportInfo 获取逻辑视图上报信息
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error)
+	// GetLogicViewTotalCount 获取逻辑视图总数
+	GetLogicViewTotalCount(ctx context.Context) (count int64, err error)
 }
 
 // region DeleteRelated

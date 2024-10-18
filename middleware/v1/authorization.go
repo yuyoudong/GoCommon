@@ -25,8 +25,8 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 		defer func() { trace.TelemetrySpanEnd(span, err) }()
 		// 获取产品授权码信息
 		query := map[string]string{
-			"product": "anyfabric",
-			"status":  "actived",
+			deploywebservice.QUERY_FIELD_PRODUCT: "anyfabric",
+			deploywebservice.QUERY_FIELD_STATUS:  "actived",
 		}
 		res, err := m.deployWebSvc.GetLicense(ctx, query)
 		// 获取产品授权码信息失败，校验不通过

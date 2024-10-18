@@ -46,8 +46,16 @@ func NewDeployWebServiceDriven(client *http.Client) DeployWebServiceDriven {
 	return dwSvc
 }
 
+// 查询参数字段枚举常量
+const (
+	QUERY_FIELD_PRODUCT = "product"
+	QUERY_FIELD_COMBINE = "combine"
+	QUERY_FIELD_STATUS  = "status"
+	QUERY_FIELD_TYPE    = "type"
+)
+
 // 有效查询参数字段列表
-var validQueryParams = []string{"product", "combine", "status", "type"}
+var validQueryParams = []string{QUERY_FIELD_PRODUCT, QUERY_FIELD_COMBINE, QUERY_FIELD_STATUS, QUERY_FIELD_TYPE}
 
 // GetLicense 获取所有授权码信息
 func (d *deployWebServiceDriven) GetLicense(ctx context.Context, query map[string]string) (res *GetLicenseRes, err error) {

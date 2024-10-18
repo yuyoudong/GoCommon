@@ -16,6 +16,8 @@ type Driven interface {
 	GetServicesDataView(ctx context.Context, serviceId string) (*GetServicesDataViewRes, error)  //接口关联的视图
 	GetDataViewServices(ctx context.Context, dataViewId string) (*GetDataViewServicesRes, error) //视图关联的接口
 	InternalGetServiceDetail(ctx context.Context, id string) (*v1.Service, error)
+	// GetServiceTotalCount 获取接口服务总数
+	GetServiceTotalCount(ctx context.Context) (count int64, err error)
 }
 
 // region QueryDomainServices
