@@ -54,6 +54,12 @@ const (
 	QUERY_FIELD_TYPE    = "type"
 )
 
+// 产品许可证状态枚举
+const (
+	LICENSE_STATUS_ACTIVED = "actived"
+	LICENSE_STATUS_EXPIRED = "expired"
+)
+
 // 有效查询参数字段列表
 var validQueryParams = []string{QUERY_FIELD_PRODUCT, QUERY_FIELD_COMBINE, QUERY_FIELD_STATUS, QUERY_FIELD_TYPE}
 

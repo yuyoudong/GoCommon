@@ -12,6 +12,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/utils"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )
@@ -24,10 +25,7 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 		ctx, span := trace.StartInternalSpan(c.Request.Context())
 		defer func() { trace.TelemetrySpanEnd(span, err) }()
 		// 获取产品授权码信息
-		query := map[string]string{
-			deploywebservice.QUERY_FIELD_PRODUCT: "anyfabric",
-			deploywebservice.QUERY_FIELD_STATUS:  "actived",
-		}
+		query := map[string]string{deploywebservice.QUERY_FIELD_PRODUCT: "anyfabric"}
 		res, err := m.deployWebSvc.GetLicense(ctx, query)
 		// 获取产品授权码信息失败，校验不通过
 		if err != nil {
@@ -49,6 +47,14 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 			errMsg := "No specified license"
 			log.WithContext(c.Request.Context()).Error("VerifyProductAuthorization ", zap.Error(errors.New(errMsg)))
 			details := map[string]any{"business error": errMsg}
+			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			return
+		}
+		// 授权码无效，校验不通过
+		if !utils.IsArrayContain(license.Status, validLicenseStatus) {
+			details := map[string]any{
+				"status": license.Status,
+			}
 			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
 			return
 		}
@@ -120,7 +126,7 @@ const (
 	METRICS_MANAGEMENT = "mm"
 )
 
-// AnyFabri主模块授权等级枚举
+// AnyFabric主模块授权等级枚举
 const (
 	AUTH_LEVEL_T1 = "t1"
 	AUTH_LEVEL_T2 = "t2"
@@ -128,3 +134,6 @@ const (
 	AUTH_LEVEL_T4 = "t4"
 	AUTH_LEVEL_T5 = "t5"
 )
+
+// 有效许可证状态列表
+var validLicenseStatus = []string{deploywebservice.LICENSE_STATUS_ACTIVED, deploywebservice.LICENSE_STATUS_EXPIRED}
