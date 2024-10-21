@@ -76,7 +76,7 @@ func TestDataViews_Get(t *testing.T) {
 	// testdata
 	const (
 		anyrobotHost = "https://testing.example.org/anyrobot"
-		dataViewID   = 514940169606948879
+		dataViewID   = "514940169606948879"
 	)
 	var (
 		ctx = context.Background()
@@ -141,7 +141,7 @@ func TestDataViews_Get(t *testing.T) {
 		Limit:  20,
 	}
 
-	r, err := c.Get(ctx, []int{dataViewID}, q)
+	r, err := c.Get(ctx, []string{dataViewID}, q)
 	if err != nil {
 		t.Fatal(err)
 	}
