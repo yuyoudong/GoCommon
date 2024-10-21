@@ -12,7 +12,7 @@ import (
 	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	// "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
@@ -32,7 +32,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 		log.Error("parse configuration-center base url fail", zap.Error(err), zap.String("baseURL", c.baseURL))
 		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center base url fail"))
 	}
-	base.Path = path.Join(base.Path, "api/internal/configuration-center/v1/users", id)
+	base.Path = path.Join(base.Path, "api/configuration-center/v1/users", id)
 
 	// create request
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
@@ -42,10 +42,10 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "create http request fail"))
 	}
 
-	// // set header authorization
-	// if token, err := interception.BearerTokenFromContext(ctx); err == nil {
-	// 	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", token))
-	// }
+	// set header authorization
+	if token, err := interception.BearerTokenFromContext(ctx); err == nil {
+		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", token))
+	}
 
 	// send request
 	resp, err := c.client.Do(req)
@@ -71,17 +71,14 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	}
 
 	// decode response body
-	var users []*configuration_center.User
-	if err := json.Unmarshal(body, &users); err != nil {
+	var user configuration_center.User
+	if err := json.Unmarshal(body, &user); err != nil {
 		span.RecordError(err)
-		log.Error("decode response body fail", zap.Error(err), zap.Any("target", users), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", users))
-	}
-	if len(users) > 0 {
-		return users[0], nil
+		log.Error("decode response body fail", zap.Error(err), zap.Any("target", user), zap.ByteString("body", body))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", user))
 	}
 
-	return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(nil, "user %s not existed", id))
+	return &user, nil
 }
 
 type detailError struct {
