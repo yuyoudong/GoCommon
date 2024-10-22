@@ -77,7 +77,7 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 		isValid, message := inspector(ctx, license)
 		if !isValid {
 			details := map[string]any{license.License: message}
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
 		}
 	}
 }
