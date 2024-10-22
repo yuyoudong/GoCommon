@@ -43,7 +43,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	}
 
 	// set header authorization
-	if token, err := interception.BearerTokenFromContext(ctx); err == nil {
+	if token, err := interception.BearerTokenFromContextCompatible(ctx); err == nil {
 		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", token))
 	}
 
