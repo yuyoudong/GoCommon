@@ -22,6 +22,10 @@ func CallWithTokenNoCodeInternal(ctx context.Context, client *http.Client, error
 	return callWithTokenNoCode(ctx, client, errorMsg, method, urlStr, postReq, res, "")
 }
 func callWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, auth string) (err error) {
+	head := http.Header{}
+	if auth != "" {
+		head.Set("Authorization", auth)
+	}
 	var reqBody io.Reader
 	switch method {
 	case http.MethodGet:
@@ -35,12 +39,11 @@ func callWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg stri
 			return err
 		}
 		reqBody = bytes.NewReader(jsonReq)
+		head.Set("Content-Type", "application/json")
 	}
 
 	request, _ := http.NewRequest(method, urlStr, reqBody)
-	if auth != "" {
-		request.Header.Set("Authorization", auth)
-	}
+	request.Header = head
 
 	resp, err := client.Do(request.WithContext(ctx))
 	if err != nil {

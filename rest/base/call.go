@@ -23,7 +23,9 @@ func CallWithTokenInternal(ctx context.Context, client *http.Client, errorMsg st
 	return callWithToken(ctx, client, errorMsg, method, urlStr, postReq, res, "")
 }
 func callWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) error {
+	head := http.Header{}
 	auth, err := interception.AuthFromContextCompatible(ctx)
+	head.Set("Authorization", auth)
 	if err != nil {
 		return errorcode.Detail(code, err.Error())
 	}
@@ -40,11 +42,11 @@ func callWithToken(ctx context.Context, client *http.Client, errorMsg string, me
 			return errorcode.Detail(code, err.Error())
 		}
 		reqBody = bytes.NewReader(jsonReq)
+		head.Set("Content-Type", "application/json")
 	}
 
 	request, _ := http.NewRequest(method, urlStr, reqBody)
-	request.Header.Set("Authorization", auth)
-
+	request.Header = head
 	resp, err := client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
