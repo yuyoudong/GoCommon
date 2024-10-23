@@ -116,3 +116,16 @@ type Value struct {
 	Body         json.RawMessage `json:"Body,omitempty"`
 	SeverityText string          `json:"SeverityText,omitempty"`
 }
+
+// Status 代表 AnyRobot 返回正常数据的结构
+type Status struct {
+	ErrorCode string `json:"error_code,omitempty"`
+
+	Description string `json:"description,omitempty"`
+
+	Solution string `json:"solution,omitempty"`
+
+	ErrorLink string `json:"error_link,omitempty"`
+
+	ErrorDetails string `json:"error_details,omitempty"`
+}
