@@ -76,6 +76,14 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 创建场景分析
+	OperationCreateSceneAnalysis Operation = "create_scene_analysis"
+	// 编辑场景分析元数据
+	OperationEditSceneAnalysisMetadata Operation = "update_analysis_metadata"
+	// 编辑场景分析画布
+	OperationEditSceneAnalysisCanvas Operation = "update_analysis_canvas"
+	// 删除场景分析
+	OperationDeleteSceneAnalysis Operation = "delete_scene_analysis"
 )
 
 // Operation 的简体中文名称
@@ -117,6 +125,14 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查询指标数据"
+	// 创建场景分析
+	OperationSimplifiedChineseNameCreateSceneAnalysis string = "创建场景分析"
+	// 编辑场景分析元数据
+	OperationSimplifiedChineseNameEditSceneAnalysisMetadata string = "编辑场景分析元数据"
+	// 编辑场景分析画布
+	OperationSimplifiedChineseNameEditSceneAnalysisCanvas string = "编辑场景分析画布"
+	// 删除场景分析
+	OperationSimplifiedChineseNameDeleteSceneAnalysis string = "删除场景分析"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -155,6 +171,14 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查询指标结果
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+	// 创建场景分析
+	OperationCreateSceneAnalysis: OperationSimplifiedChineseNameCreateSceneAnalysis,
+	// 编辑场景分析元数据
+	OperationEditSceneAnalysisMetadata: OperationSimplifiedChineseNameEditSceneAnalysisMetadata,
+	// 编辑场景分析画布
+	OperationEditSceneAnalysisCanvas: OperationSimplifiedChineseNameEditSceneAnalysisCanvas,
+	// 删除场景分析
+	OperationDeleteSceneAnalysis: OperationSimplifiedChineseNameDeleteSceneAnalysis,
 }
 
 func (o Operation) SimplifiedChineseName() string {
