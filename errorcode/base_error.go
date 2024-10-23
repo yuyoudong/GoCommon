@@ -49,13 +49,36 @@ type UnmarshalResponseErrorDetail struct {
 	Body json.RawMessage `json:"body,omitempty"`
 }
 
+// 用于在错误码中记录 Body
+type stringOrJSONRawMessage []byte
+
+// MarshalJSON implements json.Marshaler.
+func (d stringOrJSONRawMessage) MarshalJSON() ([]byte, error) {
+	if json.Valid(d) {
+		return json.RawMessage(d).MarshalJSON()
+	}
+	return json.Marshal(string(d))
+}
+
+var _ json.Marshaler = &stringOrJSONRawMessage{}
+
 func NewRequestFailedError(resp *http.Response, body []byte) error {
-	return WithDetail(RequestFailedError, map[string]any{
+	detail := make(map[string]any)
+	// HTTP Request
+	if req := resp.Request; req != nil {
+		detail["request"] = map[string]any{
+			"method": req.Method,
+			"url":    req.URL.String(),
+			"header": req.Header,
+		}
+	}
+	// HTTP Response
+	detail["response"] = map[string]any{
 		"status": resp.Status,
-		"url":    resp.Request.URL,
 		"header": resp.Header,
-		"body":   json.RawMessage(body),
-	})
+		"body":   stringOrJSONRawMessage(body),
+	}
+	return WithDetail(RequestFailedError, detail)
 }
 
 func NewUnmarshalResponseError(err error, responseBody []byte) error {
