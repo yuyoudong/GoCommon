@@ -24,6 +24,8 @@ type AuditEventQuery struct {
 // QueryFilter 定义过滤审计日志的条件，同时指定多个条件时，过滤同时满足多个条件
 // 的审计日志。
 type QueryFilter struct {
+	// 非空时，过滤指定类型的审计日志
+	Type audit.AuditType `json:"type,omitempty"`
 	// 非空时，过滤指定级别的审计日志。
 	//
 	// 指定多个时，过滤任意指定级别的审计日志。
