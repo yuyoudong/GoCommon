@@ -15,6 +15,8 @@ type Driven interface {
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
+	GetDepartments(ctx context.Context, orgCodes []string) ([]*DepartmentInternal, error)  //获取部门列表，省市直达用，其他服务慎用
+	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentInternal, error) //获取部门列表，省市直达用，其他服务慎用
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
@@ -39,9 +41,14 @@ type Driven interface {
 	// 获取应用列表，指定应用开发者
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
+	//GlobalConfig 全局通用配置
+	GlobalConfig
+}
+
+type GlobalConfig interface {
 	// GetGlobalConfig  获取配置中心全局配置通用接口
 	GetGlobalConfig(ctx context.Context, key string) (string, error)
-
+	GetGlobalSwitch(ctx context.Context, key string) (bool, error)
 	// PutGlobalConfig  修改配置中心全局配置通用接口
 	PutGlobalConfig(ctx context.Context, key, value string) error
 }
@@ -138,12 +145,18 @@ type GetDepartmentPrecisionRes struct {
 	Departments []*DepartmentInternal `json:"departments"`
 }
 type DepartmentInternal struct {
-	ID        string `gorm:"column:id;primaryKey" json:"id"`                                // 对象ID
-	Name      string `gorm:"column:name;not null" json:"name"`                              // 对象名称
-	PathID    string `gorm:"column:path_id;not null" json:"path_id"`                        // 路径ID
-	Path      string `gorm:"column:path;not null" json:"path"`                              // 路径
-	Type      int32  `gorm:"column:type" json:"type"`                                       // 类型
-	DeletedAt int32  `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
+	ID               string `gorm:"column:id;primaryKey" json:"id"`         // 对象ID
+	Name             string `gorm:"column:name;not null" json:"name"`       // 对象名称
+	PathID           string `gorm:"column:path_id;not null" json:"path_id"` // 路径ID
+	Path             string `gorm:"column:path;not null" json:"path"`       // 路径
+	Type             int32  `gorm:"column:type" json:"type"`                // 类型
+	Expand           bool   `json:"expand"`                                 // 是否能展开
+	ObjectAttributes `json:"attributes"`
+	DeletedAt        int32 `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
+}
+
+type ObjectAttributes struct {
+	CreditCode string `json:"uniform_credit_code"` // 统一社会信用代码
 }
 
 //endregion
@@ -343,3 +356,8 @@ const (
 	// 父部门信息
 	FieldParentDeps Field = "parent_deps"
 )
+
+type QueryDepartmentPageResp struct {
+	Entries    []*DepartmentInternal `json:"entries" binding:"required"`                      // 对象列表
+	TotalCount int64                 `json:"total_count" binding:"required,ge=0" example:"3"` // 当前筛选条件下的对象数量
+}

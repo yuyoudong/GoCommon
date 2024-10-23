@@ -701,6 +701,12 @@ type GenerateRequest struct {
 	Count int `json:"count,omitempty"`
 }
 
+// GetGlobalSwitch  获取配置中心全局配开关
+func (c *ConfigurationCenterDriven) GetGlobalSwitch(ctx context.Context, key string) (bool, error) {
+	v, err := c.GetGlobalConfig(ctx, key)
+	return strings.ToLower(v) == "yes", err
+}
+
 // GetGlobalConfig  获取配置中心全局配置通用接口
 func (c *ConfigurationCenterDriven) GetGlobalConfig(ctx context.Context, key string) (string, error) {
 	const path = "/api/configuration-center/v1/config-value"
