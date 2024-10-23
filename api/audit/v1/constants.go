@@ -64,8 +64,10 @@ const (
 	OperationDataDownload Operation = "data_download"
 	// 创建维度模型
 	OperationCreateDimensionModel Operation = "create_dimension_model"
-	// 编辑维度模型
-	OperationUpdateDimensionModel Operation = "update_dimension_model"
+	// 修改维度模型基本信息
+	OperationUpdateDimensionModelBasicInfo Operation = "update_dimension_model_basic_info"
+	// 修改维度模型配置信息
+	OperationUpdateDimensionModelConfigInfo Operation = "update_dimension_model_config_info"
 	// 删除维度模型
 	OperationDeleteDimensionModel Operation = "delete_dimension_model"
 	// 创建指标
@@ -104,19 +106,21 @@ const (
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载数据"
 	// 创建维度模型
-	OperationSimplifiedChineseNameCreateDimensionModel string = "创建维度模型"
-	// 编辑维度模型
-	OperationSimplifiedChineseNameUpdateDimensionModel string = "编辑维度模型"
+	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
+	// 修改维度模型基本信息
+	OperationSimplifiedChineseNameUpdateDimensionModelBasicInfo string = "修改维度模型基本信息"
+	// 修改维度模型配置信息
+	OperationSimplifiedChineseNameUpdateDimensionModelConfigInfo string = "修改维度模型配置信息"
 	// 删除维度模型
 	OperationSimplifiedChineseNameDeleteDimensionModel string = "删除维度模型"
 	// 创建指标
-	OperationSimplifiedChineseNameCreateIndicator string = "创建指标"
+	OperationSimplifiedChineseNameCreateIndicator string = "新建指标"
 	// 编辑指标
-	OperationSimplifiedChineseNameUpdateIndicator string = "编辑指标"
+	OperationSimplifiedChineseNameUpdateIndicator string = "修改指标"
 	// 删除指标
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
-	OperationSimplifiedChineseNameQueryIndicatorResult string = "查询指标数据"
+	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -143,8 +147,10 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
 	// 创建维度模型
 	OperationCreateDimensionModel: OperationSimplifiedChineseNameCreateDimensionModel,
-	// 编辑维度模型
-	OperationUpdateDimensionModel: OperationSimplifiedChineseNameUpdateDimensionModel,
+	// 修改维度模型基本信息
+	OperationUpdateDimensionModelBasicInfo: OperationSimplifiedChineseNameUpdateDimensionModelBasicInfo,
+	// 修改维度模型配置信息
+	OperationUpdateDimensionModelConfigInfo: OperationSimplifiedChineseNameUpdateDimensionModelConfigInfo,
 	// 删除维度模型
 	OperationDeleteDimensionModel: OperationSimplifiedChineseNameDeleteDimensionModel,
 	// 创建指标
@@ -153,7 +159,7 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationUpdateIndicator: OperationSimplifiedChineseNameUpdateIndicator,
 	// 删除指标
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
-	// 查询指标结果
+	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
 }
 
