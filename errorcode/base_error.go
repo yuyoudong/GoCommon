@@ -1,6 +1,9 @@
 package errorcode
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"net/http"
+)
 
 func init() {
 	RegisterErrorCode(baseErrorMap)
@@ -44,6 +47,15 @@ type UnmarshalResponseErrorDetail struct {
 	Error string `json:"error,omitempty"`
 	// response body was unmarshal by json
 	Body json.RawMessage `json:"body,omitempty"`
+}
+
+func NewRequestFailedError(resp *http.Response, body []byte) error {
+	return WithDetail(RequestFailedError, map[string]any{
+		"status": resp.Status,
+		"url":    resp.Request.URL,
+		"header": resp.Header,
+		"body":   json.RawMessage(body),
+	})
 }
 
 func NewUnmarshalResponseError(err error, responseBody []byte) error {

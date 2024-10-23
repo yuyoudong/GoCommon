@@ -1,6 +1,12 @@
 package errorcode
 
-import v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/anyrobot/uniquery/v1"
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/anyrobot/uniquery/v1"
+)
 
 func init() {
 	RegisterErrorCode(anyRobotErrorMap)
@@ -19,6 +25,16 @@ var anyRobotErrorMap = ErrorCode{
 	},
 }
 
-func NewAnyRobotUniqueryServerError(status *v1.Status) error {
+func NewAnyRobotUniqueryServerError(resp *http.Response) error {
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return Detail(ReadResponseError, err.Error())
+	}
+
+	var status v1.Status
+	if err := json.Unmarshal(body, &status); err != nil || status.ErrorCode == "" {
+		return NewRequestFailedError(resp, body)
+	}
+
 	return Detail(AnyRobotUniqueryServerError, status)
 }

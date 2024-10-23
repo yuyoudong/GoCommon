@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -62,16 +61,12 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 	}
 	defer resp.Body.Close()
 
-	if body, err = io.ReadAll(resp.Body); err != nil {
-		return nil, fmt.Errorf("read http response body fail: %w", err)
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewAnyRobotUniqueryServerError(resp)
 	}
 
-	if resp.StatusCode != http.StatusOK {
-		s, err := newStatusForBytes(body)
-		if err != nil {
-			return nil, fmt.Errorf("status: %s, body: %s", resp.Status, body)
-		}
-		return nil, errorcode.NewAnyRobotUniqueryServerError(s)
+	if body, err = io.ReadAll(resp.Body); err != nil {
+		return nil, fmt.Errorf("read http response body fail: %w", err)
 	}
 
 	result = &v1.ViewUniResponse{}
@@ -83,15 +78,3 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 }
 
 var _ DataViewInterface = &DataViewClient{}
-
-// 反序列化 HTTP Response Body 至 v1.Status
-func newStatusForBytes(body []byte) (*v1.Status, error) {
-	s := &v1.Status{}
-	if err := json.Unmarshal(body, s); err != nil {
-		return nil, err
-	}
-	if s.ErrorCode == "" {
-		return nil, errors.New("error_code is missing")
-	}
-	return s, nil
-}
