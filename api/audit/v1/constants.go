@@ -164,3 +164,69 @@ func (o Operation) SimplifiedChineseName() string {
 	}
 	return n
 }
+
+const (
+	// 管理日志
+	AuditTypeManagement AuditType = "Management"
+	// 操作日志
+	AuditTypeOperation AuditType = "Operation"
+)
+
+// 定义审计日志类型 AuditType 与操作类型 Operation 之间的映射关系
+type operationAndAuditTypeBinding struct {
+	operation Operation
+	auditType AuditType
+}
+
+// 定义审计日志类型 AuditType 与操作类型 Operation 之间的映射关系
+var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
+	// 生成接口
+	{operation: OperationGenerateAPI, auditType: AuditTypeManagement},
+	// 注册接口
+	{operation: OperationRegisterAPI, auditType: AuditTypeManagement},
+	// 修改接口
+	{operation: OperationUpdateAPI, auditType: AuditTypeManagement},
+	// 发布接口
+	{operation: OperationPublicAPI, auditType: AuditTypeManagement},
+	// 删除接口
+	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
+
+	// 创建数据下载任务
+	{operation: OperationCreateDataDownloadTask, auditType: AuditTypeOperation},
+	// 删除数据下载任务
+	{operation: OperationDeleteDataDownloadTask, auditType: AuditTypeOperation},
+	// 下载数据
+	{operation: OperationDataDownload, auditType: AuditTypeOperation},
+
+	// 创建维度模型
+	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
+	// 编辑维度模型
+	{operation: OperationUpdateDimensionModel, auditType: AuditTypeManagement},
+	// 删除维度模型
+	{operation: OperationDeleteDimensionModel, auditType: AuditTypeManagement},
+
+	// 创建指标
+	{operation: OperationCreateIndicator, auditType: AuditTypeManagement},
+	// 编辑指标
+	{operation: OperationUpdateIndicator, auditType: AuditTypeManagement},
+	// 删除指标
+	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
+	// 查询指标结果
+	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+}
+
+// 过滤属于指定审计日志类型 AuditType 的操作 Operation 列表
+func FilterOperationsByAuditType(in []Operation, t AuditType) (out []Operation) {
+	return sets.List(sets.New(in...).Intersection(sets.New(OperationsForAuditType(t)...)))
+}
+
+// 返回属于指定审计日志类型 AuditType 的操作 Operation 列表
+func OperationsForAuditType(t AuditType) (operations []Operation) {
+	for _, b := range operationAndAuditTypeBindings {
+		if b.auditType != t {
+			continue
+		}
+		operations = append(operations, b.operation)
+	}
+	return
+}
