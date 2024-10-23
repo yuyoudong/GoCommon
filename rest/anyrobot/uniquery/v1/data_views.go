@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"strings"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/anyrobot/uniquery/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 )
 
 type DataViewsGetter interface {
@@ -65,7 +67,11 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("status: %s, body: %s", resp.Status, body)
+		s, err := newStatusForBytes(body)
+		if err != nil {
+			return nil, fmt.Errorf("status: %s, body: %s", resp.Status, body)
+		}
+		return nil, errorcode.NewAnyRobotUniqueryServerError(s)
 	}
 
 	result = &v1.ViewUniResponse{}
@@ -77,3 +83,15 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 }
 
 var _ DataViewInterface = &DataViewClient{}
+
+// 反序列化 HTTP Response Body 至 v1.Status
+func newStatusForBytes(body []byte) (*v1.Status, error) {
+	s := &v1.Status{}
+	if err := json.Unmarshal(body, s); err != nil {
+		return nil, err
+	}
+	if s.ErrorCode == "" {
+		return nil, errors.New("error_code is missing")
+	}
+	return s, nil
+}
