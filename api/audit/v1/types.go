@@ -67,3 +67,6 @@ type AgentType string
 
 // Operation 定义了可唯一标识的操作动作
 type Operation string
+
+// AuditType 代表审计日志的类型
+type AuditType string

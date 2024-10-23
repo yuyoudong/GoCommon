@@ -1,6 +1,7 @@
 package v1
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -57,6 +58,180 @@ func TestOperation_SimplifiedChineseName(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			got := tt.o.SimplifiedChineseName()
 			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+func TestFilterOperationsByAuditType(t *testing.T) {
+	type args struct {
+		in []Operation
+		t  AuditType
+	}
+	tests := []struct {
+		name string
+
+		args args
+		want []Operation
+	}{
+		{
+			name: "管理日志",
+			args: args{
+				in: []Operation{
+					OperationGenerateAPI,
+					OperationRegisterAPI,
+					OperationUpdateAPI,
+					OperationPublicAPI,
+					OperationDeleteAPI,
+					OperationCreateDataDownloadTask,
+					OperationDeleteDataDownloadTask,
+					OperationDataDownload,
+					OperationCreateDimensionModel,
+					OperationUpdateDimensionModel,
+					OperationDeleteDimensionModel,
+					OperationCreateIndicator,
+					OperationUpdateIndicator,
+					OperationDeleteIndicator,
+					OperationQueryIndicatorResult,
+				},
+				t: AuditTypeManagement,
+			},
+			want: []Operation{
+				OperationGenerateAPI,
+				OperationRegisterAPI,
+				OperationUpdateAPI,
+				OperationPublicAPI,
+				OperationDeleteAPI,
+				OperationCreateDimensionModel,
+				OperationUpdateDimensionModel,
+				OperationDeleteDimensionModel,
+				OperationCreateIndicator,
+				OperationUpdateIndicator,
+				OperationDeleteIndicator,
+			},
+		},
+		{
+			name: "操作日志",
+			args: args{
+				in: []Operation{
+					OperationGenerateAPI,
+					OperationRegisterAPI,
+					OperationUpdateAPI,
+					OperationPublicAPI,
+					OperationDeleteAPI,
+					OperationCreateDataDownloadTask,
+					OperationDeleteDataDownloadTask,
+					OperationDataDownload,
+					OperationCreateDimensionModel,
+					OperationUpdateDimensionModel,
+					OperationDeleteDimensionModel,
+					OperationCreateIndicator,
+					OperationUpdateIndicator,
+					OperationDeleteIndicator,
+					OperationQueryIndicatorResult,
+				},
+				t: AuditTypeOperation,
+			},
+			want: []Operation{
+				OperationCreateDataDownloadTask,
+				OperationDeleteDataDownloadTask,
+				OperationDataDownload,
+				OperationQueryIndicatorResult,
+			},
+		},
+		{
+			name: "未知类型",
+			args: args{
+				in: []Operation{
+					OperationGenerateAPI,
+					OperationRegisterAPI,
+					OperationUpdateAPI,
+					OperationPublicAPI,
+					OperationDeleteAPI,
+					OperationCreateDataDownloadTask,
+					OperationDeleteDataDownloadTask,
+					OperationDataDownload,
+					OperationCreateDimensionModel,
+					OperationUpdateDimensionModel,
+					OperationDeleteDimensionModel,
+					OperationCreateIndicator,
+					OperationUpdateIndicator,
+					OperationDeleteIndicator,
+					OperationQueryIndicatorResult,
+				},
+				t: "AUDIT_TYPE_UNKNOWN",
+			},
+		},
+		{
+			name: "无修改",
+			args: args{
+				in: []Operation{
+					OperationGenerateAPI,
+					OperationRegisterAPI,
+					OperationUpdateAPI,
+					OperationPublicAPI,
+					OperationDeleteAPI,
+				},
+				t: AuditTypeManagement,
+			},
+			want: []Operation{
+				OperationGenerateAPI,
+				OperationRegisterAPI,
+				OperationUpdateAPI,
+				OperationPublicAPI,
+				OperationDeleteAPI,
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := FilterOperationsByAuditType(tt.args.in, tt.args.t)
+			assert.ElementsMatch(t, tt.want, got)
+			assert.NotEqual(t, reflect.ValueOf(tt.args.in).Pointer(), reflect.ValueOf(got).Pointer(), "&tt.args.in: %p, &got: %p, 即使无修改也应返回新对象", tt.args.in, got)
+		})
+	}
+}
+
+func TestOperationsForAuditType(t *testing.T) {
+	tests := []struct {
+		name string
+		t    AuditType
+		want []Operation
+	}{
+		{
+			name: "管理日志",
+			t:    AuditTypeManagement,
+			want: []Operation{
+				OperationGenerateAPI,
+				OperationRegisterAPI,
+				OperationUpdateAPI,
+				OperationPublicAPI,
+				OperationDeleteAPI,
+				OperationCreateDimensionModel,
+				OperationUpdateDimensionModel,
+				OperationDeleteDimensionModel,
+				OperationCreateIndicator,
+				OperationUpdateIndicator,
+				OperationDeleteIndicator,
+			},
+		},
+		{
+			name: "操作日志",
+			t:    AuditTypeOperation,
+			want: []Operation{
+				OperationCreateDataDownloadTask,
+				OperationDeleteDataDownloadTask,
+				OperationDataDownload,
+				OperationQueryIndicatorResult,
+			},
+		},
+		{
+			name: "未知类型",
+			t:    "AUDIT_TYPE_UNKNOWN",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := OperationsForAuditType(tt.t)
+			assert.ElementsMatch(t, got, tt.want)
 		})
 	}
 }
