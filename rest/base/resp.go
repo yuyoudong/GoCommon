@@ -10,6 +10,11 @@ const (
 	SUCCESS_TAG  = "success"
 )
 
+type IDNameResp struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
 type CommonResponse[T any] struct {
 	Code        string `json:"code"`
 	Description string `json:"description"`

@@ -29,10 +29,21 @@ func toSelectSQL(sql string) string {
 	return ""
 }
 
+// findDeleteKey 判断下当前SQL的软删除key
+func findDeleteKey(sql string) string {
+	deleteKey := "deleted_at"
+	if strings.Contains(sql, "delete_time") {
+		deleteKey = "delete_time"
+	}
+	return deleteKey
+}
+
 // removeDeleteCondition 这个是针对当前情况的j简单处理
 func removeDeleteCondition(sql string) string {
+	deleteKey := findDeleteKey(sql)
+
 	lowerSQL := strings.ToLower(sql)
-	deleteIndex := strings.LastIndex(lowerSQL, "deleted_at")
+	deleteIndex := strings.LastIndex(lowerSQL, deleteKey)
 	whereIndex := strings.LastIndex(lowerSQL, "where")
 	if deleteIndex < 0 || whereIndex < 0 {
 		return sql
@@ -49,7 +60,7 @@ func removeDeleteCondition(sql string) string {
 	conditions := strings.Split(qs[1], " and ")
 	newConditions := make([]string, 0)
 	for i := range conditions {
-		if strings.Contains(conditions[i], "deleted_at") {
+		if strings.Contains(conditions[i], deleteKey) {
 			continue
 		}
 		newConditions = append(newConditions, conditions[i])
@@ -133,12 +144,13 @@ func printModel(model any) string {
 }
 
 func sqlOperation(sql string) string {
+	deleteKey := findDeleteKey(sql)
 	lowerSQL := strings.ToLower(sql)
 	if strings.HasPrefix(lowerSQL, "delete") {
 		return ChangeOptionDelete
 	}
 	if strings.HasPrefix(lowerSQL, "update") {
-		updateReg, _ := regexp.Compile("set\\s+.*?delete_at")
+		updateReg, _ := regexp.Compile("set\\s+.*?" + deleteKey)
 		if updateReg.Match([]byte(sql)) {
 			return ChangeOptionDelete
 		}
