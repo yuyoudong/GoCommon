@@ -1,6 +1,7 @@
 package set
 
 import (
+	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
 	configuration_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	data_application_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service/impl"
 	data_catalog_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog/impl"
@@ -20,4 +21,5 @@ var Rest = wire.NewSet(
 	data_view_impl.NewDataViewDriven,
 	standardization_impl.NewDriven,
 	data_catalog_impl.NewDrivenImpl,
+	business_grooming_impl.NewDriven,
 )
