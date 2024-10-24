@@ -64,7 +64,7 @@ func (d *DrivenImpl) GetDataSubjectByID(ctx context.Context, ids []string) (res 
 		"object_id": ids,
 	}.Encode()
 	log.Infof(errorMsg+" url:%s \n req : %v", u.String())
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, u.String(), d.httpClient, nil)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodGet, u.String(), d.httpClient, nil)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByIDError, err.Error())
 	}
