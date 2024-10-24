@@ -42,6 +42,11 @@ var baseErrorMap = ErrorCode{
 	},
 }
 
+// err 是 http.Client.Do() 返回的 error
+func NewDoRequestError(err error) error {
+	return Detail(DoRequestError, err.Error())
+}
+
 type UnmarshalResponseErrorDetail struct {
 	// error json.Unmarshal return
 	Error string `json:"error,omitempty"`

@@ -57,7 +57,7 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("send http request fail: %w", err)
+		return nil, errorcode.NewDoRequestError(err)
 	}
 	defer resp.Body.Close()
 
