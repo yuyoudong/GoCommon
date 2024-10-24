@@ -206,8 +206,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
-	// 编辑维度模型
-	{operation: OperationUpdateDimensionModel, auditType: AuditTypeManagement},
+	// 编辑维度模型基本信息
+	{operation: OperationUpdateDimensionModelBasicInfo, auditType: AuditTypeManagement},
+	// 编辑维度模型配置信息
+	{operation: OperationUpdateDimensionModelConfigInfo, auditType: AuditTypeManagement},
 	// 删除维度模型
 	{operation: OperationDeleteDimensionModel, auditType: AuditTypeManagement},
 
