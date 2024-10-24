@@ -99,6 +99,11 @@ const (
 	DataViewQueryOriginal DataViewQueryFormat = "original"
 )
 
+// DataViewQueryOptions 定义对 DataView 查询的 query 参数
+type DataViewQueryOptions struct {
+	AllowNonExistField bool `json:"allow_non_exist_field,omitempty"`
+}
+
 // 视图查询外部接口统一返回结构
 //
 // 仅包含使用到的部分字段，其他字段在需要时再补充。
