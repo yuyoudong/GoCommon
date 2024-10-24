@@ -114,6 +114,7 @@ type GetFormViewDetailsRes struct {
 	BusinessName          string `json:"business_name"`            // 表业务名称
 	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
 	DatasourceName        string `json:"datasource_name"`          // 数据源名称 （不可编辑）
+	DatasourceID          string `json:"datasource_id"`            //　数据源ID
 	Schema                string `json:"schema"`                   // 库名称  （不可编辑）
 	InfoSystem            string `json:"info_system"`              // 关联信息系统  （不可编辑）
 	Description           string `json:"description"`              // 描述
