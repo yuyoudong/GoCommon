@@ -192,10 +192,14 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationRegisterAPI, auditType: AuditTypeManagement},
 	// 修改接口
 	{operation: OperationUpdateAPI, auditType: AuditTypeManagement},
+	// 设置接口权限
+	{operation: OperationSetAPIAuthorization, auditType: AuditTypeOperation},
 	// 发布接口
 	{operation: OperationPublicAPI, auditType: AuditTypeManagement},
 	// 删除接口
 	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
+	// 查看接口调用信息
+	{operation: OperationGetAPIAuthInfo, auditType: AuditTypeOperation},
 
 	// 创建数据下载任务
 	{operation: OperationCreateDataDownloadTask, auditType: AuditTypeOperation},

@@ -1,6 +1,9 @@
 package errorcode
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"net/http"
+)
 
 func init() {
 	RegisterErrorCode(baseErrorMap)
@@ -39,11 +42,48 @@ var baseErrorMap = ErrorCode{
 	},
 }
 
+// err 是 http.Client.Do() 返回的 error
+func NewDoRequestError(err error) error {
+	return Detail(DoRequestError, err.Error())
+}
+
 type UnmarshalResponseErrorDetail struct {
 	// error json.Unmarshal return
 	Error string `json:"error,omitempty"`
 	// response body was unmarshal by json
 	Body json.RawMessage `json:"body,omitempty"`
+}
+
+// 用于在错误码中记录 Body
+type stringOrJSONRawMessage []byte
+
+// MarshalJSON implements json.Marshaler.
+func (d stringOrJSONRawMessage) MarshalJSON() ([]byte, error) {
+	if json.Valid(d) {
+		return json.RawMessage(d).MarshalJSON()
+	}
+	return json.Marshal(string(d))
+}
+
+var _ json.Marshaler = &stringOrJSONRawMessage{}
+
+func NewRequestFailedError(resp *http.Response, body []byte) error {
+	detail := make(map[string]any)
+	// HTTP Request
+	if req := resp.Request; req != nil {
+		detail["request"] = map[string]any{
+			"method": req.Method,
+			"url":    req.URL.String(),
+			"header": req.Header,
+		}
+	}
+	// HTTP Response
+	detail["response"] = map[string]any{
+		"status": resp.Status,
+		"header": resp.Header,
+		"body":   stringOrJSONRawMessage(body),
+	}
+	return WithDetail(RequestFailedError, detail)
 }
 
 func NewUnmarshalResponseError(err error, responseBody []byte) error {

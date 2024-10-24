@@ -217,6 +217,8 @@ func TestOperationsForAuditType(t *testing.T) {
 			name: "操作日志",
 			t:    AuditTypeOperation,
 			want: []Operation{
+				OperationSetAPIAuthorization,
+				OperationGetAPIAuthInfo,
 				OperationCreateDataDownloadTask,
 				OperationDeleteDataDownloadTask,
 				OperationDataDownload,

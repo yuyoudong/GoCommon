@@ -9,9 +9,11 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	"strconv"
 	"strings"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/anyrobot/uniquery/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 )
 
 type DataViewsGetter interface {
@@ -19,7 +21,7 @@ type DataViewsGetter interface {
 }
 
 type DataViewInterface interface {
-	Get(ctx context.Context, ids []string, query *v1.DataViewQuery) (*v1.ViewUniResponse, error)
+	Get(ctx context.Context, ids []string, query *v1.DataViewQuery, opts *v1.DataViewQueryOptions) (*v1.ViewUniResponse, error)
 }
 
 type DataViewClient struct {
@@ -36,9 +38,11 @@ func NewDataViewClient(base *url.URL, client *http.Client) *DataViewClient {
 // Get implements DataViewInterface.
 //
 // TODO: 识别 AnyRobot 返回的结构化错误
-func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataViewQuery) (result *v1.ViewUniResponse, err error) {
+func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataViewQuery, opts *v1.DataViewQueryOptions) (result *v1.ViewUniResponse, err error) {
 	base := *c.base
 	base.Path = path.Join(base.Path, strings.Join(ids, ","))
+	// query
+	base.RawQuery = newQueryForOptions(opts).Encode()
 
 	var body []byte
 
@@ -56,16 +60,16 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("send http request fail: %w", err)
+		return nil, errorcode.NewDoRequestError(err)
 	}
 	defer resp.Body.Close()
 
-	if body, err = io.ReadAll(resp.Body); err != nil {
-		return nil, fmt.Errorf("read http response body fail: %w", err)
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewAnyRobotUniqueryServerError(resp)
 	}
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("status: %s, body: %s", resp.Status, body)
+	if body, err = io.ReadAll(resp.Body); err != nil {
+		return nil, fmt.Errorf("read http response body fail: %w", err)
 	}
 
 	result = &v1.ViewUniResponse{}
@@ -77,3 +81,21 @@ func (c *DataViewClient) Get(ctx context.Context, ids []string, query *v1.DataVi
 }
 
 var _ DataViewInterface = &DataViewClient{}
+
+// 生成 v1.DataViewQueryOptions 对应的 query 参数
+func newQueryForOptions(opts *v1.DataViewQueryOptions) url.Values {
+	if opts == nil {
+		return nil
+	}
+
+	q := make(url.Values)
+
+	if opts.AllowNonExistField {
+		q.Set("allow_non_exist_field", strconv.FormatBool(opts.AllowNonExistField))
+	}
+
+	if len(q) == 0 {
+		return nil
+	}
+	return q
+}

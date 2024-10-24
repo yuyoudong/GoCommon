@@ -1,9 +1,11 @@
 package errorcode
 
 import (
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
+
 	"go.uber.org/zap"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func init() {
@@ -12,12 +14,18 @@ func init() {
 
 const configurationCenterPreCoder = "ServiceCall.ConfigurationCenter."
 const (
+	// configuration-center 未对接 AnyRobot
+	ConfigurationCenterAnyRobotDisabled = configurationCenterPreCoder + "AnyRobotDisabled"
+
 	GetThirdPartyAddr = configurationCenterPreCoder + "GetThirdPartyAddr"
 	// 获取应用失败
 	GetApplicationFailure = configurationCenterPreCoder + "GetApplicationFailure"
 )
 
 var configurationCenterErrorMap = ErrorCode{
+	ConfigurationCenterAnyRobotDisabled: {
+		Description: "未接入 AnyRobot",
+	},
 	GetThirdPartyAddr: {
 		Description: "获取配置中心第三方地址失败",
 		Cause:       "",

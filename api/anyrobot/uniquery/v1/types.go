@@ -99,6 +99,11 @@ const (
 	DataViewQueryOriginal DataViewQueryFormat = "original"
 )
 
+// DataViewQueryOptions 定义对 DataView 查询的 query 参数
+type DataViewQueryOptions struct {
+	AllowNonExistField bool `json:"allow_non_exist_field,omitempty"`
+}
+
 // 视图查询外部接口统一返回结构
 //
 // 仅包含使用到的部分字段，其他字段在需要时再补充。
@@ -115,4 +120,17 @@ type Value struct {
 	Timestamp    time.Time       `json:"@timestamp,omitempty"`
 	Body         json.RawMessage `json:"Body,omitempty"`
 	SeverityText string          `json:"SeverityText,omitempty"`
+}
+
+// Status 代表 AnyRobot 返回正常数据的结构
+type Status struct {
+	ErrorCode string `json:"error_code,omitempty"`
+
+	Description string `json:"description,omitempty"`
+
+	Solution string `json:"solution,omitempty"`
+
+	ErrorLink string `json:"error_link,omitempty"`
+
+	ErrorDetails string `json:"error_details,omitempty"`
 }

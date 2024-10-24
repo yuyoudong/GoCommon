@@ -141,10 +141,44 @@ func TestDataViews_Get(t *testing.T) {
 		Limit:  20,
 	}
 
-	r, err := c.Get(ctx, []string{dataViewID}, q)
+	r, err := c.Get(ctx, []string{dataViewID}, q, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	assert.Equal(t, r.Datas[0].Total, "15", "datas[0].total")
 	assert.Equal(t, len(r.Datas[0].Values), 10, "datas[0].total | length")
+}
+
+func Test_newQueryForOptions(t *testing.T) {
+	tests := []struct {
+		name string
+		opts *v1.DataViewQueryOptions
+		want url.Values
+	}{
+		{
+			name: "nil",
+			opts: nil,
+			want: nil,
+		},
+		{
+			name: "empty",
+			opts: &v1.DataViewQueryOptions{},
+			want: nil,
+		},
+		{
+			name: "AllowNonExistField",
+			opts: &v1.DataViewQueryOptions{
+				AllowNonExistField: true,
+			},
+			want: url.Values{
+				"allow_non_exist_field": []string{"true"},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := newQueryForOptions(tt.opts)
+			assert.Equal(t, tt.want, got)
+		})
+	}
 }
