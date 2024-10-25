@@ -100,12 +100,13 @@ func (l *telemetryLogger) generateSimplifiedChineseDescription(operation audit.O
 
 	var operationName string = operation.SimplifiedChineseName()
 
+	// 优先使用更新后的名字，也就是 target 的名字
 	var objectName string
 	switch {
-	case source != nil:
-		objectName = source.GetName()
 	case target != nil:
 		objectName = target.GetName()
+	case source != nil:
+		objectName = source.GetName()
 	default:
 		objectName = "未命名资源"
 	}
