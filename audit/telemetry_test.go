@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/test"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/common"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span/field"
 	"devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/span/log"
@@ -197,7 +198,7 @@ func Test_telemetryLogger_WithOperator(t *testing.T) {
 	}
 }
 
-func Test_telemetryLogger_generateSimplifiedChineseDescription(t *testing.T) {
+func Test_generateSimplifiedChineseDescription(t *testing.T) {
 	type args struct {
 		operation audit.Operation
 		source    audit.ResourceObject
@@ -210,33 +211,65 @@ func Test_telemetryLogger_generateSimplifiedChineseDescription(t *testing.T) {
 		want     string
 	}{
 		{
-			name:     "参数完整",
-			operator: &audit.Operator{Name: "Remilia"},
-			args:     args{operation: audit.OperationGenerateAPI, target: &fakeResourceObject{Name: "这是一个测试接口"}},
-			want:     `用户"Remilia"生成接口"这是一个测试接口"`,
+			name:     "未定义操作者",
+			operator: nil,
+			args: args{
+				operation: audit.OperationGenerateAPI,
+				target:    &fakeResourceObject{Name: "这是一个测试接口"},
+			},
+			want: `未知类型操作者"未知名称"生成接口"这是一个测试接口"`,
 		},
 		{
-			name: "未定义用户",
-			args: args{operation: audit.OperationGenerateAPI, target: &fakeResourceObject{Name: "这是一个测试接口"}},
-			want: `用户"未命名用户"生成接口"这是一个测试接口"`,
+			name: "应用",
+			operator: &audit.Operator{
+				Type: audit.OperatorAPP,
+				Name: "APP",
+			},
+			args: args{
+				operation: audit.OperationGenerateAPI,
+				target:    &fakeResourceObject{Name: "这是一个测试接口"},
+			},
+			want: `应用"APP"生成接口"这是一个测试接口"`,
 		},
 		{
-			name:     "未定义操作名称",
-			operator: &audit.Operator{Name: "Remilia"},
-			args:     args{operation: audit.Operation("hello_api"), target: &fakeResourceObject{Name: "这是一个测试接口"}},
-			want:     `用户"Remilia"未知操作"这是一个测试接口"`,
+			name: "用户",
+			operator: &audit.Operator{
+				Type: audit.OperatorAuthenticatedUser,
+				Name: "Remilia",
+			},
+			args: args{
+				operation: audit.OperationGenerateAPI,
+				target:    &fakeResourceObject{Name: "这是一个测试接口"},
+			},
+			want: `用户"Remilia"生成接口"这是一个测试接口"`,
 		},
 		{
-			name:     "未定义资源",
-			operator: &audit.Operator{Name: "Remilia"},
-			args:     args{operation: audit.OperationGenerateAPI},
-			want:     `用户"Remilia"生成接口"未命名资源"`,
+			name: "未定义操作名称",
+			operator: &audit.Operator{
+				Type: audit.OperatorAuthenticatedUser,
+				Name: "Remilia",
+			},
+			args: args{
+				operation: audit.Operation("hello_api"),
+				target:    &fakeResourceObject{Name: "这是一个测试接口"},
+			},
+			want: `用户"Remilia"未知操作"这是一个测试接口"`,
+		},
+		{
+			name: "未定义资源",
+			operator: &audit.Operator{
+				Type: audit.OperatorAuthenticatedUser,
+				Name: "Remilia",
+			},
+			args: args{
+				operation: audit.OperationGenerateAPI,
+			},
+			want: `用户"Remilia"生成接口"未命名资源"`,
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			l := &telemetryLogger{operator: tt.operator}
-			assert.Equal(t, tt.want, l.generateSimplifiedChineseDescription(tt.args.operation, tt.args.source, tt.args.target))
+			assert.Equal(t, tt.want, generateSimplifiedChineseDescription(tt.operator, tt.args.operation, tt.args.source, tt.args.target))
 		})
 	}
 }
@@ -257,11 +290,13 @@ func (r *resourceAPIForTesting) GetName() string {
 var _ audit.ResourceObject = &resourceAPIForTesting{}
 
 func TestReal(t *testing.T) {
-	config := &common.TelemetryConf{AuditUrl: "http://10.4.119.160/api/feed_ingester/v1/jobs/job-12d627fb523d7362/events", AuditEnabled: true}
+	// testdata
+	var auditUrl = test.ShouldGetenv(t, "TEST_AUDIT_URL")
+	config := &common.TelemetryConf{AuditUrl: auditUrl, AuditEnabled: true}
 	operator := &audit.Operator{
-		Type: audit.OperatorAuthenticatedUser,
+		Type: audit.OperatorAPP,
 		ID:   "01917e7a-8019-7364-bb24-5b39d9f57e45",
-		Name: "Remilia Scarlet",
+		Name: "测试应用",
 		Department: []audit.Department{
 			{
 				ID:   "01907b6d-9511-7dd5-8599-566a82034379/01907b6d-9511-7ddf-ad3f-c4b6a84fc0fc",
@@ -269,7 +304,7 @@ func TestReal(t *testing.T) {
 			},
 		},
 		Agent: &audit.Agent{
-			Type: audit.AgentWeb,
+			Type: audit.AgentUnknown,
 			IP:   "1.2.3.4",
 			IPs: []string{
 				"1.2.3.4",

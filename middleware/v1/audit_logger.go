@@ -23,21 +23,8 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 			return
 		}
 
-		// get user from configuration center
-		user, err := userFromContextWithClient(c, configurationCenter)
-		if err != nil {
-			c.Error(err)
-			user = &configuration_center.User{ID: "unknown", Name: "Unknown"}
-		}
-
-		// create operator
-		operator := &v1.Operator{
-			Type:       v1.OperatorAuthenticatedUser,
-			ID:         user.ID,
-			Name:       user.Name,
-			Department: auditDepartmentsFromUserParentDeps(user.ParentDeps),
-			Agent:      audit.AgentFromRequest(c.Request),
-		}
+		// get operator(user or application) from context
+		operator := operatorFromContextWithClient(c, configurationCenter)
 
 		// create new logger with operator
 		logger := logger.WithOperator(operator)
@@ -47,8 +34,6 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 		//  2. http.Request.Context
 		audit.SetCustomContext(c, logger)
 		c.Request = c.Request.WithContext(audit.NewContext(c.Request.Context(), logger))
-
-		c.Next()
 	}
 }
 
@@ -71,25 +56,51 @@ func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.De
 	return
 }
 
-// userFromContextWithClient returns user with it's name and the departments who
-// belongs to.
-func userFromContextWithClient(c *gin.Context, client configuration_center.Driven) (*configuration_center.User, error) {
-	// get user id from context
-	userID, err := interception.UserIDFromGinContext(c)
+// operatorFromContextWithClient 返回请求的操作者及其所属部门。操作者可能是用户或应用。
+func operatorFromContextWithClient(c *gin.Context, client configuration_center.Driven) (operator *v1.Operator) {
+	// 获取操作者
+	u, err := interception.UserFromGinContext(c)
 	if err != nil {
-		return nil, err
+		return
+	}
+	operator = &v1.Operator{
+		ID:   u.ID,
+		Name: u.Name,
 	}
 
-	// get the departments the user belongs to
-	user, err := client.GetUser(c, userID, configuration_center.GetUserOptions{
+	// 获取操作者类型。只有用户类型的操作者需要获取所属部门
+	if operator.Type = operatorTypeFromContext(c); operator.Type != v1.OperatorAuthenticatedUser {
+		return
+	}
+
+	// 获取用户所属部门
+	user, err := client.GetUser(c, operator.ID, configuration_center.GetUserOptions{
 		Fields: []configuration_center.Field{
 			configuration_center.FieldName,
 			configuration_center.FieldParentDeps,
 		},
 	})
 	if err != nil {
-		return nil, err
+		return
+	}
+	operator.Department = auditDepartmentsFromUserParentDeps(user.ParentDeps)
+
+	return
+}
+
+// operatorFromContextWithClient 返回请求的操作者类型
+func operatorTypeFromContext(c *gin.Context) v1.OperatorType {
+	tokenType, ok := c.Get(interception.TokenType)
+	if !ok {
+		return v1.OperatorUnknown
 	}
 
-	return user, nil
+	switch tokenType {
+	case interception.TokenTypeClient:
+		return v1.OperatorAPP
+	case interception.TokenTypeUser:
+		return v1.OperatorAuthenticatedUser
+	default:
+		return v1.OperatorUnknown
+	}
 }

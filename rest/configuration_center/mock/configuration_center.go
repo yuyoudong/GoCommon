@@ -432,6 +432,84 @@ func (c *MockDrivenGetDepartmentPrecisionCall) DoAndReturn(f func(context.Contex
 	return c
 }
 
+// GetDepartments mocks base method.
+func (m *MockDriven) GetDepartments(arg0 context.Context, arg1 []string) ([]*configuration_center.DepartmentInternal, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDepartments", arg0, arg1)
+	ret0, _ := ret[0].([]*configuration_center.DepartmentInternal)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDepartments indicates an expected call of GetDepartments.
+func (mr *MockDrivenMockRecorder) GetDepartments(arg0, arg1 any) *MockDrivenGetDepartmentsCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartments", reflect.TypeOf((*MockDriven)(nil).GetDepartments), arg0, arg1)
+	return &MockDrivenGetDepartmentsCall{Call: call}
+}
+
+// MockDrivenGetDepartmentsCall wrap *gomock.Call
+type MockDrivenGetDepartmentsCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDepartmentsCall) Return(arg0 []*configuration_center.DepartmentInternal, arg1 error) *MockDrivenGetDepartmentsCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDepartmentsCall) Do(f func(context.Context, []string) ([]*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDepartmentsCall) DoAndReturn(f func(context.Context, []string) ([]*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDepartmentsByCode mocks base method.
+func (m *MockDriven) GetDepartmentsByCode(arg0 context.Context, arg1 string) (*configuration_center.DepartmentInternal, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDepartmentsByCode", arg0, arg1)
+	ret0, _ := ret[0].(*configuration_center.DepartmentInternal)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDepartmentsByCode indicates an expected call of GetDepartmentsByCode.
+func (mr *MockDrivenMockRecorder) GetDepartmentsByCode(arg0, arg1 any) *MockDrivenGetDepartmentsByCodeCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentsByCode", reflect.TypeOf((*MockDriven)(nil).GetDepartmentsByCode), arg0, arg1)
+	return &MockDrivenGetDepartmentsByCodeCall{Call: call}
+}
+
+// MockDrivenGetDepartmentsByCodeCall wrap *gomock.Call
+type MockDrivenGetDepartmentsByCodeCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDepartmentsByCodeCall) Return(arg0 *configuration_center.DepartmentInternal, arg1 error) *MockDrivenGetDepartmentsByCodeCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDepartmentsByCodeCall) Do(f func(context.Context, string) (*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsByCodeCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDepartmentsByCodeCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsByCodeCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // GetGlobalConfig mocks base method.
 func (m *MockDriven) GetGlobalConfig(arg0 context.Context, arg1 string) (string, error) {
 	m.ctrl.T.Helper()
@@ -467,6 +545,45 @@ func (c *MockDrivenGetGlobalConfigCall) Do(f func(context.Context, string) (stri
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockDrivenGetGlobalConfigCall) DoAndReturn(f func(context.Context, string) (string, error)) *MockDrivenGetGlobalConfigCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetGlobalSwitch mocks base method.
+func (m *MockDriven) GetGlobalSwitch(arg0 context.Context, arg1 string) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetGlobalSwitch", arg0, arg1)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetGlobalSwitch indicates an expected call of GetGlobalSwitch.
+func (mr *MockDrivenMockRecorder) GetGlobalSwitch(arg0, arg1 any) *MockDrivenGetGlobalSwitchCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalSwitch", reflect.TypeOf((*MockDriven)(nil).GetGlobalSwitch), arg0, arg1)
+	return &MockDrivenGetGlobalSwitchCall{Call: call}
+}
+
+// MockDrivenGetGlobalSwitchCall wrap *gomock.Call
+type MockDrivenGetGlobalSwitchCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetGlobalSwitchCall) Return(arg0 bool, arg1 error) *MockDrivenGetGlobalSwitchCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetGlobalSwitchCall) Do(f func(context.Context, string) (bool, error)) *MockDrivenGetGlobalSwitchCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetGlobalSwitchCall) DoAndReturn(f func(context.Context, string) (bool, error)) *MockDrivenGetGlobalSwitchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
