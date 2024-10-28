@@ -306,7 +306,22 @@ const (
 	FieldParentDeps Field = "parent_deps"
 )
 
+// region GetDepartments
+
 type QueryDepartmentPageResp struct {
-	Entries    []*DepartmentInternal `json:"entries" binding:"required"`                      // 对象列表
-	TotalCount int64                 `json:"total_count" binding:"required,ge=0" example:"3"` // 当前筛选条件下的对象数量
+	Entries    []*DepartmentObject `json:"entries" binding:"required"`                      // 对象列表
+	TotalCount int64               `json:"total_count" binding:"required,ge=0" example:"3"` // 当前筛选条件下的对象数量
 }
+
+type DepartmentObject struct {
+	ID               string `json:"id"`      // 对象ID
+	Name             string `json:"name"`    // 对象名称
+	PathID           string `json:"path_id"` // 路径ID
+	Path             string `json:"path"`    // 路径
+	Type             string `json:"type"`    // 类型
+	Expand           bool   `json:"expand"`  // 是否能展开
+	ObjectAttributes `json:"attributes"`
+	DeletedAt        int32 `json:"deleted_at"` // 删除时间(逻辑删除)
+}
+
+//endregion

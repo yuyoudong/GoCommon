@@ -14,7 +14,7 @@ import (
 	"strings"
 )
 
-func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, orgCode string) (*configuration_center.DepartmentInternal, error) {
+func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, orgCode string) (*configuration_center.DepartmentObject, error) {
 	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/objects/%s", c.baseURL, orgCode)
 	request, _ := http.NewRequest("GET", urlStr, nil)
 	resp, err := c.client.Do(request)
@@ -30,7 +30,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, or
 		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByCode io.ReadAll error, %v", err)
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
 	}
-	var dept *configuration_center.DepartmentInternal
+	var dept *configuration_center.DepartmentObject
 	if resp.StatusCode != http.StatusOK {
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
 	}
@@ -41,7 +41,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, or
 	return dept, nil
 }
 
-func (c *ConfigurationCenterDriven) GetDepartments(ctx context.Context, orgCodes []string) ([]*configuration_center.DepartmentInternal, error) {
+func (c *ConfigurationCenterDriven) GetDepartments(ctx context.Context, orgCodes []string) ([]*configuration_center.DepartmentObject, error) {
 	val := url.Values{
 		"type":             []string{"organization,department"},
 		"limit":            []string{"0"},
