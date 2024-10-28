@@ -9,9 +9,14 @@ import (
 // BodyTypeResourceOperation 代表数据资源操作
 const BodyTypeResourceOperation = "resource_operation"
 
-// OperatorType 当前仅支持 OperatorAuthenticatedUser
+// OperatorType 操作者类型
 const (
+	// 未知
+	OperatorUnknown OperatorType = "Unknown"
+	// 用户
 	OperatorAuthenticatedUser OperatorType = "authenticated_user"
+	// 应用
+	OperatorAPP OperatorType = "app"
 )
 
 const (

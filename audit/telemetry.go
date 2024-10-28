@@ -2,7 +2,6 @@ package audit
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
 
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
@@ -83,34 +82,12 @@ func (l *telemetryLogger) generateRecord(operation audit.Operation, source, targ
 		targetJSON, _ = json.Marshal(target)
 	}
 	return &audit.Record{
-		Description:  l.generateSimplifiedChineseDescription(operation, source, target),
+		Description:  generateSimplifiedChineseDescription(l.operator, operation, source, target),
 		Operator:     l.operator,
 		Operation:    operation,
 		SourceObject: sourceJSON,
 		TargetObject: targetJSON,
 	}
-}
-
-// generateSimplifiedChineseDescription generates Simplified Chinese
-func (l *telemetryLogger) generateSimplifiedChineseDescription(operation audit.Operation, source, target audit.ResourceObject) string {
-	var agentName string = "未命名用户"
-	if l.operator != nil {
-		agentName = l.operator.Name
-	}
-
-	var operationName string = operation.SimplifiedChineseName()
-
-	var objectName string
-	switch {
-	case source != nil:
-		objectName = source.GetName()
-	case target != nil:
-		objectName = target.GetName()
-	default:
-		objectName = "未命名资源"
-	}
-
-	return fmt.Sprintf("用户%q%s%q", agentName, operationName, objectName)
 }
 
 var _ LogSink = &telemetryLogger{}

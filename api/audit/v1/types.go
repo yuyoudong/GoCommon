@@ -41,7 +41,7 @@ type Operator struct {
 	Agent *Agent `json:"agent,omitempty"`
 }
 
-// OperatorType 定义操作者的类型，当前仅支持 OperatorAuthenticatedUser
+// OperatorType 定义操作者的类型
 type OperatorType string
 
 // Department 定义用户所属的部门
