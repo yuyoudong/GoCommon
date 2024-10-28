@@ -57,8 +57,8 @@ type LabelService interface {
 }
 
 type DepartmentService interface {
-	GetDepartments(ctx context.Context, orgCodes []string) ([]*DepartmentInternal, error)  //获取部门列表，省市直达用，其他服务慎用
-	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentInternal, error) //获取部门列表，省市直达用，其他服务慎用
+	GetDepartments(ctx context.Context, orgCodes []string) ([]*DepartmentObject, error)  //获取部门列表，省市直达用，其他服务慎用
+	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentObject, error) //获取部门列表，省市直达用，其他服务慎用
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
