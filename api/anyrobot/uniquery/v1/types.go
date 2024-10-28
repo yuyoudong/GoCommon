@@ -54,6 +54,9 @@ const (
 	// 逻辑操作符：OR
 	OperationOr Operation = "or"
 
+	// 单目运算符：字段不存在
+	OperationNotExist Operation = "not_exist"
+
 	// 比较操作符：等于
 	OperationEqual Operation = "=="
 	// 比较操作符：相似

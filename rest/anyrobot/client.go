@@ -5,19 +5,22 @@ import (
 	"net/url"
 	"path"
 
+	dataModelV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/anyrobot/data-model/v1"
 	uniqueryV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/anyrobot/uniquery/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 )
 
 // AnyRobot client set
 type ClientSet struct {
-	uniqueryV1 *uniqueryV1.Client
+	dataModelV1 *dataModelV1.Client
+	uniqueryV1  *uniqueryV1.Client
 }
 
 // New 返回 AnyRobot 客户端
 func New(base *url.URL, client *http.Client) *ClientSet {
 	return &ClientSet{
-		uniqueryV1: uniqueryV1.NewClient(urlJoinPath(base, "api/uniquery/v1"), client),
+		dataModelV1: dataModelV1.NewClient(urlJoinPath(base, "api/data-model/v1"), client),
+		uniqueryV1:  uniqueryV1.NewClient(urlJoinPath(base, "api/uniquery/v1"), client),
 	}
 }
 
@@ -45,6 +48,11 @@ func NewClientForBaseService(client *http.Client) (*ClientSet, error) {
 		return nil, err
 	}
 	return New(u, client), nil
+}
+
+// DataModelV1 implements Interface.
+func (cs *ClientSet) DataModelV1() dataModelV1.Interface {
+	return cs.dataModelV1
 }
 
 // UniqueryV1 implements Interface.
