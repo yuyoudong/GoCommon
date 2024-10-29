@@ -3,9 +3,9 @@ package v1
 // EnforceRequest 定义一个鉴权请求，auth-service 判断这个请求是否被允许。
 type EnforceRequest struct {
 	// 操作者
-	Subject Subject `json:",inline"`
+	Subject
 	// 资源
-	Object Object `json:",inline"`
+	Object
 	// 动作
 	Action Action `json:"action,omitempty"`
 }
