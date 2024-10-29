@@ -99,6 +99,9 @@ const (
 	AuthServicePolicy Resource = 61
 
 	ExceptSystemMgm Resource = 61 // 泛指非系统管理资源
+
+	// 审计日志
+	Audit Resource = 62
 )
 
 func (i Resource) ToInt32() int32 {
