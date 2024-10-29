@@ -109,7 +109,7 @@ const (
 	// 权限服务 - 指标授权申请
 	AuthServiceIndicatorAuthorizingRequestScope = -78
 	// 权限服务 - 接口授权申请
-	AuthServiceAPIAuthorizingRequestScope = -78
+	AuthServiceAPIAuthorizingRequestScope = -79
 )
 
 // ScopeTransfer 2.前端资源转换结构体
