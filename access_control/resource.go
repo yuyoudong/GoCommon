@@ -102,6 +102,9 @@ const (
 
 	// 审计日志
 	Audit Resource = 62
+
+	// 用户
+	User Resource = 63
 )
 
 func (i Resource) ToInt32() int32 {
