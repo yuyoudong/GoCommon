@@ -105,14 +105,14 @@ const (
 	// 权限服务 - 子视图（行列规则）
 	AuthServiceSubViewsScope Scope = -76
 	// 权限服务 - 逻辑视图授权申请
-	AuthServiceLogicViewAuthorizingRequestScope = -77
+	AuthServiceLogicViewAuthorizingRequestScope Scope = -77
 	// 权限服务 - 指标授权申请
-	AuthServiceIndicatorAuthorizingRequestScope = -78
+	AuthServiceIndicatorAuthorizingRequestScope Scope = -78
 	// 权限服务 - 接口授权申请
-	AuthServiceAPIAuthorizingRequestScope = -79
+	AuthServiceAPIAuthorizingRequestScope Scope = -79
 
 	// 审计日志
-	AuditScope = -80
+	AuditScope Scope = -80
 )
 
 // ScopeTransfer 2.前端资源转换结构体
