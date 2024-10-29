@@ -299,7 +299,7 @@ type Normal struct {
 	AuthServiceAPIAuthorizingRequestScope int32 `json:"auth_service_api_authorizing_request"`
 
 	// 审计日志
-	AuditScope int32 `json:"audit_scope"`
+	AuditScope int32 `json:"audit"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
