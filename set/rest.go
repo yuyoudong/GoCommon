@@ -1,6 +1,9 @@
 package set
 
 import (
+	"github.com/google/wire"
+
+	auth_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service/v1"
 	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
 	configuration_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	data_application_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service/impl"
@@ -13,11 +16,11 @@ import (
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	virtual_engine_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine/impl"
 	workflow_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow/impl"
-	"github.com/google/wire"
 )
 
 // Rest 所有rest服务的注入集合
 var Rest = wire.NewSet(
+	auth_service_v1.NewForBaseAndClient,
 	metadata_manage_impl.NewDrivenImpl,
 	indicator_management_impl.NewDrivenImpl,
 	configuration_center_impl.NewConfigurationCenterDrivenByService,
