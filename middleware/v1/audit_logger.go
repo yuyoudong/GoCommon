@@ -60,6 +60,9 @@ func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.De
 func operatorFromContextWithClient(c *gin.Context, client configuration_center.Driven) (operator *v1.Operator) {
 	operator = new(v1.Operator)
 
+	// agent
+	operator.Agent = audit.AgentFromRequest(c.Request)
+
 	// 获取操作者，操作者可能是用户、应用
 	if u, err := UserFromContext(c); err != nil {
 		operator.Type = v1.OperatorUnknown
