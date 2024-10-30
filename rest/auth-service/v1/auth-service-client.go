@@ -52,6 +52,11 @@ func NewForServiceConfigAndClient(config *base.ServiceConfig, client *http.Clien
 	return New(base, client), nil
 }
 
+// 根据 GoCommon/rest/base 的配置和指定的 HTTP 客户端创建 AuthServiceV1Interface
+func NewForBaseAndClient(client *http.Client) (AuthServiceV1Interface, error) {
+	return NewForServiceConfigAndClient(base.Service, client)
+}
+
 // Enforce implements AuthServiceV1Interface.
 func (c *AuthServiceV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error) {
 	log := log.WithContext(ctx)
