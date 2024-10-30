@@ -18,7 +18,11 @@ func TestClient(t *testing.T) {
 	var ctx = context.Background()
 
 	// anyrobot server address
-	base := &url.URL{Scheme: "http", Host: "10.4.119.160"}
+	server := test.ShouldGetenv(t, "TEST_SERVER")
+	base, err := url.Parse(server)
+	if err != nil {
+		t.Fatal(err)
+	}
 	// http client
 	client := http.DefaultClient
 
