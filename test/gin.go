@@ -1,31 +1,24 @@
 package test
 
 import (
-	"fmt"
-	"testing"
-
 	"github.com/gin-gonic/gin"
 )
 
-const missingValue = "(MISSING)"
+type GinContextSpec struct {
+	// key/value pairs for gin.Context
+	Keys map[string]any
+	// http request of gin.Context
+	Request HTTPRequestSpec
+}
 
-func NewGinContextWithKeysAndValues(t *testing.T, keysAndValues ...any) *gin.Context {
+func NewGinContext(spec *GinContextSpec) *gin.Context {
 	c := &gin.Context{}
-	for i := 0; i < len(keysAndValues); i += 2 {
-		k := keysAndValues[i]
-		sk, ok := k.(string)
-		if !ok {
-			sk = fmt.Sprintf("%s", k)
-		}
 
-		var v any
-		if i+1 < len(keysAndValues) {
-			v = keysAndValues[i+1]
-		} else {
-			v = missingValue
-		}
-
-		c.Set(sk, v)
+	for k, v := range spec.Keys {
+		c.Set(k, v)
 	}
+
+	c.Request = NewHTTPRequest(&spec.Request)
+
 	return c
 }
