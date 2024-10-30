@@ -433,10 +433,10 @@ func (c *MockDrivenGetDepartmentPrecisionCall) DoAndReturn(f func(context.Contex
 }
 
 // GetDepartments mocks base method.
-func (m *MockDriven) GetDepartments(arg0 context.Context, arg1 []string) ([]*configuration_center.DepartmentInternal, error) {
+func (m *MockDriven) GetDepartments(arg0 context.Context, arg1 []string) ([]*configuration_center.DepartmentObject, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetDepartments", arg0, arg1)
-	ret0, _ := ret[0].([]*configuration_center.DepartmentInternal)
+	ret0, _ := ret[0].([]*configuration_center.DepartmentObject)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -454,28 +454,28 @@ type MockDrivenGetDepartmentsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetDepartmentsCall) Return(arg0 []*configuration_center.DepartmentInternal, arg1 error) *MockDrivenGetDepartmentsCall {
+func (c *MockDrivenGetDepartmentsCall) Return(arg0 []*configuration_center.DepartmentObject, arg1 error) *MockDrivenGetDepartmentsCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDrivenGetDepartmentsCall) Do(f func(context.Context, []string) ([]*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsCall {
+func (c *MockDrivenGetDepartmentsCall) Do(f func(context.Context, []string) ([]*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDrivenGetDepartmentsCall) DoAndReturn(f func(context.Context, []string) ([]*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsCall {
+func (c *MockDrivenGetDepartmentsCall) DoAndReturn(f func(context.Context, []string) ([]*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetDepartmentsByCode mocks base method.
-func (m *MockDriven) GetDepartmentsByCode(arg0 context.Context, arg1 string) (*configuration_center.DepartmentInternal, error) {
+func (m *MockDriven) GetDepartmentsByCode(arg0 context.Context, arg1 string) (*configuration_center.DepartmentObject, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetDepartmentsByCode", arg0, arg1)
-	ret0, _ := ret[0].(*configuration_center.DepartmentInternal)
+	ret0, _ := ret[0].(*configuration_center.DepartmentObject)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -493,19 +493,19 @@ type MockDrivenGetDepartmentsByCodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetDepartmentsByCodeCall) Return(arg0 *configuration_center.DepartmentInternal, arg1 error) *MockDrivenGetDepartmentsByCodeCall {
+func (c *MockDrivenGetDepartmentsByCodeCall) Return(arg0 *configuration_center.DepartmentObject, arg1 error) *MockDrivenGetDepartmentsByCodeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDrivenGetDepartmentsByCodeCall) Do(f func(context.Context, string) (*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsByCodeCall {
+func (c *MockDrivenGetDepartmentsByCodeCall) Do(f func(context.Context, string) (*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByCodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDrivenGetDepartmentsByCodeCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DepartmentInternal, error)) *MockDrivenGetDepartmentsByCodeCall {
+func (c *MockDrivenGetDepartmentsByCodeCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByCodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
