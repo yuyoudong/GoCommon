@@ -58,14 +58,14 @@ func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.De
 
 // operatorFromContextWithClient 返回请求的操作者及其所属部门。操作者可能是用户或应用。
 func operatorFromContextWithClient(c *gin.Context, client configuration_center.Driven) (operator *v1.Operator) {
-	// 获取操作者
-	u, err := interception.UserFromGinContext(c)
-	if err != nil {
-		return
-	}
-	operator = &v1.Operator{
-		ID:   u.ID,
-		Name: u.Name,
+	operator = new(v1.Operator)
+
+	// 获取操作者，操作者可能是用户、应用
+	if u, err := UserFromContext(c); err != nil {
+		operator.Type = v1.OperatorUnknown
+	} else {
+		operator.ID = u.ID
+		operator.Name = u.Name
 	}
 
 	// 获取操作者类型。只有用户类型的操作者需要获取所属部门
