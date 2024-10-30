@@ -28,16 +28,49 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 		{
 			name: "未知",
 			args: args{
-				c: test.NewGinContextWithKeysAndValues(t),
+				c: test.NewGinContext(&test.GinContextSpec{
+					Request: test.HTTPRequestSpec{
+						Header: map[string][]string{
+							"User-Agent": {
+								test.UserAgentFirefox,
+							},
+							"X-Forwarded-For": {
+								"1.2.3.4",
+							},
+						},
+					},
+				}),
 			},
 			want: &audit_v1.Operator{
 				Type: audit_v1.OperatorUnknown,
+				Agent: &audit_v1.Agent{
+					Type: audit_v1.AgentWeb,
+					IP:   "1.2.3.4",
+					IPs: []string{
+						"1.2.3.4",
+					},
+				},
 			},
 		},
 		{
 			name: "用户",
 			args: args{
-				c: test.NewGinContextWithKeysAndValues(t, interception.TokenType, interception.TokenTypeUser, interception.InfoName, &middleware.User{ID: "user-id", Name: "user-name"}),
+				c: test.NewGinContext(&test.GinContextSpec{
+					Keys: map[string]any{
+						interception.TokenType: interception.TokenTypeUser,
+						interception.InfoName:  &middleware.User{ID: "user-id", Name: "user-name"},
+					},
+					Request: test.HTTPRequestSpec{
+						Header: map[string][]string{
+							"User-Agent": {
+								test.UserAgentFirefox,
+							},
+							"X-Forwarded-For": {
+								"1.2.3.4",
+							},
+						},
+					},
+				}),
 				spec: configuration_center_mock.MockDrivenSpec{
 					GetUser: configuration_center_mock.MockDriven_GetUserSpec{
 						Times: 1,
@@ -107,17 +140,46 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 						Name: "department-name-1-0/department-name-1-1/department-name-1-2/department-name-1-3",
 					},
 				},
+				Agent: &audit_v1.Agent{
+					Type: audit_v1.AgentWeb,
+					IP:   "1.2.3.4",
+					IPs: []string{
+						"1.2.3.4",
+					},
+				},
 			},
 		},
 		{
 			name: "应用",
 			args: args{
-				c: test.NewGinContextWithKeysAndValues(t, interception.TokenType, interception.TokenTypeClient, interception.InfoName, &middleware.User{ID: "app-id", Name: "app-name"}),
+				c: test.NewGinContext(&test.GinContextSpec{
+					Keys: map[string]any{
+						interception.TokenType: interception.TokenTypeClient,
+						interception.InfoName:  &middleware.User{ID: "app-id", Name: "app-name"},
+					},
+					Request: test.HTTPRequestSpec{
+						Header: map[string][]string{
+							"User-Agent": {
+								test.UserAgentFirefox,
+							},
+							"X-Forwarded-For": {
+								"1.2.3.4",
+							},
+						},
+					},
+				}),
 			},
 			want: &audit_v1.Operator{
 				Type: audit_v1.OperatorAPP,
 				ID:   "app-id",
 				Name: "app-name",
+				Agent: &audit_v1.Agent{
+					Type: audit_v1.AgentWeb,
+					IP:   "1.2.3.4",
+					IPs: []string{
+						"1.2.3.4",
+					},
+				},
 			},
 		},
 	}
