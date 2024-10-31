@@ -105,11 +105,11 @@ const (
 	// 查看接口调用信息
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
 	// 创建数据下载任务
-	OperationSimplifiedChineseNameCreateDataDownloadTask string = "创建数据下载任务"
+	OperationSimplifiedChineseNameCreateDataDownloadTask string = "创建逻辑视图下载任务"
 	// 删除数据下载任务
-	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除数据下载任务"
+	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
-	OperationSimplifiedChineseNameDataDownload string = "下载数据"
+	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
 	// 创建维度模型
 	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
 	// 修改维度模型基本信息
