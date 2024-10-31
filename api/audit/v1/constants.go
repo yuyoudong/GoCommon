@@ -105,7 +105,7 @@ const (
 	// 查看接口调用信息
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
 	// 创建数据下载任务
-	OperationSimplifiedChineseNameCreateDataDownloadTask string = "创建逻辑视图下载任务"
+	OperationSimplifiedChineseNameCreateDataDownloadTask string = "新建逻辑视图下载任务"
 	// 删除数据下载任务
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
