@@ -11,7 +11,7 @@ import (
 
 // Model Name
 const (
-	publicModelName = "Public"
+	PublicModelName = "Public"
 )
 
 var Success = map[string]string{
@@ -22,7 +22,7 @@ var Success = map[string]string{
 
 // Public error
 const (
-	publicPreCoder = publicModelName + "."
+	publicPreCoder = PublicModelName + "."
 
 	PublicInternalError         = publicPreCoder + "InternalError"
 	PublicInvalidParameter      = publicPreCoder + "InvalidParameter"

@@ -1,7 +1,6 @@
 package v1
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 	"time"
@@ -11,7 +10,6 @@ import (
 	deploywebservice "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/deploy_web_service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/utils"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -29,9 +27,8 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 		res, err := m.deployWebSvc.GetLicense(ctx, query)
 		// 获取产品授权码信息失败，校验不通过
 		if err != nil {
-			log.WithContext(c.Request.Context()).Error("VerifyProductAuthorization DeployWebServiceDriven.GetLicense", zap.Error(err))
-			details := map[string]any{"[deploy-web-service] [GET /license]": err}
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			log.WithContext(c.Request.Context()).Error("VerifyProductAuthorization DeployWebServiceDriven.GetLicense ", zap.Error(err))
+			c.AbortWithStatusJSON(http.StatusBadRequest, errResBody(module, GET_LICENSE_FAIL))
 			return
 		}
 		// 匹配指定授权码信息
@@ -44,29 +41,17 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 		}
 		// 没有匹配到指定授权码，校验不通过
 		if license == nil {
-			errMsg := "No specified license"
-			log.WithContext(c.Request.Context()).Error("VerifyProductAuthorization ", zap.Error(errors.New(errMsg)))
-			details := map[string]any{"business error": errMsg}
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			c.AbortWithStatusJSON(http.StatusBadRequest, errResBody(module, LICENSE_NOT_FOUND))
 			return
 		}
-		// 授权码无效，校验不通过
+		// 授权码未激活或已失效，校验不通过
 		if !utils.IsArrayContain(license.Status, validLicenseStatus) {
-			details := map[string]any{
-				"status": license.Status,
-			}
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			c.AbortWithStatusJSON(http.StatusBadRequest, errResBody(module, errCodeTail[license.Status]))
 			return
 		}
 		// 授权码过期，校验不通过
 		if isLicenseExpired(license, time.Now(), graceDays) {
-			details := map[string]any{
-				"activeTime": license.ActiveTime,
-				"endTime":    license.EndTime,
-				"expiredDay": license.ExpiredDay,
-				"graceDays":  graceDays,
-			}
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+			c.AbortWithStatusJSON(http.StatusBadRequest, errResBody(module, errCodeTail[deploywebservice.LICENSE_STATUS_EXPIRED]))
 			return
 		}
 		// 没有额外校验逻辑，校验通过
@@ -74,10 +59,8 @@ func (m *Middleware) CreateProductAuthorizationValidator(product, module string,
 			return
 		}
 		// 未通过校验，返回错误细节
-		isValid, message := inspector(ctx, license)
-		if !isValid {
-			details := map[string]any{"message": message}
-			ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.WithDetail(errorcode.ProductNoValidAuthorization, details))
+		if bizErr := inspector(ctx, license); bizErr != nil {
+			c.AbortWithStatusJSON(http.StatusBadRequest, bizErr)
 		}
 	}
 }
@@ -98,9 +81,8 @@ func isLicenseExpired(license *deploywebservice.LicenseInfo, currentTime time.Ti
 	if err != nil {
 		return true
 	}
-	// 计算失效时间
-	endTime := startTime.AddDate(0, 0, livingDays+graceDays)
 	// 检查是否过期
+	endTime := startTime.AddDate(0, 0, livingDays+graceDays)
 	return currentTime.After(endTime)
 }
 
@@ -137,3 +119,56 @@ const (
 
 // 有效许可证状态列表
 var validLicenseStatus = []string{deploywebservice.LICENSE_STATUS_ACTIVED, deploywebservice.LICENSE_STATUS_EXPIRED}
+
+// 错误码尾段
+var errCodeTail = map[string]string{
+	deploywebservice.LICENSE_STATUS_EXPIRED:     "LicenseExpired",
+	deploywebservice.LICENSE_STATUS_LASPED:      "LicenseLasped",
+	deploywebservice.LICENSE_STATUS_NOT_ACTIVED: "LicenseNotActived",
+}
+
+const (
+	GET_LICENSE_FAIL  = "GetLicenseFail"
+	LICENSE_NOT_FOUND = "LicenseNotFound"
+)
+
+// 构建业务错误响应体
+func errResBody(module, cause string) *errorcode.ErrorCodeFullInfo {
+	errResBody := errInfo[cause]
+	errResBody.Code = errorcode.PublicModelName + "." + errCodeMid[module] + "." + cause
+	errResBody.Description = "操作失败"
+	return &errResBody
+}
+
+// 错误码中段
+var errCodeMid = map[string]string{
+	MAIN_MODULE:                "MainModule",
+	COGNITIVE_ASSISTANT:        "CognitiveAssistant",
+	BUSINESS_DOMAIN_MANAGEMENT: "BusinessDomainManagement",
+	ANYDATA_BASIC_SUITE:        "AnyDATA",
+	METRICS_MANAGEMENT:         "MetricsManagement",
+}
+
+// 错误信息
+var errInfo = map[string]errorcode.ErrorCodeFullInfo{
+	errCodeTail[deploywebservice.LICENSE_STATUS_EXPIRED]: {
+		Cause:    "当前许可证已过期",
+		Solution: "请更新许可证",
+	},
+	errCodeTail[deploywebservice.LICENSE_STATUS_LASPED]: {
+		Cause:    "当前许可证已失效",
+		Solution: "请重新添加有效许可证并激活",
+	},
+	errCodeTail[deploywebservice.LICENSE_STATUS_NOT_ACTIVED]: {
+		Cause:    "当前许可证未激活",
+		Solution: "请激活许可证",
+	},
+	LICENSE_NOT_FOUND: {
+		Cause:    "指定许可证未授权",
+		Solution: "请添加并激活许可证",
+	},
+	GET_LICENSE_FAIL: {
+		Cause:    "获取指定许可证信息失败",
+		Solution: "请检查许可证管理服务",
+	},
+}

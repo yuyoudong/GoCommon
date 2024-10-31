@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	deploywebservice "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/deploy_web_service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 )
@@ -30,7 +31,7 @@ type Middleware interface {
 	CreateProductAuthorizationValidator(product, module string, graceDays int, inspector LicenseValidator) gin.HandlerFunc
 }
 
-type LicenseValidator func(ctx context.Context, license *deploywebservice.LicenseInfo) (isValid bool, message string)
+type LicenseValidator func(ctx context.Context, license *deploywebservice.LicenseInfo) (err *errorcode.ErrorCodeFullInfo)
 
 type User struct {
 	ID       string                     `json:"id"`

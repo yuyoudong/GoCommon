@@ -56,8 +56,10 @@ const (
 
 // 产品许可证状态枚举
 const (
-	LICENSE_STATUS_ACTIVED = "actived"
-	LICENSE_STATUS_EXPIRED = "expired"
+	LICENSE_STATUS_ACTIVED     = "actived"
+	LICENSE_STATUS_EXPIRED     = "expired"
+	LICENSE_STATUS_NOT_ACTIVED = "not_actived"
+	LICENSE_STATUS_LASPED      = "lasped"
 )
 
 // 有效查询参数字段列表
