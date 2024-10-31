@@ -106,6 +106,8 @@ const (
 
 	ExceptSystemMgm Resource = 64 // 泛指非系统管理资源
 
+	DATA_DICT Resource = 65 //数据字典管理
+
 )
 
 func (i Resource) ToInt32() int32 {
