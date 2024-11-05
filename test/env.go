@@ -2,6 +2,7 @@ package test
 
 import (
 	"os"
+	"strconv"
 	"testing"
 )
 
@@ -29,4 +30,36 @@ func ShouldGetenv(t *testing.T, key string) string {
 	t.Logf("get env %s: %s", key, val)
 
 	return val
+}
+
+func MustGetIntFromEnv(t *testing.T, key string) int {
+	t.Helper()
+
+	val := os.Getenv(key)
+	if val == "" {
+		t.Fatalf("env %s is missing", key)
+	}
+
+	v, err := strconv.Atoi(val)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return v
+}
+
+func ShouldGetIntFromEnv(t *testing.T, key string) int {
+	t.Helper()
+
+	val := os.Getenv(key)
+	if val == "" {
+		t.Skipf("env %s is missing", key)
+	}
+
+	v, err := strconv.Atoi(val)
+	if err != nil {
+		t.Skip(err)
+	}
+
+	return v
 }
