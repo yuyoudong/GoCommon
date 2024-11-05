@@ -44,6 +44,7 @@ func MustGetIntFromEnv(t *testing.T, key string) int {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Logf("get int from env %s: %d", key, v)
 
 	return v
 }
@@ -60,6 +61,7 @@ func ShouldGetIntFromEnv(t *testing.T, key string) int {
 	if err != nil {
 		t.Skip(err)
 	}
+	t.Logf("get int from env %s: %d", key, v)
 
 	return v
 }
