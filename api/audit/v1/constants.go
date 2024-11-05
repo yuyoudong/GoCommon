@@ -247,3 +247,6 @@ func OperationsForAuditType(t AuditType) (operations []Operation) {
 	}
 	return
 }
+
+// 如果审计日志记入消息队列，使用这个 topic
+const MQTopic = "af.audit-log"
