@@ -12,13 +12,13 @@ import (
 	msqclient "devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/proton-mq-go"
 )
 
-func newProtonMQExporterConfig(info *msqclient.ProtonMQInfo) (cfg config.ProtonmqExporterConfig, err error) {
+func newProtonMQExporterConfig(info *msqclient.ProtonMQInfo, topic string) (cfg config.ProtonmqExporterConfig, err error) {
 	// sub type
 	cfg.SubType = config.ExportersSubTyp(info.MQType)
 	// broker list
 	cfg.BrokerList = append(cfg.BrokerList, net.JoinHostPort(info.Host, strconv.Itoa(info.Port)))
 	// topic
-	cfg.Topic = "localhost.test.examples.log-to-kafka"
+	cfg.Topic = topic
 	// username & password
 	if info.Auth != nil {
 		if info.Auth.Mechanism != msqclient.Plain {
@@ -44,7 +44,7 @@ func NewTelemetryLoggerForProtonMQInfo(info *msqclient.ProtonMQInfo) (Logger, er
 
 // 根据 Proton MQ 访问信息创建日志器，发送日志到指定的消息队列 Topic
 func NewTelemetryLoggerForProtonMQInfoWithTopic(info *msqclient.ProtonMQInfo, topic string) (Logger, error) {
-	cfg, err := newProtonMQExporterConfig(info)
+	cfg, err := newProtonMQExporterConfig(info, topic)
 	if err != nil {
 		return Logger{}, err
 	}
