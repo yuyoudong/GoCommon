@@ -1,0 +1,29 @@
+{
+  "input": {
+    "type": "protonmq",
+    "config": "{    \"source\": {        \"sub_type\": \"kafka\",        \"broker_list\": [\"kafka-headless.resource:9097\"],        \"topic\": \"opentelemetry.log\",        \"group\": \"ar\",        \"username\": \"jpEhB1s/M97E7ue9crkAOVl0D6ip23A5aWxaIZKbAchHm8RE/mOp6jVySl5qMZXLFZ6YBWSEziUczfN7OA954zkUkh7t5ZPpYpgTuMnUOUXayabRlHITFZ0+ah8VD59QYFO56frTcFNYehdrNmeW4yj7P2bEdk22YQ+RHHg6LXaXH2r89TqjnufqKQntok8jD2dHCMJcHcWSXJiIksrp/A4EQJaKNGChoBFK9njeuoxZUsdGMVQyQPtcnlBxlC4gTeY7FwwipLFrIV+4DoGUdu/g+OkjgNDdOz/Nuq8Nndno5diPIsJo+FFn0daAG6/S8PH86DQjPxanr19vCK7VLg==\",        \"password\": \"luc9u32cFzXjmLPMKIp/M5WKh8huZk6T1cmqjmKNzHPBwkoNX+O0Ok/Gpok73ZiZGzepv4ly4rhjjz4M5Ef0rm9GIAumpxQrzq4GoD9rddntFRJtY3ThzbUMUP4iYOhYGWrEpJpYtr1gvW/DAUDJ/A8ERW8Pl6F7TjvpmO+JmpFhsLWbHYdF5NLFnpSbAO0ll0b3lkp+Tpz1DDiW2AHYD3wfgz3rYEMupDmznTqgQHy7KzyqFMsZJEAAH3x5JciBPVqNhJwl8IdwOsR4XfwqRdsxm8UIqiw319gzoiKRMSsuZ1Nw4CI9sI+UKROsgkNYfhKRMaz0U3iZa0Wt9IMa2Q==\"    }}"
+  },
+  "output": {
+    "type": "default",
+    "kafka": {
+      "address": [
+        "10.4.119.160:31000"
+      ],
+      "user": "pEe/1ToFSNVkbnEJ6RYnGw==",
+      "password": "0wyMl36ec8LNe2Cqv9oq+g==",
+      "topic": "opentelemetry.log"
+    },
+    "file": {
+      "filepath": "/root/xxxxxxx.txt"
+    }
+  },
+  "processors": [
+    {
+      "add_metadata": {
+        "tags": [],
+        "__index_base": "opentelemetry_logs",
+        "__data_type": "opentelemetry_logs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+    "ingest_config": "{    \"input\": {        \"type\": \"protonmq\",        \"config\": \"{    \\\"source\\\": {        \\\"sub_type\\\": \\\"kafka\\\",        \\\"broker_list\\\": [\\\"10.4.110.244:31000\\\"],        \\\"topic\\\": \\\"opentelemetry.log\\\",        \\\"group\\\": \\\"ar\\\",        \\\"username\\\": \\\"${rsa} \\\",        \\\"password\\\": \\\"${rsa}\\\"    }}\"    },    \"output\": {        \"type\": \"default\",        \"kafka\": {            \"address\": [                \"xxx:31000\"            ],            \"user\": \"pEe/1ToFSNVkbnEJ6RYnGw==\",            \"password\": \"0wyMl36ec8LNe2Cqv9oq+g==\",            \"topic\": \"opentelemetry.log\"        },        \"file\": {            \"filepath\": \"/root/xxxxxxx.txt\"        }    },    \"processors\": [        {            \"add_metadata\": {                \"tags\": [],                \"__index_base\": \"opentelemetry_logs\",                \"__data_type\": \"opentelemetry_logs\"            }        }    ]}",
+    "ingest_id": "plugins",
+    "job_name": "opentelemetrylogs",
+    "executor_ids": [
+        "exec-xx"
+    ],
+    "data_type": "opentelemetry_logs",
+    "index_base": "opentelemetry_logs"
+}

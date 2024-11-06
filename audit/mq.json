@@ -1,0 +1,12 @@
+{
+    "mqHost": "kafka-headless.resource",
+    "mqPort": 9097,
+    "mqLookupdHost": "",
+    "mqLookupdPort": 0,
+    "mqType": "kafka",
+    "auth": {
+        "username": "kafkaclient",
+        "password": "eisoo.com123",
+        "mechanism": "PLAIN"
+    }
+}
