@@ -13,6 +13,7 @@ type Driven interface {
 	UserAndRoleService   // 用户和角色
 	ApplicationService   //应用服务
 	GlobalConfig         //全局通用配置
+	DataDict             //字典校验方法
 	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
@@ -70,4 +71,8 @@ type GlobalConfig interface {
 	GetGlobalSwitch(ctx context.Context, key string) (bool, error)
 	// PutGlobalConfig  修改配置中心全局配置通用接口
 	PutGlobalConfig(ctx context.Context, key, value string) error
+}
+
+type DataDict interface {
+	GetDictItemType(ctx context.Context, queryType, dictType string) (*GetDictItemTypeResp, error)
 }
