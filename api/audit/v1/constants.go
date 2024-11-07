@@ -93,6 +93,12 @@ const (
 	OperationDeleteLogicView Operation = "delete_logic_view"
 	// 扫描数据源
 	OperationScanDataSource Operation = "scan_data_source"
+	// 上线逻辑视图
+	OperationOnlineLogicView Operation = "online_logic_view"
+	// 下线逻辑视图
+	OperationOfflineLogicView Operation = "offline_logic_view"
+	// 发布逻辑视图
+	OperationPublishLogicView Operation = "publish_logic_view"
 )
 
 // Operation 的简体中文名称
@@ -146,6 +152,12 @@ const (
 	OperationSimplifiedChineseNameDeleteLogicView string = "删除逻辑视图"
 	// 扫描数据源
 	OperationSimplifiedChineseNameScanDataSource string = "扫描数据源"
+	// 上线逻辑视图
+	OperationSimplifiedChineseNameOnlineLogicView string = "上线逻辑视图"
+	// 下线逻辑视图
+	OperationSimplifiedChineseNameOfflineLogicView string = "下线逻辑视图"
+	// 发布逻辑视图
+	OperationSimplifiedChineseNamePublishLogicView string = "发布逻辑视图"
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -196,6 +208,12 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteLogicView: OperationSimplifiedChineseNameDeleteLogicView,
 	// 扫描数据源
 	OperationScanDataSource: OperationSimplifiedChineseNameScanDataSource,
+	// 上线逻辑视图
+	OperationOnlineLogicView: OperationSimplifiedChineseNameOnlineLogicView,
+	// 下线逻辑视图
+	OperationOfflineLogicView: OperationSimplifiedChineseNameOfflineLogicView,
+	// 发布逻辑视图
+	OperationPublishLogicView: OperationSimplifiedChineseNamePublishLogicView,
 }
 
 func (o Operation) SimplifiedChineseName() string {
@@ -260,6 +278,23 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+
+	// 新建逻辑视图
+	{operation: OperationCreateLogicView, auditType: AuditTypeManagement},
+	// 修改逻辑视图基本信息
+	{operation: OperationUpdateLogicViewBasicInfo, auditType: AuditTypeManagement},
+	// 修改逻辑视图字段信息
+	{operation: OperationUpdateLogicViewFieldInfo, auditType: AuditTypeManagement},
+	// 删除逻辑视图
+	{operation: OperationDeleteLogicView, auditType: AuditTypeManagement},
+	// 扫描数据源
+	{operation: OperationScanDataSource, auditType: AuditTypeManagement},
+	// 上线逻辑视图
+	{operation: OperationOnlineLogicView, auditType: AuditTypeManagement},
+	// 下线逻辑视图
+	{operation: OperationOfflineLogicView, auditType: AuditTypeManagement},
+	// 发布逻辑视图
+	{operation: OperationPublishLogicView, auditType: AuditTypeManagement},
 }
 
 // 过滤属于指定审计日志类型 AuditType 的操作 Operation 列表
