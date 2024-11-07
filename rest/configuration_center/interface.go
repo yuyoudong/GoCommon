@@ -74,5 +74,5 @@ type GlobalConfig interface {
 }
 
 type DataDict interface {
-	GetDictItemType(ctx context.Context, queryType, dictType string) (*GetDictItemTypeResp, error)
+	GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*GetDictItemTypeResp, error)
 }

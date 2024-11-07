@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-func (c *ConfigurationCenterDriven) Get(ctx context.Context, queryType string, dictTypes ...string) (*driven.GetDictItemTypeResp, error) {
+func (c *ConfigurationCenterDriven) GetDictItemType(ctx context.Context, queryType string, dictTypes ...string) (*driven.GetDictItemTypeResp, error) {
 	url := c.baseURL + "api/internal/configuration-center/v1/dict/get-dict-item-type"
 	args := driven.GetDictItemTypeReq{
 		DictType:  dictTypes,
