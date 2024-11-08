@@ -170,7 +170,7 @@ func (d *DrivenImpl) InternalGetServiceDetail(ctx context.Context, id string) (*
 // GetServiceTotalCount 获取接口服务总数
 func (d *DrivenImpl) GetServiceTotalCount(ctx context.Context) (count int64, err error) {
 	// 构建请求URL
-	url := d.baseURL + "/api/data-application-service/internal/v1/services/count"
+	url := d.baseURL + "/api/internal/data-application-service/v1/services/count"
 	// 创建请求
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
