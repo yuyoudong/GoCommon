@@ -13,11 +13,12 @@ import (
 
 // StructField 定义字段信息结构体
 type StructField struct {
-	Name     string            // 字段名
-	Value    interface{}       // 字段值
-	Type     string            // 字段类型
-	Tags     map[string]string // 标签键值对
-	Children []StructField     // 嵌套结构体字段
+	Name      string            // 字段名
+	Type      string            // 字段类型
+	Tags      map[string]string // 标签键值对
+	IsPointer bool              // 是否为指针类型
+	Value     interface{}       // 字段值
+	Children  []StructField     // 嵌套结构体字段
 }
 
 // GetStructInfo 获取结构体的所有字段信息
@@ -28,18 +29,18 @@ func GetStructInfo(s interface{}) ([]StructField, error) {
 
 	v := reflect.ValueOf(s)
 	if v.Kind() == reflect.Ptr {
-		v = v.Elem()
+		v = v.Elem() // 获取指针指向的值
 	}
 
 	if v.Kind() != reflect.Struct {
 		return nil, fmt.Errorf("expected struct, got %s", v.Kind())
 	}
 
-	return getFieldsInfo(v)
+	return getFieldsInfo(v), nil
 }
 
 // getFieldsInfo 递归获取字段信息
-func getFieldsInfo(v reflect.Value) ([]StructField, error) {
+func getFieldsInfo(v reflect.Value) []StructField {
 	t := v.Type()
 	fields := make([]StructField, 0, v.NumField())
 
@@ -47,31 +48,37 @@ func getFieldsInfo(v reflect.Value) ([]StructField, error) {
 		field := t.Field(i)
 		value := v.Field(i)
 
-		// 创建字段信息
+		// 过滤私有字段（未导出字段）
+		if !field.IsExported() {
+			continue
+		}
+
 		structField := StructField{
-			Name: field.Name,
-			Type: field.Type.String(),
-			Tags: parseTagsToMap(string(field.Tag)),
+			Name:      field.Name,
+			Type:      field.Type.String(),
+			Tags:      parseTagsToMap(string(field.Tag)),
+			IsPointer: field.Type.Kind() == reflect.Ptr,
 		}
 
 		// 获取字段值
-		if value.CanInterface() {
-			structField.Value = value.Interface()
+		if structField.IsPointer && !value.IsNil() {
+			structField.Value = value.Interface() // 获取指针指向的值
+		} else {
+			structField.Value = value.Interface() // 获取字段值
+		}
 
-			// 处理嵌套结构体
-			switch {
-			case value.Kind() == reflect.Struct:
-				if children, err := getFieldsInfo(value); err == nil {
-					structField.Children = children
-				}
-			case value.Kind() == reflect.Slice:
-				if value.Type().Elem().Kind() == reflect.Struct {
-					// 处理结构体切片
-					for j := 0; j < value.Len(); j++ {
-						if childFields, err := getFieldsInfo(value.Index(j)); err == nil {
-							structField.Children = append(structField.Children, childFields...)
-						}
-					}
+		// 处理嵌套结构体和切片
+		switch field.Type.Kind() {
+		case reflect.Struct:
+			if childFields := getFieldsInfo(value); childFields != nil {
+				structField.Children = childFields
+			}
+		case reflect.Slice:
+			structField.Children = handleSlice(value)
+		case reflect.Ptr:
+			if field.Type.Elem().Kind() == reflect.Struct && !value.IsNil() {
+				if childFields := getFieldsInfo(value.Elem()); childFields != nil {
+					structField.Children = childFields
 				}
 			}
 		}
@@ -79,7 +86,27 @@ func getFieldsInfo(v reflect.Value) ([]StructField, error) {
 		fields = append(fields, structField)
 	}
 
-	return fields, nil
+	return fields
+}
+
+// handleSlice 处理切片类型
+func handleSlice(value reflect.Value) []StructField {
+	var children []StructField
+	elemKind := value.Type().Elem().Kind()
+
+	for i := 0; i < value.Len(); i++ {
+		elem := value.Index(i)
+		if elemKind == reflect.Ptr && !elem.IsNil() {
+			if childFields := getFieldsInfo(elem.Elem()); childFields != nil {
+				children = append(children, childFields...)
+			}
+		} else if elemKind == reflect.Struct {
+			if childFields := getFieldsInfo(elem); childFields != nil {
+				children = append(children, childFields...)
+			}
+		}
+	}
+	return children
 }
 
 // parseTagsToMap 解析标签字符串为map
@@ -96,13 +123,11 @@ func parseTagsToMap(tag string) map[string]string {
 		}
 
 		parts := strings.SplitN(tagPair, ":", 2)
-		if len(parts) != 2 {
-			continue
+		if len(parts) == 2 {
+			key := strings.Trim(parts[0], "\"")
+			value := strings.Trim(parts[1], "\"")
+			tags[key] = value
 		}
-
-		key := strings.Trim(parts[0], "\"")
-		value := strings.Trim(parts[1], "\"")
-		tags[key] = value
 	}
 
 	return tags
