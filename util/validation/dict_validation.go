@@ -48,8 +48,8 @@ func getFieldsInfo(v reflect.Value) []StructField {
 		field := t.Field(i)
 		value := v.Field(i)
 
-		// 过滤私有字段（未导出字段）
-		if !field.IsExported() {
+		// 过滤私有字段和空值字段（未导出字段）
+		if !field.IsExported() || value.Interface() == nil {
 			continue
 		}
 
