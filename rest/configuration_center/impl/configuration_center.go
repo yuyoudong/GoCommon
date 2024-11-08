@@ -709,7 +709,7 @@ func (c *ConfigurationCenterDriven) GetGlobalSwitch(ctx context.Context, key str
 
 // GetGlobalConfig  获取配置中心全局配置通用接口
 func (c *ConfigurationCenterDriven) GetGlobalConfig(ctx context.Context, key string) (string, error) {
-	const path = "/api/configuration-center/v1/config-value"
+	const path = "/api/internal/configuration-center/v1/config-value"
 
 	args := &configuration_center.GetConfigValueReq{
 		Key: key,
