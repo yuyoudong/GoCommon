@@ -73,6 +73,13 @@ type GlobalConfig interface {
 	PutGlobalConfig(ctx context.Context, key, value string) error
 }
 
+// DataDict  数据字典接口，2.0.9发布
 type DataDict interface {
+	//GetDictItemType 批量获取枚举值
+	//使用方法：
+	//values, err :=cc.GetDictItemType(ctx, DataDictQueryTypeSSZD，type1, type2)
+	//...错误处理
+	//values.Filter(type1,values1...) 过滤下有哪些是合法的值
+	//values.Check(type2,values2...) 判断下values2里面的值是否都是type2的值
 	GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*GetDictItemTypeResp, error)
 }

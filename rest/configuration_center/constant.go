@@ -27,3 +27,9 @@ const (
 	SSZDOpenTrue  = "true"
 	SSZDOpenFalse = "false"
 )
+
+const (
+	DataDictQueryTypeAll    = ""  //查询所有的字典
+	DataDictQueryTypeSSZD   = "1" //查询省市直达
+	DataDictQueryTypeNormal = "0" //查询产品字典
+)
