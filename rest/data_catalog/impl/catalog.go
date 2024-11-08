@@ -19,23 +19,8 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 	}
 }
 
-func (d *DrivenImpl) QueryCatalogSimple(ctx context.Context, catalogID string) (*driven.QueryCatalogSimpleResp, error) {
-	data, err := d.GetDataCatalogDetail(ctx, catalogID)
-	if err != nil {
-		return nil, err
-	}
-	return &driven.QueryCatalogSimpleResp{
-		CatalogID:    data.ID,
-		Title:        data.Name,
-		Code:         data.Code,
-		ReportStage:  1,
-		OrgCode:      data.DepartmentID,
-		ResourceType: int32(data.ResourceType),
-	}, nil
-}
-
 func (d *DrivenImpl) GetDataCatalogDetail(ctx context.Context, catalogID string) (*driven.GetDataCatalogDetailResp, error) {
-	const path = "/api/data-catalog/v1/data-catalog/:catalog_id"
+	const path = "/api/internal/data-catalog/v1/data-catalog/:catalog_id"
 
 	args := &driven.QueryCatalogIDReq{
 		CatalogID: catalogID,
@@ -50,7 +35,7 @@ func (d *DrivenImpl) GetDataCatalogDetail(ctx context.Context, catalogID string)
 }
 
 func (d *DrivenImpl) GetDataCatalogColumnList(ctx context.Context, catalogID string) (*driven.GetDataCatalogColumnsRes, error) {
-	const path = "/api/data-catalog/v1/data-catalog/:catalog_id/column"
+	const path = "/api/internal/data-catalog/v1/data-catalog/:catalog_id/column"
 
 	args := &driven.QueryCatalogIDReq{
 		CatalogID: catalogID,
@@ -64,7 +49,7 @@ func (d *DrivenImpl) GetDataCatalogColumnList(ctx context.Context, catalogID str
 }
 
 func (d *DrivenImpl) GetDataCatalogMountList(ctx context.Context, catalogID string) (*driven.GetDataCatalogMountListRes, error) {
-	const path = "/api/data-catalog/v1/data-catalog/:catalog_id/mount"
+	const path = "/api/internal/data-catalog/v1/data-catalog/:catalog_id/mount"
 
 	args := &driven.QueryCatalogIDReq{
 		CatalogID: catalogID,

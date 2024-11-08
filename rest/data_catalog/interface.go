@@ -3,7 +3,6 @@ package data_catalog
 import "context"
 
 type Driven interface {
-	QueryCatalogSimple(ctx context.Context, catalogID string) (*QueryCatalogSimpleResp, error)
 	//GetDataCatalogDetail 获取目录详情
 	GetDataCatalogDetail(ctx context.Context, catalogID string) (*GetDataCatalogDetailResp, error)
 	//GetDataCatalogColumnList  获取目录的信息项
