@@ -704,7 +704,7 @@ type GenerateRequest struct {
 // GetGlobalSwitch  获取配置中心全局配开关
 func (c *ConfigurationCenterDriven) GetGlobalSwitch(ctx context.Context, key string) (bool, error) {
 	v, err := c.GetGlobalConfig(ctx, key)
-	return strings.ToLower(v) == "yes", err
+	return strings.ToLower(v) == "yes" || strings.ToLower(v) == "true", err
 }
 
 // GetGlobalConfig  获取配置中心全局配置通用接口
