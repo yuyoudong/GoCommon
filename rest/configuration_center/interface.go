@@ -82,4 +82,5 @@ type DataDict interface {
 	//values.Filter(type1,values1...) 过滤下有哪些是合法的值
 	//values.Check(type2,values2...) 判断下values2里面的值是否都是type2的值
 	GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*GetDictItemTypeResp, error)
+	BatchCheckNotExistTypeKey(ctx context.Context, req CheckDictTypeKeyReq) (*[]string, error)
 }
