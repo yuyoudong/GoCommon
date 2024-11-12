@@ -108,6 +108,9 @@ const (
 
 	DATA_DICT Resource = 65 //数据字典管理
 
+	ProvinceAppsReport Resource = 66 // 省直达应用上报
+	AppsAudit          Resource = 67 // 省直达应用上报
+
 )
 
 func (i Resource) ToInt32() int32 {
