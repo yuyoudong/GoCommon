@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"k8s.io/utils/clock"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/clock"
 )
 
 type SettablePassiveClock interface {

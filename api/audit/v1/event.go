@@ -20,3 +20,6 @@ type Event struct {
 	// 被操作资源的详情
 	Detail json.RawMessage `json:"detail,omitempty"`
 }
+
+// Event 记入消息队列 Kafka 时，使用这个 topic
+const KafkaTopic = "af.audit-log"
