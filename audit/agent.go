@@ -1,20 +1,21 @@
 package audit
 
 import (
+	"net"
 	"net/http"
 	"strings"
 
 	"github.com/mileusna/useragent"
-	"k8s.io/apimachinery/pkg/util/net"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
 )
 
 // AgentFromRequest returns an Agent based on specific http request.
 func AgentFromRequest(req *http.Request) *v1.Agent {
-	agent := &v1.Agent{Type: agentTypeFromUserAgent(req.UserAgent())}
-	agent.IP, agent.IPs = ipsFromRequest(req)
-	return agent
+	return &v1.Agent{
+		Type: agentTypeFromUserAgent(req.UserAgent()),
+		IP:   sourceIP(req),
+	}
 }
 
 // agentTypeFromUserAgent returns agent type based on User-Agent.
@@ -32,14 +33,25 @@ func agentTypeFromUserAgent(userAgent string) v1.AgentType {
 		return v1.AgentUnknown
 	}
 }
-func ipsFromRequest(req *http.Request) (ip string, ips []string) {
-	// TODO: 未解析多个 X-Forwarded-For
-	sourceIPs := net.SourceIPs(req)
-	for _, ip := range sourceIPs {
-		ips = append(ips, ip.String())
+
+const headerKeyXForwardedFor = "X-Forwarded-For"
+
+func sourceIP(req *http.Request) (ip net.IP) {
+	for _, value := range req.Header.Values(headerKeyXForwardedFor) {
+		for _, v := range strings.Split(value, ",") {
+			if v = strings.TrimSpace(v); v == "" {
+				continue
+			}
+
+			if ip = net.ParseIP(v); ip == nil {
+				continue
+			}
+
+			return
+		}
 	}
-	if len(ips) > 0 {
-		ip = ips[0]
-	}
+
+	host, _, _ := net.SplitHostPort(req.RemoteAddr)
+	ip = net.ParseIP(host)
 	return
 }

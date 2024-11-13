@@ -19,20 +19,25 @@ type Logger struct {
 // Logger which discards all log records.
 func New(sink LogSink) Logger { return Logger{sink: sink} }
 
+// IsZero returns true if this logger is an uninitialized zero value
+func (l Logger) IsZero() bool {
+	return l.sink == nil
+}
+
 // Info logs at INFO level.
-func (l Logger) Info(operation audit.Operation, source, target audit.ResourceObject) {
+func (l Logger) Info(operation audit.Operation, obj audit.ResourceObject) {
 	if l.sink == nil {
 		return
 	}
-	l.sink.Info(operation, source, target)
+	l.sink.Info(audit.LevelInfo, operation, obj)
 }
 
 // Warn logs at WARN level.
-func (l Logger) Warn(operation audit.Operation, source, target audit.ResourceObject) {
+func (l Logger) Warn(operation audit.Operation, obj audit.ResourceObject) {
 	if l.sink == nil {
 		return
 	}
-	l.sink.Warn(operation, source, target)
+	l.sink.Info(audit.LevelWarn, operation, obj)
 }
 
 // WithOperator returns a new Logger instance with the specified Operator.
@@ -47,10 +52,8 @@ func (l Logger) WithOperator(operator *audit.Operator) Logger {
 // LogSink represents a logging implementation. End-users will generally not
 // interact with this type.
 type LogSink interface {
-	// Info logs a audit record at INFO level.
-	Info(operation audit.Operation, source, target audit.ResourceObject)
-	// Info logs a audit record at WARN level.
-	Warn(operation audit.Operation, source, target audit.ResourceObject)
+	// Info logs a audit record at specific level.
+	Info(level audit.Level, operation audit.Operation, object audit.ResourceObject)
 
 	// WithOperator returns a new LogSink with the specified Operator.
 	WithOperator(operator *audit.Operator) LogSink
