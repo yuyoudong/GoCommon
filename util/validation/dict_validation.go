@@ -185,19 +185,23 @@ func printStructFields(fields []StructField) (driven.CheckDictTypeKeyReq, error)
 	return req, nil
 }
 
-func batchCheckNotExistTypeKey(ctx context.Context, req driven.CheckDictTypeKeyReq) ([]string, error) {
-	client := http.Client{
+// defaultHTTPClient 返回一个配置好的HTTP客户端
+func defaultHTTPClient() *http.Client {
+	return &http.Client{
 		Transport: &http.Transport{
 			MaxIdleConns:        100,
 			MaxIdleConnsPerHost: 100,
 			IdleConnTimeout:     30 * time.Second,
 			DisableCompression:  false,
 		},
-		Timeout: 10 * time.Second,
+		Timeout: 3 * time.Second,
 	}
+}
+func batchCheckNotExistTypeKey(ctx context.Context, req driven.CheckDictTypeKeyReq) ([]string, error) {
+	client := defaultHTTPClient()
 	url := base.Service.ConfigurationCenterHost + "/api/internal/configuration-center/v1/dict/batch-check-type-key"
 
-	items, err := base.Call[[]string](ctx, &client, http.MethodPost, url, req)
+	items, err := base.Call[[]string](ctx, client, http.MethodPost, url, req)
 	if err != nil {
 		return nil, err
 	}
