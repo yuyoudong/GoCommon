@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 
 	jsoniter "github.com/json-iterator/go"
@@ -279,10 +280,14 @@ func (d *DrivenImpl) GetSubViewLogicViewID(ctx context.Context, id string) (stri
 }
 func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.GetLogicViewReportInfoBody) (*driven.GetLogicViewReportInfoRes, error) {
 	errorMsg := "dataViewDriven GetLogicViewReportInfo "
-	url := d.baseURL + "/api/internal/data-view/v1/logic-view/report-info"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/logic-view/report-info"
 	res := &driven.GetLogicViewReportInfoRes{}
-	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenInternal(ctx, d.httpClient, errorMsg, http.MethodPost, url, req, res)
+	u, err := url.Parse(urlStr)
+	u.RawQuery = url.Values{
+		"field_id": req.FieldIds,
+	}.Encode()
+	log.Infof(errorMsg+" url:%s \n ", u.String())
+	err = base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodPost, u.String(), req, res)
 	if err != nil {
 		return res, err
 	}

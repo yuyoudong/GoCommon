@@ -12,22 +12,20 @@ import (
 	"net/http"
 )
 
-func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
+func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) (err error) {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return
 	}
-	return callWithToken(ctx, client, errorMsg, method, urlStr, postReq, res, auth)
+	return callWithToken(ctx, client, errorMsg, method, urlStr, postReq, res, code, auth)
 }
-func CallWithTokenInternal(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
-	return callWithToken(ctx, client, errorMsg, method, urlStr, postReq, res, "")
+func CallWithTokenInternal(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res string, code string) (err error) {
+	return callWithToken(ctx, client, errorMsg, method, urlStr, postReq, res, code, "")
 }
-func callWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) error {
+func callWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string, auth string) error {
 	head := http.Header{}
-	auth, err := interception.AuthFromContextCompatible(ctx)
-	head.Set("Authorization", auth)
-	if err != nil {
-		return errorcode.Detail(code, err.Error())
+	if auth != "" {
+		head.Set("Authorization", auth)
 	}
 	var reqBody io.Reader
 	switch method {
