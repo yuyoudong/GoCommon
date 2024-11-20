@@ -3,6 +3,7 @@ package impl
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -198,5 +199,62 @@ func (h *hydra) GetClientNameById(ctx context.Context, id string) (clientName st
 
 	// 访问者名称
 	clientName = respParam["client_name"].(string)
+	return
+}
+
+func (h *hydra) RegistCredentialClient(ctx context.Context, name, password string) (clientID string, err error) {
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+	params := map[string]any{
+		"client_name":    name,
+		"client_secret":  password,
+		"grant_types":    []string{"client_credentials"},
+		"response_types": []string{"token"},
+		"scope":          "all",
+	}
+
+	var (
+		buf  []byte
+		req  *http.Request
+		resp *http.Response
+	)
+	buf, err = json.Marshal(params)
+	if err != nil {
+		log.WithContext(ctx).Errorf("Marshal failed. err: %v", err)
+		return "", err
+	}
+	target := fmt.Sprintf("%v/admin/clients", h.adminAddress)
+	req, err = http.NewRequest(http.MethodPost, target, bytes.NewReader(buf))
+	if err != nil {
+		log.WithContext(ctx).Error("RegistCredentialClient NewRequest", zap.Error(err))
+		return
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err = h.client.Do(req.WithContext(ctx))
+	if err != nil {
+		log.WithContext(ctx).Error("RegistCredentialClient Post", zap.Error(err))
+		return
+	}
+
+	defer func() {
+		closeErr := resp.Body.Close()
+		if closeErr != nil {
+			log.WithContext(ctx).Error("GetClient resp.Body.Close", zap.Error(closeErr))
+		}
+	}()
+
+	body, err := io.ReadAll(resp.Body)
+	if (resp.StatusCode < http.StatusOK) || (resp.StatusCode >= http.StatusMultipleChoices) {
+		err = errors.New(string(body))
+		return
+	}
+
+	respParam := make(map[string]interface{})
+	err = jsoniter.Unmarshal(body, &respParam)
+	if err != nil {
+		return
+	}
+
+	clientID = respParam["client_id"].(string)
 	return
 }
