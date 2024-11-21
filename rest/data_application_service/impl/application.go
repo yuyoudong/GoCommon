@@ -136,7 +136,7 @@ func (d *DrivenImpl) GetServicesDataView(ctx context.Context, serviceId string) 
 	url := d.baseURL + "/api/data-application-service/frontend/v1/services/" + serviceId + "/data-view"
 	res := &driven.GetServicesDataViewRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
 	}
@@ -147,7 +147,7 @@ func (d *DrivenImpl) GetDataViewServices(ctx context.Context, dataViewId string)
 	url := d.baseURL + "/api/data-application-service/frontend/v1/data-view/" + dataViewId + "/services"
 	res := &driven.GetDataViewServicesRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
 	}
@@ -159,7 +159,7 @@ func (d *DrivenImpl) InternalGetServiceDetail(ctx context.Context, id string) (*
 	url := d.baseURL + "/api/internal/data-application-service/v1/services/" + id
 	res := &v1.Service{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
 	}
