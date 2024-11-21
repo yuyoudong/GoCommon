@@ -302,7 +302,7 @@ func (h *hydra) GetClientCredentialToken(ctx context.Context, clientID, clientSe
 		AccessToken string `json:"access_token"`
 		ExpiresIn   int64  `json:"expires_in"`
 	}
-	if err = json.Unmarshal(buf, &token); err != nil {
+	if err = json.Unmarshal(buf, &accessToken); err != nil {
 		log.WithContext(ctx).Error("Unmarshal failed. err", zap.Error(err))
 		return
 	}
