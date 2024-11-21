@@ -36,7 +36,7 @@ func (s StandardizationDriven) GetStandardMapByCode(ctx context.Context, value .
 	}
 	data := make(map[string]*driven.DataResp)
 	for _, res := range resps {
-		data[res.ID] = res
+		data[res.Code] = res
 	}
 	return data, nil
 }
