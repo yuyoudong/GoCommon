@@ -16,11 +16,14 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
-func StatusCodeNotOK(errorMsg string, statusCode int, body []byte) error {
+func StatusCodeNotOK(errorMsg string, statusCode int, body []byte, code ...string) error { //code为了Upward Call透传错误码
 	if statusCode == http.StatusBadRequest || statusCode == http.StatusInternalServerError || statusCode == http.StatusUnauthorized || statusCode == http.StatusForbidden {
 		res := new(errorcode.ErrorCodeFullInfo)
 		if err := jsoniter.Unmarshal(body, res); err != nil {
 			log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
+			if code != nil && code[0] != "" {
+				return errorcode.Detail(code[0], err.Error())
+			}
 			return err
 		}
 		log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
