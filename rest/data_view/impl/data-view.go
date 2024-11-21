@@ -287,7 +287,7 @@ func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.Get
 		"field_id": req.FieldIds,
 	}.Encode()
 	log.Infof(errorMsg+" url:%s \n ", u.String())
-	err = base.CallWithTokenNoCodeInternal(ctx, d.httpClient, errorMsg, http.MethodPost, u.String(), req, res)
+	err = base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, u.String(), req, res)
 	if err != nil {
 		return res, err
 	}

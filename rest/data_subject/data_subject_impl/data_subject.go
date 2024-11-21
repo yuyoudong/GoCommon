@@ -103,7 +103,7 @@ func (d *DrivenImpl) GetSubjectListWithOffset(ctx context.Context, parentId, sub
 
 	res := &data_subject.DataSubjectListRes{}
 
-	err := base.CallWithTokenNoCode(ctx, d.httpClient, errorMsg, http.MethodGet, urlStr, nil, res)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
 	}
