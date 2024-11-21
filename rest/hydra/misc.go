@@ -61,4 +61,5 @@ type Hydra interface {
 	Introspect(ctx context.Context, token string) (info TokenIntrospectInfo, err error)
 	GetClientNameById(ctx context.Context, id string) (clientName string, err error)
 	RegistCredentialClient(ctx context.Context, name, password string) (clientID string, err error)
+	GetClientCredentialToken(ctx context.Context, clientID, clientSecret string) (token string, expiresIn int64, err error)
 }
