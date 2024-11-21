@@ -86,6 +86,9 @@ func handlerFunc[T common.ValidMsg](handler common.Handler[T]) nsq.HandlerFunc {
 }
 
 func (m *nsqSt) newConsumer(topic string, handler nsq.HandlerFunc) error {
+	if len(topic) == 0 || handler == nil {
+		return nil
+	}
 	if err := retry.Do(
 		func() error {
 			return m.createTopic(topic)

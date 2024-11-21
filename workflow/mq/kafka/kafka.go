@@ -109,6 +109,9 @@ func (k *kafkaSt) newProducer() error {
 }
 
 func (k *kafkaSt) newConsumer(topics []string, handler sarama.ConsumerGroupHandler) error {
+	if len(topics) == 0 || handler == nil {
+		return nil
+	}
 	if err := retry.Do(
 		func() error {
 			return k.createTopic(topics)
