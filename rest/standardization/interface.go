@@ -4,6 +4,7 @@ import "context"
 
 type Driven interface {
 	GetDataElementDetailByCode(ctx context.Context, value ...string) ([]*DataResp, error)
+	GetStandardMapByCode(ctx context.Context, value ...string) (map[string]*DataResp, error)
 	GetDataElementDetailByID(ctx context.Context, value ...string) ([]*DataResp, error)
 	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
 }
