@@ -3,6 +3,7 @@ package impl
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -20,6 +21,7 @@ import (
 
 type hydra struct {
 	adminAddress   string
+	publicAddress  string
 	client         *http.Client
 	visitorTypeMap map[string]Ihydra.VisitorType
 	accountTypeMap map[string]Ihydra.AccountType
@@ -46,7 +48,7 @@ var clientTypeMap = map[string]Ihydra.ClientType{
 }
 
 // NewHydra 创建授权服务
-func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
+func NewHydra(client *http.Client, hydraAdmin, hydraPublic string) Ihydra.Hydra {
 	hOnce.Do(func() {
 		visitorTypeMap := map[string]Ihydra.VisitorType{
 			"realname":  Ihydra.RealName,
@@ -59,6 +61,7 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 		}
 		h = &hydra{
 			adminAddress:   fmt.Sprintf("http://%s", hydraAdmin),
+			publicAddress:  fmt.Sprintf("http://%s", hydraPublic),
 			client:         client,
 			visitorTypeMap: visitorTypeMap,
 			accountTypeMap: accountTypeMap,
@@ -69,7 +72,7 @@ func NewHydra(client *http.Client, hydraAdmin string) Ihydra.Hydra {
 }
 
 func NewHydraByService(client *http.Client) Ihydra.Hydra {
-	return NewHydra(client, base.Removechema(base.Service.HydraAdminHost))
+	return NewHydra(client, base.Removechema(base.Service.HydraAdminHost), base.Removechema(base.Service.HydraPublicHost))
 }
 
 // Introspect token内省
@@ -239,7 +242,7 @@ func (h *hydra) RegistCredentialClient(ctx context.Context, name, password strin
 	defer func() {
 		closeErr := resp.Body.Close()
 		if closeErr != nil {
-			log.WithContext(ctx).Error("GetClient resp.Body.Close", zap.Error(closeErr))
+			log.WithContext(ctx).Error("RegistCredentialClient resp.Body.Close", zap.Error(closeErr))
 		}
 	}()
 
@@ -256,5 +259,54 @@ func (h *hydra) RegistCredentialClient(ctx context.Context, name, password strin
 	}
 
 	clientID = respParam["client_id"].(string)
+	return
+}
+
+func (h *hydra) GetClientCredentialToken(ctx context.Context, clientID, clientSecret string) (token string, expiresIn int64, err error) {
+	var (
+		buf  []byte
+		req  *http.Request
+		resp *http.Response
+	)
+	info := clientID + ":" + clientSecret
+	base64 := "Basic " + base64.StdEncoding.EncodeToString([]byte(info))
+	params := "grant_type=client_credentials&scope=all"
+	target := fmt.Sprintf("%v/oauth2/token", h.publicAddress)
+	req, err = http.NewRequest(http.MethodPost, target, bytes.NewReader([]byte(params)))
+	if err != nil {
+		log.WithContext(ctx).Error("GetClientCredentialToken NewRequest", zap.Error(err))
+		return
+	}
+	req.Header.Set("Authorization", base64)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	resp, err = h.client.Do(req.WithContext(ctx))
+	if err != nil {
+		log.WithContext(ctx).Error("GetClientCredentialToken Post", zap.Error(err))
+		return
+	}
+
+	defer func() {
+		closeErr := resp.Body.Close()
+		if closeErr != nil {
+			log.WithContext(ctx).Error("GetClientCredentialToken resp.Body.Close", zap.Error(closeErr))
+		}
+	}()
+
+	buf, err = io.ReadAll(resp.Body)
+	if (resp.StatusCode < http.StatusOK) || (resp.StatusCode >= http.StatusMultipleChoices) {
+		err = errors.New(string(buf))
+		return
+	}
+
+	var accessToken struct {
+		AccessToken string `json:"access_token"`
+		ExpiresIn   int64  `json:"expires_in"`
+	}
+	if err = json.Unmarshal(buf, &token); err != nil {
+		log.WithContext(ctx).Error("Unmarshal failed. err", zap.Error(err))
+		return
+	}
+	token = accessToken.AccessToken
+	expiresIn = accessToken.ExpiresIn
 	return
 }
