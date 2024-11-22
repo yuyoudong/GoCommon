@@ -5,6 +5,11 @@ import (
 	"time"
 )
 
+type EventList struct {
+	Entries    []Event `json:"entries,omitempty"`
+	TotalCount int     `json:"total_count,omitempty"`
+}
+
 // Event 定义一次审计事件
 type Event struct {
 	// 审计事件发生的事件，精度：毫秒
