@@ -11,8 +11,8 @@ import (
 )
 
 // AgentFromRequest returns an Agent based on specific http request.
-func AgentFromRequest(req *http.Request) *v1.Agent {
-	return &v1.Agent{
+func AgentFromRequest(req *http.Request) v1.Agent {
+	return v1.Agent{
 		Type: agentTypeFromUserAgent(req.UserAgent()),
 		IP:   sourceIP(req),
 	}

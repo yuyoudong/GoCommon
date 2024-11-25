@@ -14,7 +14,7 @@ func TestAgentFromRequest(t *testing.T) {
 	tests := []struct {
 		name string
 		req  *http.Request
-		want *audit.Agent
+		want audit.Agent
 	}{
 		{
 			name: "example",
@@ -26,7 +26,7 @@ func TestAgentFromRequest(t *testing.T) {
 				},
 				RemoteAddr: "10.0.2.100:32968",
 			},
-			want: &audit.Agent{
+			want: audit.Agent{
 				Type: audit.AgentWeb,
 				IP:   net.ParseIP("10.4.37.39"),
 			},
