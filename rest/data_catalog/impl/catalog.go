@@ -39,6 +39,7 @@ func (d *DrivenImpl) GetDataCatalogColumnList(ctx context.Context, catalogID str
 
 	args := &driven.QueryCatalogIDReq{
 		CatalogID: catalogID,
+		Limit:     0,
 	}
 
 	resp, err := base.Call[driven.GetDataCatalogColumnsRes](ctx, d.httpClient, http.MethodGet, d.baseURL+path, args)
