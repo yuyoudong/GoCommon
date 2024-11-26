@@ -3,6 +3,7 @@ package base
 import (
 	"bytes"
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	jsoniter "github.com/json-iterator/go"
@@ -11,17 +12,17 @@ import (
 	"net/http"
 )
 
-func CallWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
+func CallWithTokenUpward(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string) (err error) {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
 		return
 	}
-	return callWithTokenNoCode(ctx, client, errorMsg, method, urlStr, postReq, res, auth)
+	return callUpward(ctx, client, errorMsg, method, urlStr, postReq, res, code, auth)
 }
-func CallWithTokenNoCodeInternal(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
-	return callWithTokenNoCode(ctx, client, errorMsg, method, urlStr, postReq, res, "")
+func CallInternalUpward(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res string, code string) (err error) {
+	return callUpward(ctx, client, errorMsg, method, urlStr, postReq, res, code, "")
 }
-func callWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, auth string) (err error) {
+func callUpward(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any, code string, auth string) error {
 	head := http.Header{}
 	if auth != "" {
 		head.Set("Authorization", auth)
@@ -36,7 +37,7 @@ func callWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg stri
 		jsonReq, err := jsoniter.Marshal(postReq)
 		if err != nil {
 			log.WithContext(ctx).Error(errorMsg+" json.Marshal error", zap.Error(err))
-			return err
+			return errorcode.Detail(code, err.Error())
 		}
 		reqBody = bytes.NewReader(jsonReq)
 		head.Set("Content-Type", "application/json")
@@ -44,26 +45,25 @@ func callWithTokenNoCode(ctx context.Context, client *http.Client, errorMsg stri
 
 	request, _ := http.NewRequest(method, urlStr, reqBody)
 	request.Header = head
-
 	resp, err := client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
-		return
+		return errorcode.Detail(code, err.Error())
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
-		return
+		return errorcode.Detail(code, err.Error())
 	}
 	log.Infof(errorMsg+" body:%s \n ", body)
 	if resp.StatusCode != http.StatusOK {
-		return StatusCodeNotOK(errorMsg, resp.StatusCode, body)
+		return StatusCodeNotOK(errorMsg, resp.StatusCode, body, code)
 	}
 
 	if err = jsoniter.Unmarshal(body, &res); err != nil {
 		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
-		return
+		return errorcode.Detail(code, err.Error())
 	}
 	return nil
 }

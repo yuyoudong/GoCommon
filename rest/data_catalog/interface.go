@@ -13,6 +13,7 @@ type Driven interface {
 
 type QueryCatalogIDReq struct {
 	CatalogID string `uri:"catalog_id"`
+	Limit     int    `query:"limit"`
 }
 
 type QueryCatalogSimpleResp struct {

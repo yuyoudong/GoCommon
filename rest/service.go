@@ -6,6 +6,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis"
@@ -27,4 +28,5 @@ type Service struct {
 	Standardization        standardization.Driven
 	Workflow               workflow.WorkflowDriven
 	VirtualEngine          virtual_engine.Driven
+	Hydra                  hydra.Hydra
 }

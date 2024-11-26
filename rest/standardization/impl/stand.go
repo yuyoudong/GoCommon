@@ -29,8 +29,32 @@ func (s StandardizationDriven) GetDataElementDetailByCode(ctx context.Context, v
 	return s.getDataElementDetail(ctx, driven.CodeType, value...)
 }
 
+func (s StandardizationDriven) GetStandardMapByCode(ctx context.Context, value ...string) (map[string]*driven.DataResp, error) {
+	resps, err := s.getDataElementDetail(ctx, driven.CodeType, value...)
+	if err != nil {
+		return nil, err
+	}
+	data := make(map[string]*driven.DataResp)
+	for _, res := range resps {
+		data[res.Code] = res
+	}
+	return data, nil
+}
+
 func (s StandardizationDriven) GetDataElementDetailByID(ctx context.Context, value ...string) ([]*driven.DataResp, error) {
 	return s.getDataElementDetail(ctx, driven.IDType, value...)
+}
+
+func (s StandardizationDriven) GetStandardMapByID(ctx context.Context, value ...string) (map[string]*driven.DataResp, error) {
+	resps, err := s.getDataElementDetail(ctx, driven.IDType, value...)
+	if err != nil {
+		return nil, err
+	}
+	data := make(map[string]*driven.DataResp)
+	for _, res := range resps {
+		data[res.ID] = res
+	}
+	return data, nil
 }
 
 // getDataElementDetail typeCode default：1，id匹配     2，code匹配

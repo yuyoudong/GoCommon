@@ -185,19 +185,23 @@ func printStructFields(fields []StructField) (driven.CheckDictTypeKeyReq, error)
 	return req, nil
 }
 
-func batchCheckNotExistTypeKey(ctx context.Context, req driven.CheckDictTypeKeyReq) ([]string, error) {
-	client := http.Client{
+// defaultHTTPClient 返回一个配置好的HTTP客户端
+func defaultHTTPClient() *http.Client {
+	return &http.Client{
 		Transport: &http.Transport{
 			MaxIdleConns:        100,
 			MaxIdleConnsPerHost: 100,
 			IdleConnTimeout:     30 * time.Second,
 			DisableCompression:  false,
 		},
-		Timeout: 10 * time.Second,
+		Timeout: 3 * time.Second,
 	}
+}
+func batchCheckNotExistTypeKey(ctx context.Context, req driven.CheckDictTypeKeyReq) ([]string, error) {
+	client := defaultHTTPClient()
 	url := base.Service.ConfigurationCenterHost + "/api/internal/configuration-center/v1/dict/batch-check-type-key"
 
-	items, err := base.Call[[]string](ctx, &client, http.MethodPost, url, req)
+	items, err := base.Call[[]string](ctx, client, http.MethodPost, url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -205,7 +209,7 @@ func batchCheckNotExistTypeKey(ctx context.Context, req driven.CheckDictTypeKeyR
 	return resp, err
 }
 
-// findDifference 返回在 array1 中但不在 array2 中的字符串的切片
+// findDifference 返回在 array1 中但不在 array2 中的字符串的字段名称
 func FindDifference(array1 []*driven.DictTypeKey, array2 []string) []string {
 	m := make(map[string]struct{})
 	n := make(map[string]struct{})
