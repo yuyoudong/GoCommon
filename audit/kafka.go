@@ -15,11 +15,7 @@ type kafka struct {
 }
 
 func NewKafka(client sarama.SyncProducer) Logger {
-	return Logger{
-		sink: &kafka{
-			client: client,
-		},
-	}
+	return New(&kafka{client: client})
 }
 
 // LogEvent implements LogSink.
