@@ -136,7 +136,7 @@ type ColumnInfo struct {
 	SourceID        string `json:"source_id"`        // 来源id
 	StandardCode    string `json:"standard_code"`    // 关联数据标准code
 	CodeTableID     string `json:"code_table_id"`    // 关联码表IDe
-	DataFormat      *int32 `json:"data_format"`      // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
+	DataType        *int32 `json:"data_type"`        // 字段类型 0:数字型 1:字符型 2:日期型 3:日期时间型 4:时间戳型 5:布尔型 6:二进制
 	DataLength      *int32 `json:"data_length"`      // 数据长度
 	DataRange       string `json:"data_range" `      // 数据值域 中英文、数字、下划线及中划线，且不能以下划线和中划线开头 128个字符
 	SharedType      int8   `json:"shared_type" `     // 共享属性 1 无条件共享 2 有条件共享 3 不予共享
