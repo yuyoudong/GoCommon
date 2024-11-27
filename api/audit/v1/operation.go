@@ -21,6 +21,10 @@ const (
 	OperationSetAPIAuthorization Operation = "set_api_authorization"
 	// 发布接口
 	OperationPublicAPI Operation = "public_api"
+	// 上线接口
+	OperationUpAPI Operation = "up_api"
+	// 下线接口
+	OperationDownAPI Operation = "down_api"
 	// 删除接口
 	OperationDeleteAPI Operation = "delete_api"
 	// 查看接口调用信息
@@ -64,6 +68,10 @@ const (
 	OperationSimplifiedChineseNameSetAPIAuthorization string = "设置接口权限"
 	// 发布接口
 	OperationSimplifiedChineseNamePublicAPI string = "发布接口"
+	// 上线接口
+	OperationSimplifiedChineseNameUpAPI string = "上线接口"
+	// 下线接口
+	OperationSimplifiedChineseNameDownAPI string = "下线接口"
 	// 删除接口
 	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
 	// 查看接口调用信息
@@ -104,6 +112,10 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationSetAPIAuthorization: OperationSimplifiedChineseNameSetAPIAuthorization,
 	// 发布接口
 	OperationPublicAPI: OperationSimplifiedChineseNamePublicAPI,
+	// 上线接口
+	OperationUpAPI: OperationSimplifiedChineseNameUpAPI,
+	// 下线接口
+	OperationDownAPI: OperationSimplifiedChineseNameDownAPI,
 	// 删除接口
 	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
 	// 查看接口调用信息
