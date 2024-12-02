@@ -97,7 +97,7 @@ func (t *Transporter) Send(ctx context.Context, r *Record, models ...DataModel) 
 				return
 			}
 			nowTimeFmt := time.Now().Format("2006-01-02 15:04:05")
-			fmt.Printf("%v: %s: callback mode send :%s\n", nowTimeFmt, transport.Name, printModel(msg))
+			//fmt.Printf("%v: %s: callback mode send :%s\n", nowTimeFmt, transport.Name, printModel(msg))
 			err = transport.Send(ctx, msg)
 			if err != nil {
 				fmt.Printf("%v:  %s:  callback mode send error %v\n", nowTimeFmt, transport.Name, err.Error())
