@@ -110,7 +110,7 @@ const (
 
 	ProvinceAppsReport Resource = 66 // 省直达应用上报
 	AppsAudit          Resource = 67 // 省直达应用上报
-
+	SharedDeclaration  Resource = 68 // 共享申请
 )
 
 func (i Resource) ToInt32() int32 {
