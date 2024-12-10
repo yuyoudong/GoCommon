@@ -2,7 +2,10 @@ package errorcode
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 func init() {
@@ -88,4 +91,18 @@ func NewRequestFailedError(resp *http.Response, body []byte) error {
 
 func NewUnmarshalResponseError(err error, responseBody []byte) error {
 	return Detail(UnmarshalResponseError, &UnmarshalResponseErrorDetail{Error: err.Error(), Body: responseBody})
+}
+
+func NewErrorForHTTPResponse(resp *http.Response) error {
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return Detail(ReadResponseError, err.Error())
+	}
+
+	var metaErr meta_v1.Error
+	if err := json.Unmarshal(body, &metaErr); err != nil || metaErr.Code == "" {
+		return NewRequestFailedError(resp, body)
+	}
+
+	return &metaErr
 }
