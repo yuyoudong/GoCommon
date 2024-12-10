@@ -46,7 +46,7 @@ func newSharedDeclaration(c *DemandManagementV1Client) *sharedDeclaration {
 // 查询目录共享申请状态
 func (c *sharedDeclaration) Status(ctx context.Context, r *demand_management_v1.SharedDeclarationStatusReq) ([]demand_management_v1.SharedDeclarationStatusResp, error) {
 	// endpoint
-	base := c.base
+	base := *c.base
 	base.Path = path.Join(base.Path, "status")
 
 	reqJSON, err := json.Marshal(r)
