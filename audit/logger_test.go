@@ -1,58 +1,45 @@
 package audit
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 
+	"time"
+
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	clock "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/clock/testing"
 )
 
 type fakeLogger struct {
-	operator *audit.Operator
-
 	logged bool
 
-	loggedInfoOperation audit.Operation
-	loggedInfoSource    audit.ResourceObject
-	loggedInfoTarget    audit.ResourceObject
-
-	loggedWarnOperation audit.Operation
-	loggedWarnSource    audit.ResourceObject
-	loggedWarnTarget    audit.ResourceObject
+	loggedEvent *audit.Event
 }
 
-// Info implements LogSink.
-func (f *fakeLogger) Info(operation audit.Operation, source audit.ResourceObject, target audit.ResourceObject) {
+// LogEvent implements LogSink.
+func (f *fakeLogger) LogEvent(event *audit.Event) {
 	f.logged = true
-	f.loggedInfoOperation = operation
-	f.loggedInfoSource = source
-	f.loggedInfoTarget = target
-}
-
-// Warn implements LogSink.
-func (f *fakeLogger) Warn(operation audit.Operation, source audit.ResourceObject, target audit.ResourceObject) {
-	f.logged = true
-	f.loggedWarnOperation = operation
-	f.loggedWarnSource = source
-	f.loggedWarnTarget = target
-}
-
-// WithOperator implements LogSink.
-func (f *fakeLogger) WithOperator(operator *audit.Operator) LogSink {
-	f.operator = operator
-	return f
+	f.loggedEvent = event
 }
 
 var _ LogSink = &fakeLogger{}
 
 type fakeResourceObject struct {
 	Name string `json:"name,omitempty"`
+
+	Detail json.RawMessage
 }
 
 // GetName implements v1.ResourceObject.
 func (o *fakeResourceObject) GetName() string {
 	return o.Name
+}
+
+// GetDetail implements v1.ResourceObject.
+func (o *fakeResourceObject) GetDetail() json.RawMessage {
+	return o.Detail
 }
 
 var _ audit.ResourceObject = &fakeResourceObject{}
@@ -63,67 +50,68 @@ func TestNew(t *testing.T) {
 	assert.Equal(t, sink, logger.sink)
 }
 
-func TestLogger_Info(t *testing.T) {
-	var (
-		operation = audit.Operation("example-operation")
-		source    = &fakeResourceObject{Name: "example-source-resource"}
-		target    = &fakeResourceObject{Name: "example-target-resource"}
-		sink      = &fakeLogger{}
-	)
-
+func TestLogger_IsZero(t *testing.T) {
 	var logger Logger
-
-	// logger without sink, won't panic
-	assert.NotPanics(t, func() { logger.Info(operation, source, target) })
-
-	// log at info level
-	logger = New(sink)
-	logger.Info(operation, source, target)
-	assert.True(t, sink.logged)
-	assert.Equal(t, operation, sink.loggedInfoOperation)
-	assert.Equal(t, source, sink.loggedInfoSource)
-	assert.Equal(t, target, sink.loggedInfoTarget)
-	assert.Empty(t, sink.loggedWarnOperation)
-	assert.Nil(t, sink.loggedWarnSource)
-	assert.Nil(t, sink.loggedWarnTarget)
+	// logger without sink
+	assert.True(t, logger.IsZero())
+	// logger with sink
+	logger.sink = &fakeLogger{}
+	assert.False(t, logger.IsZero())
 }
 
-func TestLogger_Warn(t *testing.T) {
+func TestLogger_Info(t *testing.T) {
 	var (
+		operator  = audit.Operator{}
 		operation = audit.Operation("example-operation")
-		source    = &fakeResourceObject{Name: "example-source-resource"}
-		target    = &fakeResourceObject{Name: "example-target-resource"}
+		object    = &fakeResourceObject{Name: "example-object", Detail: json.RawMessage(`{"hello":"world"}`)}
 		sink      = &fakeLogger{}
+		now       = time.Now()
 	)
 
-	var logger Logger
+	var logger = Logger{
+		sink:     sink,
+		operator: operator,
+		clock:    clock.NewFakePassiveClock(now),
+	}
 
-	// logger without sink, won't panic
-	assert.NotPanics(t, func() { logger.Warn(operation, source, target) })
+	tests := []struct {
+		level audit.Level
+		log   func(operation audit.Operation, object audit.ResourceObject)
+	}{
+		{
+			level: audit.LevelInfo,
+			log:   logger.Info,
+		},
+		{
+			level: audit.LevelWarn,
+			log:   logger.Warn,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(string(tt.level), func(t *testing.T) {
+			want := eventFor(now, tt.level, operator, operation, object)
 
-	// log at warn level
-	logger = New(sink)
-	logger.Warn(operation, source, target)
-	assert.True(t, sink.logged)
-	assert.Equal(t, operation, sink.loggedWarnOperation)
-	assert.Equal(t, source, sink.loggedWarnSource)
-	assert.Equal(t, target, sink.loggedWarnTarget)
-	assert.Empty(t, sink.loggedInfoOperation)
-	assert.Nil(t, sink.loggedInfoSource)
-	assert.Nil(t, sink.loggedInfoTarget)
+			// logger without sink, won't panic
+			assert.NotPanics(t, func() { tt.log(operation, object) })
+
+			logger.sink = &fakeLogger{}
+			tt.log(operation, object)
+			assert.True(t, sink.logged)
+			assert.Equal(t, want, sink.loggedEvent)
+		})
+	}
 }
 
 func TestLogger_WithOperator(t *testing.T) {
 	var (
-		oldOperator = &audit.Operator{Name: "Old Operator"}
-		newOperator = &audit.Operator{Name: "New Operator"}
+		oldOperator = audit.Operator{Name: "Old Operator"}
+		newOperator = audit.Operator{Name: "New Operator"}
 	)
 
 	// logger without sink, won't panic
 	assert.NotPanics(t, func() { New(nil).WithOperator(oldOperator) })
 
-	sink := &fakeLogger{operator: oldOperator}
-	logger := New(sink)
+	logger := New(nil).WithOperator(oldOperator)
 	logger = logger.WithOperator(newOperator)
-	assert.Equal(t, &fakeLogger{operator: newOperator}, logger.sink)
+	assert.Equal(t, newOperator, logger.operator)
 }

@@ -1,6 +1,7 @@
 package v1
 
 import (
+	"net"
 	"testing"
 
 	"github.com/gin-gonic/gin"
@@ -23,7 +24,7 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 	tests := []struct {
 		name string
 		args args
-		want *audit_v1.Operator
+		want audit_v1.Operator
 	}{
 		{
 			name: "未知",
@@ -41,14 +42,11 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 					},
 				}),
 			},
-			want: &audit_v1.Operator{
+			want: audit_v1.Operator{
 				Type: audit_v1.OperatorUnknown,
-				Agent: &audit_v1.Agent{
+				Agent: audit_v1.Agent{
 					Type: audit_v1.AgentWeb,
-					IP:   "1.2.3.4",
-					IPs: []string{
-						"1.2.3.4",
-					},
+					IP:   net.ParseIP("1.2.3.4"),
 				},
 			},
 		},
@@ -126,7 +124,7 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 					},
 				},
 			},
-			want: &audit_v1.Operator{
+			want: audit_v1.Operator{
 				Type: audit_v1.OperatorAuthenticatedUser,
 				ID:   "user-id",
 				Name: "user-name",
@@ -140,12 +138,9 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 						Name: "department-name-1-0/department-name-1-1/department-name-1-2/department-name-1-3",
 					},
 				},
-				Agent: &audit_v1.Agent{
+				Agent: audit_v1.Agent{
 					Type: audit_v1.AgentWeb,
-					IP:   "1.2.3.4",
-					IPs: []string{
-						"1.2.3.4",
-					},
+					IP:   net.ParseIP("1.2.3.4"),
 				},
 			},
 		},
@@ -169,16 +164,13 @@ func Test_operatorFromContextWithClient(t *testing.T) {
 					},
 				}),
 			},
-			want: &audit_v1.Operator{
+			want: audit_v1.Operator{
 				Type: audit_v1.OperatorAPP,
 				ID:   "app-id",
 				Name: "app-name",
-				Agent: &audit_v1.Agent{
+				Agent: audit_v1.Agent{
 					Type: audit_v1.AgentWeb,
-					IP:   "1.2.3.4",
-					IPs: []string{
-						"1.2.3.4",
-					},
+					IP:   net.ParseIP("1.2.3.4"),
 				},
 			},
 		},

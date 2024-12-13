@@ -6,25 +6,16 @@ import (
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
 )
 
+const descriptionFormat = "%s%q%s%q"
+
 // generateSimplifiedChineseDescription generates Simplified Chinese
-func generateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, source, target audit.ResourceObject) string {
+func generateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, object audit.ResourceObject) string {
 	// 操作者的类型、名称
 	operatorType, operatorName := generateSimplifiedChineseOperator(operator)
 
 	var operationName string = operation.SimplifiedChineseName()
 
-	// 优先使用更新后的名字，也就是 target 的名字
-	var objectName string
-	switch {
-	case target != nil:
-		objectName = target.GetName()
-	case source != nil:
-		objectName = source.GetName()
-	default:
-		objectName = "未命名资源"
-	}
-
-	return fmt.Sprintf("%s%q%s%q", operatorType, operatorName, operationName, objectName)
+	return fmt.Sprintf(descriptionFormat, operatorType, operatorName, operationName, object.GetName())
 }
 
 const (

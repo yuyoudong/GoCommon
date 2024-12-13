@@ -1,45 +1,9 @@
 package v1
 
-import (
-	"github.com/mileusna/useragent"
+import "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/sets"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/sets"
-)
-
-// BodyTypeResourceOperation 代表数据资源操作
-const BodyTypeResourceOperation = "resource_operation"
-
-// OperatorType 操作者类型
-const (
-	// 未知
-	OperatorUnknown OperatorType = "Unknown"
-	// 用户
-	OperatorAuthenticatedUser OperatorType = "authenticated_user"
-	// 应用
-	OperatorAPP OperatorType = "app"
-)
-
-const (
-	// 浏览器
-	AgentWeb AgentType = "web"
-	// 未知类型
-	AgentUnknown AgentType = "unknown"
-)
-
-// agentWebUserAgentNameSet 定义被视为 AgentWeb 的 UserAgent.Name。UserAgent 由
-// github.com/mileusna/useragent 解析 HTTP Header User-Agent 得到。
-var agentWebUserAgentNameSet = sets.New(
-	useragent.Chrome,
-	useragent.Edge,
-	useragent.Firefox,
-	useragent.HeadlessChrome,
-	useragent.InternetExplorer,
-	useragent.Opera,
-	useragent.OperaMini,
-	useragent.OperaTouch,
-	useragent.Safari,
-	useragent.Vivaldi,
-)
+// Operation 定义了可唯一标识的操作动作
+type Operation string
 
 // Operation 枚举名称使用 CamelCase，包括动作和资源两部分。例如 ModifyLogicView
 //
@@ -57,6 +21,10 @@ const (
 	OperationSetAPIAuthorization Operation = "set_api_authorization"
 	// 发布接口
 	OperationPublicAPI Operation = "public_api"
+	// 上线接口
+	OperationUpAPI Operation = "up_api"
+	// 下线接口
+	OperationDownAPI Operation = "down_api"
 	// 删除接口
 	OperationDeleteAPI Operation = "delete_api"
 	// 查看接口调用信息
@@ -100,6 +68,10 @@ const (
 	OperationSimplifiedChineseNameSetAPIAuthorization string = "设置接口权限"
 	// 发布接口
 	OperationSimplifiedChineseNamePublicAPI string = "发布接口"
+	// 上线接口
+	OperationSimplifiedChineseNameUpAPI string = "上线接口"
+	// 下线接口
+	OperationSimplifiedChineseNameDownAPI string = "下线接口"
 	// 删除接口
 	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
 	// 查看接口调用信息
@@ -140,6 +112,10 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationSetAPIAuthorization: OperationSimplifiedChineseNameSetAPIAuthorization,
 	// 发布接口
 	OperationPublicAPI: OperationSimplifiedChineseNamePublicAPI,
+	// 上线接口
+	OperationUpAPI: OperationSimplifiedChineseNameUpAPI,
+	// 下线接口
+	OperationDownAPI: OperationSimplifiedChineseNameDownAPI,
 	// 删除接口
 	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
 	// 查看接口调用信息
@@ -175,6 +151,9 @@ func (o Operation) SimplifiedChineseName() string {
 	}
 	return n
 }
+
+// AuditType 代表审计日志的类型
+type AuditType string
 
 const (
 	// 管理日志
