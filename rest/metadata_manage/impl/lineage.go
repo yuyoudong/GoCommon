@@ -43,7 +43,22 @@ func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageRe
 		return nil, err
 	}
 	data := &driven.QueryLineageResp{}
-	if err := json.Unmarshal([]byte(resp.Data), &data.Res); err != nil {
+	if err := json.Unmarshal([]byte(resp.Data), &data); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	}
+	return data, nil
+}
+
+func (d DrivenImpl) QueryLineageTable(ctx context.Context, req *driven.QueryLineageTableReq) (*driven.QueryLineageTableResp, error) {
+	path := "/api/metadata-manage/v1/queryService/getAdLineage"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
+	if err != nil {
+		return nil, err
+	}
+	data := &driven.QueryLineageTableResp{}
+	if err := json.Unmarshal([]byte(resp.Data), &data.Entries); err != nil {
 		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return data, nil
