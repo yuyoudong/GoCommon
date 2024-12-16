@@ -7,6 +7,7 @@ import (
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
 	"encoding/json"
 	"net/http"
+	"strings"
 )
 
 type DrivenImpl struct {
@@ -49,10 +50,11 @@ func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageRe
 	return data, nil
 }
 
-func (d DrivenImpl) QueryLineageTable(ctx context.Context, req *driven.QueryLineageTableReq) (*driven.QueryLineageTableResp, error) {
+func (d DrivenImpl) QueryLineageTable(ctx context.Context, id ...string) (*driven.QueryLineageTableResp, error) {
 	path := "/api/metadata-manage/v1/queryService/getAdLineage"
 	url := d.baseURL + path
 	//处理参数
+	req := &driven.QueryLineageTableReq{strings.Join(id, ",")}
 	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err

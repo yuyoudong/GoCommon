@@ -2,13 +2,15 @@ package metadata_manage
 
 import (
 	"context"
+	"encoding/json"
+	"github.com/samber/lo"
 	"time"
 )
 
 type Driven interface {
 	SendLineage(ctx context.Context, data any) error
 	QueryLineage(ctx context.Context, req *QueryLineageReqParams) (*QueryLineageResp, error)
-	QueryLineageTable(ctx context.Context, req *QueryLineageTableReq) (*QueryLineageTableResp, error)
+	QueryLineageTable(ctx context.Context, id ...string) (*QueryLineageTableResp, error)
 }
 
 // QueryLineageNodes region
@@ -36,6 +38,22 @@ type LineageNode struct {
 	Id       string `json:"id"`
 	NodeType string `json:"node_type"`
 	Detail   any    `json:"detail"`
+}
+
+func (n *LineageNode) Column() *Column {
+	results := new(Column)
+	json.Unmarshal(lo.T2(json.Marshal(n.Detail)).A, results)
+	return results
+}
+func (n *LineageNode) Table() *Table {
+	results := new(Table)
+	json.Unmarshal(lo.T2(json.Marshal(n.Detail)).A, results)
+	return results
+}
+func (n *LineageNode) Indicator() *Indicator {
+	results := new(Indicator)
+	json.Unmarshal(lo.T2(json.Marshal(n.Detail)).A, results)
+	return results
 }
 
 // Column 数据血缘的字段
@@ -109,7 +127,7 @@ type QueryLineageTableReq struct {
 }
 
 type QueryLineageTableResp struct {
-	Entries []Table `json:"entries"`
+	Entries []*Table `json:"entries"`
 }
 
 //endregion
