@@ -1,7 +1,6 @@
 package set
 
 import (
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/audit"
 	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
@@ -41,7 +40,7 @@ var Rest = wire.NewSet(
 	hydra_impl.NewHydraByService,
 )
 
-// Common 囊括所有的注入, 保证冲突
+// Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
 var Common = wire.NewSet(
 	//rest  注入
 	auth_service_v1.NewForBaseAndClient,
@@ -60,7 +59,6 @@ var Common = wire.NewSet(
 	hydra_impl.NewHydraByService,
 	// middleware  注入
 	httpclient.NewMiddlewareHTTPClient,
-	audit.NewTelemetryLoggerOrDiscard,
 	user_management.NewUserMgntByService,
 	middlewareImpl.NewMiddleware,
 )
