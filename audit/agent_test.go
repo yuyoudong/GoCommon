@@ -1,6 +1,7 @@
 package audit
 
 import (
+	"net"
 	"net/http"
 	"testing"
 
@@ -13,7 +14,7 @@ func TestAgentFromRequest(t *testing.T) {
 	tests := []struct {
 		name string
 		req  *http.Request
-		want *audit.Agent
+		want audit.Agent
 	}{
 		{
 			name: "example",
@@ -25,10 +26,9 @@ func TestAgentFromRequest(t *testing.T) {
 				},
 				RemoteAddr: "10.0.2.100:32968",
 			},
-			want: &audit.Agent{
+			want: audit.Agent{
 				Type: audit.AgentWeb,
-				IP:   "10.4.37.39",
-				IPs:  []string{"10.4.37.39", "10.4.134.16", "10.0.2.100"},
+				IP:   net.ParseIP("10.4.37.39"),
 			},
 		},
 	}
@@ -188,54 +188,43 @@ func Test_agentTypeFromUserAgent(t *testing.T) {
 	}
 }
 
-func Test_ipsFromRequest(t *testing.T) {
+func Test_sourceIP(t *testing.T) {
 	type args struct {
-		XForwardedFor string
-		XRealIP       string
+		XForwardedFor []string
 		RemoteAddr    string
-	}
-	type want struct {
-		IP  string
-		IPs []string
 	}
 	tests := []struct {
 		name string
 		args args
-		want want
+		want net.IP
 	}{
+		{
+			name: "未知",
+		},
 		{
 			name: "直连",
 			args: args{
 				RemoteAddr: "10.0.2.100:32968",
 			},
-			want: want{
-				IP:  "10.0.2.100",
-				IPs: []string{"10.0.2.100"},
-			},
+			want: net.ParseIP("10.0.2.100"),
 		},
 		{
-			name: "经过一个反向代理",
+			name: "经过反向代理",
 			args: args{
-				XForwardedFor: "10.4.37.39",
-				XRealIP:       "10.4.37.39",
-				RemoteAddr:    "10.0.2.100:32968",
+				XForwardedFor: []string{
+					"10.4.37.39, 10.4.71.66",
+					"10.110.111.23, 10.110.111.57",
+					"142.251.10.100, 142.251.10.138, 142.251.10.102, 142.251.10.101, 142.251.10.113, 142.251.10.139",
+				},
 			},
-			want: want{
-				IP:  "10.4.37.39",
-				IPs: []string{"10.4.37.39", "10.0.2.100"},
-			},
+			want: net.ParseIP("10.4.37.39"),
 		},
 		{
-			name: "经过多个反向代理",
+			name: "X-Forwarded-For 包含不合法的 IP",
 			args: args{
-				XForwardedFor: "10.4.37.39, 10.4.134.16",
-				XRealIP:       "10.4.37.39",
-				RemoteAddr:    "10.0.2.100:32968",
+				XForwardedFor: []string{"1.2.3, , 10.4.37.39"},
 			},
-			want: want{
-				IP:  "10.4.37.39",
-				IPs: []string{"10.4.37.39", "10.4.134.16", "10.0.2.100"},
-			},
+			want: net.ParseIP("10.4.37.39"),
 		},
 	}
 	for _, tt := range tests {
@@ -245,13 +234,12 @@ func Test_ipsFromRequest(t *testing.T) {
 				Header:     make(http.Header),
 				RemoteAddr: tt.args.RemoteAddr,
 			}
-			req.Header.Set("X-Forwarded-For", tt.args.XForwardedFor)
-			req.Header.Set("X-Real-Ip", tt.args.XRealIP)
+			for _, v := range tt.args.XForwardedFor {
+				req.Header.Add("X-Forwarded-For", v)
+			}
 
-			gotIP, gotIPs := ipsFromRequest(req)
-
-			assert.Equal(t, tt.want.IP, gotIP)
-			assert.Equal(t, tt.want.IPs, gotIPs)
+			got := sourceIP(req)
+			assert.Equal(t, tt.want, got)
 		})
 	}
 }

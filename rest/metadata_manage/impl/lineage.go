@@ -7,6 +7,7 @@ import (
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
 	"encoding/json"
 	"net/http"
+	"strings"
 )
 
 type DrivenImpl struct {
@@ -43,7 +44,26 @@ func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageRe
 		return nil, err
 	}
 	data := &driven.QueryLineageResp{}
-	if err := json.Unmarshal([]byte(resp.Data), &data.Res); err != nil {
+	if err := json.Unmarshal([]byte(resp.Data), &data); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	}
+	return data, nil
+}
+
+func (d DrivenImpl) QueryLineageNode(ctx context.Context, entityType string, id ...string) (*driven.QueryLineageTableResp, error) {
+	path := "/api/metadata-manage/v1/queryService/getAdLineage"
+	url := d.baseURL + path
+	//处理参数
+	req := &driven.QueryLineageTableReq{
+		EntityType: entityType,
+		ID:         strings.Join(id, ","),
+	}
+	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
+	if err != nil {
+		return nil, err
+	}
+	data := &driven.QueryLineageTableResp{}
+	if err := json.Unmarshal([]byte(resp.Data), &data.Entries); err != nil {
 		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return data, nil

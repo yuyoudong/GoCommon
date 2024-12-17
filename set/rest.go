@@ -1,6 +1,9 @@
 package set
 
 import (
+	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"github.com/google/wire"
 
 	auth_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service/v1"
@@ -35,4 +38,27 @@ var Rest = wire.NewSet(
 	workflow_impl.NewWorkflowDriven,
 	virtual_engine_impl.NewDrivenImpl,
 	hydra_impl.NewHydraByService,
+)
+
+// Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
+var Common = wire.NewSet(
+	//rest  注入
+	auth_service_v1.NewForBaseAndClient,
+	metadata_manage_impl.NewDrivenImpl,
+	indicator_management_impl.NewDrivenImpl,
+	configuration_center_impl.NewConfigurationCenterDrivenByService,
+	data_application_service_impl.NewDrivenImpl,
+	data_view_impl.NewDataViewDriven,
+	standardization_impl.NewDriven,
+	data_catalog_impl.NewDrivenImpl,
+	business_grooming_impl.NewDriven,
+	data_subject_impl.NewDataViewDriven,
+	scene_analysis_impl.NewSceneAnalysisDriven,
+	workflow_impl.NewWorkflowDriven,
+	virtual_engine_impl.NewDrivenImpl,
+	hydra_impl.NewHydraByService,
+	// middleware  注入
+	httpclient.NewMiddlewareHTTPClient,
+	user_management.NewUserMgntByService,
+	middlewareImpl.NewMiddleware,
 )

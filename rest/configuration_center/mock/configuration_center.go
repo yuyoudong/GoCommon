@@ -43,6 +43,45 @@ func (m *MockDriven) EXPECT() *MockDrivenMockRecorder {
 	return m.recorder
 }
 
+// BatchCheckNotExistTypeKey mocks base method.
+func (m *MockDriven) BatchCheckNotExistTypeKey(arg0 context.Context, arg1 configuration_center.CheckDictTypeKeyReq) (*[]string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "BatchCheckNotExistTypeKey", arg0, arg1)
+	ret0, _ := ret[0].(*[]string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// BatchCheckNotExistTypeKey indicates an expected call of BatchCheckNotExistTypeKey.
+func (mr *MockDrivenMockRecorder) BatchCheckNotExistTypeKey(arg0, arg1 any) *MockDrivenBatchCheckNotExistTypeKeyCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCheckNotExistTypeKey", reflect.TypeOf((*MockDriven)(nil).BatchCheckNotExistTypeKey), arg0, arg1)
+	return &MockDrivenBatchCheckNotExistTypeKeyCall{Call: call}
+}
+
+// MockDrivenBatchCheckNotExistTypeKeyCall wrap *gomock.Call
+type MockDrivenBatchCheckNotExistTypeKeyCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenBatchCheckNotExistTypeKeyCall) Return(arg0 *[]string, arg1 error) *MockDrivenBatchCheckNotExistTypeKeyCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenBatchCheckNotExistTypeKeyCall) Do(f func(context.Context, configuration_center.CheckDictTypeKeyReq) (*[]string, error)) *MockDrivenBatchCheckNotExistTypeKeyCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenBatchCheckNotExistTypeKeyCall) DoAndReturn(f func(context.Context, configuration_center.CheckDictTypeKeyReq) (*[]string, error)) *MockDrivenBatchCheckNotExistTypeKeyCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // DeleteProcessBindByAuditType mocks base method.
 func (m *MockDriven) DeleteProcessBindByAuditType(arg0 context.Context, arg1 *configuration_center.DeleteProcessBindByAuditTypeReq) error {
 	m.ctrl.T.Helper()
@@ -506,6 +545,50 @@ func (c *MockDrivenGetDepartmentsByCodeCall) Do(f func(context.Context, string) 
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockDrivenGetDepartmentsByCodeCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByCodeCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDictItemType mocks base method.
+func (m *MockDriven) GetDictItemType(arg0 context.Context, arg1 string, arg2 ...string) (*configuration_center.GetDictItemTypeResp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetDictItemType", varargs...)
+	ret0, _ := ret[0].(*configuration_center.GetDictItemTypeResp)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDictItemType indicates an expected call of GetDictItemType.
+func (mr *MockDrivenMockRecorder) GetDictItemType(arg0, arg1 any, arg2 ...any) *MockDrivenGetDictItemTypeCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDictItemType", reflect.TypeOf((*MockDriven)(nil).GetDictItemType), varargs...)
+	return &MockDrivenGetDictItemTypeCall{Call: call}
+}
+
+// MockDrivenGetDictItemTypeCall wrap *gomock.Call
+type MockDrivenGetDictItemTypeCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDictItemTypeCall) Return(arg0 *configuration_center.GetDictItemTypeResp, arg1 error) *MockDrivenGetDictItemTypeCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDictItemTypeCall) Do(f func(context.Context, string, ...string) (*configuration_center.GetDictItemTypeResp, error)) *MockDrivenGetDictItemTypeCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDictItemTypeCall) DoAndReturn(f func(context.Context, string, ...string) (*configuration_center.GetDictItemTypeResp, error)) *MockDrivenGetDictItemTypeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

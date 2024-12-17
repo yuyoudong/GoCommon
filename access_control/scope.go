@@ -116,8 +116,9 @@ const (
 
 	DATA_DICT_Scope Scope = -81 //数据字典管理
 
-	ProvinceAppsReportScope    Scope = -82 // 集成应用上报管理
-	AppsAuditScope             Scope = -83 // 集成应用审核管理
+	ProvinceAppsReportScope Scope = -82 // 集成应用上报管理
+	AppsAuditScope          Scope = -83 // 集成应用审核管理
+	SharedDeclarationScope  Scope = -84 // 共享申请
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -219,9 +220,9 @@ type ScopeTransfer struct {
 
 	DATA_DICT_Scope int32 `type:"-81"`
 
-	ProvinceAppsReportScope    int32 `type:"-82"`
-	AppsAuditScope             int32 `type:"-83"`
-
+	ProvinceAppsReportScope int32 `type:"-82"`
+	AppsAuditScope          int32 `type:"-83"`
+	SharedDeclarationScope  int32 `type:"-84"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -313,7 +314,8 @@ type Normal struct {
 	AuthServiceAPIAuthorizingRequestScope int32 `json:"auth_service_api_authorizing_request"`
 
 	// 审计日志
-	AuditScope int32 `json:"audit"`
+	AuditScope             int32 `json:"audit"`
+	SharedDeclarationScope int32 `json:"shared_declaration"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

@@ -19,7 +19,7 @@ func (m *Middleware) AuditLogger() gin.HandlerFunc {
 // AuditLogger 返回配置审计日志日志器的 gin 中间件
 func AuditLogger(logger audit.Logger, configurationCenter configuration_center.Driven) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		if logger == audit.Discard() {
+		if logger.IsZero() {
 			return
 		}
 
@@ -57,9 +57,7 @@ func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.De
 }
 
 // operatorFromContextWithClient 返回请求的操作者及其所属部门。操作者可能是用户或应用。
-func operatorFromContextWithClient(c *gin.Context, client configuration_center.Driven) (operator *v1.Operator) {
-	operator = new(v1.Operator)
-
+func operatorFromContextWithClient(c *gin.Context, client configuration_center.Driven) (operator v1.Operator) {
 	// agent
 	operator.Agent = audit.AgentFromRequest(c.Request)
 

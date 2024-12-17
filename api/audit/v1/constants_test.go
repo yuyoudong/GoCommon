@@ -44,6 +44,16 @@ func TestOperation_SimplifiedChineseName(t *testing.T) {
 			want: "发布接口",
 		},
 		{
+			name: "上线接口",
+			o:    OperationUpAPI,
+			want: "上线接口",
+		},
+		{
+			name: "下线接口",
+			o:    OperationDownAPI,
+			want: "下线接口",
+		},
+		{
 			name: "删除接口",
 			o:    OperationDeleteAPI,
 			want: "删除接口",
