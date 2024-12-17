@@ -1,5 +1,10 @@
 package data_lineage
 
+import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
+	"fmt"
+)
+
 type EntityMsgMessage struct {
 	Header  EntityMsgMessageHeader  `json:"header"`
 	Payload EntityMsgMessagePayload `json:"payload"`
@@ -42,6 +47,10 @@ type LineageTable struct {
 	UniqueID       string `json:"unique_id"`
 }
 
+func (t *LineageTable) GenUniqueID() string {
+	return util.MD5(fmt.Sprintf("%s%s%s", t.CatalogName, t.DatabaseName, t.TechnicalName))
+}
+
 type LineageField struct {
 	UniqueID       string `json:"unique_id"`
 	UUID           string `json:"uuid"`
@@ -50,7 +59,7 @@ type LineageField struct {
 	Comment        string `json:"comment"`
 	DataType       string `json:"table_type"`
 	PrimaryKey     bool   `json:"primary_key"`
-	TableUUID      string `json:"table_uuid"`
+	TableUniqueID  string `json:"table_unique_id"`
 	CreatedAt      int64  `json:"created_at"`
 	UpdatedAt      int64  `json:"updated_at"`
 	ExpressionName string `json:"expression_name"`
@@ -124,8 +133,14 @@ type TableInfo struct {
 	BusinessName  string `json:"business_name"`  // 表业务名称
 	Type          int32  `json:"type"`           // 逻辑视图来源 1：数据源、2：用户、3：应用
 	DatasourceID  string `json:"datasource_id"`  // 数据源id
+	DatabaseName  string `json:"database_name"`  //数据库名称
+	CatalogName   string `json:"catalog_name"`   //数据catalog
 	CreatedAt     int64  `json:"created_at"`
 	UpdatedAt     int64  `json:"updated_at"`
+}
+
+func (t *TableInfo) GenUniqueID() string {
+	return util.MD5(fmt.Sprintf("%s%s%s", t.CatalogName, t.DatabaseName, t.TechnicalName))
 }
 
 //endregion

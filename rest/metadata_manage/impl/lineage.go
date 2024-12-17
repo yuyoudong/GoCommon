@@ -50,11 +50,14 @@ func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageRe
 	return data, nil
 }
 
-func (d DrivenImpl) QueryLineageTable(ctx context.Context, id ...string) (*driven.QueryLineageTableResp, error) {
+func (d DrivenImpl) QueryLineageNode(ctx context.Context, entityType string, id ...string) (*driven.QueryLineageTableResp, error) {
 	path := "/api/metadata-manage/v1/queryService/getAdLineage"
 	url := d.baseURL + path
 	//处理参数
-	req := &driven.QueryLineageTableReq{strings.Join(id, ",")}
+	req := &driven.QueryLineageTableReq{
+		EntityType: entityType,
+		ID:         strings.Join(id, ","),
+	}
 	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err
