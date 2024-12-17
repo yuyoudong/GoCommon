@@ -197,7 +197,7 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 			}
 			return true
 		case <-timeout.C:
-			fmt.Printf("record not commitedstate %v;\n", printModel(r.DataModels))
+			//fmt.Printf("record not commitedstate %v;\n", printModel(r.DataModels))
 			d.CloseGroup(r.ID)
 			return false
 		case <-ti.C:
