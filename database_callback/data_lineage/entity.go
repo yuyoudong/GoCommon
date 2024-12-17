@@ -45,6 +45,7 @@ type LineageTable struct {
 	CatalogAddr    string `json:"catalog_addr"`
 	CatalogType    string `json:"catalog_type"`
 	UniqueID       string `json:"unique_id"`
+	DataViewSource string `json:"-"`
 }
 
 func (t *LineageTable) GenUniqueID() string {
@@ -111,19 +112,20 @@ type UserInfo struct {
 
 // DataSource 数据源信息
 type DataSource struct {
-	DataSourceID uint64 `json:"data_source_id"` // 数据源雪花id
-	ID           string `json:"id"`             // 数据源业务id
-	InfoSystemID string `json:"info_system_id"` // 信息系统id
-	Name         string `json:"name"`           // 数据源名称
-	CatalogName  string `json:"catalog_name"`   // 数据源catalog名称
-	Type         int32  `json:"type"`           // 数据库类型
-	TypeName     string `json:"type_name"`      // 数据库类型名称
-	Host         string `json:"host"`           // 连接地址
-	Port         int32  `json:"port"`           // 端口
-	Username     string `json:"username"`       // 用户名
-	DatabaseName string `json:"database_name"`  // 数据库名称
-	Schema       string `json:"schema"`         // 数据库模式
-	SourceType   int32  `json:"source_type"`    // 数据源类型 1:记录型、2:分析型
+	DataSourceID   uint64 `json:"data_source_id"`   // 数据源雪花id
+	ID             string `json:"id"`               // 数据源业务id
+	InfoSystemID   string `json:"info_system_id"`   // 信息系统id
+	Name           string `json:"name"`             // 数据源名称
+	CatalogName    string `json:"catalog_name"`     // 数据源catalog名称
+	Type           int32  `json:"type"`             // 数据库类型
+	TypeName       string `json:"type_name"`        // 数据库类型名称
+	Host           string `json:"host"`             // 连接地址
+	Port           int32  `json:"port"`             // 端口
+	Username       string `json:"username"`         // 用户名
+	DatabaseName   string `json:"database_name"`    // 数据库名称
+	Schema         string `json:"schema"`           // 数据库模式
+	SourceType     int32  `json:"source_type"`      // 数据源类型 1:记录型、2:分析型
+	DataViewSource string `json:"data_view_source"` // 数据视图源
 }
 
 // TableInfo 表的信息，应该兼容其他任何表和视图
