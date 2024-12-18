@@ -51,6 +51,43 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 创建主题域分组
+	OperationCreateSubjectDomainGroup Operation = "create_subject_domain_group"
+	// 编辑主题域分组
+	OperationUpdateSubjectDomainGroup Operation = "update_subject_domain_group"
+	// 删除主题域分组
+	OperationDeleteSubjectDomainGroup Operation = "delete_subject_domain_group"
+	// 创建主题域
+	OperationCreateSubjectDomain Operation = "create_subject_domain"
+	// 编辑主题域
+	OperationUpdateSubjectDomain Operation = "update_subject_domain"
+	// 删除主题域
+	OperationDeleteSubjectDomain Operation = "delete_subject_domain"
+	// 创建业务对象
+	OperationCreateBusinessObject Operation = "create_business_object"
+	// 编辑业务对象
+	OperationUpdateBusinessObject Operation = "update_business_object"
+	// 删除业务对象
+	OperationDeleteBusinessObject Operation = "delete_business_object"
+	// 创建业务活动
+	OperationCreateBusinessActivity Operation = "create_business_activity"
+	// 编辑业务活动
+	OperationUpdateBusinessActivity Operation = "update_business_activity"
+	// 删除业务活动
+	OperationDeleteBusinessActivity Operation = "delete_business_activity"
+	// 创建逻辑实体
+	OperationCreateLogicEntity Operation = "create_logic_entity"
+	// 编辑逻辑实体
+	OperationUpdateLogicEntity Operation = "update_logic_entity"
+	// 删除逻辑实体
+	OperationDeleteLogicEntity Operation = "delete_logic_entity"
+	// 创建属性
+	OperationCreateAttribute Operation = "create_attribute"
+	// 编辑属性
+	OperationUpdateAttribute Operation = "update_attribute"
+	// 删除属性
+	OperationDeleteAttribute Operation = "delete_attribute"
+
 )
 
 // Operation 的简体中文名称
