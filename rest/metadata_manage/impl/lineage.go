@@ -2,10 +2,8 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
-	"encoding/json"
 	"net/http"
 	"strings"
 )
@@ -35,36 +33,63 @@ func (d DrivenImpl) SendLineage(ctx context.Context, data any) error {
 	return resp.Error()
 }
 
-func (d DrivenImpl) QueryLineage(ctx context.Context, req *driven.QueryLineageReqParams) (*driven.QueryLineageResp, error) {
-	path := "/api/metadata-manage/v1/queryService/getAdLineage"
+func (d DrivenImpl) GetLineageRelationData(ctx context.Context, req *driven.QueryLineageReqParams) (*driven.QueryLineageResp, error) {
+	path := "/api/metadata-manage/v1/queryService/getLineageRelationData"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
+	resp, err := base.Call[base.CommonResponse[map[string][]*driven.LineageEdge]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err
 	}
-	data := &driven.QueryLineageResp{}
-	if err := json.Unmarshal([]byte(resp.Data), &data); err != nil {
-		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	data := &driven.QueryLineageResp{
+		Edges: resp.Data,
+	}
+	for id := range data.Edges {
+		relations := data.Edges[id]
+		for _, relation := range relations {
+			if len(relation.Parent) > 0 {
+				relation.Parents = strings.Split(relation.Parent, ",")
+			}
+			if len(relation.Child) > 0 {
+				relation.Childs = strings.Split(relation.Child, ",")
+			}
+		}
+		data.Edges[id] = relations
 	}
 	return data, nil
 }
 
-func (d DrivenImpl) QueryLineageNode(ctx context.Context, entityType string, id ...string) (*driven.QueryLineageTableResp, error) {
-	path := "/api/metadata-manage/v1/queryService/getAdLineage"
+func (d DrivenImpl) GetLineageData(ctx context.Context, entityType string, id ...string) (*driven.QueryLineageTableResp, error) {
+	path := "/api/metadata-manage/v1/queryService/getLineageData"
 	url := d.baseURL + path
 	//处理参数
 	req := &driven.QueryLineageTableReq{
 		EntityType: entityType,
 		ID:         strings.Join(id, ","),
 	}
+	resp, err := base.Call[base.CommonResponse[[]any]](ctx, d.httpClient, http.MethodGet, url, req)
+	if err != nil {
+		return nil, err
+	}
+	data := &driven.QueryLineageTableResp{
+		Entries: resp.Data,
+	}
+	return data, nil
+}
+
+func (d DrivenImpl) GetLineageColumns(ctx context.Context, tableID string) ([]string, error) {
+	path := "/api/metadata-manage/v1/queryService/getLineageColumns/:id"
+	url := d.baseURL + path
+	//处理参数
+	req := &driven.QueryLineageTableColumnReq{
+		ID: tableID,
+	}
 	resp, err := base.Call[base.CommonResponse[string]](ctx, d.httpClient, http.MethodGet, url, req)
 	if err != nil {
 		return nil, err
 	}
-	data := &driven.QueryLineageTableResp{}
-	if err := json.Unmarshal([]byte(resp.Data), &data.Entries); err != nil {
-		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	if resp.Data == "" {
+		return []string{}, nil
 	}
-	return data, nil
+	return strings.Split(resp.Data, ","), nil
 }
