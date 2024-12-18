@@ -30,6 +30,8 @@ const (
 	GenerateCodeError                 = drivenPreCoder + "GenerateCodeError"
 	GetStandardDictError              = drivenPreCoder + "GetStandardDictError"
 	GetSubjectListError               = drivenPreCoder + "GetSubjectListError"
+	GetAuditListError                 = drivenPreCoder + "GetAuditListError"
+	GetAuditLogsError                 = drivenPreCoder + "GetAuditLogsError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -134,6 +136,16 @@ var drivenErrorMap = ErrorCode{
 		Description: "获取data-subject列表数据失败",
 		Cause:       "",
 		Solution:    "检查data-subject服务",
+	},
+	GetAuditListError: {
+		Description: "获取审核列表失败",
+		Cause:       "",
+		Solution:    "请重试",
+	},
+	GetAuditLogsError: {
+		Description: "获取审核日志失败",
+		Cause:       "",
+		Solution:    "请重试",
 	},
 }
 
