@@ -20,11 +20,11 @@ type WorkflowDriven struct {
 	client          *http.Client
 }
 
-func NewWorkflowDriven(client *http.Client, workflowRestUrl string, docAuditRestUrl string) workflow.WorkflowDriven {
+func NewWorkflowDriven(client *http.Client) workflow.WorkflowDriven {
 	return &WorkflowDriven{
 		client:          client,
-		workflowRestURL: workflowRestUrl,
-		docAuditRestURL: docAuditRestUrl,
+		workflowRestURL: base.Service.WorkFlowRestHost,
+		docAuditRestURL: base.Service.DocAuditRestHost,
 	}
 }
 
