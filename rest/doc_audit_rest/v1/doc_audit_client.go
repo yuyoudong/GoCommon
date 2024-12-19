@@ -43,7 +43,7 @@ func New(base *url.URL, client *http.Client) *DocAuditRestV1Client {
 // NewForHTTPClient creates a DocAuditRestV1Interface based on given http client
 // and GoCommon/rest/base configuration
 func NewForHTTPClient(client *http.Client) (DocAuditRestV1Interface, error) {
-	b, err := url.Parse(base.Service.DocAuditRest)
+	b, err := url.Parse(base.Service.DocAuditRestHost)
 	if err != nil {
 		return nil, err
 	}

@@ -37,7 +37,7 @@ func NewConfigurationCenterDrivenByService(client *http.Client) configuration_ce
 	return &ConfigurationCenterDriven{
 		client:   client,
 		baseURL:  base.Service.ConfigurationCenterHost,
-		workflow: impl.NewWorkflowDriven(client, base.Service.WorkFlowRestHost, base.Service.DocAuditRest),
+		workflow: impl.NewWorkflowDriven(client, base.Service.WorkFlowRestHost, base.Service.DocAuditRestHost),
 	}
 }
 
