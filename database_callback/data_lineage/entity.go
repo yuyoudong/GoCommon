@@ -53,18 +53,18 @@ func (t *LineageTable) GenUniqueID() string {
 }
 
 type LineageField struct {
-	UniqueID       string `json:"unique_id"`
-	UUID           string `json:"uuid"`
-	BusinessName   string `json:"business_name"`
-	TechnicalName  string `json:"technical_name"`
-	Comment        string `json:"comment"`
-	DataType       string `json:"table_type"`
-	PrimaryKey     bool   `json:"primary_key"`
-	TableUniqueID  string `json:"table_unique_id"`
-	CreatedAt      int64  `json:"created_at"`
-	UpdatedAt      int64  `json:"updated_at"`
-	ExpressionName string `json:"expression_name"`
-	ColumnUIDS     string `json:"column_uids"`
+	UniqueID        string `json:"unique_id"`
+	UUID            string `json:"uuid"`
+	BusinessName    string `json:"business_name"`
+	TechnicalName   string `json:"technical_name"`
+	Comment         string `json:"comment"`
+	DataType        string `json:"table_type"`
+	PrimaryKey      bool   `json:"primary_key"`
+	TableUniqueID   string `json:"table_unique_id"`
+	CreatedAt       int64  `json:"created_at"`
+	UpdatedAt       int64  `json:"updated_at"`
+	ExpressionName  string `json:"expression_name"`
+	ColumnUniqueIDS string `json:"column_unique_ids"`
 }
 
 type LineageIndicator struct {
