@@ -44,6 +44,7 @@ type DataSourceService interface {
 
 type UserAndRoleService interface {
 	GetUser(ctx context.Context, id string, opts GetUserOptions) (*User, error)
+	GetUsers(ctx context.Context, ids []string) ([]*User, error)
 	//UsersRoles 返回当前用户拥有的角色列表
 	UsersRoles(ctx context.Context) ([]Role, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
