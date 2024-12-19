@@ -37,19 +37,19 @@ type LineageEdge struct {
 
 // Column 数据血缘的字段
 type Column struct {
-	UniqueId       string `json:"unique_id"`       //列的唯一id
-	Uuid           string `json:"uuid"`            //字段的uuid
-	TechnicalName  string `json:"technical_name"`  //列技术名称
-	BusinessName   string `json:"business_name"`   //列业务名称
-	Comment        string `json:"comment"`         //字段注释
-	DataType       string `json:"data_type"`       //字段的数据类型
-	PrimaryKey     string `json:"primary_key"`     //是否主键
-	TableUniqueID  string `json:"table_unique_id"` //属于血缘表的uuid
-	ExpressionName string `json:"expression_name"` //column的生成表达式
-	ColumnUids     string `json:"column_uids"`     //column的生成依赖的column的uid
-	ActionType     string `json:"action_type"`     //操作类型:insert,update,delete
-	CreatedAt      string `json:"created_at"`      //创建时间
-	UpdatedAt      string `json:"updated_at"`      //更新时间
+	UniqueId        string `json:"unique_id"`         //列的唯一id
+	Uuid            string `json:"uuid"`              //字段的uuid
+	TechnicalName   string `json:"technical_name"`    //列技术名称
+	BusinessName    string `json:"business_name"`     //列业务名称
+	Comment         string `json:"comment"`           //字段注释
+	DataType        string `json:"data_type"`         //字段的数据类型
+	PrimaryKey      string `json:"primary_key"`       //是否主键
+	TableUniqueID   string `json:"table_unique_id"`   //属于血缘表的uuid
+	ExpressionName  string `json:"expression_name"`   //column的生成表达式
+	ColumnUniqueIDs string `json:"column_unique_ids"` //column的生成依赖的column的uid
+	ActionType      string `json:"action_type"`       //操作类型:insert,update,delete
+	CreatedAt       string `json:"created_at"`        //创建时间
+	UpdatedAt       string `json:"updated_at"`        //更新时间
 }
 
 func (c *Column) NodeExpression() (string, string) {
