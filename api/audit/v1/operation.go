@@ -88,6 +88,50 @@ const (
 	// 删除属性
 	OperationDeleteAttribute Operation = "delete_attribute"
 
+	// 数据标准相关===开始====
+	CREATE_DATAELEMENT_API          Operation = "create_dataelement_api"
+	EXPORT_DATAELEMENT_API          Operation = "export_dataelement_api"
+	EXPORT_IDS_DATAELEMENT_API      Operation = "export_ids_dataelement_api"
+	UPDATE_DATAELEMENT_API          Operation = "update_dataelement_api"
+	DELETE_DATAELEMENT_API          Operation = "delete_dataelement_api"
+	MOVE_CATALOG_DATAELEMENT_API    Operation = "move_catalog_dataelement_api"
+	DELETE_FJLABEL_DATAELEMENT_API  Operation = "delete_fjLabel_dataelement_api"
+	CREATE_DATA_CATALOG_API         Operation = "create_data_catalog_api"
+	UPDATE_DATA_CATALOG_API         Operation = "update_data_catalog_api"
+	DELETE_DATA_CATALOG_API         Operation = "delete_data_catalog_api"
+	CREATE_DICT_API                 Operation = "create_dict_api"
+	UPDATE_DICT_API                 Operation = "update_dict_api"
+	DELETE_DICT_API                 Operation = "delete_dict_api"
+	BATCH_DELETE_DICT_API           Operation = "batch_delete_dict_api"
+	EXPORT_DICT_API                 Operation = "export_dict_api"
+	MOVE_CATALOG_DICT_API           Operation = "move_catalog_dict_api"
+	STATE_DICT_API                  Operation = "state_dict_api"
+	CREATE_RULE_API                 Operation = "create_rule_api"
+	UPDATE_RULE_API                 Operation = "update_rule_api"
+	BATCH_DELETE_RULE_API           Operation = "batch_delete_rule_api"
+	STATE_RULE_API                  Operation = "state_rule_api"
+	MOVE_CATALOG_RULE_API           Operation = "move_catalog_rule_api"
+	STD_CREATE_STAGING_API          Operation = "std_create_staging_api"
+	STD_CREATE_SUBMIT_API           Operation = "std_create_submit_api"
+	STD_DELETE_TASK_API             Operation = "std_delete_task_api"
+	STD_CREATE_TASK_API             Operation = "std_create_task_api"
+	STD_CANCEL_TASK_API             Operation = "std_cancel_task_api"
+	STD_SUBMIT_TASK_API             Operation = "std_submit_task_api"
+	STD_FINISH_TASK_API             Operation = "std_finish_task_api"
+	STD_UPDATE_DESCRIPTION_API      Operation = "std_update_description_api"
+	STD_ACCEPT_API                  Operation = "std_accept_api"
+	STD_UPDATE_TABLE_API            Operation = "std_update_table_name_api"
+	STD_CREATE_PINGING_API          Operation = "std_create_pinging_api"
+	STD_CREATE_FILE_API             Operation = "std_create_file_api"
+	STD_UPDATE_FILE_API             Operation = "std_update_file_api"
+	STD_DELETE_FILE_API             Operation = "std_delete_file_api"
+	STATE_STD_FILE_API              Operation = "state_std_file_api"
+	MOVE_STD_CATALOG_FILE_API       Operation = "move_std_catalog_file_api"
+	STD_DOWN_FILE_API               Operation = "std_down_file_api"
+	STD_BATCH_DOWN_FILE_API         Operation = "std_batch_down_file_api"
+	STD_DICT_RULE_RELATION_FILE_API Operation = "std_dict_rule_relation_file_api"
+	// 数据标准相关======结束=====
+
 )
 
 // Operation 的简体中文名称
@@ -135,6 +179,50 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+	// 数据标准相关===开始=====
+	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
+	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
+	EXPORT_IDS_DATAELEMENT_NAME_API      string = "通过ID集合批量导出数据元"
+	UPDATE_DATAELEMENT_NAME_API          string = "修改数据元"
+	DELETE_DATAELEMENT_NAME_API          string = "删除数据元"
+	MOVE_CATALOG_DATAELEMENT_NAME_API    string = "移动数据元目录"
+	DELETE_FJLABEL_DATAELEMENT_NAME_API  string = "删除数据元分级标签"
+	CREATE_DATA_CATALOG_NAME_API         string = "创建数据标准目录"
+	UPDATE_DATA_CATALOG_NAME_API         string = "修改数据标准目录"
+	DELETE_DATA_CATALOG_NAME_API         string = "删除数据标准目录"
+	CREATE_DICT_NAME_API                 string = "新增码表"
+	UPDATE_DICT_NAME_API                 string = "修改码表"
+	DELETE_DICT_NAME_API                 string = "删除码表"
+	BATCH_DELETE_DICT_NAME_API           string = "批量删除码表"
+	EXPORT_DICT_NAME_API                 string = "导出码表"
+	MOVE_CATALOG_DICT_NAME_API           string = "移动码表目录"
+	STATE_DICT_NAME_API                  string = "码表停用和启用"
+	CREATE_RULE_NAME_API                 string = "新增编码规则"
+	UPDATE_RULE_NAME_API                 string = "修改编码规则"
+	BATCH_DELETE_RULE_NAME_API           string = "批量删除编码规则"
+	STATE_RULE_NAME_API                  string = "编码规则停用和启用"
+	MOVE_CATALOG_RULE_NAME_API           string = "移动编码规则目录"
+	STD_CREATE_STAGING_NAME_API          string = "创建标准任务-关联标准-暂存"
+	STD_CREATE_SUBMIT_NAME_API           string = "创建标准任务-关联标准-提交"
+	STD_DELETE_TASK_NAME_API             string = "删除待新建标准"
+	STD_CREATE_TASK_NAME_API             string = "待新建标准-新建标准任务"
+	STD_CANCEL_TASK_NAME_API             string = "待新建标准-取消标准任务"
+	STD_SUBMIT_TASK_NAME_API             string = "标准任务-提交选定的数据元"
+	STD_FINISH_TASK_NAME_API             string = "标准任务-完成任务"
+	STD_UPDATE_DESCRIPTION_NAME_API      string = "待新建标准-修改待新建标准字段说明"
+	STD_ACCEPT_NAME_API                  string = "待新建标准-采纳"
+	STD_UPDATE_TABLE_NAME_API            string = "待新建标准-修改业务标准表名称"
+	STD_CREATE_PINGING_NAME_API          string = "创建标准任务-添加至待新建标准接口"
+	STD_CREATE_FILE_NAME_API             string = "新增标准文件"
+	STD_UPDATE_FILE_NAME_API             string = "修改标准文件"
+	STD_DELETE_FILE_NAME_API             string = "删除标准文件"
+	STATE_STD_FILE_NAME_API              string = "标准文件停用和启用"
+	MOVE_STD_CATALOG_FILE_NAME_API       string = "移动标准文件目录"
+	STD_DOWN_FILE_NAME_API               string = "下载标准文件附件"
+	STD_BATCH_DOWN_FILE_NAME_API         string = "批量下载标准文件附件"
+	STD_DICT_RULE_RELATION_FILE_NAME_API string = "添加标准文件和数据元&码表&编码规则的关联"
+	// 数据标准相关=====结束=====
+
 )
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
@@ -179,6 +267,49 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+	// 数据标准相关===开始====
+	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
+	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
+	EXPORT_IDS_DATAELEMENT_API:      EXPORT_IDS_DATAELEMENT_NAME_API,
+	UPDATE_DATAELEMENT_API:          UPDATE_DATAELEMENT_NAME_API,
+	DELETE_DATAELEMENT_API:          DELETE_DATAELEMENT_NAME_API,
+	MOVE_CATALOG_DATAELEMENT_API:    MOVE_CATALOG_DATAELEMENT_NAME_API,
+	DELETE_FJLABEL_DATAELEMENT_API:  DELETE_FJLABEL_DATAELEMENT_NAME_API,
+	CREATE_DATA_CATALOG_API:         CREATE_DATA_CATALOG_NAME_API,
+	UPDATE_DATA_CATALOG_API:         UPDATE_DATA_CATALOG_NAME_API,
+	DELETE_DATA_CATALOG_API:         DELETE_DATA_CATALOG_NAME_API,
+	CREATE_DICT_API:                 CREATE_DICT_NAME_API,
+	UPDATE_DICT_API:                 UPDATE_DICT_NAME_API,
+	DELETE_DICT_API:                 DELETE_DICT_NAME_API,
+	BATCH_DELETE_DICT_API:           BATCH_DELETE_DICT_NAME_API,
+	EXPORT_DICT_API:                 EXPORT_DICT_NAME_API,
+	MOVE_CATALOG_DICT_API:           MOVE_CATALOG_DICT_NAME_API,
+	STATE_DICT_API:                  STATE_DICT_NAME_API,
+	CREATE_RULE_API:                 CREATE_RULE_NAME_API,
+	UPDATE_RULE_API:                 UPDATE_RULE_NAME_API,
+	BATCH_DELETE_RULE_API:           BATCH_DELETE_RULE_NAME_API,
+	STATE_RULE_API:                  STATE_RULE_NAME_API,
+	MOVE_CATALOG_RULE_API:           MOVE_CATALOG_RULE_NAME_API,
+	STD_CREATE_STAGING_API:          STD_CREATE_STAGING_NAME_API,
+	STD_CREATE_SUBMIT_API:           STD_CREATE_SUBMIT_NAME_API,
+	STD_DELETE_TASK_API:             STD_DELETE_TASK_NAME_API,
+	STD_CREATE_TASK_API:             STD_CREATE_TASK_NAME_API,
+	STD_CANCEL_TASK_API:             STD_CANCEL_TASK_NAME_API,
+	STD_SUBMIT_TASK_API:             STD_SUBMIT_TASK_NAME_API,
+	STD_FINISH_TASK_API:             STD_FINISH_TASK_NAME_API,
+	STD_UPDATE_DESCRIPTION_API:      STD_UPDATE_DESCRIPTION_NAME_API,
+	STD_ACCEPT_API:                  STD_ACCEPT_NAME_API,
+	STD_UPDATE_TABLE_API:            STD_UPDATE_TABLE_NAME_API,
+	STD_CREATE_PINGING_API:          STD_CREATE_PINGING_NAME_API,
+	STD_CREATE_FILE_API:             STD_CREATE_FILE_NAME_API,
+	STD_UPDATE_FILE_API:             STD_UPDATE_FILE_NAME_API,
+	STD_DELETE_FILE_API:             STD_DELETE_FILE_NAME_API,
+	STATE_STD_FILE_API:              STATE_STD_FILE_NAME_API,
+	MOVE_STD_CATALOG_FILE_API:       MOVE_STD_CATALOG_FILE_NAME_API,
+	STD_DOWN_FILE_API:               STD_DOWN_FILE_NAME_API,
+	STD_BATCH_DOWN_FILE_API:         STD_BATCH_DOWN_FILE_NAME_API,
+	STD_DICT_RULE_RELATION_FILE_API: STD_DICT_RULE_RELATION_FILE_NAME_API,
+	// 数据标准相关====结束====
 }
 
 func (o Operation) SimplifiedChineseName() string {
@@ -246,6 +377,50 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+
+	// 数据标准相关===开始====
+	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: EXPORT_DATAELEMENT_API, auditType: AuditTypeOperation},
+	{operation: EXPORT_IDS_DATAELEMENT_API, auditType: AuditTypeOperation},
+	{operation: UPDATE_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: DELETE_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: MOVE_CATALOG_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: DELETE_FJLABEL_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: CREATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	{operation: UPDATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	{operation: DELETE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	{operation: CREATE_DICT_API, auditType: AuditTypeManagement},
+	{operation: UPDATE_DICT_API, auditType: AuditTypeManagement},
+	{operation: DELETE_DICT_API, auditType: AuditTypeManagement},
+	{operation: BATCH_DELETE_DICT_API, auditType: AuditTypeManagement},
+	{operation: EXPORT_DICT_API, auditType: AuditTypeOperation},
+	{operation: MOVE_CATALOG_DICT_API, auditType: AuditTypeManagement},
+	{operation: STATE_DICT_API, auditType: AuditTypeManagement},
+	{operation: CREATE_RULE_API, auditType: AuditTypeManagement},
+	{operation: UPDATE_RULE_API, auditType: AuditTypeManagement},
+	{operation: BATCH_DELETE_RULE_API, auditType: AuditTypeManagement},
+	{operation: STATE_RULE_API, auditType: AuditTypeManagement},
+	{operation: MOVE_CATALOG_RULE_API, auditType: AuditTypeManagement},
+	{operation: STD_CREATE_STAGING_API, auditType: AuditTypeManagement},
+	{operation: STD_CREATE_SUBMIT_API, auditType: AuditTypeManagement},
+	{operation: STD_DELETE_TASK_API, auditType: AuditTypeManagement},
+	{operation: STD_CREATE_TASK_API, auditType: AuditTypeManagement},
+	{operation: STD_SUBMIT_TASK_API, auditType: AuditTypeManagement},
+	{operation: STD_CANCEL_TASK_API, auditType: AuditTypeManagement},
+	{operation: STD_FINISH_TASK_API, auditType: AuditTypeManagement},
+	{operation: STD_UPDATE_DESCRIPTION_API, auditType: AuditTypeManagement},
+	{operation: STD_ACCEPT_API, auditType: AuditTypeManagement},
+	{operation: STD_UPDATE_TABLE_API, auditType: AuditTypeManagement},
+	{operation: STD_CREATE_PINGING_API, auditType: AuditTypeManagement},
+	{operation: STD_CREATE_FILE_API, auditType: AuditTypeManagement},
+	{operation: STD_UPDATE_FILE_API, auditType: AuditTypeManagement},
+	{operation: STD_DELETE_FILE_API, auditType: AuditTypeManagement},
+	{operation: STATE_STD_FILE_API, auditType: AuditTypeManagement},
+	{operation: MOVE_STD_CATALOG_FILE_API, auditType: AuditTypeManagement},
+	{operation: STD_DOWN_FILE_API, auditType: AuditTypeOperation},
+	{operation: STD_BATCH_DOWN_FILE_API, auditType: AuditTypeOperation},
+	{operation: STD_DICT_RULE_RELATION_FILE_API, auditType: AuditTypeManagement},
+	// 数据标准相关======结束=====
 }
 
 // 过滤属于指定审计日志类型 AuditType 的操作 Operation 列表

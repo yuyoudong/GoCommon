@@ -74,7 +74,7 @@ func (s *ServiceConfig) initService() {
 	s.DataCatalogHost = schema + "data-catalog:8153"
 	s.DataSubjectHost = schema + "data-subject:8123"
 	s.DataViewHost = schema + "data-view:8123"
-	s.MetaDataHost = schema + "metadata-manage:80"
+	s.MetaDataHost = schema + "af-vega-metadata:80"
 	s.IndicatorManagement = schema + "indicator-management:8213"
 	s.DataApplicationServiceHost = schema + "data-application-service:8156"
 	s.StandardizationHost = schema + "standardization:80"

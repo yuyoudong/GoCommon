@@ -28,8 +28,8 @@ type LineageTable struct {
 	TechnicalName  string `json:"technical_name"`
 	Comment        string `json:"comment"`
 	TableType      string `json:"table_type"`
-	CreatedAt      int64  `json:"created_at"`
-	UpdatedAt      int64  `json:"updated_at"`
+	CreatedAt      string `json:"created_at"`
+	UpdatedAt      string `json:"updated_at"`
 	DatasourceID   string `json:"datasource_id"`
 	DatasourceName string `json:"datasource_name"`
 	FormViewID     string `json:"form_view_id"`
@@ -53,18 +53,18 @@ func (t *LineageTable) GenUniqueID() string {
 }
 
 type LineageField struct {
-	UniqueID       string `json:"unique_id"`
-	UUID           string `json:"uuid"`
-	BusinessName   string `json:"business_name"`
-	TechnicalName  string `json:"technical_name"`
-	Comment        string `json:"comment"`
-	DataType       string `json:"table_type"`
-	PrimaryKey     bool   `json:"primary_key"`
-	TableUniqueID  string `json:"table_unique_id"`
-	CreatedAt      int64  `json:"created_at"`
-	UpdatedAt      int64  `json:"updated_at"`
-	ExpressionName string `json:"expression_name"`
-	ColumnUIDS     string `json:"column_uids"`
+	UniqueID        string `json:"unique_id"`
+	UUID            string `json:"uuid"`
+	BusinessName    string `json:"business_name"`
+	TechnicalName   string `json:"technical_name"`
+	Comment         string `json:"comment"`
+	DataType        string `json:"table_type"`
+	PrimaryKey      int8   `json:"primary_key"`
+	TableUniqueID   string `json:"table_unique_id"`
+	CreatedAt       string `json:"created_at"`
+	UpdatedAt       string `json:"updated_at"`
+	ExpressionName  string `json:"expression_name"`
+	ColumnUniqueIDS string `json:"column_unique_ids"`
 }
 
 type LineageIndicator struct {
@@ -81,8 +81,8 @@ type LineageIndicator struct {
 	OwnerName        string `json:"owner_name"`
 	DepartmentID     string `json:"department_id"`
 	DepartmentName   string `json:"department_name"`
-	CreatedAt        int64  `json:"created_at"`
-	UpdatedAt        int64  `json:"updated_at"`
+	CreatedAt        string `json:"created_at"`
+	UpdatedAt        string `json:"updated_at"`
 	ColumnUIDS       string `json:"column_uuids"` //引用的字段
 }
 
@@ -137,12 +137,14 @@ type TableInfo struct {
 	DatasourceID  string `json:"datasource_id"`  // 数据源id
 	DatabaseName  string `json:"database_name"`  //数据库名称
 	CatalogName   string `json:"catalog_name"`   //数据catalog
-	CreatedAt     int64  `json:"created_at"`
-	UpdatedAt     int64  `json:"updated_at"`
+	CreatedAt     string `json:"created_at"`
+	UpdatedAt     string `json:"updated_at"`
 }
 
 func (t *TableInfo) GenUniqueID() string {
 	return util.MD5(fmt.Sprintf("%s%s%s", t.CatalogName, t.DatabaseName, t.TechnicalName))
 }
+
+const DataLineageTimeFormat = "2006-01-02 15:04:05.000"
 
 //endregion
