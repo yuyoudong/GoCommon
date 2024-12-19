@@ -417,8 +417,8 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: STD_DELETE_FILE_API, auditType: AuditTypeManagement},
 	{operation: STATE_STD_FILE_API, auditType: AuditTypeManagement},
 	{operation: MOVE_STD_CATALOG_FILE_API, auditType: AuditTypeManagement},
-	{operation: STD_DOWN_FILE_API, auditType: AuditTypeManagement},
-	{operation: STD_BATCH_DOWN_FILE_API, auditType: AuditTypeManagement},
+	{operation: STD_DOWN_FILE_API, auditType: AuditTypeOperation},
+	{operation: STD_BATCH_DOWN_FILE_API, auditType: AuditTypeOperation},
 	{operation: STD_DICT_RULE_RELATION_FILE_API, auditType: AuditTypeManagement},
 	// 数据标准相关======结束=====
 }
