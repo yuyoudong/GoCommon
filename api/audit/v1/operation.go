@@ -383,7 +383,7 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: EXPORT_DATAELEMENT_API, auditType: AuditTypeOperation},
 	{operation: EXPORT_IDS_DATAELEMENT_API, auditType: AuditTypeOperation},
 	{operation: UPDATE_DATAELEMENT_API, auditType: AuditTypeManagement},
-	{operation: DELETE_DATAELEMENT_API, auditType: AuditTypeManagement},
+	{operation: BATCH_DELETE_DATAELEMENT_API, auditType: AuditTypeManagement},
 	{operation: MOVE_CATALOG_DATAELEMENT_API, auditType: AuditTypeManagement},
 	{operation: DELETE_FJLABEL_DATAELEMENT_API, auditType: AuditTypeManagement},
 	{operation: CREATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
