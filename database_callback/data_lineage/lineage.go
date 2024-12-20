@@ -16,12 +16,6 @@ import (
 )
 
 const (
-	LineageEntityTypeTable     string = "table"     //血缘的数据表实体类
-	LineageEntityTypeField     string = "column"    //血缘的数据表字段
-	LineageEntityTypeIndicator string = "indicator" // //血缘的指标
-)
-
-const (
 	TableTypeFormView  = "form-view"
 	TableTypeDataTable = "data-table"
 )
