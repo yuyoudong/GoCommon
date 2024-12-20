@@ -16,11 +16,6 @@ import (
 )
 
 const (
-	TableTypeFormView  = "form-view"
-	TableTypeDataTable = "data-table"
-)
-
-const (
 	ContentTypeLineage          = "lineage"
 	ContentTypeSQL              = "sql"
 	LineageCacheRefreshInterval = int64(3600)
