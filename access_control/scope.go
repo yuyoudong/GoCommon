@@ -119,6 +119,7 @@ const (
 	ProvinceAppsReportScope Scope = -82 // 集成应用上报管理
 	AppsAuditScope          Scope = -83 // 集成应用审核管理
 	SharedDeclarationScope  Scope = -84 // 共享申请
+	HomePage                Scope = -85 // 首页
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -223,6 +224,7 @@ type ScopeTransfer struct {
 	ProvinceAppsReportScope int32 `type:"-82" json:"province_apps_report"`
 	AppsAuditScope          int32 `type:"-83" json:"apps_audit"`
 	SharedDeclarationScope  int32 `type:"-84" json:"shared_declaration"`
+	HomePage                int32 `type:"-85" json:"home_page"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
