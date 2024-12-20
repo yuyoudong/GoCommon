@@ -93,7 +93,7 @@ const (
 	EXPORT_DATAELEMENT_API          Operation = "export_dataelement_api"
 	EXPORT_IDS_DATAELEMENT_API      Operation = "export_ids_dataelement_api"
 	UPDATE_DATAELEMENT_API          Operation = "update_dataelement_api"
-	DELETE_DATAELEMENT_API          Operation = "delete_dataelement_api"
+	BATCH_DELETE_DATAELEMENT_API    Operation = "batch_delete_dataelement_api"
 	MOVE_CATALOG_DATAELEMENT_API    Operation = "move_catalog_dataelement_api"
 	DELETE_FJLABEL_DATAELEMENT_API  Operation = "delete_fjLabel_dataelement_api"
 	CREATE_DATA_CATALOG_API         Operation = "create_data_catalog_api"
@@ -124,7 +124,7 @@ const (
 	STD_CREATE_PINGING_API          Operation = "std_create_pinging_api"
 	STD_CREATE_FILE_API             Operation = "std_create_file_api"
 	STD_UPDATE_FILE_API             Operation = "std_update_file_api"
-	STD_DELETE_FILE_API             Operation = "std_delete_file_api"
+	BATCH_STD_DELETE_FILE_API       Operation = "batch_std_delete_file_api"
 	STATE_STD_FILE_API              Operation = "state_std_file_api"
 	MOVE_STD_CATALOG_FILE_API       Operation = "move_std_catalog_file_api"
 	STD_DOWN_FILE_API               Operation = "std_down_file_api"
@@ -184,7 +184,7 @@ const (
 	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
 	EXPORT_IDS_DATAELEMENT_NAME_API      string = "通过ID集合批量导出数据元"
 	UPDATE_DATAELEMENT_NAME_API          string = "修改数据元"
-	DELETE_DATAELEMENT_NAME_API          string = "删除数据元"
+	BATCH_DELETE_DATAELEMENT_NAME_API    string = "批量删除数据元"
 	MOVE_CATALOG_DATAELEMENT_NAME_API    string = "移动数据元目录"
 	DELETE_FJLABEL_DATAELEMENT_NAME_API  string = "删除数据元分级标签"
 	CREATE_DATA_CATALOG_NAME_API         string = "创建数据标准目录"
@@ -215,7 +215,7 @@ const (
 	STD_CREATE_PINGING_NAME_API          string = "创建标准任务-添加至待新建标准接口"
 	STD_CREATE_FILE_NAME_API             string = "新增标准文件"
 	STD_UPDATE_FILE_NAME_API             string = "修改标准文件"
-	STD_DELETE_FILE_NAME_API             string = "删除标准文件"
+	BATCH_STD_DELETE_FILE_NAME_API       string = "批量删除标准文件"
 	STATE_STD_FILE_NAME_API              string = "标准文件停用和启用"
 	MOVE_STD_CATALOG_FILE_NAME_API       string = "移动标准文件目录"
 	STD_DOWN_FILE_NAME_API               string = "下载标准文件附件"
@@ -272,7 +272,7 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
 	EXPORT_IDS_DATAELEMENT_API:      EXPORT_IDS_DATAELEMENT_NAME_API,
 	UPDATE_DATAELEMENT_API:          UPDATE_DATAELEMENT_NAME_API,
-	DELETE_DATAELEMENT_API:          DELETE_DATAELEMENT_NAME_API,
+	BATCH_DELETE_DATAELEMENT_API:    BATCH_DELETE_DATAELEMENT_NAME_API,
 	MOVE_CATALOG_DATAELEMENT_API:    MOVE_CATALOG_DATAELEMENT_NAME_API,
 	DELETE_FJLABEL_DATAELEMENT_API:  DELETE_FJLABEL_DATAELEMENT_NAME_API,
 	CREATE_DATA_CATALOG_API:         CREATE_DATA_CATALOG_NAME_API,
@@ -303,7 +303,7 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	STD_CREATE_PINGING_API:          STD_CREATE_PINGING_NAME_API,
 	STD_CREATE_FILE_API:             STD_CREATE_FILE_NAME_API,
 	STD_UPDATE_FILE_API:             STD_UPDATE_FILE_NAME_API,
-	STD_DELETE_FILE_API:             STD_DELETE_FILE_NAME_API,
+	BATCH_STD_DELETE_FILE_API:       BATCH_STD_DELETE_FILE_NAME_API,
 	STATE_STD_FILE_API:              STATE_STD_FILE_NAME_API,
 	MOVE_STD_CATALOG_FILE_API:       MOVE_STD_CATALOG_FILE_NAME_API,
 	STD_DOWN_FILE_API:               STD_DOWN_FILE_NAME_API,
@@ -414,7 +414,7 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: STD_CREATE_PINGING_API, auditType: AuditTypeManagement},
 	{operation: STD_CREATE_FILE_API, auditType: AuditTypeManagement},
 	{operation: STD_UPDATE_FILE_API, auditType: AuditTypeManagement},
-	{operation: STD_DELETE_FILE_API, auditType: AuditTypeManagement},
+	{operation: BATCH_STD_DELETE_FILE_API, auditType: AuditTypeManagement},
 	{operation: STATE_STD_FILE_API, auditType: AuditTypeManagement},
 	{operation: MOVE_STD_CATALOG_FILE_API, auditType: AuditTypeManagement},
 	{operation: STD_DOWN_FILE_API, auditType: AuditTypeOperation},
