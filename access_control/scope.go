@@ -119,6 +119,8 @@ const (
 	ProvinceAppsReportScope Scope = -82 // 集成应用上报管理
 	AppsAuditScope          Scope = -83 // 集成应用审核管理
 	SharedDeclarationScope  Scope = -84 // 共享申请
+	CategoryLabelScope      Scope = -85 //分类标签
+	CategoryAppsAuthScope   Scope = -86 //分类标签应用授权
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -223,6 +225,8 @@ type ScopeTransfer struct {
 	ProvinceAppsReportScope int32 `type:"-82"`
 	AppsAuditScope          int32 `type:"-83"`
 	SharedDeclarationScope  int32 `type:"-84"`
+	CategoryLabelScope      int32 `type:"-85"` //分类标签
+	CategoryAppsAuthScope   int32 `type:"-86"` //分类标签应用授权
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -303,6 +307,8 @@ type Normal struct {
 	ProvinceAppsReportScope    int32 `json:"province_apps_report"`
 	AppsAuditScope             int32 `json:"apps_audit"`
 	DATA_DICT_Scope            int32 `json:"dict"`
+	CategoryLabelScope         int32 `json:"category_label"`     //分类标签
+	CategoryAppsAuthScope      int32 `json:"category_apps_auth"` //分类标签应用授权
 
 	// 权限服务 - 子视图（行列规则）
 	AuthServiceSubViewScope int32 `json:"auth_service_sub_view"`
