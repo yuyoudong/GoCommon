@@ -129,10 +129,8 @@ const (
 	OperationUpdateBusinessActivityContent Operation = "update_business_activity_content"
 	// 新建逻辑视图
 	OperationCreateLogicView Operation = "create_logic_view"
-	// 修改逻辑视图基本信息
-	OperationUpdateLogicViewBasicInfo Operation = "update_logic_view_basic_info"
-	// 修改逻辑视图字段信息
-	OperationUpdateLogicViewFieldInfo Operation = "update_logic_view_field_info"
+	// 修改逻辑视图
+	OperationUpdateLogicView Operation = "update_logic_view"
 	// 删除逻辑视图
 	OperationDeleteLogicView Operation = "delete_logic_view"
 	// 扫描数据源
@@ -316,9 +314,7 @@ const (
 	// 新建逻辑视图
 	OperationSimplifiedChineseNameCreateLogicView string = "新建逻辑视图"
 	// 修改逻辑视图基本信息
-	OperationSimplifiedChineseNameUpdateLogicViewBasicInfo string = "修改逻辑视图基本信息"
-	// 修改逻辑视图字段信息
-	OperationSimplifiedChineseNameUpdateLogicViewFieldInfo string = "修改逻辑视图字段信息"
+	OperationSimplifiedChineseNameUpdateLogicView string = "修改逻辑视图"
 	// 删除逻辑视图
 	OperationSimplifiedChineseNameDeleteLogicView string = "删除逻辑视图"
 	// 扫描数据源
@@ -495,12 +491,10 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	// 编辑业务活动内容
 	OperationUpdateBusinessActivityContent: OperationSimplifiedChineseNameUpdateBusinessActivityContent,
 
-// 新建逻辑视图
+	// 新建逻辑视图
 	OperationCreateLogicView: OperationSimplifiedChineseNameCreateLogicView,
-	// 修改逻辑视图基本信息
-	OperationUpdateLogicViewBasicInfo: OperationSimplifiedChineseNameUpdateLogicViewBasicInfo,
-	// 修改逻辑视图字段信息
-	OperationUpdateLogicViewFieldInfo: OperationSimplifiedChineseNameUpdateLogicViewFieldInfo,
+	// 修改逻辑视图
+	OperationUpdateLogicView: OperationSimplifiedChineseNameUpdateLogicView,
 	// 删除逻辑视图
 	OperationDeleteLogicView: OperationSimplifiedChineseNameDeleteLogicView,
 	// 扫描数据源
@@ -701,10 +695,8 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationUpdateBusinessActivityContent, auditType: AuditTypeManagement},
 	// 新建逻辑视图
 	{operation: OperationCreateLogicView, auditType: AuditTypeManagement},
-	// 修改逻辑视图基本信息
-	{operation: OperationUpdateLogicViewBasicInfo, auditType: AuditTypeManagement},
-	// 修改逻辑视图字段信息
-	{operation: OperationUpdateLogicViewFieldInfo, auditType: AuditTypeManagement},
+	// 修改逻辑视图
+	{operation: OperationUpdateLogicView, auditType: AuditTypeManagement},
 	// 删除逻辑视图
 	{operation: OperationDeleteLogicView, auditType: AuditTypeManagement},
 	// 扫描数据源
