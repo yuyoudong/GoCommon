@@ -221,6 +221,13 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+
+	// 编辑业务域
+	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "编辑业务流程"
+	// 编辑主题域分组
+	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "编辑业务流程"
+	// 删除主题域分组
+	OperationSimplifiedChineseNameDeleteSubjectDomainGroup string = "编辑业务流程"
 	// 数据标准相关===开始=====
 	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
 	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
@@ -311,6 +318,13 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+
+	// 创建主题域分组
+	OperationCreateSubjectDomainGroup: OperationSimplifiedChineseNameCreateSubjectDomainGroup,
+	// 编辑主题域分组
+	OperationUpdateSubjectDomainGroup: OperationSimplifiedChineseNameUpdateSubjectDomainGroup,
+	// 删除主题域分组
+	OperationDeleteSubjectDomainGroup: OperationSimplifiedChineseNameDeleteSubjectDomainGroup,
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
 	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
@@ -423,6 +437,13 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+
+	// 创建主题域分组
+	{operation: OperationCreateSubjectDomainGroup, auditType: AuditTypeManagement},
+	// 编辑主题域分组
+	{operation: OperationUpdateSubjectDomainGroup, auditType: AuditTypeManagement},
+	// 删除主题域分组
+	{operation: OperationDeleteSubjectDomainGroup, auditType: AuditTypeManagement},
 
 	// 数据标准相关===开始====
 	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},
