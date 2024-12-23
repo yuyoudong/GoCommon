@@ -20,7 +20,7 @@ func NewBigDataDriven(httpClient *http.Client) driven.Driven {
 }
 
 func (d *DrivenImpl) QueryRecLabelList(ctx context.Context, req *driven.QueryRecommendLabelReq) (*driven.QueryRecommendLabelResp, error) {
-	path := "/api/af-sailor/v1/internal/recommend/label"
+	path := "/api/internal/af-sailor/v1/recommend/label"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[driven.QueryRecommendLabelResp](ctx, d.httpClient, http.MethodPost, url, req)
