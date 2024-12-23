@@ -35,6 +35,8 @@ const (
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
+	// 数据下载
+	OperationDataPreview Operation = "data_preview"
 	// 创建维度模型
 	OperationCreateDimensionModel Operation = "create_dimension_model"
 	// 修改维度模型基本信息
@@ -51,6 +53,52 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 创建业务域分组
+	OperationCreateBusinessDomainGroup Operation = "create_business_domain_group"
+	// 编辑业务域分组
+	OperationUpdateBusinessDomainGroup Operation = "update_business_domain_group"
+	// 删除业务域分组
+	OperationDeleteBusinessDomainGroup Operation = "delete_business_domain_group"
+	// 创建业务域
+	OperationCreateBusinessDomain Operation = "create_business_domain"
+	// 编辑业务域
+	OperationUpdateBusinessDomain Operation = "update_business_domain"
+	// 删除业务域
+	OperationDeleteBusinessDomain Operation = "delete_business_domain"
+	// 创建业务流程
+	OperationCreateBusinessProcess Operation = "create_business_process"
+	// 编辑业务流程
+	OperationUpdateBusinessProcess Operation = "update_business_process"
+	// 删除业务流程
+	OperationDeleteBusinessProcess Operation = "delete_business_process"
+	// 创建业务模型
+	OperationCreateBusinessModel Operation = "create_business_model"
+	// 编辑业务模型
+	OperationUpdateBusinessModel Operation = "update_business_model"
+	// 删除业务模型
+	OperationDeleteBusinessModel Operation = "delete_business_model"
+	// 创建业务表
+	OperationCreateBusinessForms Operation = "create_business_form"
+	// 编辑业务表
+	OperationUpdateBusinessForms Operation = "update_business_form"
+	// 删除业务表
+	OperationDeleteBusinessForms Operation = "delete_business_form"
+	// 修改业务表表结构
+	OperationUpdateBusinessFormsContent Operation = "update_business_from_content"
+	// 创建业务流程图
+	OperationCreateBusinessFlowcharts Operation = "create_business_flowcharts"
+	// 编辑业务流程图
+	OperationUpdateBusinessFlowcharts Operation = "update_business_flowcharts"
+	// 删除业务流程图
+	OperationDeleteBusinessFlowcharts Operation = "delete_business_flowcharts"
+	// 修改业务流程图内容
+	OperationUpdateBusinessFlowchartsContent Operation = "update_business_flowcharts_content"
+	// 创建业务指标
+	OperationCreateBusinessIndicator Operation = "create_business_indicator"
+	// 编辑业务指标
+	OperationUpdateBusinessIndicator Operation = "update_business_indicator"
+	// 删除业务指标
+	OperationDeleteBusinessIndicator Operation = "delete_business_indicator"
 	// 创建主题域分组
 	OperationCreateSubjectDomainGroup Operation = "create_subject_domain_group"
 	// 编辑主题域分组
@@ -65,28 +113,20 @@ const (
 	OperationDeleteSubjectDomain Operation = "delete_subject_domain"
 	// 创建业务对象
 	OperationCreateBusinessObject Operation = "create_business_object"
-	// 编辑业务对象
+	// 编辑业务对象基本信息
 	OperationUpdateBusinessObject Operation = "update_business_object"
 	// 删除业务对象
 	OperationDeleteBusinessObject Operation = "delete_business_object"
+	// 编辑业务对象内容
+	OperationUpdateBusinessObjectContent Operation = "update_business_object_content"
 	// 创建业务活动
 	OperationCreateBusinessActivity Operation = "create_business_activity"
-	// 编辑业务活动
+	// 编辑业务活动基本信息
 	OperationUpdateBusinessActivity Operation = "update_business_activity"
 	// 删除业务活动
 	OperationDeleteBusinessActivity Operation = "delete_business_activity"
-	// 创建逻辑实体
-	OperationCreateLogicEntity Operation = "create_logic_entity"
-	// 编辑逻辑实体
-	OperationUpdateLogicEntity Operation = "update_logic_entity"
-	// 删除逻辑实体
-	OperationDeleteLogicEntity Operation = "delete_logic_entity"
-	// 创建属性
-	OperationCreateAttribute Operation = "create_attribute"
-	// 编辑属性
-	OperationUpdateAttribute Operation = "update_attribute"
-	// 删除属性
-	OperationDeleteAttribute Operation = "delete_attribute"
+	// 编辑业务活动内容
+	OperationUpdateBusinessActivityContent Operation = "update_business_activity_content"
 
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API          Operation = "create_dataelement_api"
@@ -163,6 +203,8 @@ const (
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
+	// 逻辑视图数据预览
+	OperationSimplifiedCDataPreview string = "逻辑视图数据预览"
 	// 创建维度模型
 	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
 	// 修改维度模型基本信息
@@ -179,6 +221,13 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+
+	// 编辑业务域
+	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "编辑业务流程"
+	// 编辑主题域分组
+	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "编辑业务流程"
+	// 删除主题域分组
+	OperationSimplifiedChineseNameDeleteSubjectDomainGroup string = "编辑业务流程"
 	// 数据标准相关===开始=====
 	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
 	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
@@ -251,6 +300,8 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 逻辑视图数据预览
+	OperationDataPreview: OperationSimplifiedCDataPreview,
 	// 创建维度模型
 	OperationCreateDimensionModel: OperationSimplifiedChineseNameCreateDimensionModel,
 	// 修改维度模型基本信息
@@ -267,6 +318,13 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+
+	// 创建主题域分组
+	OperationCreateSubjectDomainGroup: OperationSimplifiedChineseNameCreateSubjectDomainGroup,
+	// 编辑主题域分组
+	OperationUpdateSubjectDomainGroup: OperationSimplifiedChineseNameUpdateSubjectDomainGroup,
+	// 删除主题域分组
+	OperationDeleteSubjectDomainGroup: OperationSimplifiedChineseNameDeleteSubjectDomainGroup,
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
 	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
@@ -359,6 +417,8 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteDataDownloadTask, auditType: AuditTypeOperation},
 	// 下载数据
 	{operation: OperationDataDownload, auditType: AuditTypeOperation},
+	// 下载数据
+	{operation: OperationDataPreview, auditType: AuditTypeOperation},
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
@@ -377,6 +437,13 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+
+	// 创建主题域分组
+	{operation: OperationCreateSubjectDomainGroup, auditType: AuditTypeManagement},
+	// 编辑主题域分组
+	{operation: OperationUpdateSubjectDomainGroup, auditType: AuditTypeManagement},
+	// 删除主题域分组
+	{operation: OperationDeleteSubjectDomainGroup, auditType: AuditTypeManagement},
 
 	// 数据标准相关===开始====
 	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},

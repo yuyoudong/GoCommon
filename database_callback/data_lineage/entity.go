@@ -23,6 +23,7 @@ type Content struct {
 
 // LineageTable   血缘图谱的表
 type LineageTable struct {
+	UniqueID       string `json:"unique_id"`
 	UUID           string `json:"uuid"`
 	BusinessName   string `json:"business_name"`
 	TechnicalName  string `json:"technical_name"`
@@ -32,8 +33,6 @@ type LineageTable struct {
 	UpdatedAt      string `json:"updated_at"`
 	DatasourceID   string `json:"datasource_id"`
 	DatasourceName string `json:"datasource_name"`
-	FormViewID     string `json:"form_view_id"`
-	MetadataFormId string `json:"metadata_form_id"`
 	OwnerId        string `json:"owner_id"`
 	OwnerName      string `json:"owner_name"`
 	DepartmentID   string `json:"department_id"`
@@ -44,7 +43,6 @@ type LineageTable struct {
 	CatalogName    string `json:"catalog_name"`
 	CatalogAddr    string `json:"catalog_addr"`
 	CatalogType    string `json:"catalog_type"`
-	UniqueID       string `json:"unique_id"`
 	DataViewSource string `json:"-"`
 }
 
@@ -58,7 +56,7 @@ type LineageField struct {
 	BusinessName    string `json:"business_name"`
 	TechnicalName   string `json:"technical_name"`
 	Comment         string `json:"comment"`
-	DataType        string `json:"table_type"`
+	DataType        string `json:"data_type"`
 	PrimaryKey      int8   `json:"primary_key"`
 	TableUniqueID   string `json:"table_unique_id"`
 	CreatedAt       string `json:"created_at"`
