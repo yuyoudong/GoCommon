@@ -35,6 +35,8 @@ const (
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
+	// 数据下载
+	OperationDataPreview Operation = "data_preview"
 	// 创建维度模型
 	OperationCreateDimensionModel Operation = "create_dimension_model"
 	// 修改维度模型基本信息
@@ -201,6 +203,8 @@ const (
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
+	// 逻辑视图数据预览
+	OperationSimplifiedCDataPreview string = "逻辑视图数据预览"
 	// 创建维度模型
 	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
 	// 修改维度模型基本信息
@@ -289,6 +293,8 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 逻辑视图数据预览
+	OperationDataPreview: OperationSimplifiedCDataPreview,
 	// 创建维度模型
 	OperationCreateDimensionModel: OperationSimplifiedChineseNameCreateDimensionModel,
 	// 修改维度模型基本信息
@@ -397,6 +403,8 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteDataDownloadTask, auditType: AuditTypeOperation},
 	// 下载数据
 	{operation: OperationDataDownload, auditType: AuditTypeOperation},
+	// 下载数据
+	{operation: OperationDataPreview, auditType: AuditTypeOperation},
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
