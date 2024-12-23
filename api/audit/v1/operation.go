@@ -51,6 +51,52 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 创建业务域分组
+	OperationCreateBusinessDomainGroup Operation = "create_business_domain_group"
+	// 编辑业务域分组
+	OperationUpdateBusinessDomainGroup Operation = "update_business_domain_group"
+	// 删除业务域分组
+	OperationDeleteBusinessDomainGroup Operation = "delete_business_domain_group"
+	// 创建业务域
+	OperationCreateBusinessDomain Operation = "create_business_domain"
+	// 编辑业务域
+	OperationUpdateBusinessDomain Operation = "update_business_domain"
+	// 删除业务域
+	OperationDeleteBusinessDomain Operation = "delete_business_domain"
+	// 创建业务流程
+	OperationCreateBusinessProcess Operation = "create_business_process"
+	// 编辑业务流程
+	OperationUpdateBusinessProcess Operation = "update_business_process"
+	// 删除业务流程
+	OperationDeleteBusinessProcess Operation = "delete_business_process"
+	// 创建业务模型
+	OperationCreateBusinessModel Operation = "create_business_model"
+	// 编辑业务模型
+	OperationUpdateBusinessModel Operation = "update_business_model"
+	// 删除业务模型
+	OperationDeleteBusinessModel Operation = "delete_business_model"
+	// 创建业务表
+	OperationCreateBusinessForms Operation = "create_business_form"
+	// 编辑业务表
+	OperationUpdateBusinessForms Operation = "update_business_form"
+	// 删除业务表
+	OperationDeleteBusinessForms Operation = "delete_business_form"
+	// 修改业务表表结构
+	OperationUpdateBusinessFormsContent Operation = "update_business_from_content"
+	// 创建业务流程图
+	OperationCreateBusinessFlowcharts Operation = "create_business_flowcharts"
+	// 编辑业务流程图
+	OperationUpdateBusinessFlowcharts Operation = "update_business_flowcharts"
+	// 删除业务流程图
+	OperationDeleteBusinessFlowcharts Operation = "delete_business_flowcharts"
+	// 修改业务流程图内容
+	OperationUpdateBusinessFlowchartsContent Operation = "update_business_flowcharts_content"
+	// 创建业务指标
+	OperationCreateBusinessIndicator Operation = "create_business_indicator"
+	// 编辑业务指标
+	OperationUpdateBusinessIndicator Operation = "update_business_indicator"
+	// 删除业务指标
+	OperationDeleteBusinessIndicator Operation = "delete_business_indicator"
 	// 创建主题域分组
 	OperationCreateSubjectDomainGroup Operation = "create_subject_domain_group"
 	// 编辑主题域分组
@@ -65,28 +111,20 @@ const (
 	OperationDeleteSubjectDomain Operation = "delete_subject_domain"
 	// 创建业务对象
 	OperationCreateBusinessObject Operation = "create_business_object"
-	// 编辑业务对象
+	// 编辑业务对象基本信息
 	OperationUpdateBusinessObject Operation = "update_business_object"
 	// 删除业务对象
 	OperationDeleteBusinessObject Operation = "delete_business_object"
+	// 编辑业务对象内容
+	OperationUpdateBusinessObjectContent Operation = "update_business_object_content"
 	// 创建业务活动
 	OperationCreateBusinessActivity Operation = "create_business_activity"
-	// 编辑业务活动
+	// 编辑业务活动基本信息
 	OperationUpdateBusinessActivity Operation = "update_business_activity"
 	// 删除业务活动
 	OperationDeleteBusinessActivity Operation = "delete_business_activity"
-	// 创建逻辑实体
-	OperationCreateLogicEntity Operation = "create_logic_entity"
-	// 编辑逻辑实体
-	OperationUpdateLogicEntity Operation = "update_logic_entity"
-	// 删除逻辑实体
-	OperationDeleteLogicEntity Operation = "delete_logic_entity"
-	// 创建属性
-	OperationCreateAttribute Operation = "create_attribute"
-	// 编辑属性
-	OperationUpdateAttribute Operation = "update_attribute"
-	// 删除属性
-	OperationDeleteAttribute Operation = "delete_attribute"
+	// 编辑业务活动内容
+	OperationUpdateBusinessActivityContent Operation = "update_business_activity_content"
 
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API          Operation = "create_dataelement_api"
