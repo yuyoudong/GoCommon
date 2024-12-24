@@ -86,7 +86,9 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 
 			userInfo := &middleware.User{ID: id, Name: name, UserType: interception.TokenTypeClient}
 			// 保存访问者到 Context 用于鉴权
-			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID})
+			subject := &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID}
+			interception.SetGinContextWithAuthServiceSubject(c, subject)
+			c.Request = c.Request.WithContext(interception.NewContextWithAuthServiceSubject(c.Request.Context(), subject))
 			c.Set(interception.InfoName, userInfo)
 			c.Set(interception.Token, tokenID)
 			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
@@ -102,8 +104,9 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			return
 		}
 		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos, UserType: interception.TokenTypeUser}
-		// 保存访问者到 Context 用于鉴权
-		interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectUser, ID: userInfo.ID})
+		subject := &v1.Subject{Type: v1.SubjectUser, ID: userInfo.ID}
+		interception.SetGinContextWithAuthServiceSubject(c, subject)
+		c.Request = c.Request.WithContext(interception.NewContextWithAuthServiceSubject(c.Request.Context(), subject))
 		c.Set(interception.InfoName, userInfo)
 		c.Set(interception.Token, tokenID)
 		c.Set(interception.TokenType, interception.TokenTypeUser)

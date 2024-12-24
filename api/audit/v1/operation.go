@@ -29,13 +29,21 @@ const (
 	OperationDeleteAPI Operation = "delete_api"
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo Operation = "get_api_auth_info"
+	// 申请接口权限
+	OperationRequestAPIAuthorization = "request_api_authorization"
+	// 授权接口权限
+	OperationAuthorizeAPI Operation = "authorize_api"
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask Operation = "create_data_download_task"
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization Operation = "request_data_view_authorization"
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView Operation = "authorize_data_view"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
-	// 数据下载
+	// 预览逻辑视图数据
 	OperationDataPreview Operation = "data_preview"
 	// 创建维度模型
 	OperationCreateDimensionModel Operation = "create_dimension_model"
@@ -53,6 +61,10 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization Operation = "request_indicator_authorization"
+	// 授权指标权限
+	OperationAuthorizeIndicator Operation = "authorize_indicator"
 	// 创建业务域分组
 	OperationCreateBusinessDomainGroup Operation = "create_business_domain_group"
 	// 编辑业务域分组
@@ -127,6 +139,20 @@ const (
 	OperationDeleteBusinessActivity Operation = "delete_business_activity"
 	// 编辑业务活动内容
 	OperationUpdateBusinessActivityContent Operation = "update_business_activity_content"
+	// 新建逻辑视图
+	OperationCreateLogicView Operation = "create_logic_view"
+	// 修改逻辑视图
+	OperationUpdateLogicView Operation = "update_logic_view"
+	// 删除逻辑视图
+	OperationDeleteLogicView Operation = "delete_logic_view"
+	// 扫描数据源
+	OperationScanDataSource Operation = "scan_data_source"
+	// 上线逻辑视图
+	OperationOnlineLogicView Operation = "online_logic_view"
+	// 下线逻辑视图
+	OperationOfflineLogicView Operation = "offline_logic_view"
+	// 发布逻辑视图
+	OperationPublishLogicView Operation = "publish_logic_view"
 
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API          Operation = "create_dataelement_api"
@@ -171,7 +197,6 @@ const (
 	STD_BATCH_DOWN_FILE_API         Operation = "std_batch_down_file_api"
 	STD_DICT_RULE_RELATION_FILE_API Operation = "std_dict_rule_relation_file_api"
 	// 数据标准相关======结束=====
-
 )
 
 // Operation 的简体中文名称
@@ -197,14 +222,22 @@ const (
 	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
 	// 查看接口调用信息
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
+	// 申请接口权限
+	OperationSimplifiedChineseNameRequestAPIAuthorization string = "申请接口权限"
+	// 授权接口权限
+	OperationSimplifiedChineseNameAuthorizeAPI string = "授权接口"
 	// 创建数据下载任务
 	OperationSimplifiedChineseNameCreateDataDownloadTask string = "新建逻辑视图下载任务"
 	// 删除数据下载任务
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
-	// 逻辑视图数据预览
-	OperationSimplifiedCDataPreview string = "逻辑视图数据预览"
+	// 申请逻辑视图权限
+	OperationSimplifiedChineseNameRequestDataViewAuthorization string = "申请逻辑视图权限"
+	// 授权逻辑视图权限
+	OperationSimplifiedChineseNameAuthorizeDataView string = "授权逻辑视图"
+	// 预览逻辑视图数据
+	OperationSimplifiedCDataPreview string = "预览逻辑视图数据"
 	// 创建维度模型
 	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
 	// 修改维度模型基本信息
@@ -221,82 +254,100 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+	// 申请指标权限
+	OperationSimplifiedChineseNameRequestIndicatorAuthorization string = "申请指标权限"
+	// 授权指标权限
+	OperationSimplifiedChineseNameAuthorizeIndicator string = "授权指标"
 
 	// 创建业务域分组
-	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "创建业务域分组"
+	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "新建业务域分组"
 	// 编辑业务域分组
-	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "编辑业务域分组"
+	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "修改业务域分组"
 	// 删除业务域分组
 	OperationSimplifiedChineseNameDeleteBusinessDomainGroup string = "删除业务域分组"
 	// 创建业务域
-	OperationSimplifiedChineseNameCreateBusinessDomain string = "创建业务域"
+	OperationSimplifiedChineseNameCreateBusinessDomain string = "新建业务域"
 	// 编辑业务域
-	OperationSimplifiedChineseNameUpdateBusinessDomain string = "编辑业务域"
+	OperationSimplifiedChineseNameUpdateBusinessDomain string = "修改业务域"
 	// 删除业务域
 	OperationSimplifiedChineseNameDeleteBusinessDomain string = "删除业务域"
 	// 创建业务流程
-	OperationSimplifiedChineseNameCreateBusinessProcess string = "创建业务流程"
+	OperationSimplifiedChineseNameCreateBusinessProcess string = "新建业务流程"
 	// 编辑业务流程
-	OperationSimplifiedChineseNameUpdateBusinessProcess string = "编辑业务流程"
+	OperationSimplifiedChineseNameUpdateBusinessProcess string = "修改业务流程"
 	// 删除业务流程
 	OperationSimplifiedChineseNameDeleteBusinessProcess string = "删除业务流程"
 	// 创建业务模型
-	OperationSimplifiedChineseNameCreateBusinessModel string = "创建业务模型"
+	OperationSimplifiedChineseNameCreateBusinessModel string = "新建业务模型"
 	// 编辑业务模型
-	OperationSimplifiedChineseNameUpdateBusinessModel string = "编辑业务模型"
+	OperationSimplifiedChineseNameUpdateBusinessModel string = "修改业务模型"
 	// 删除业务模型
 	OperationSimplifiedChineseNameDeleteBusinessModel string = "删除业务模型"
 	// 创建业务表
-	OperationSimplifiedChineseNameCreateBusinessForms string = "创建业务表"
+	OperationSimplifiedChineseNameCreateBusinessForms string = "新建业务表"
 	// 编辑业务表
-	OperationSimplifiedChineseNameUpdateBusinessForms string = "编辑业务表"
+	OperationSimplifiedChineseNameUpdateBusinessForms string = "修改业务表基本信息"
 	// 删除业务表
 	OperationSimplifiedChineseNameDeleteBusinessForms string = "删除业务表"
 	// 修改业务表表结构
 	OperationSimplifiedChineseNameUpdateBusinessFormsContent string = "修改业务表表结构"
 	// 创建业务流程图
-	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "创建业务流程图"
+	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "新建流程图"
 	// 编辑业务流程图
-	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "编辑业务流程图"
+	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "修改流程图基本信息"
 	// 删除业务流程图
-	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除业务流程图"
+	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除流程图"
 	// 修改业务流程图内容
-	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改业务流程图内容"
+	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改流程图内容"
 	// 创建业务指标
-	OperationSimplifiedChineseNameCreateBusinessIndicator string = "创建业务指标"
+	OperationSimplifiedChineseNameCreateBusinessIndicator string = "新建业务指标"
 	// 编辑业务指标
-	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "编辑业务指标"
+	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "修改业务指标"
 	// 删除业务指标
 	OperationSimplifiedChineseNameDeleteBusinessIndicator string = "删除业务指标"
 	// 创建主题域分组
-	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "创建主题域分组"
+	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "新建主题域分组"
 	// 编辑主题域分组
-	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "编辑主题域分组"
+	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "修改主题域分组"
 	// 删除主题域分组
 	OperationSimplifiedChineseNameDeleteSubjectDomainGroup string = "删除主题域分组"
 	// 创建主题域
-	OperationSimplifiedChineseNameCreateSubjectDomain string = "创建主题域"
+	OperationSimplifiedChineseNameCreateSubjectDomain string = "新建主题域"
 	// 编辑主题域
-	OperationSimplifiedChineseNameUpdateSubjectDomain string = "编辑主题域"
+	OperationSimplifiedChineseNameUpdateSubjectDomain string = "修改主题域"
 	// 删除主题域
 	OperationSimplifiedChineseNameDeleteSubjectDomain string = "删除主题域"
 	// 创建业务对象
-	OperationSimplifiedChineseNameCreateBusinessObject string = "创建业务对象"
+	OperationSimplifiedChineseNameCreateBusinessObject string = "新建业务对象"
 	// 编辑业务对象基本信息
-	OperationSimplifiedChineseNameUpdateBusinessObject string = "编辑业务对象基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessObject string = "修改业务对象基本信息"
 	// 删除业务对象
 	OperationSimplifiedChineseNameDeleteBusinessObject string = "删除业务对象"
 	// 编辑业务对象内容
-	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "编辑业务对象内容"
+	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "修改业务对象内容"
 	// 创建业务活动
-	OperationSimplifiedChineseNameCreateBusinessActivity string = "创建业务活动"
+	OperationSimplifiedChineseNameCreateBusinessActivity string = "新建业务活动"
 	// 编辑业务活动基本信息
-	OperationSimplifiedChineseNameUpdateBusinessActivity string = "编辑业务活动基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessActivity string = "修改业务活动基本信息"
 	// 删除业务活动
 	OperationSimplifiedChineseNameDeleteBusinessActivity string = "删除业务活动"
 	// 编辑业务活动内容
-	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "编辑业务活动内容"
+	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "修改业务活动内容"
 
+	// 新建逻辑视图
+	OperationSimplifiedChineseNameCreateLogicView string = "新建逻辑视图"
+	// 修改逻辑视图基本信息
+	OperationSimplifiedChineseNameUpdateLogicView string = "修改逻辑视图"
+	// 删除逻辑视图
+	OperationSimplifiedChineseNameDeleteLogicView string = "删除逻辑视图"
+	// 扫描数据源
+	OperationSimplifiedChineseNameScanDataSource string = "扫描数据源"
+	// 上线逻辑视图
+	OperationSimplifiedChineseNameOnlineLogicView string = "上线逻辑视图"
+	// 下线逻辑视图
+	OperationSimplifiedChineseNameOfflineLogicView string = "下线逻辑视图"
+	// 发布逻辑视图
+	OperationSimplifiedChineseNamePublishLogicView string = "发布逻辑视图"
 	// 数据标准相关===开始=====
 	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
 	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
@@ -363,12 +414,20 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo: OperationSimplifiedChineseNameGetAPIAuthInfo,
+	// 申请接口权限
+	OperationRequestAPIAuthorization: OperationSimplifiedChineseNameRequestAPIAuthorization,
+	// 授权接口权限
+	OperationAuthorizeAPI: OperationSimplifiedChineseNameAuthorizeAPI,
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask: OperationSimplifiedChineseNameCreateDataDownloadTask,
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization: OperationSimplifiedChineseNameRequestDataViewAuthorization,
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView: OperationSimplifiedChineseNameAuthorizeDataView,
 	// 逻辑视图数据预览
 	OperationDataPreview: OperationSimplifiedCDataPreview,
 	// 创建维度模型
@@ -387,8 +446,12 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization: OperationSimplifiedChineseNameRequestIndicatorAuthorization,
+	// 授权指标权限
+	OperationAuthorizeIndicator: OperationSimplifiedChineseNameAuthorizeIndicator,
 
-    // 创建业务域分组
+	// 创建业务域分组
 	OperationCreateBusinessDomainGroup: OperationSimplifiedChineseNameCreateBusinessDomainGroup,
 	// 编辑业务域分组
 	OperationUpdateBusinessDomainGroup: OperationSimplifiedChineseNameUpdateBusinessDomainGroup,
@@ -463,6 +526,20 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	// 编辑业务活动内容
 	OperationUpdateBusinessActivityContent: OperationSimplifiedChineseNameUpdateBusinessActivityContent,
 
+	// 新建逻辑视图
+	OperationCreateLogicView: OperationSimplifiedChineseNameCreateLogicView,
+	// 修改逻辑视图
+	OperationUpdateLogicView: OperationSimplifiedChineseNameUpdateLogicView,
+	// 删除逻辑视图
+	OperationDeleteLogicView: OperationSimplifiedChineseNameDeleteLogicView,
+	// 扫描数据源
+	OperationScanDataSource: OperationSimplifiedChineseNameScanDataSource,
+	// 上线逻辑视图
+	OperationOnlineLogicView: OperationSimplifiedChineseNameOnlineLogicView,
+	// 下线逻辑视图
+	OperationOfflineLogicView: OperationSimplifiedChineseNameOfflineLogicView,
+	// 发布逻辑视图
+	OperationPublishLogicView: OperationSimplifiedChineseNamePublishLogicView,
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
 	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
@@ -548,6 +625,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
 	// 查看接口调用信息
 	{operation: OperationGetAPIAuthInfo, auditType: AuditTypeOperation},
+	// 申请接口权限
+	{operation: OperationRequestAPIAuthorization, auditType: AuditTypeOperation},
+	// 授权接口权限
+	{operation: OperationAuthorizeAPI, auditType: AuditTypeOperation},
 
 	// 创建数据下载任务
 	{operation: OperationCreateDataDownloadTask, auditType: AuditTypeOperation},
@@ -557,6 +638,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDataDownload, auditType: AuditTypeOperation},
 	// 下载数据
 	{operation: OperationDataPreview, auditType: AuditTypeOperation},
+	// 申请逻辑视图权限
+	{operation: OperationRequestDataViewAuthorization, auditType: AuditTypeOperation},
+	// 授权逻辑视图权限
+	{operation: OperationAuthorizeDataView, auditType: AuditTypeOperation},
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
@@ -575,6 +660,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+	// 申请指标权限
+	{operation: OperationRequestIndicatorAuthorization, auditType: AuditTypeOperation},
+	// 授权指标权限
+	{operation: OperationAuthorizeIndicator, auditType: AuditTypeOperation},
 
 	// 创建业务域分组
 	{operation: OperationCreateBusinessDomainGroup, auditType: AuditTypeManagement},
@@ -651,7 +740,20 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteBusinessActivity, auditType: AuditTypeManagement},
 	// 编辑业务活动内容
 	{operation: OperationUpdateBusinessActivityContent, auditType: AuditTypeManagement},
-
+	// 新建逻辑视图
+	{operation: OperationCreateLogicView, auditType: AuditTypeManagement},
+	// 修改逻辑视图
+	{operation: OperationUpdateLogicView, auditType: AuditTypeManagement},
+	// 删除逻辑视图
+	{operation: OperationDeleteLogicView, auditType: AuditTypeManagement},
+	// 扫描数据源
+	{operation: OperationScanDataSource, auditType: AuditTypeManagement},
+	// 上线逻辑视图
+	{operation: OperationOnlineLogicView, auditType: AuditTypeManagement},
+	// 下线逻辑视图
+	{operation: OperationOfflineLogicView, auditType: AuditTypeManagement},
+	// 发布逻辑视图
+	{operation: OperationPublishLogicView, auditType: AuditTypeManagement},
 	// 数据标准相关===开始====
 	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},
 	{operation: EXPORT_DATAELEMENT_API, auditType: AuditTypeOperation},
