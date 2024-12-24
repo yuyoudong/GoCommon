@@ -35,7 +35,7 @@ const (
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
-	// 数据下载
+	// 预览逻辑视图数据
 	OperationDataPreview Operation = "data_preview"
 	// 创建维度模型
 	OperationCreateDimensionModel Operation = "create_dimension_model"
@@ -203,8 +203,8 @@ const (
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
-	// 逻辑视图数据预览
-	OperationSimplifiedCDataPreview string = "逻辑视图数据预览"
+	// 预览逻辑视图数据
+	OperationSimplifiedCDataPreview string = "预览逻辑视图数据"
 	// 创建维度模型
 	OperationSimplifiedChineseNameCreateDimensionModel string = "新建维度模型"
 	// 修改维度模型基本信息
