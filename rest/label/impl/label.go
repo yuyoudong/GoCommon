@@ -29,3 +29,14 @@ func (d *DrivenImpl) QueryRecLabelList(ctx context.Context, req *driven.QueryRec
 	}
 	return &resp, err
 }
+
+func (d *DrivenImpl) GetLabelByIds(ctx context.Context, ids []string) (*driven.LabelListResp, error) {
+	path := "/api/internal/basic-bigdata-service/v1/label/getByIds"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.LabelListResp](ctx, d.httpClient, http.MethodGet, url, ids)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}
