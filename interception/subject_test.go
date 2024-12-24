@@ -10,6 +10,17 @@ import (
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 )
 
+func TestNewContextWithAuthSubject(t *testing.T) {
+	ctx := context.Background()
+
+	s := &v1.Subject{Type: v1.SubjectUser, ID: "00000000-0000-0000-0000-000000000000"}
+
+	ctx = NewContextWithAuthServiceSubject(ctx, s)
+
+	got := ctx.Value(contextKeyAuthServiceSubject{})
+	assert.Same(t, s, got)
+}
+
 func TestSetGinContextWithAuthServiceSubject(t *testing.T) {
 	c := &gin.Context{}
 
@@ -17,7 +28,7 @@ func TestSetGinContextWithAuthServiceSubject(t *testing.T) {
 
 	SetGinContextWithAuthServiceSubject(c, s)
 
-	assert.Equal(t, s, c.Keys[contextKeyAuthServiceSubject], "incorrect: gin.Context.Keys[contextKeyAuthServiceSubject]")
+	assert.Equal(t, s, c.Keys[contextKeyAuthServiceSubjectString], "incorrect: gin.Context.Keys[contextKeyAuthServiceSubject]")
 }
 
 func TestAuthServiceSubjectFromContext(t *testing.T) {
@@ -35,13 +46,13 @@ func TestAuthServiceSubjectFromContext(t *testing.T) {
 		wantErr error
 	}{
 		{
-			name: "gin.Context",
-			args: args{ctx: &gin.Context{Keys: map[string]any{contextKeyAuthServiceSubject: subject0}}},
+			name: "context.Context struct",
+			args: args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubject{}, subject0)},
 			want: subject0,
 		},
 		{
-			name: "context.Context",
-			args: args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubject, subject1)},
+			name: "context.Context string",
+			args: args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubjectString, subject1)},
 			want: subject1,
 		},
 		{
@@ -50,8 +61,13 @@ func TestAuthServiceSubjectFromContext(t *testing.T) {
 			wantErr: ErrNotExist,
 		},
 		{
-			name:    "unexpected type",
-			args:    args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubject, "subject")},
+			name:    "context.Context struct unexpected type",
+			args:    args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubject{}, "subject")},
+			wantErr: ErrUnexpectedType,
+		},
+		{
+			name:    "context.Context string unexpected type",
+			args:    args{ctx: context.WithValue(context.Background(), contextKeyAuthServiceSubjectString, "subject")},
 			wantErr: ErrUnexpectedType,
 		},
 	}

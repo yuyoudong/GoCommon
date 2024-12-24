@@ -15,6 +15,7 @@ import (
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
 	hydra_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
+	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
 	scene_analysis_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis/impl"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
@@ -38,6 +39,8 @@ var Rest = wire.NewSet(
 	workflow_impl.NewWorkflowDriven,
 	virtual_engine_impl.NewDrivenImpl,
 	hydra_impl.NewHydraByService,
+	hydra_impl.NewHydraByService,
+	label_impl.NewBigDataDriven,
 )
 
 // Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
@@ -61,4 +64,5 @@ var Common = wire.NewSet(
 	httpclient.NewMiddlewareHTTPClient,
 	user_management.NewUserMgntByService,
 	middlewareImpl.NewMiddleware,
+	label_impl.NewBigDataDriven,
 )

@@ -41,24 +41,8 @@ func fromStdContext(ctx context.Context) (Logger, error) {
 // CustomContext is an interface to an abstract non context.Context
 // implementation.
 type CustomContext interface {
-	Get(key string) (value any, exists bool)
+	context.Context
 	Set(key string, value any)
-}
-
-// fromCustomContext returns a Logger from ctx or an error if no Logger is
-// found.
-func fromCustomContext(ctx CustomContext) (Logger, error) {
-	v, exists := ctx.Get(contextKey{}.String())
-	if !exists {
-		return Logger{}, ErrNotFound
-	}
-
-	l, ok := v.(Logger)
-	if !ok {
-		return Logger{}, ErrUnexpectedType
-	}
-
-	return l, nil
 }
 
 // SetCustomContext sets the logger in the context.
@@ -68,18 +52,19 @@ func SetCustomContext(ctx CustomContext, logger Logger) {
 
 // FromContext returns a Logger from ctx or an error if no Logger is found.
 func FromContext(ctx context.Context) (Logger, error) {
-	if l, err := fromStdContext(ctx); err == nil {
-		return l, nil
-	} else if !errors.Is(err, ErrNotFound) {
-		return Logger{}, err
-	}
-
-	if cc, ok := ctx.(CustomContext); ok {
-		if l, err := fromCustomContext(cc); err == nil {
-			return l, nil
-		} else if !errors.Is(err, ErrNotFound) {
-			return Logger{}, err
+	for _, k := range []any{
+		contextKey{},
+		contextKey{}.String(),
+	} {
+		v := ctx.Value(k)
+		if v == nil {
+			continue
 		}
+		l, ok := v.(Logger)
+		if !ok {
+			return Logger{}, ErrUnexpectedType
+		}
+		return l, nil
 	}
 
 	return Logger{}, ErrNotFound
