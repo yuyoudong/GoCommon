@@ -61,6 +61,7 @@ type ServiceConfig struct {
 	// AnyRobot host, such as https://anyrobot.example.org
 	AnyRobotHost      string `env:"ANYROBOT_HOST"`
 	VirtualEngineHost string `env:"VIRTUAL_ENGINE_HOST"`
+	AfSailorHost      string `env:"AF_SAILOR_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
@@ -81,6 +82,7 @@ func (s *ServiceConfig) initService() {
 	s.WorkFlowRestHost = schema + "workflow-rest:9800"
 	s.DocAuditRestHost = schema + "doc-audit-rest:9800"
 	s.VirtualEngineHost = schema + "af-vega-gateway:8099"
+	s.AfSailorHost = schema + "af-sailor:9797"
 }
 
 func fixSchema(s string) string {

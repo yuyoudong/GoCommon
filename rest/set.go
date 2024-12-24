@@ -6,9 +6,9 @@ import (
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
 	hydra_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
+	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
-
 	"github.com/google/wire"
 )
 
@@ -21,4 +21,5 @@ var Set = wire.NewSet(
 	data_view_impl.NewDataViewDriven,
 	standardization_impl.NewDriven,
 	hydra_impl.NewHydraByService,
+	label_impl.NewBigDataDriven,
 )

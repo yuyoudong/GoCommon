@@ -56,7 +56,7 @@ type LineageField struct {
 	BusinessName    string `json:"business_name"`
 	TechnicalName   string `json:"technical_name"`
 	Comment         string `json:"comment"`
-	DataType        string `json:"table_type"`
+	DataType        string `json:"data_type"`
 	PrimaryKey      int8   `json:"primary_key"`
 	TableUniqueID   string `json:"table_unique_id"`
 	CreatedAt       string `json:"created_at"`
