@@ -104,7 +104,7 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			return
 		}
 		userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos, UserType: interception.TokenTypeUser}
-		subject := &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID}
+		subject := &v1.Subject{Type: v1.SubjectUser, ID: userInfo.ID}
 		interception.SetGinContextWithAuthServiceSubject(c, subject)
 		c.Request = c.Request.WithContext(interception.NewContextWithAuthServiceSubject(c.Request.Context(), subject))
 		c.Set(interception.InfoName, userInfo)
