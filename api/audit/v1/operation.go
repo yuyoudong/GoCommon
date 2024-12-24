@@ -29,10 +29,18 @@ const (
 	OperationDeleteAPI Operation = "delete_api"
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo Operation = "get_api_auth_info"
+	// 申请接口权限
+	OperationRequestAPIAuthorization = "request_api_authorization"
+	// 授权接口权限
+	OperationAuthorizeAPI Operation = "authorize_api"
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask Operation = "create_data_download_task"
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization Operation = "request_data_view_authorization"
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView Operation = "authorize_data_view"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
 	// 数据下载
@@ -53,6 +61,10 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization Operation = "request_indicator_authorization"
+	// 授权指标权限
+	OperationAuthorizeIndicator Operation = "authorize_indicator"
 	// 创建业务域分组
 	OperationCreateBusinessDomainGroup Operation = "create_business_domain_group"
 	// 编辑业务域分组
@@ -171,7 +183,6 @@ const (
 	STD_BATCH_DOWN_FILE_API         Operation = "std_batch_down_file_api"
 	STD_DICT_RULE_RELATION_FILE_API Operation = "std_dict_rule_relation_file_api"
 	// 数据标准相关======结束=====
-
 )
 
 // Operation 的简体中文名称
@@ -197,12 +208,20 @@ const (
 	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
 	// 查看接口调用信息
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
+	// 申请接口权限
+	OperationSimplifiedChineseNameRequestAPIAuthorization string = "申请接口权限"
+	// 授权接口权限
+	OperationSimplifiedChineseNameAuthorizeAPI string = "授权接口"
 	// 创建数据下载任务
 	OperationSimplifiedChineseNameCreateDataDownloadTask string = "新建逻辑视图下载任务"
 	// 删除数据下载任务
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
+	// 申请逻辑视图权限
+	OperationSimplifiedChineseNameRequestDataViewAuthorization string = "申请逻辑视图权限"
+	// 授权逻辑视图权限
+	OperationSimplifiedChineseNameAuthorizeDataView string = "授权逻辑视图"
 	// 逻辑视图数据预览
 	OperationSimplifiedCDataPreview string = "逻辑视图数据预览"
 	// 创建维度模型
@@ -221,6 +240,10 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+	// 申请指标权限
+	OperationSimplifiedChineseNameRequestIndicatorAuthorization string = "申请指标权限"
+	// 授权指标权限
+	OperationSimplifiedChineseNameAuthorizeIndicator string = "授权指标"
 	// 数据标准相关===开始=====
 	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
 	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
@@ -287,12 +310,20 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo: OperationSimplifiedChineseNameGetAPIAuthInfo,
+	// 申请接口权限
+	OperationRequestAPIAuthorization: OperationSimplifiedChineseNameRequestAPIAuthorization,
+	// 授权接口权限
+	OperationAuthorizeAPI: OperationSimplifiedChineseNameAuthorizeAPI,
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask: OperationSimplifiedChineseNameCreateDataDownloadTask,
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization: OperationSimplifiedChineseNameRequestDataViewAuthorization,
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView: OperationSimplifiedChineseNameAuthorizeDataView,
 	// 逻辑视图数据预览
 	OperationDataPreview: OperationSimplifiedCDataPreview,
 	// 创建维度模型
@@ -311,6 +342,10 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization: OperationSimplifiedChineseNameRequestIndicatorAuthorization,
+	// 授权指标权限
+	OperationAuthorizeIndicator: OperationSimplifiedChineseNameAuthorizeIndicator,
 	// 数据标准相关===开始====
 	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
 	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
@@ -396,6 +431,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
 	// 查看接口调用信息
 	{operation: OperationGetAPIAuthInfo, auditType: AuditTypeOperation},
+	// 申请接口权限
+	{operation: OperationRequestAPIAuthorization, auditType: AuditTypeOperation},
+	// 授权接口权限
+	{operation: OperationAuthorizeAPI, auditType: AuditTypeOperation},
 
 	// 创建数据下载任务
 	{operation: OperationCreateDataDownloadTask, auditType: AuditTypeOperation},
@@ -405,6 +444,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDataDownload, auditType: AuditTypeOperation},
 	// 下载数据
 	{operation: OperationDataPreview, auditType: AuditTypeOperation},
+	// 申请逻辑视图权限
+	{operation: OperationRequestDataViewAuthorization, auditType: AuditTypeOperation},
+	// 授权逻辑视图权限
+	{operation: OperationAuthorizeDataView, auditType: AuditTypeOperation},
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
@@ -423,6 +466,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+	// 申请指标权限
+	{operation: OperationRequestIndicatorAuthorization, auditType: AuditTypeOperation},
+	// 授权指标权限
+	{operation: OperationAuthorizeIndicator, auditType: AuditTypeOperation},
 
 	// 数据标准相关===开始====
 	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},
