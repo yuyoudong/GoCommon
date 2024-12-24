@@ -67,21 +67,24 @@ type fakeCustomContext struct {
 	Data map[string]any
 }
 
-// Get implements CustomContext.
-func (f *fakeCustomContext) Get(key string) (value any, exists bool) {
-	value, exists = f.Data[key]
-	return
-}
+var _ CustomContext = &fakeCustomContext{}
 
 // Set implements CustomContext.
 func (f *fakeCustomContext) Set(key string, value any) {
 	f.Data[key] = value
 }
 
-var (
-	_ CustomContext   = &fakeCustomContext{}
-	_ context.Context = &fakeCustomContext{}
-)
+// Value implements context.Context.
+func (f *fakeCustomContext) Value(key any) any {
+	if k, ok := key.(string); ok {
+		v, ok := f.Data[k]
+		if ok {
+			return v
+		}
+	}
+
+	return f.Context.Value(key)
+}
 
 func TestSetCustomContext(t *testing.T) {
 	logger := New(&fakeLogger{})
@@ -91,41 +94,6 @@ func TestSetCustomContext(t *testing.T) {
 	SetCustomContext(cc, logger)
 
 	assert.Equal(t, logger, cc.Data[contextKey{}.String()])
-}
-
-func Test_fromCustomContext(t *testing.T) {
-	logger := New(&fakeLogger{})
-
-	tests := []struct {
-		name    string
-		ctx     CustomContext
-		want    Logger
-		wantErr error
-	}{
-		{
-			name: "成功",
-			ctx:  &fakeCustomContext{Data: map[string]any{contextKey{}.String(): logger}},
-			want: logger,
-		},
-		{
-			name:    "未找到",
-			ctx:     &fakeCustomContext{Data: make(map[string]any)},
-			wantErr: ErrNotFound,
-		},
-		{
-			name:    "类型错误",
-			ctx:     &fakeCustomContext{Data: map[string]any{contextKey{}.String(): "logger"}},
-			wantErr: ErrUnexpectedType,
-		},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got, err := fromCustomContext(tt.ctx)
-
-			assert.ErrorIs(t, err, tt.wantErr)
-			assert.Equal(t, got, tt.want)
-		})
-	}
 }
 
 func TestFromContext(t *testing.T) {
@@ -138,22 +106,32 @@ func TestFromContext(t *testing.T) {
 		wantErr error
 	}{
 		{
-			name: "from std context",
+			name: "context.Context struct",
 			ctx:  context.WithValue(context.Background(), contextKey{}, logger),
 			want: logger,
 		},
 		{
-			name:    "from std context unexpected type",
-			ctx:     context.WithValue(context.Background(), contextKey{}, "logger"),
+			name:    "context.Context string",
+			ctx:     context.WithValue(context.Background(), contextKey{}.String(), "logger"),
 			wantErr: ErrUnexpectedType,
 		},
 		{
-			name: "from custom context",
+			name: "CustomContext",
 			ctx:  &fakeCustomContext{Data: map[string]any{contextKey{}.String(): logger}, Context: context.Background()},
 			want: logger,
 		},
 		{
-			name:    "from custom context unexpected type",
+			name:    "context.Context struct unexpected type",
+			ctx:     context.WithValue(context.Background(), contextKey{}, "logger"),
+			wantErr: ErrUnexpectedType,
+		},
+		{
+			name:    "context.Context string unexpected type",
+			ctx:     context.WithValue(context.Background(), contextKey{}.String(), "logger"),
+			wantErr: ErrUnexpectedType,
+		},
+		{
+			name:    "CustomContext unexpected type",
 			ctx:     &fakeCustomContext{Data: map[string]any{contextKey{}.String(): "logger"}, Context: context.Background()},
 			wantErr: ErrUnexpectedType,
 		},
