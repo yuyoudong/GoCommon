@@ -237,79 +237,79 @@ const (
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
 
 	// 创建业务域分组
-	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "创建业务域分组"
+	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "新建业务域分组"
 	// 编辑业务域分组
-	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "编辑业务域分组"
+	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "修改业务域分组"
 	// 删除业务域分组
 	OperationSimplifiedChineseNameDeleteBusinessDomainGroup string = "删除业务域分组"
 	// 创建业务域
-	OperationSimplifiedChineseNameCreateBusinessDomain string = "创建业务域"
+	OperationSimplifiedChineseNameCreateBusinessDomain string = "新建业务域"
 	// 编辑业务域
-	OperationSimplifiedChineseNameUpdateBusinessDomain string = "编辑业务域"
+	OperationSimplifiedChineseNameUpdateBusinessDomain string = "修改业务域"
 	// 删除业务域
 	OperationSimplifiedChineseNameDeleteBusinessDomain string = "删除业务域"
 	// 创建业务流程
-	OperationSimplifiedChineseNameCreateBusinessProcess string = "创建业务流程"
+	OperationSimplifiedChineseNameCreateBusinessProcess string = "新建业务流程"
 	// 编辑业务流程
-	OperationSimplifiedChineseNameUpdateBusinessProcess string = "编辑业务流程"
+	OperationSimplifiedChineseNameUpdateBusinessProcess string = "修改业务流程"
 	// 删除业务流程
 	OperationSimplifiedChineseNameDeleteBusinessProcess string = "删除业务流程"
 	// 创建业务模型
-	OperationSimplifiedChineseNameCreateBusinessModel string = "创建业务模型"
+	OperationSimplifiedChineseNameCreateBusinessModel string = "新建业务模型"
 	// 编辑业务模型
-	OperationSimplifiedChineseNameUpdateBusinessModel string = "编辑业务模型"
+	OperationSimplifiedChineseNameUpdateBusinessModel string = "修改业务模型"
 	// 删除业务模型
 	OperationSimplifiedChineseNameDeleteBusinessModel string = "删除业务模型"
 	// 创建业务表
-	OperationSimplifiedChineseNameCreateBusinessForms string = "创建业务表"
+	OperationSimplifiedChineseNameCreateBusinessForms string = "新建业务表"
 	// 编辑业务表
-	OperationSimplifiedChineseNameUpdateBusinessForms string = "编辑业务表"
+	OperationSimplifiedChineseNameUpdateBusinessForms string = "修改业务表基本信息"
 	// 删除业务表
 	OperationSimplifiedChineseNameDeleteBusinessForms string = "删除业务表"
 	// 修改业务表表结构
 	OperationSimplifiedChineseNameUpdateBusinessFormsContent string = "修改业务表表结构"
 	// 创建业务流程图
-	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "创建业务流程图"
+	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "新建流程图"
 	// 编辑业务流程图
-	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "编辑业务流程图"
+	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "修改流程图基本信息"
 	// 删除业务流程图
-	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除业务流程图"
+	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除流程图"
 	// 修改业务流程图内容
-	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改业务流程图内容"
+	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改流程图内容"
 	// 创建业务指标
-	OperationSimplifiedChineseNameCreateBusinessIndicator string = "创建业务指标"
+	OperationSimplifiedChineseNameCreateBusinessIndicator string = "新建业务指标"
 	// 编辑业务指标
-	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "编辑业务指标"
+	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "修改业务指标"
 	// 删除业务指标
 	OperationSimplifiedChineseNameDeleteBusinessIndicator string = "删除业务指标"
 	// 创建主题域分组
-	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "创建主题域分组"
+	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "新建主题域分组"
 	// 编辑主题域分组
-	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "编辑主题域分组"
+	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "修改主题域分组"
 	// 删除主题域分组
 	OperationSimplifiedChineseNameDeleteSubjectDomainGroup string = "删除主题域分组"
 	// 创建主题域
-	OperationSimplifiedChineseNameCreateSubjectDomain string = "创建主题域"
+	OperationSimplifiedChineseNameCreateSubjectDomain string = "新建主题域"
 	// 编辑主题域
-	OperationSimplifiedChineseNameUpdateSubjectDomain string = "编辑主题域"
+	OperationSimplifiedChineseNameUpdateSubjectDomain string = "修改主题域"
 	// 删除主题域
 	OperationSimplifiedChineseNameDeleteSubjectDomain string = "删除主题域"
 	// 创建业务对象
-	OperationSimplifiedChineseNameCreateBusinessObject string = "创建业务对象"
+	OperationSimplifiedChineseNameCreateBusinessObject string = "新建业务对象"
 	// 编辑业务对象基本信息
-	OperationSimplifiedChineseNameUpdateBusinessObject string = "编辑业务对象基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessObject string = "修改业务对象基本信息"
 	// 删除业务对象
 	OperationSimplifiedChineseNameDeleteBusinessObject string = "删除业务对象"
 	// 编辑业务对象内容
-	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "编辑业务对象内容"
+	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "修改业务对象内容"
 	// 创建业务活动
-	OperationSimplifiedChineseNameCreateBusinessActivity string = "创建业务活动"
+	OperationSimplifiedChineseNameCreateBusinessActivity string = "新建业务活动"
 	// 编辑业务活动基本信息
-	OperationSimplifiedChineseNameUpdateBusinessActivity string = "编辑业务活动基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessActivity string = "修改业务活动基本信息"
 	// 删除业务活动
 	OperationSimplifiedChineseNameDeleteBusinessActivity string = "删除业务活动"
 	// 编辑业务活动内容
-	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "编辑业务活动内容"
+	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "修改业务活动内容"
 
 	// 新建逻辑视图
 	OperationSimplifiedChineseNameCreateLogicView string = "新建逻辑视图"
