@@ -34,7 +34,12 @@ func (d *DrivenImpl) GetLabelByIds(ctx context.Context, ids []string) (*driven.L
 	path := "/api/internal/basic-bigdata-service/v1/label/getByIds"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[driven.LabelListResp](ctx, d.httpClient, http.MethodGet, url, ids)
+	arg := struct {
+		ID []string `query:"id"`
+	}{
+		ID: ids,
+	}
+	resp, err := base.Call[driven.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
 	if err != nil {
 		return nil, err
 	}
