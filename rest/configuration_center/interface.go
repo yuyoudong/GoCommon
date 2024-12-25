@@ -26,7 +26,7 @@ type ApplicationService interface {
 	GetApplication(ctx context.Context, id string) (*Apps, error)                        // 获取应用
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error) //获取应用列表，指定应用开发者
 	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
-	GetAppsByAccountIDs(ctx context.Context, ids []string) ([]*Apps, error)
+	// GetAppsByAccountIDs(ctx context.Context, ids []string) ([]*Apps, error)
 }
 
 type AccessControlService interface {
