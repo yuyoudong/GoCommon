@@ -96,7 +96,7 @@ const (
 	// 删除业务表
 	OperationDeleteBusinessForms Operation = "delete_business_form"
 	// 修改业务表表结构
-	OperationUpdateBusinessFormsContent Operation = "update_business_from_content"
+	OperationUpdateBusinessFormsContent Operation = "update_business_form_content"
 	// 创建业务流程图
 	OperationCreateBusinessFlowcharts Operation = "create_business_flowcharts"
 	// 编辑业务流程图
