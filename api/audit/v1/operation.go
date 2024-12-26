@@ -621,6 +621,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationSetAPIAuthorization, auditType: AuditTypeOperation},
 	// 发布接口
 	{operation: OperationPublicAPI, auditType: AuditTypeManagement},
+	// 上线接口
+	{operation: OperationUpAPI, auditType: AuditTypeManagement},
+	// 下线接口
+	{operation: OperationDownAPI, auditType: AuditTypeManagement},
 	// 删除接口
 	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
 	// 查看接口调用信息
