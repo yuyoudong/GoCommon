@@ -115,6 +115,8 @@ const (
 	CategoryLabel    Resource = 69 //分类标签
 	CategoryAppsAuth Resource = 70 //分类标签应用授权
 	WorkOrder        Resource = 71 // 工单
+
+	Firms Resource = 72 // 厂商管理
 )
 
 func (i Resource) ToInt32() int32 {
