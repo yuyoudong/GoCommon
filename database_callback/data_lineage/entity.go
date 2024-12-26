@@ -137,6 +137,7 @@ type TableInfo struct {
 	DatasourceID  string `json:"datasource_id"`  // 数据源id
 	DatabaseName  string `json:"database_name"`  //数据库名称
 	CatalogName   string `json:"catalog_name"`   //数据catalog
+	SceneID       string `json:"-"`              //场景分析ID
 	CreatedAt     string `json:"created_at"`
 	UpdatedAt     string `json:"updated_at"`
 }
