@@ -122,6 +122,8 @@ const (
 	CategoryLabelScope      Scope = -85 //分类标签
 	CategoryAppsAuthScope   Scope = -86 //分类标签应用授权
 	WorkOrderScope          Scope = -87 // 工单
+
+	FirmsScope Scope = -88 // 厂商管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -229,6 +231,8 @@ type ScopeTransfer struct {
 	CategoryLabelScope      int32 `type:"-85"` //分类标签
 	CategoryAppsAuthScope   int32 `type:"-86"` //分类标签应用授权
 	WorkOrderScope          int32 `type:"-87"` // 工单
+
+	FirmsScope int32 `type:"-88"` // 厂商管理
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -326,6 +330,9 @@ type Normal struct {
 	SharedDeclarationScope int32 `json:"shared_declaration"`
 	// 工单
 	WorkOrderScope int32 `json:"work_order"`
+
+	// 厂商管理
+	FirmsScope int32 `json:"firms"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
