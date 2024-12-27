@@ -14,7 +14,7 @@ type DrivenImpl struct {
 
 func NewBigDataDriven(httpClient *http.Client) driven.Driven {
 	return &DrivenImpl{
-		baseURL:    base.Service.DataViewHost,
+		baseURL:    base.Service.AfSailorHost,
 		httpClient: httpClient,
 	}
 }
