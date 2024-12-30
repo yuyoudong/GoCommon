@@ -62,6 +62,7 @@ type ServiceConfig struct {
 	AnyRobotHost      string `env:"ANYROBOT_HOST"`
 	VirtualEngineHost string `env:"VIRTUAL_ENGINE_HOST"`
 	AfSailorHost      string `env:"AF_SAILOR_HOST"`
+	BasicBigDataHost  string `env:"BASIC_BIGDATA_HOST"`
 }
 
 func (s *ServiceConfig) initService() {
@@ -83,6 +84,7 @@ func (s *ServiceConfig) initService() {
 	s.DocAuditRestHost = schema + "doc-audit-rest:9800"
 	s.VirtualEngineHost = schema + "af-vega-gateway:8099"
 	s.AfSailorHost = schema + "af-sailor:9797"
+	s.BasicBigDataHost = schema + "basic-bigdata-service:8287"
 }
 
 func fixSchema(s string) string {
