@@ -2,6 +2,7 @@ package set
 
 import (
 	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
+	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"github.com/google/wire"
@@ -41,6 +42,7 @@ var Rest = wire.NewSet(
 	hydra_impl.NewHydraByService,
 	hydra_impl.NewHydraByService,
 	label_impl.NewBigDataDriven,
+	sailor_impl.NewSailorDriven,
 )
 
 // Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
@@ -65,4 +67,5 @@ var Common = wire.NewSet(
 	user_management.NewUserMgntByService,
 	middlewareImpl.NewMiddleware,
 	label_impl.NewBigDataDriven,
+	sailor_impl.NewSailorDriven,
 )
