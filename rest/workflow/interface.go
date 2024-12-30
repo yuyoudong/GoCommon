@@ -3,6 +3,8 @@ package workflow
 import (
 	"context"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
 )
 
 type WorkflowDriven interface {
@@ -128,4 +130,33 @@ type AuditorLogs struct {
 	AuditorName *string `json:"auditor_name"` // 审核员名称
 	AuditIdea   *string `json:"audit_idea"`   // 审核意见 revocation 且 audit_status为reject时表示撤销
 	AuditStatus *string `json:"audit_status"` // 审核结果(审核中没有) reject 驳回 pass 通过
+}
+
+type DocAuditDriven interface {
+	GetMyTodoList(ctx context.Context, req *GetMyTodoListReq) (res *GetMyTodoListRes, err error)
+}
+
+type GetMyTodoListReq struct {
+	DocName   string   `query:"doc_name"`
+	Type      []string `query:"type"`
+	Abstracts string   `query:"abstracts"`
+	Limit     int      `query:"limit"`
+	Offset    int      `query:"offset"`
+}
+
+type GetMyTodoListRes struct {
+	TotalCount int              `json:"total_count"`
+	Entries    []*TodoAuditItem `json:"entries"`
+}
+
+type TodoAuditItem struct {
+	ID            string          `json:"id"`              // 申请ID
+	ApplyUserName string          `json:"apply_user_name"` // 申请人用户名
+	ApplyTime     string          `json:"apply_time"`      // 发起申请时间
+	ApplyDetail   *ApplyDetailMsg `json:"apply_detail"`    // 申请详情
+}
+
+type ApplyDetailMsg struct {
+	Process *common.AuditApplyProcessInfo `json:"process"` // 流程信息
+	Data    string                        `json:"data"`    // 附加数据
 }
