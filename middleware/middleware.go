@@ -24,6 +24,8 @@ type Middleware interface {
 	AccessControlSkipTypeClient(resource access_control.Resource) gin.HandlerFunc
 	// 记录审计日志
 	AuditLogger() gin.HandlerFunc
+	// 根据候选角色身份校验用户权限，exclude为true时用户拥有候选列表以外身份时才有权限
+	PermissionControl(roleIDs []string, exclude bool) gin.HandlerFunc
 }
 
 type User struct {

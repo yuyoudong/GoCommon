@@ -2,9 +2,12 @@ package impl
 
 import (
 	"context"
+	"fmt"
+	"net/http"
+	"strings"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
-	"net/http"
 )
 
 type DrivenImpl struct {
@@ -39,4 +42,25 @@ func (d DrivenImpl) CreateWorkflow(ctx context.Context, req *driven.WorkflowCrea
 		return nil, err
 	}
 	return &resp, err
+}
+
+func (d DrivenImpl) GetBusinessFormSource(ctx context.Context, formID string) (res *driven.BusinessFormSourceRes, err error) {
+	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/business-model/form/%s/source", d.baseURL, formID)
+	resp, err := base.Call[driven.BusinessFormSourceRes](ctx, d.httpClient, http.MethodGet, url, struct{}{})
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}
+
+func (d DrivenImpl) GetBusinessFormDetails(ctx context.Context, formIDs []string, pageNumber, pageSize int) (res []*driven.BusinessFormDetail, err error) {
+	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/business-model/forms?form_ids=%s&offset=%d&limit=%d", d.baseURL, strings.Join(formIDs, ","), pageNumber, pageSize)
+	res, err = base.Call[[]*driven.BusinessFormDetail](ctx, d.httpClient, http.MethodGet, url, struct{}{})
+	return
+}
+
+func (d DrivenImpl) GetBusinessNodesBrief(ctx context.Context, ids []string) (res []*driven.BusinessNode, err error) {
+	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/domain/nodes?id=%s", d.baseURL, strings.Join(ids, ","))
+	res, err = base.Call[[]*driven.BusinessNode](ctx, d.httpClient, http.MethodGet, url, struct{}{})
+	return
 }

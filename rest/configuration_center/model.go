@@ -252,6 +252,7 @@ type CodeList struct {
 const (
 	GenerateCodeIdDataView        = "13daf448-d9c4-11ee-81aa-005056b4b3fc"
 	GenerateCodeIdDataCatalog     = "28fa2073-2b5f-4ab5-9630-c73800fed3e5"
+	GenerateCodeIdInfoCatalog     = "d6aaf704-91e5-438a-bb6b-c1e1b83d50c9"
 	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
 	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
 )
