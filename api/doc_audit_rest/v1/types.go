@@ -22,6 +22,8 @@ type Apply struct {
 	AuditStatus AuditStatus `json:"audit_status,omitempty"`
 	// 审核消息
 	AuditMsg string `json:"audit_msg,omitempty"`
+	// TODO: 补充注释 TaskID
+	TaskID string `json:"task_id,omitempty"`
 }
 
 // TODO: 明确定义，biz 是什么，有什么用
