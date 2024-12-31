@@ -124,6 +124,17 @@ const (
 	WorkOrderScope          Scope = -87 // 工单
 
 	FirmsScope Scope = -88 // 厂商管理
+
+	// 前置机概览
+	FrontEndProcessorsOverviewScope Scope = -89
+	// 前置机申请
+	FrontEndProcessorRequestScope Scope = -90
+	// 前置机签收
+	FrontEndProcessorReceiptScope Scope = -91
+	// 前置机审核
+	FrontEndProcessorAuditScope Scope = -92
+	// 前置机分配
+	FrontEndProcessorAllocationScope Scope = -93
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -233,6 +244,17 @@ type ScopeTransfer struct {
 	WorkOrderScope          int32 `type:"-87"` // 工单
 
 	FirmsScope int32 `type:"-88"` // 厂商管理
+
+	// 前置机概览
+	FrontEndProcessorsOverviewScope int32 `type:"-89"`
+	// 前置机申请
+	FrontEndProcessorRequestScope int32 `type:"-90"`
+	// 前置机签收
+	FrontEndProcessorReceiptScope int32 `type:"-91"`
+	// 前置机审核
+	FrontEndProcessorAuditScope int32 `type:"-92"`
+	// 前置机分配
+	FrontEndProcessorAllocationScope int32 `type:"-93"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -333,6 +355,17 @@ type Normal struct {
 
 	// 厂商管理
 	FirmsScope int32 `json:"firms"`
+
+	// 前置机概览
+	FrontEndProcessorsOverviewScope int32 `json:"front_end_processor_overview"`
+	// 前置机申请
+	FrontEndProcessorRequestScope int32 `json:"front_end_processor_request"`
+	// 前置机签收
+	FrontEndProcessorReceiptScope int32 `json:"front_end_processor_receipt"`
+	// 前置机审核
+	FrontEndProcessorAuditScope int32 `json:"front_end_processor_audit"`
+	// 前置机分配
+	FrontEndProcessorAllocationScope int32 `json:"front_end_processor_allocation"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

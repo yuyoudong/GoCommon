@@ -117,6 +117,19 @@ const (
 	WorkOrder        Resource = 71 // 工单
 
 	Firms Resource = 72 // 厂商管理
+
+	// 前置机
+	FrontEndProcessor Resource = 73
+	// 前置机 - 申请
+	FrontEndProcessorRequest Resource = 74
+	// 前置机 - 节点分配
+	FrontEndProcessorNode Resource = 75
+	// 前置机 - 签收
+	FrontEndProcessorReceipt Resource = 76
+	// 前置机 - 回收
+	FrontEndProcessorReclaim Resource = 77
+	// 前置机 - 概览
+	FrontEndProcessorsOverview Resource = 78
 )
 
 func (i Resource) ToInt32() int32 {
