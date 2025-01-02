@@ -80,6 +80,13 @@ type BusinessFormDetail struct {
 	UpdateByName       string            `json:"update_by_name"`
 }
 
+const (
+	TableKindBusinessNode     = 1 // 业务节点表
+	TableKindBusinessStandard = 2 // 业务标准表
+	TableKindDataStandard     = 3 // 数据标准表
+	TableKindDataMerge        = 4 // 数据融合表
+)
+
 type BusinessNode struct {
 	ID          string `json:"id"`          // 业务节点ID
 	Name        string `json:"name"`        // 业务节点名称
