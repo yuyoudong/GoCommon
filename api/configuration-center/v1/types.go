@@ -1,8 +1,6 @@
 package v1
 
 import (
-	"time"
-
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
 	doc_audit_rest_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/doc_audit_rest/v1"
 	meta "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
@@ -101,7 +99,7 @@ type AuditEventList struct {
 // AuditEvent 定义一个审计事件，对应一条审计日志。
 type AuditEvent struct {
 	// 审计日志发生的时间
-	Timestamp time.Time `json:"timestamp,omitempty"`
+	Timestamp meta.Time `json:"timestamp,omitempty"`
 	// 日志级别
 	Level audit.Level `json:"level,omitempty"`
 	// 操作者的显示名称
@@ -159,27 +157,17 @@ type FrontEndProcessorMetadata struct {
 	// 签收者 ID
 	RecipientID string `json:"recipient_id,omitempty"`
 	// 创建时间
-	CreationTimestamp time.Time `json:"creation_timestamp,omitempty"`
+	CreationTimestamp meta.Time `json:"creation_timestamp,omitempty"`
 	// 更新时间
-	//
-	// TODO: 未更新时，序列化未 json，没有这一项或为 null
-	UpdateTimestamp time.Time `json:"update_timestamp,omitempty"`
+	UpdateTimestamp meta.Time `json:"update_timestamp,omitempty"`
 	// 申请时间
-	//
-	// TODO: 未申请时，序列化未 json，没有这一项或为 null
-	RequestTimestamp time.Time `json:"request_timestamp,omitempty"`
+	RequestTimestamp meta.Time `json:"request_timestamp,omitempty"`
 	// 分配时间
-	//
-	// TODO: 未申请时，序列化未 json，没有这一项或为 null
-	AllocationTimestamp time.Time `json:"allocation_timestamp,omitempty"`
+	AllocationTimestamp meta.Time `json:"allocation_timestamp,omitempty"`
 	// 签收时间
-	//
-	// TODO: 未签收时，序列化未 json，没有这一项或为 null
-	ReceiptTimestamp time.Time `json:"receipt_timestamp,omitempty"`
+	ReceiptTimestamp meta.Time `json:"receipt_timestamp,omitempty"`
 	// 回收时间
-	//
-	// TODO: 未回收时，序列化未 json，没有这一项或为 null
-	ReclaimTimestamp time.Time `json:"reclaim_timestamp,omitempty"`
+	ReclaimTimestamp meta.Time `json:"reclaim_timestamp,omitempty"`
 }
 
 // 前置机申请
@@ -346,9 +334,9 @@ type FrontEndProcessorListOptions struct {
 	// 部门 ID 列表，非空时过滤属于指定部门的前置机
 	DepartmentIDs []string `json:"department_i_ds,omitempty"`
 	// 申请时间，起始值，非空时返回不早于此时申请的前置机
-	RequestTimestampStart time.Time `json:"request_timestamp_start,omitempty"`
+	RequestTimestampStart meta.Time `json:"request_timestamp_start,omitempty"`
 	// 申请时间，终止值，非空时返回不晚于此时申请的前置机
-	RequestTimestampEnd time.Time `json:"request_timestamp_end,omitempty"`
+	RequestTimestampEnd meta.Time `json:"request_timestamp_end,omitempty"`
 }
 
 // 概览
@@ -381,7 +369,7 @@ type DepartmentNameFrontEndProcessorCount struct {
 
 type FrontEndProcessorsOverviewGetOptions struct {
 	// 开始时间
-	Start time.Time `json:"start,omitempty" form:"start"`
+	Start meta.Time `json:"start,omitempty" form:"start"`
 	// 结束时间
-	End time.Time `json:"end,omitempty" form:"end"`
+	End meta.Time `json:"end,omitempty" form:"end"`
 }
