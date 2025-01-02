@@ -10,7 +10,7 @@ type Driven interface {
 	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
 	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
 	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
-	GetBusinessFormDetails(ctx context.Context, formIDs []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
+	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
 	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
 }
 

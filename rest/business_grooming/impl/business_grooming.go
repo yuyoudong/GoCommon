@@ -53,8 +53,15 @@ func (d DrivenImpl) GetBusinessFormSource(ctx context.Context, formID string) (r
 	return &resp, err
 }
 
-func (d DrivenImpl) GetBusinessFormDetails(ctx context.Context, formIDs []string, pageNumber, pageSize int) (res []*driven.BusinessFormDetail, err error) {
-	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/business-model/forms?form_ids=%s&offset=%d&limit=%d", d.baseURL, strings.Join(formIDs, ","), pageNumber, pageSize)
+const (
+	TableKindBusinessNode     = 1 // 业务节点表
+	TableKindBusinessStandard = 2 // 业务标准表
+	TableKindDataStandard     = 3 // 数据标准表
+	TableKindDataMerge        = 4 // 数据融合表
+)
+
+func (d DrivenImpl) GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (res []*driven.BusinessFormDetail, err error) {
+	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/business-model/forms?form_ids=%stable_kind=%s&offset=%d&limit=%d", d.baseURL, strings.Join(formIDs, ","), strings.Join(tableKinds, ","), pageNumber, pageSize)
 	res, err = base.Call[[]*driven.BusinessFormDetail](ctx, d.httpClient, http.MethodGet, url, struct{}{})
 	return
 }
