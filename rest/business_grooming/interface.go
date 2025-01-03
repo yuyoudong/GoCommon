@@ -2,12 +2,16 @@ package business_grooming
 
 import (
 	"context"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 )
 
 type Driven interface {
 	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
 	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
+	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
+	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
+	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
 }
 
 type CollectingModelCreateReq struct {
@@ -57,3 +61,35 @@ type WorkNode struct {
 }
 
 //endregion
+
+type BusinessFormSourceRes struct {
+	Forms []string `json:"forms"`
+}
+
+type BusinessFormDetail struct {
+	ID                 string            `json:"id"`                          //业务表ID
+	Name               string            `json:"name"`                        //业务表名称
+	ModelID            string            `json:"business_model_id,omitempty"` //业务模型ID
+	Description        string            `json:"description"`                 //业务表描述
+	DepartmentID       string            `json:"department_id"`               //所属部门ID
+	DepartmentName     string            `json:"department_name"`             //所属部门名称
+	DepartmentPath     string            `json:"department_path"`             //所属部门路径
+	RelatedInfoSystems []base.IDNameResp `json:"related_info_systems"`        //关联信息系统列表
+	UpdateAt           int64             `json:"update_at"`                   //更新时间
+	UpdateBy           string            `json:"update_by"`                   //更新者
+	UpdateByName       string            `json:"update_by_name"`
+}
+
+const (
+	TableKindBusinessNode     = 1 // 业务节点表
+	TableKindBusinessStandard = 2 // 业务标准表
+	TableKindDataStandard     = 3 // 数据标准表
+	TableKindDataMerge        = 4 // 数据融合表
+)
+
+type BusinessNode struct {
+	ID          string `json:"id"`          // 业务节点ID
+	Name        string `json:"name"`        // 业务节点名称
+	Description string `json:"description"` // 业务节点描述
+	Type        string `json:"type"`        // 业务节点类型
+}

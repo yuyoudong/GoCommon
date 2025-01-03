@@ -14,16 +14,21 @@ type DrivenImpl struct {
 
 func NewBigDataDriven(httpClient *http.Client) driven.Driven {
 	return &DrivenImpl{
-		baseURL:    base.Service.DataViewHost,
+		baseURL:    base.Service.BasicBigDataHost,
 		httpClient: httpClient,
 	}
 }
 
-func (d *DrivenImpl) QueryRecLabelList(ctx context.Context, req *driven.QueryRecommendLabelReq) (*driven.QueryRecommendLabelResp, error) {
-	path := "/api/af-sailor/v1/internal/recommend/label"
+func (d *DrivenImpl) GetLabelByIds(ctx context.Context, ids []string) (*driven.LabelListResp, error) {
+	path := "/api/internal/basic-bigdata-service/v1/label/getByIds"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[driven.QueryRecommendLabelResp](ctx, d.httpClient, http.MethodPost, url, req)
+	arg := struct {
+		ID []string `query:"id"`
+	}{
+		ID: ids,
+	}
+	resp, err := base.Call[driven.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
 	if err != nil {
 		return nil, err
 	}

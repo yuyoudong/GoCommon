@@ -9,12 +9,14 @@ type EntityMsgMessage struct {
 	Header  EntityMsgMessageHeader  `json:"header"`
 	Payload EntityMsgMessagePayload `json:"payload"`
 }
+
 type EntityMsgMessageHeader struct{}
 
 type EntityMsgMessagePayload struct {
 	Type    string  `json:"type" binding:"required,oneof="sql lineage"` //实体变更的类型
 	Content Content `json:"content"`
 }
+
 type Content struct {
 	Type      string `json:"type" binding:"required,oneof="create update delete"`        //实体变更的类型
 	ClassName string `json:"class_name" binding:"required,oneof="table field indicator"` //实体类的类型
@@ -44,6 +46,7 @@ type LineageTable struct {
 	CatalogAddr    string `json:"catalog_addr"`
 	CatalogType    string `json:"catalog_type"`
 	DataViewSource string `json:"-"`
+	SceneID        string `json:"-"`
 }
 
 func (t *LineageTable) GenUniqueID() string {
@@ -62,26 +65,26 @@ type LineageField struct {
 	CreatedAt       string `json:"created_at"`
 	UpdatedAt       string `json:"updated_at"`
 	ExpressionName  string `json:"expression_name"`
+	Expression      string `json:"expression"`
 	ColumnUniqueIDS string `json:"column_unique_ids"`
 }
 
 type LineageIndicator struct {
-	UUID             string `json:"uuid"`
-	Name             string `json:"name"`
-	Description      string `json:"description"`
-	Code             string `json:"code"`
-	IndicatorType    string `json:"indicator_type"`
-	Expression       string `json:"expression"`
-	IndicatorUUIDS   string `json:"indicator_uuids"` //引用的指标ID
-	TimeRestrict     string `json:"time_restrict"`
-	ModifierRestrict string `json:"modifier_restrict"`
-	OwnerUID         string `json:"owner_uid"`
-	OwnerName        string `json:"owner_name"`
-	DepartmentID     string `json:"department_id"`
-	DepartmentName   string `json:"department_name"`
-	CreatedAt        string `json:"created_at"`
-	UpdatedAt        string `json:"updated_at"`
-	ColumnUIDS       string `json:"column_uuids"` //引用的字段
+	UUID           string `json:"uuid"`
+	Name           string `json:"name"`
+	Description    string `json:"description"`
+	Code           string `json:"code"`
+	IndicatorType  string `json:"indicator_type"`
+	Expression     string `json:"expression"`      //表达式
+	ExecSQL        string `json:"exec_sql"`        //执行SQL
+	IndicatorUUIDS string `json:"indicator_uuids"` //引用的指标ID
+	ColumnUIDS     string `json:"column_uuids"`    //引用的字段
+	OwnerUID       string `json:"owner_uid"`
+	OwnerName      string `json:"owner_name"`
+	DepartmentID   string `json:"department_id"`
+	DepartmentName string `json:"department_name"`
+	CreatedAt      string `json:"created_at"`
+	UpdatedAt      string `json:"updated_at"`
 }
 
 // region fetcherModel
@@ -135,6 +138,7 @@ type TableInfo struct {
 	DatasourceID  string `json:"datasource_id"`  // 数据源id
 	DatabaseName  string `json:"database_name"`  //数据库名称
 	CatalogName   string `json:"catalog_name"`   //数据catalog
+	SceneID       string `json:"-"`              //场景分析ID
 	CreatedAt     string `json:"created_at"`
 	UpdatedAt     string `json:"updated_at"`
 }

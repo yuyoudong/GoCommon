@@ -1,6 +1,7 @@
 package rest
 
 import (
+	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
 	configuration_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	data_application_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service/impl"
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
@@ -21,5 +22,6 @@ var Set = wire.NewSet(
 	data_view_impl.NewDataViewDriven,
 	standardization_impl.NewDriven,
 	hydra_impl.NewHydraByService,
+	sailor_impl.NewSailorDriven,
 	label_impl.NewBigDataDriven,
 )

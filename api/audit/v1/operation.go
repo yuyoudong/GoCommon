@@ -29,10 +29,18 @@ const (
 	OperationDeleteAPI Operation = "delete_api"
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo Operation = "get_api_auth_info"
+	// 申请接口权限
+	OperationRequestAPIAuthorization = "request_api_authorization"
+	// 授权接口权限
+	OperationAuthorizeAPI Operation = "authorize_api"
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask Operation = "create_data_download_task"
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask Operation = "delete_data_download_task"
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization Operation = "request_data_view_authorization"
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView Operation = "authorize_data_view"
 	// 数据下载
 	OperationDataDownload Operation = "data_download"
 	// 预览逻辑视图数据
@@ -53,6 +61,10 @@ const (
 	OperationDeleteIndicator Operation = "delete_indicator"
 	// 查询指标结果
 	OperationQueryIndicatorResult Operation = "query_indicator"
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization Operation = "request_indicator_authorization"
+	// 授权指标权限
+	OperationAuthorizeIndicator Operation = "authorize_indicator"
 	// 创建业务域分组
 	OperationCreateBusinessDomainGroup Operation = "create_business_domain_group"
 	// 编辑业务域分组
@@ -84,7 +96,7 @@ const (
 	// 删除业务表
 	OperationDeleteBusinessForms Operation = "delete_business_form"
 	// 修改业务表表结构
-	OperationUpdateBusinessFormsContent Operation = "update_business_from_content"
+	OperationUpdateBusinessFormsContent Operation = "update_business_form_content"
 	// 创建业务流程图
 	OperationCreateBusinessFlowcharts Operation = "create_business_flowcharts"
 	// 编辑业务流程图
@@ -143,49 +155,48 @@ const (
 	OperationPublishLogicView Operation = "publish_logic_view"
 
 	// 数据标准相关===开始====
-	CREATE_DATAELEMENT_API          Operation = "create_dataelement_api"
-	EXPORT_DATAELEMENT_API          Operation = "export_dataelement_api"
-	EXPORT_IDS_DATAELEMENT_API      Operation = "export_ids_dataelement_api"
-	UPDATE_DATAELEMENT_API          Operation = "update_dataelement_api"
-	BATCH_DELETE_DATAELEMENT_API    Operation = "batch_delete_dataelement_api"
-	MOVE_CATALOG_DATAELEMENT_API    Operation = "move_catalog_dataelement_api"
-	DELETE_FJLABEL_DATAELEMENT_API  Operation = "delete_fjLabel_dataelement_api"
-	CREATE_DATA_CATALOG_API         Operation = "create_data_catalog_api"
-	UPDATE_DATA_CATALOG_API         Operation = "update_data_catalog_api"
-	DELETE_DATA_CATALOG_API         Operation = "delete_data_catalog_api"
-	CREATE_DICT_API                 Operation = "create_dict_api"
-	UPDATE_DICT_API                 Operation = "update_dict_api"
-	DELETE_DICT_API                 Operation = "delete_dict_api"
-	BATCH_DELETE_DICT_API           Operation = "batch_delete_dict_api"
-	EXPORT_DICT_API                 Operation = "export_dict_api"
-	MOVE_CATALOG_DICT_API           Operation = "move_catalog_dict_api"
-	STATE_DICT_API                  Operation = "state_dict_api"
-	CREATE_RULE_API                 Operation = "create_rule_api"
-	UPDATE_RULE_API                 Operation = "update_rule_api"
-	BATCH_DELETE_RULE_API           Operation = "batch_delete_rule_api"
-	STATE_RULE_API                  Operation = "state_rule_api"
-	MOVE_CATALOG_RULE_API           Operation = "move_catalog_rule_api"
-	STD_CREATE_STAGING_API          Operation = "std_create_staging_api"
-	STD_CREATE_SUBMIT_API           Operation = "std_create_submit_api"
-	STD_DELETE_TASK_API             Operation = "std_delete_task_api"
-	STD_CREATE_TASK_API             Operation = "std_create_task_api"
-	STD_CANCEL_TASK_API             Operation = "std_cancel_task_api"
-	STD_SUBMIT_TASK_API             Operation = "std_submit_task_api"
-	STD_FINISH_TASK_API             Operation = "std_finish_task_api"
-	STD_UPDATE_DESCRIPTION_API      Operation = "std_update_description_api"
-	STD_ACCEPT_API                  Operation = "std_accept_api"
-	STD_UPDATE_TABLE_API            Operation = "std_update_table_name_api"
-	STD_CREATE_PINGING_API          Operation = "std_create_pinging_api"
-	STD_CREATE_FILE_API             Operation = "std_create_file_api"
-	STD_UPDATE_FILE_API             Operation = "std_update_file_api"
-	BATCH_STD_DELETE_FILE_API       Operation = "batch_std_delete_file_api"
-	STATE_STD_FILE_API              Operation = "state_std_file_api"
-	MOVE_STD_CATALOG_FILE_API       Operation = "move_std_catalog_file_api"
-	STD_DOWN_FILE_API               Operation = "std_down_file_api"
-	STD_BATCH_DOWN_FILE_API         Operation = "std_batch_down_file_api"
-	STD_DICT_RULE_RELATION_FILE_API Operation = "std_dict_rule_relation_file_api"
+	CREATE_DATAELEMENT_API Operation = "create_dataelement_api"
+	//EXPORT_DATAELEMENT_API          Operation = "export_dataelement_api"
+	//EXPORT_IDS_DATAELEMENT_API      Operation = "export_ids_dataelement_api"
+	UPDATE_DATAELEMENT_API       Operation = "update_dataelement_api"
+	BATCH_DELETE_DATAELEMENT_API Operation = "batch_delete_dataelement_api"
+	//MOVE_CATALOG_DATAELEMENT_API    Operation = "move_catalog_dataelement_api"
+	//DELETE_FJLABEL_DATAELEMENT_API  Operation = "delete_fjLabel_dataelement_api"
+	//CREATE_DATA_CATALOG_API         Operation = "create_data_catalog_api"
+	//UPDATE_DATA_CATALOG_API         Operation = "update_data_catalog_api"
+	//DELETE_DATA_CATALOG_API         Operation = "delete_data_catalog_api"
+	CREATE_DICT_API       Operation = "create_dict_api"
+	UPDATE_DICT_API       Operation = "update_dict_api"
+	DELETE_DICT_API       Operation = "delete_dict_api"
+	BATCH_DELETE_DICT_API Operation = "batch_delete_dict_api"
+	//EXPORT_DICT_API                 Operation = "export_dict_api"
+	//MOVE_CATALOG_DICT_API           Operation = "move_catalog_dict_api"
+	//STATE_DICT_API                  Operation = "state_dict_api"
+	CREATE_RULE_API       Operation = "create_rule_api"
+	UPDATE_RULE_API       Operation = "update_rule_api"
+	BATCH_DELETE_RULE_API Operation = "batch_delete_rule_api"
+	//STATE_RULE_API                  Operation = "state_rule_api"
+	//MOVE_CATALOG_RULE_API           Operation = "move_catalog_rule_api"
+	//STD_CREATE_STAGING_API          Operation = "std_create_staging_api"
+	//STD_CREATE_SUBMIT_API           Operation = "std_create_submit_api"
+	//STD_DELETE_TASK_API             Operation = "std_delete_task_api"
+	//STD_CREATE_TASK_API             Operation = "std_create_task_api"
+	//STD_CANCEL_TASK_API             Operation = "std_cancel_task_api"
+	//STD_SUBMIT_TASK_API             Operation = "std_submit_task_api"
+	//STD_FINISH_TASK_API             Operation = "std_finish_task_api"
+	//STD_UPDATE_DESCRIPTION_API      Operation = "std_update_description_api"
+	//STD_ACCEPT_API                  Operation = "std_accept_api"
+	//STD_UPDATE_TABLE_API            Operation = "std_update_table_name_api"
+	//STD_CREATE_PINGING_API          Operation = "std_create_pinging_api"
+	STD_CREATE_FILE_API       Operation = "std_create_file_api"
+	STD_UPDATE_FILE_API       Operation = "std_update_file_api"
+	BATCH_STD_DELETE_FILE_API Operation = "batch_std_delete_file_api"
+	//STATE_STD_FILE_API              Operation = "state_std_file_api"
+	//MOVE_STD_CATALOG_FILE_API       Operation = "move_std_catalog_file_api"
+	//STD_DOWN_FILE_API               Operation = "std_down_file_api"
+	//STD_BATCH_DOWN_FILE_API         Operation = "std_batch_down_file_api"
+	//STD_DICT_RULE_RELATION_FILE_API Operation = "std_dict_rule_relation_file_api"
 	// 数据标准相关======结束=====
-
 )
 
 // Operation 的简体中文名称
@@ -211,12 +222,20 @@ const (
 	OperationSimplifiedChineseNameDeleteAPI string = "删除接口"
 	// 查看接口调用信息
 	OperationSimplifiedChineseNameGetAPIAuthInfo string = "查看接口调用信息"
+	// 申请接口权限
+	OperationSimplifiedChineseNameRequestAPIAuthorization string = "申请接口权限"
+	// 授权接口权限
+	OperationSimplifiedChineseNameAuthorizeAPI string = "授权接口"
 	// 创建数据下载任务
 	OperationSimplifiedChineseNameCreateDataDownloadTask string = "新建逻辑视图下载任务"
 	// 删除数据下载任务
 	OperationSimplifiedChineseNameDeleteDataDownloadTask string = "删除逻辑视图下载任务"
 	// 下载数据
 	OperationSimplifiedChineseNameDataDownload string = "下载逻辑视图"
+	// 申请逻辑视图权限
+	OperationSimplifiedChineseNameRequestDataViewAuthorization string = "申请逻辑视图权限"
+	// 授权逻辑视图权限
+	OperationSimplifiedChineseNameAuthorizeDataView string = "授权逻辑视图"
 	// 预览逻辑视图数据
 	OperationSimplifiedCDataPreview string = "预览逻辑视图数据"
 	// 创建维度模型
@@ -235,81 +254,85 @@ const (
 	OperationSimplifiedChineseNameDeleteIndicator string = "删除指标"
 	// 查询指标结果
 	OperationSimplifiedChineseNameQueryIndicatorResult string = "查看指标数据"
+	// 申请指标权限
+	OperationSimplifiedChineseNameRequestIndicatorAuthorization string = "申请指标权限"
+	// 授权指标权限
+	OperationSimplifiedChineseNameAuthorizeIndicator string = "授权指标"
 
 	// 创建业务域分组
-	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "创建业务域分组"
+	OperationSimplifiedChineseNameCreateBusinessDomainGroup string = "新建业务域分组"
 	// 编辑业务域分组
-	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "编辑业务域分组"
+	OperationSimplifiedChineseNameUpdateBusinessDomainGroup string = "修改业务域分组"
 	// 删除业务域分组
 	OperationSimplifiedChineseNameDeleteBusinessDomainGroup string = "删除业务域分组"
 	// 创建业务域
-	OperationSimplifiedChineseNameCreateBusinessDomain string = "创建业务域"
+	OperationSimplifiedChineseNameCreateBusinessDomain string = "新建业务域"
 	// 编辑业务域
-	OperationSimplifiedChineseNameUpdateBusinessDomain string = "编辑业务域"
+	OperationSimplifiedChineseNameUpdateBusinessDomain string = "修改业务域"
 	// 删除业务域
 	OperationSimplifiedChineseNameDeleteBusinessDomain string = "删除业务域"
 	// 创建业务流程
-	OperationSimplifiedChineseNameCreateBusinessProcess string = "创建业务流程"
+	OperationSimplifiedChineseNameCreateBusinessProcess string = "新建业务流程"
 	// 编辑业务流程
-	OperationSimplifiedChineseNameUpdateBusinessProcess string = "编辑业务流程"
+	OperationSimplifiedChineseNameUpdateBusinessProcess string = "修改业务流程"
 	// 删除业务流程
 	OperationSimplifiedChineseNameDeleteBusinessProcess string = "删除业务流程"
 	// 创建业务模型
-	OperationSimplifiedChineseNameCreateBusinessModel string = "创建业务模型"
+	OperationSimplifiedChineseNameCreateBusinessModel string = "新建业务模型"
 	// 编辑业务模型
-	OperationSimplifiedChineseNameUpdateBusinessModel string = "编辑业务模型"
+	OperationSimplifiedChineseNameUpdateBusinessModel string = "修改业务模型"
 	// 删除业务模型
 	OperationSimplifiedChineseNameDeleteBusinessModel string = "删除业务模型"
 	// 创建业务表
-	OperationSimplifiedChineseNameCreateBusinessForms string = "创建业务表"
+	OperationSimplifiedChineseNameCreateBusinessForms string = "新建业务表"
 	// 编辑业务表
-	OperationSimplifiedChineseNameUpdateBusinessForms string = "编辑业务表"
+	OperationSimplifiedChineseNameUpdateBusinessForms string = "修改业务表基本信息"
 	// 删除业务表
 	OperationSimplifiedChineseNameDeleteBusinessForms string = "删除业务表"
 	// 修改业务表表结构
 	OperationSimplifiedChineseNameUpdateBusinessFormsContent string = "修改业务表表结构"
 	// 创建业务流程图
-	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "创建业务流程图"
+	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "新建流程图"
 	// 编辑业务流程图
-	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "编辑业务流程图"
+	OperationSimplifiedChineseNameUpdateBusinessFlowcharts string = "修改流程图基本信息"
 	// 删除业务流程图
-	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除业务流程图"
+	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除流程图"
 	// 修改业务流程图内容
-	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改业务流程图内容"
+	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改流程图内容"
 	// 创建业务指标
-	OperationSimplifiedChineseNameCreateBusinessIndicator string = "创建业务指标"
+	OperationSimplifiedChineseNameCreateBusinessIndicator string = "新建业务指标"
 	// 编辑业务指标
-	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "编辑业务指标"
+	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "修改业务指标"
 	// 删除业务指标
 	OperationSimplifiedChineseNameDeleteBusinessIndicator string = "删除业务指标"
 	// 创建主题域分组
-	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "创建主题域分组"
+	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "新建主题域分组"
 	// 编辑主题域分组
-	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "编辑主题域分组"
+	OperationSimplifiedChineseNameUpdateSubjectDomainGroup string = "修改主题域分组"
 	// 删除主题域分组
 	OperationSimplifiedChineseNameDeleteSubjectDomainGroup string = "删除主题域分组"
 	// 创建主题域
-	OperationSimplifiedChineseNameCreateSubjectDomain string = "创建主题域"
+	OperationSimplifiedChineseNameCreateSubjectDomain string = "新建主题域"
 	// 编辑主题域
-	OperationSimplifiedChineseNameUpdateSubjectDomain string = "编辑主题域"
+	OperationSimplifiedChineseNameUpdateSubjectDomain string = "修改主题域"
 	// 删除主题域
 	OperationSimplifiedChineseNameDeleteSubjectDomain string = "删除主题域"
 	// 创建业务对象
-	OperationSimplifiedChineseNameCreateBusinessObject string = "创建业务对象"
+	OperationSimplifiedChineseNameCreateBusinessObject string = "新建业务对象"
 	// 编辑业务对象基本信息
-	OperationSimplifiedChineseNameUpdateBusinessObject string = "编辑业务对象基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessObject string = "修改业务对象基本信息"
 	// 删除业务对象
 	OperationSimplifiedChineseNameDeleteBusinessObject string = "删除业务对象"
 	// 编辑业务对象内容
-	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "编辑业务对象内容"
+	OperationSimplifiedChineseNameUpdateBusinessObjectContent string = "修改业务对象内容"
 	// 创建业务活动
-	OperationSimplifiedChineseNameCreateBusinessActivity string = "创建业务活动"
+	OperationSimplifiedChineseNameCreateBusinessActivity string = "新建业务活动"
 	// 编辑业务活动基本信息
-	OperationSimplifiedChineseNameUpdateBusinessActivity string = "编辑业务活动基本信息"
+	OperationSimplifiedChineseNameUpdateBusinessActivity string = "修改业务活动基本信息"
 	// 删除业务活动
 	OperationSimplifiedChineseNameDeleteBusinessActivity string = "删除业务活动"
 	// 编辑业务活动内容
-	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "编辑业务活动内容"
+	OperationSimplifiedChineseNameUpdateBusinessActivityContent string = "修改业务活动内容"
 
 	// 新建逻辑视图
 	OperationSimplifiedChineseNameCreateLogicView string = "新建逻辑视图"
@@ -326,47 +349,47 @@ const (
 	// 发布逻辑视图
 	OperationSimplifiedChineseNamePublishLogicView string = "发布逻辑视图"
 	// 数据标准相关===开始=====
-	CREATE_DATAELEMENT_NAME_API          string = "创建数据元标准相关信息"
-	EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
-	EXPORT_IDS_DATAELEMENT_NAME_API      string = "通过ID集合批量导出数据元"
-	UPDATE_DATAELEMENT_NAME_API          string = "修改数据元"
-	BATCH_DELETE_DATAELEMENT_NAME_API    string = "批量删除数据元"
-	MOVE_CATALOG_DATAELEMENT_NAME_API    string = "移动数据元目录"
-	DELETE_FJLABEL_DATAELEMENT_NAME_API  string = "删除数据元分级标签"
-	CREATE_DATA_CATALOG_NAME_API         string = "创建数据标准目录"
-	UPDATE_DATA_CATALOG_NAME_API         string = "修改数据标准目录"
-	DELETE_DATA_CATALOG_NAME_API         string = "删除数据标准目录"
-	CREATE_DICT_NAME_API                 string = "新增码表"
-	UPDATE_DICT_NAME_API                 string = "修改码表"
-	DELETE_DICT_NAME_API                 string = "删除码表"
-	BATCH_DELETE_DICT_NAME_API           string = "批量删除码表"
-	EXPORT_DICT_NAME_API                 string = "导出码表"
-	MOVE_CATALOG_DICT_NAME_API           string = "移动码表目录"
-	STATE_DICT_NAME_API                  string = "码表停用和启用"
-	CREATE_RULE_NAME_API                 string = "新增编码规则"
-	UPDATE_RULE_NAME_API                 string = "修改编码规则"
-	BATCH_DELETE_RULE_NAME_API           string = "批量删除编码规则"
-	STATE_RULE_NAME_API                  string = "编码规则停用和启用"
-	MOVE_CATALOG_RULE_NAME_API           string = "移动编码规则目录"
-	STD_CREATE_STAGING_NAME_API          string = "创建标准任务-关联标准-暂存"
-	STD_CREATE_SUBMIT_NAME_API           string = "创建标准任务-关联标准-提交"
-	STD_DELETE_TASK_NAME_API             string = "删除待新建标准"
-	STD_CREATE_TASK_NAME_API             string = "待新建标准-新建标准任务"
-	STD_CANCEL_TASK_NAME_API             string = "待新建标准-取消标准任务"
-	STD_SUBMIT_TASK_NAME_API             string = "标准任务-提交选定的数据元"
-	STD_FINISH_TASK_NAME_API             string = "标准任务-完成任务"
-	STD_UPDATE_DESCRIPTION_NAME_API      string = "待新建标准-修改待新建标准字段说明"
-	STD_ACCEPT_NAME_API                  string = "待新建标准-采纳"
-	STD_UPDATE_TABLE_NAME_API            string = "待新建标准-修改业务标准表名称"
-	STD_CREATE_PINGING_NAME_API          string = "创建标准任务-添加至待新建标准接口"
-	STD_CREATE_FILE_NAME_API             string = "新增标准文件"
-	STD_UPDATE_FILE_NAME_API             string = "修改标准文件"
-	BATCH_STD_DELETE_FILE_NAME_API       string = "批量删除标准文件"
-	STATE_STD_FILE_NAME_API              string = "标准文件停用和启用"
-	MOVE_STD_CATALOG_FILE_NAME_API       string = "移动标准文件目录"
-	STD_DOWN_FILE_NAME_API               string = "下载标准文件附件"
-	STD_BATCH_DOWN_FILE_NAME_API         string = "批量下载标准文件附件"
-	STD_DICT_RULE_RELATION_FILE_NAME_API string = "添加标准文件和数据元&码表&编码规则的关联"
+	CREATE_DATAELEMENT_NAME_API string = "创建数据元"
+	//EXPORT_DATAELEMENT_NAME_API          string = "通过查询结果批量导出数据元"
+	//EXPORT_IDS_DATAELEMENT_NAME_API      string = "通过ID集合批量导出数据元"
+	UPDATE_DATAELEMENT_NAME_API       string = "修改数据元"
+	BATCH_DELETE_DATAELEMENT_NAME_API string = "批量删除数据元"
+	//MOVE_CATALOG_DATAELEMENT_NAME_API    string = "移动数据元目录"
+	//DELETE_FJLABEL_DATAELEMENT_NAME_API  string = "删除数据元分级标签"
+	//CREATE_DATA_CATALOG_NAME_API         string = "创建数据标准目录"
+	//UPDATE_DATA_CATALOG_NAME_API         string = "修改数据标准目录"
+	//DELETE_DATA_CATALOG_NAME_API string = "删除数据标准目录"
+	CREATE_DICT_NAME_API       string = "新增码表"
+	UPDATE_DICT_NAME_API       string = "修改码表"
+	DELETE_DICT_NAME_API       string = "删除码表"
+	BATCH_DELETE_DICT_NAME_API string = "批量删除码表"
+	//EXPORT_DICT_NAME_API                 string = "导出码表"
+	//MOVE_CATALOG_DICT_NAME_API           string = "移动码表目录"
+	//STATE_DICT_NAME_API                  string = "码表停用和启用"
+	CREATE_RULE_NAME_API       string = "新增编码规则"
+	UPDATE_RULE_NAME_API       string = "修改编码规则"
+	BATCH_DELETE_RULE_NAME_API string = "批量删除编码规则"
+	//STATE_RULE_NAME_API                  string = "编码规则停用和启用"
+	//MOVE_CATALOG_RULE_NAME_API           string = "移动编码规则目录"
+	//STD_CREATE_STAGING_NAME_API          string = "创建标准任务-关联标准-暂存"
+	//STD_CREATE_SUBMIT_NAME_API           string = "创建标准任务-关联标准-提交"
+	//STD_DELETE_TASK_NAME_API             string = "删除待新建标准"
+	//STD_CREATE_TASK_NAME_API             string = "待新建标准-新建标准任务"
+	//STD_CANCEL_TASK_NAME_API             string = "待新建标准-取消标准任务"
+	//STD_SUBMIT_TASK_NAME_API             string = "标准任务-提交选定的数据元"
+	//STD_FINISH_TASK_NAME_API             string = "标准任务-完成任务"
+	//STD_UPDATE_DESCRIPTION_NAME_API      string = "待新建标准-修改待新建标准字段说明"
+	//STD_ACCEPT_NAME_API                  string = "待新建标准-采纳"
+	//STD_UPDATE_TABLE_NAME_API            string = "待新建标准-修改业务标准表名称"
+	//STD_CREATE_PINGING_NAME_API          string = "创建标准任务-添加至待新建标准接口"
+	STD_CREATE_FILE_NAME_API       string = "新增标准文件"
+	STD_UPDATE_FILE_NAME_API       string = "修改标准文件"
+	BATCH_STD_DELETE_FILE_NAME_API string = "批量删除标准文件"
+	//STATE_STD_FILE_NAME_API              string = "标准文件停用和启用"
+	//MOVE_STD_CATALOG_FILE_NAME_API       string = "移动标准文件目录"
+	//STD_DOWN_FILE_NAME_API               string = "下载标准文件附件"
+	//STD_BATCH_DOWN_FILE_NAME_API         string = "批量下载标准文件附件"
+	//STD_DICT_RULE_RELATION_FILE_NAME_API string = "添加标准文件和数据元&码表&编码规则的关联"
 	// 数据标准相关=====结束=====
 
 )
@@ -391,12 +414,20 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteAPI: OperationSimplifiedChineseNameDeleteAPI,
 	// 查看接口调用信息
 	OperationGetAPIAuthInfo: OperationSimplifiedChineseNameGetAPIAuthInfo,
+	// 申请接口权限
+	OperationRequestAPIAuthorization: OperationSimplifiedChineseNameRequestAPIAuthorization,
+	// 授权接口权限
+	OperationAuthorizeAPI: OperationSimplifiedChineseNameAuthorizeAPI,
 	// 创建数据下载任务
 	OperationCreateDataDownloadTask: OperationSimplifiedChineseNameCreateDataDownloadTask,
 	// 删除数据下载任务
 	OperationDeleteDataDownloadTask: OperationSimplifiedChineseNameDeleteDataDownloadTask,
 	// 下载数据
 	OperationDataDownload: OperationSimplifiedChineseNameDataDownload,
+	// 申请逻辑视图权限
+	OperationRequestDataViewAuthorization: OperationSimplifiedChineseNameRequestDataViewAuthorization,
+	// 授权逻辑视图权限
+	OperationAuthorizeDataView: OperationSimplifiedChineseNameAuthorizeDataView,
 	// 逻辑视图数据预览
 	OperationDataPreview: OperationSimplifiedCDataPreview,
 	// 创建维度模型
@@ -415,8 +446,12 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteIndicator: OperationSimplifiedChineseNameDeleteIndicator,
 	// 查看指标数据
 	OperationQueryIndicatorResult: OperationSimplifiedChineseNameQueryIndicatorResult,
+	// 申请指标权限
+	OperationRequestIndicatorAuthorization: OperationSimplifiedChineseNameRequestIndicatorAuthorization,
+	// 授权指标权限
+	OperationAuthorizeIndicator: OperationSimplifiedChineseNameAuthorizeIndicator,
 
-    // 创建业务域分组
+	// 创建业务域分组
 	OperationCreateBusinessDomainGroup: OperationSimplifiedChineseNameCreateBusinessDomainGroup,
 	// 编辑业务域分组
 	OperationUpdateBusinessDomainGroup: OperationSimplifiedChineseNameUpdateBusinessDomainGroup,
@@ -506,47 +541,47 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	// 发布逻辑视图
 	OperationPublishLogicView: OperationSimplifiedChineseNamePublishLogicView,
 	// 数据标准相关===开始====
-	CREATE_DATAELEMENT_API:          CREATE_DATAELEMENT_NAME_API,
-	EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
-	EXPORT_IDS_DATAELEMENT_API:      EXPORT_IDS_DATAELEMENT_NAME_API,
-	UPDATE_DATAELEMENT_API:          UPDATE_DATAELEMENT_NAME_API,
-	BATCH_DELETE_DATAELEMENT_API:    BATCH_DELETE_DATAELEMENT_NAME_API,
-	MOVE_CATALOG_DATAELEMENT_API:    MOVE_CATALOG_DATAELEMENT_NAME_API,
-	DELETE_FJLABEL_DATAELEMENT_API:  DELETE_FJLABEL_DATAELEMENT_NAME_API,
-	CREATE_DATA_CATALOG_API:         CREATE_DATA_CATALOG_NAME_API,
-	UPDATE_DATA_CATALOG_API:         UPDATE_DATA_CATALOG_NAME_API,
-	DELETE_DATA_CATALOG_API:         DELETE_DATA_CATALOG_NAME_API,
-	CREATE_DICT_API:                 CREATE_DICT_NAME_API,
-	UPDATE_DICT_API:                 UPDATE_DICT_NAME_API,
-	DELETE_DICT_API:                 DELETE_DICT_NAME_API,
-	BATCH_DELETE_DICT_API:           BATCH_DELETE_DICT_NAME_API,
-	EXPORT_DICT_API:                 EXPORT_DICT_NAME_API,
-	MOVE_CATALOG_DICT_API:           MOVE_CATALOG_DICT_NAME_API,
-	STATE_DICT_API:                  STATE_DICT_NAME_API,
-	CREATE_RULE_API:                 CREATE_RULE_NAME_API,
-	UPDATE_RULE_API:                 UPDATE_RULE_NAME_API,
-	BATCH_DELETE_RULE_API:           BATCH_DELETE_RULE_NAME_API,
-	STATE_RULE_API:                  STATE_RULE_NAME_API,
-	MOVE_CATALOG_RULE_API:           MOVE_CATALOG_RULE_NAME_API,
-	STD_CREATE_STAGING_API:          STD_CREATE_STAGING_NAME_API,
-	STD_CREATE_SUBMIT_API:           STD_CREATE_SUBMIT_NAME_API,
-	STD_DELETE_TASK_API:             STD_DELETE_TASK_NAME_API,
-	STD_CREATE_TASK_API:             STD_CREATE_TASK_NAME_API,
-	STD_CANCEL_TASK_API:             STD_CANCEL_TASK_NAME_API,
-	STD_SUBMIT_TASK_API:             STD_SUBMIT_TASK_NAME_API,
-	STD_FINISH_TASK_API:             STD_FINISH_TASK_NAME_API,
-	STD_UPDATE_DESCRIPTION_API:      STD_UPDATE_DESCRIPTION_NAME_API,
-	STD_ACCEPT_API:                  STD_ACCEPT_NAME_API,
-	STD_UPDATE_TABLE_API:            STD_UPDATE_TABLE_NAME_API,
-	STD_CREATE_PINGING_API:          STD_CREATE_PINGING_NAME_API,
-	STD_CREATE_FILE_API:             STD_CREATE_FILE_NAME_API,
-	STD_UPDATE_FILE_API:             STD_UPDATE_FILE_NAME_API,
-	BATCH_STD_DELETE_FILE_API:       BATCH_STD_DELETE_FILE_NAME_API,
-	STATE_STD_FILE_API:              STATE_STD_FILE_NAME_API,
-	MOVE_STD_CATALOG_FILE_API:       MOVE_STD_CATALOG_FILE_NAME_API,
-	STD_DOWN_FILE_API:               STD_DOWN_FILE_NAME_API,
-	STD_BATCH_DOWN_FILE_API:         STD_BATCH_DOWN_FILE_NAME_API,
-	STD_DICT_RULE_RELATION_FILE_API: STD_DICT_RULE_RELATION_FILE_NAME_API,
+	CREATE_DATAELEMENT_API: CREATE_DATAELEMENT_NAME_API,
+	//EXPORT_DATAELEMENT_API:          EXPORT_DATAELEMENT_NAME_API,
+	//EXPORT_IDS_DATAELEMENT_API:      EXPORT_IDS_DATAELEMENT_NAME_API,
+	UPDATE_DATAELEMENT_API:       UPDATE_DATAELEMENT_NAME_API,
+	BATCH_DELETE_DATAELEMENT_API: BATCH_DELETE_DATAELEMENT_NAME_API,
+	//MOVE_CATALOG_DATAELEMENT_API:    MOVE_CATALOG_DATAELEMENT_NAME_API,
+	//DELETE_FJLABEL_DATAELEMENT_API:  DELETE_FJLABEL_DATAELEMENT_NAME_API,
+	//CREATE_DATA_CATALOG_API:         CREATE_DATA_CATALOG_NAME_API,
+	//UPDATE_DATA_CATALOG_API:         UPDATE_DATA_CATALOG_NAME_API,
+	//DELETE_DATA_CATALOG_API:         DELETE_DATA_CATALOG_NAME_API,
+	CREATE_DICT_API:       CREATE_DICT_NAME_API,
+	UPDATE_DICT_API:       UPDATE_DICT_NAME_API,
+	DELETE_DICT_API:       DELETE_DICT_NAME_API,
+	BATCH_DELETE_DICT_API: BATCH_DELETE_DICT_NAME_API,
+	//EXPORT_DICT_API:                 EXPORT_DICT_NAME_API,
+	//MOVE_CATALOG_DICT_API:           MOVE_CATALOG_DICT_NAME_API,
+	//STATE_DICT_API:                  STATE_DICT_NAME_API,
+	CREATE_RULE_API:       CREATE_RULE_NAME_API,
+	UPDATE_RULE_API:       UPDATE_RULE_NAME_API,
+	BATCH_DELETE_RULE_API: BATCH_DELETE_RULE_NAME_API,
+	//STATE_RULE_API:                  STATE_RULE_NAME_API,
+	//MOVE_CATALOG_RULE_API:           MOVE_CATALOG_RULE_NAME_API,
+	//STD_CREATE_STAGING_API:          STD_CREATE_STAGING_NAME_API,
+	//STD_CREATE_SUBMIT_API:           STD_CREATE_SUBMIT_NAME_API,
+	//STD_DELETE_TASK_API:             STD_DELETE_TASK_NAME_API,
+	//STD_CREATE_TASK_API:             STD_CREATE_TASK_NAME_API,
+	//STD_CANCEL_TASK_API:             STD_CANCEL_TASK_NAME_API,
+	//STD_SUBMIT_TASK_API:             STD_SUBMIT_TASK_NAME_API,
+	//STD_FINISH_TASK_API:             STD_FINISH_TASK_NAME_API,
+	//STD_UPDATE_DESCRIPTION_API:      STD_UPDATE_DESCRIPTION_NAME_API,
+	//STD_ACCEPT_API:                  STD_ACCEPT_NAME_API,
+	//STD_UPDATE_TABLE_API:            STD_UPDATE_TABLE_NAME_API,
+	//STD_CREATE_PINGING_API:          STD_CREATE_PINGING_NAME_API,
+	STD_CREATE_FILE_API:       STD_CREATE_FILE_NAME_API,
+	STD_UPDATE_FILE_API:       STD_UPDATE_FILE_NAME_API,
+	BATCH_STD_DELETE_FILE_API: BATCH_STD_DELETE_FILE_NAME_API,
+	//STATE_STD_FILE_API:              STATE_STD_FILE_NAME_API,
+	//MOVE_STD_CATALOG_FILE_API:       MOVE_STD_CATALOG_FILE_NAME_API,
+	//STD_DOWN_FILE_API:               STD_DOWN_FILE_NAME_API,
+	//STD_BATCH_DOWN_FILE_API:         STD_BATCH_DOWN_FILE_NAME_API,
+	//STD_DICT_RULE_RELATION_FILE_API: STD_DICT_RULE_RELATION_FILE_NAME_API,
 	// 数据标准相关====结束====
 }
 
@@ -586,10 +621,18 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationSetAPIAuthorization, auditType: AuditTypeOperation},
 	// 发布接口
 	{operation: OperationPublicAPI, auditType: AuditTypeManagement},
+	// 上线接口
+	{operation: OperationUpAPI, auditType: AuditTypeManagement},
+	// 下线接口
+	{operation: OperationDownAPI, auditType: AuditTypeManagement},
 	// 删除接口
 	{operation: OperationDeleteAPI, auditType: AuditTypeManagement},
 	// 查看接口调用信息
 	{operation: OperationGetAPIAuthInfo, auditType: AuditTypeOperation},
+	// 申请接口权限
+	{operation: OperationRequestAPIAuthorization, auditType: AuditTypeOperation},
+	// 授权接口权限
+	{operation: OperationAuthorizeAPI, auditType: AuditTypeOperation},
 
 	// 创建数据下载任务
 	{operation: OperationCreateDataDownloadTask, auditType: AuditTypeOperation},
@@ -599,6 +642,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDataDownload, auditType: AuditTypeOperation},
 	// 下载数据
 	{operation: OperationDataPreview, auditType: AuditTypeOperation},
+	// 申请逻辑视图权限
+	{operation: OperationRequestDataViewAuthorization, auditType: AuditTypeOperation},
+	// 授权逻辑视图权限
+	{operation: OperationAuthorizeDataView, auditType: AuditTypeOperation},
 
 	// 创建维度模型
 	{operation: OperationCreateDimensionModel, auditType: AuditTypeManagement},
@@ -617,6 +664,10 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteIndicator, auditType: AuditTypeManagement},
 	// 查询指标结果
 	{operation: OperationQueryIndicatorResult, auditType: AuditTypeOperation},
+	// 申请指标权限
+	{operation: OperationRequestIndicatorAuthorization, auditType: AuditTypeOperation},
+	// 授权指标权限
+	{operation: OperationAuthorizeIndicator, auditType: AuditTypeOperation},
 
 	// 创建业务域分组
 	{operation: OperationCreateBusinessDomainGroup, auditType: AuditTypeManagement},
@@ -709,46 +760,46 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationPublishLogicView, auditType: AuditTypeManagement},
 	// 数据标准相关===开始====
 	{operation: CREATE_DATAELEMENT_API, auditType: AuditTypeManagement},
-	{operation: EXPORT_DATAELEMENT_API, auditType: AuditTypeOperation},
-	{operation: EXPORT_IDS_DATAELEMENT_API, auditType: AuditTypeOperation},
+	//{operation: EXPORT_DATAELEMENT_API, auditType: AuditTypeOperation},
+	//{operation: EXPORT_IDS_DATAELEMENT_API, auditType: AuditTypeOperation},
 	{operation: UPDATE_DATAELEMENT_API, auditType: AuditTypeManagement},
 	{operation: BATCH_DELETE_DATAELEMENT_API, auditType: AuditTypeManagement},
-	{operation: MOVE_CATALOG_DATAELEMENT_API, auditType: AuditTypeManagement},
-	{operation: DELETE_FJLABEL_DATAELEMENT_API, auditType: AuditTypeManagement},
-	{operation: CREATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
-	{operation: UPDATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
-	{operation: DELETE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	//{operation: MOVE_CATALOG_DATAELEMENT_API, auditType: AuditTypeManagement},
+	//{operation: DELETE_FJLABEL_DATAELEMENT_API, auditType: AuditTypeManagement},
+	//{operation: CREATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	//{operation: UPDATE_DATA_CATALOG_API, auditType: AuditTypeManagement},
+	//{operation: DELETE_DATA_CATALOG_API, auditType: AuditTypeManagement},
 	{operation: CREATE_DICT_API, auditType: AuditTypeManagement},
 	{operation: UPDATE_DICT_API, auditType: AuditTypeManagement},
 	{operation: DELETE_DICT_API, auditType: AuditTypeManagement},
 	{operation: BATCH_DELETE_DICT_API, auditType: AuditTypeManagement},
-	{operation: EXPORT_DICT_API, auditType: AuditTypeOperation},
-	{operation: MOVE_CATALOG_DICT_API, auditType: AuditTypeManagement},
-	{operation: STATE_DICT_API, auditType: AuditTypeManagement},
+	//{operation: EXPORT_DICT_API, auditType: AuditTypeOperation},
+	//{operation: MOVE_CATALOG_DICT_API, auditType: AuditTypeManagement},
+	//{operation: STATE_DICT_API, auditType: AuditTypeManagement},
 	{operation: CREATE_RULE_API, auditType: AuditTypeManagement},
 	{operation: UPDATE_RULE_API, auditType: AuditTypeManagement},
 	{operation: BATCH_DELETE_RULE_API, auditType: AuditTypeManagement},
-	{operation: STATE_RULE_API, auditType: AuditTypeManagement},
-	{operation: MOVE_CATALOG_RULE_API, auditType: AuditTypeManagement},
-	{operation: STD_CREATE_STAGING_API, auditType: AuditTypeManagement},
-	{operation: STD_CREATE_SUBMIT_API, auditType: AuditTypeManagement},
-	{operation: STD_DELETE_TASK_API, auditType: AuditTypeManagement},
-	{operation: STD_CREATE_TASK_API, auditType: AuditTypeManagement},
-	{operation: STD_SUBMIT_TASK_API, auditType: AuditTypeManagement},
-	{operation: STD_CANCEL_TASK_API, auditType: AuditTypeManagement},
-	{operation: STD_FINISH_TASK_API, auditType: AuditTypeManagement},
-	{operation: STD_UPDATE_DESCRIPTION_API, auditType: AuditTypeManagement},
-	{operation: STD_ACCEPT_API, auditType: AuditTypeManagement},
-	{operation: STD_UPDATE_TABLE_API, auditType: AuditTypeManagement},
-	{operation: STD_CREATE_PINGING_API, auditType: AuditTypeManagement},
+	//{operation: STATE_RULE_API, auditType: AuditTypeManagement},
+	//{operation: MOVE_CATALOG_RULE_API, auditType: AuditTypeManagement},
+	//{operation: STD_CREATE_STAGING_API, auditType: AuditTypeManagement},
+	//{operation: STD_CREATE_SUBMIT_API, auditType: AuditTypeManagement},
+	//{operation: STD_DELETE_TASK_API, auditType: AuditTypeManagement},
+	//{operation: STD_CREATE_TASK_API, auditType: AuditTypeManagement},
+	//{operation: STD_SUBMIT_TASK_API, auditType: AuditTypeManagement},
+	//{operation: STD_CANCEL_TASK_API, auditType: AuditTypeManagement},
+	//{operation: STD_FINISH_TASK_API, auditType: AuditTypeManagement},
+	//{operation: STD_UPDATE_DESCRIPTION_API, auditType: AuditTypeManagement},
+	//{operation: STD_ACCEPT_API, auditType: AuditTypeManagement},
+	//{operation: STD_UPDATE_TABLE_API, auditType: AuditTypeManagement},
+	//{operation: STD_CREATE_PINGING_API, auditType: AuditTypeManagement},
 	{operation: STD_CREATE_FILE_API, auditType: AuditTypeManagement},
 	{operation: STD_UPDATE_FILE_API, auditType: AuditTypeManagement},
 	{operation: BATCH_STD_DELETE_FILE_API, auditType: AuditTypeManagement},
-	{operation: STATE_STD_FILE_API, auditType: AuditTypeManagement},
-	{operation: MOVE_STD_CATALOG_FILE_API, auditType: AuditTypeManagement},
-	{operation: STD_DOWN_FILE_API, auditType: AuditTypeOperation},
-	{operation: STD_BATCH_DOWN_FILE_API, auditType: AuditTypeOperation},
-	{operation: STD_DICT_RULE_RELATION_FILE_API, auditType: AuditTypeManagement},
+	//{operation: STATE_STD_FILE_API, auditType: AuditTypeManagement},
+	//{operation: MOVE_STD_CATALOG_FILE_API, auditType: AuditTypeManagement},
+	//{operation: STD_DOWN_FILE_API, auditType: AuditTypeOperation},
+	//{operation: STD_BATCH_DOWN_FILE_API, auditType: AuditTypeOperation},
+	//{operation: STD_DICT_RULE_RELATION_FILE_API, auditType: AuditTypeManagement},
 	// 数据标准相关======结束=====
 }
 
