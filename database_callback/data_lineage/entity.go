@@ -65,6 +65,7 @@ type LineageField struct {
 	CreatedAt       string `json:"created_at"`
 	UpdatedAt       string `json:"updated_at"`
 	ExpressionName  string `json:"expression_name"`
+	Expression      string `json:"expression"`
 	ColumnUniqueIDS string `json:"column_unique_ids"`
 }
 
