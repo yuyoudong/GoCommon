@@ -81,7 +81,7 @@ type Table struct {
 	UpdatedAt      string `json:"updated_at"`       //更新时间
 }
 
-func (c *Table) NodeExpression() string {
+func (c *Table) ShellID() string {
 	return ""
 }
 
