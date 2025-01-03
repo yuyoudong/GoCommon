@@ -52,8 +52,8 @@ type Column struct {
 	UpdatedAt       string `json:"updated_at"`        //更新时间
 }
 
-func (c *Column) NodeExpression() (string, string) {
-	return c.TableUniqueID, c.ExpressionName
+func (c *Column) ShellID() string {
+	return c.TableUniqueID
 }
 
 // Table 业务表信息
@@ -81,8 +81,8 @@ type Table struct {
 	UpdatedAt      string `json:"updated_at"`       //更新时间
 }
 
-func (c *Table) NodeExpression() (string, string) {
-	return "", ""
+func (c *Table) NodeExpression() string {
+	return ""
 }
 
 type Indicator struct {
@@ -105,8 +105,8 @@ type Indicator struct {
 	UpdatedAt        string `json:"updated_at"`        //更新时间
 }
 
-func (c *Indicator) NodeExpression() (string, string) {
-	return "", c.Expression
+func (c *Indicator) ShellID() string {
+	return ""
 }
 
 //endregion
