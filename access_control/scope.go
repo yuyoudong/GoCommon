@@ -135,6 +135,8 @@ const (
 	FrontEndProcessorAuditScope Scope = -92
 	// 前置机分配
 	FrontEndProcessorAllocationScope Scope = -93
+
+	AddressBookScope Scope = -94 // 通讯录管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -255,6 +257,8 @@ type ScopeTransfer struct {
 	FrontEndProcessorAuditScope int32 `type:"-92"`
 	// 前置机分配
 	FrontEndProcessorAllocationScope int32 `type:"-93"`
+
+	AddressBookScope int32 `type:"-94"` // 通讯录管理
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -366,6 +370,9 @@ type Normal struct {
 	FrontEndProcessorAuditScope int32 `json:"front_end_processor_audit"`
 	// 前置机分配
 	FrontEndProcessorAllocationScope int32 `json:"front_end_processor_allocation"`
+
+	// 通讯录管理
+	AddressBookScope int32 `json:"address_book"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务

@@ -130,6 +130,8 @@ const (
 	FrontEndProcessorReclaim Resource = 77
 	// 前置机 - 概览
 	FrontEndProcessorsOverview Resource = 78
+
+	AddressBook Resource = 79 // 通讯录管理
 )
 
 func (i Resource) ToInt32() int32 {
