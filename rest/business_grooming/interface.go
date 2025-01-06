@@ -10,7 +10,7 @@ type Driven interface {
 	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
 	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
 	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
-	GetBusinessFormDetails(ctx context.Context, formIDs []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
+	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
 	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
 }
 
@@ -79,6 +79,13 @@ type BusinessFormDetail struct {
 	UpdateBy           string            `json:"update_by"`                   //更新者
 	UpdateByName       string            `json:"update_by_name"`
 }
+
+const (
+	TableKindBusinessNode     = 1 // 业务节点表
+	TableKindBusinessStandard = 2 // 业务标准表
+	TableKindDataStandard     = 3 // 数据标准表
+	TableKindDataMerge        = 4 // 数据融合表
+)
 
 type BusinessNode struct {
 	ID          string `json:"id"`          // 业务节点ID

@@ -1,9 +1,8 @@
 package v1
 
 import (
-	"time"
-
 	audit "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/audit/v1"
+	doc_audit_rest_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/doc_audit_rest/v1"
 	meta "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -100,7 +99,7 @@ type AuditEventList struct {
 // AuditEvent 定义一个审计事件，对应一条审计日志。
 type AuditEvent struct {
 	// 审计日志发生的时间
-	Timestamp time.Time `json:"timestamp,omitempty"`
+	Timestamp meta.Time `json:"timestamp,omitempty"`
 	// 日志级别
 	Level audit.Level `json:"level,omitempty"`
 	// 操作者的显示名称
@@ -130,4 +129,247 @@ type DetailAPI struct {
 	Subject string `json:"subject,omitempty"`
 	// 接口所属部门的名称路径
 	Department string `json:"department,omitempty"`
+}
+
+// 前置机
+type FrontEndProcessor struct {
+	// 元数据
+	FrontEndProcessorMetadata
+	// 申请
+	Request FrontEndProcessorRequest `json:"request,omitempty"`
+	// 节点
+	Node *FrontEndProcessorNode `json:"node,omitempty"`
+	// 状态
+	Status FrontEndProcessorStatus `json:"status,omitempty"`
+}
+
+// 前置机元数据
+type FrontEndProcessorMetadata struct {
+	ID string `json:"id,omitempty"`
+	// 订单 ID
+	OrderID string `json:"order_id,omitempty"`
+	// 创建者 ID
+	CreatorID string `json:"creator_id,omitempty"`
+	// 更新者 ID
+	UpdaterID string `json:"updater_id,omitempty"`
+	// 申请者 ID
+	RequesterID string `json:"requester_id,omitempty"`
+	// 签收者 ID
+	RecipientID string `json:"recipient_id,omitempty"`
+	// 创建时间
+	CreationTimestamp meta.Time `json:"creation_timestamp,omitempty"`
+	// 更新时间
+	UpdateTimestamp meta.Time `json:"update_timestamp,omitempty"`
+	// 申请时间
+	RequestTimestamp meta.Time `json:"request_timestamp,omitempty"`
+	// 分配时间
+	AllocationTimestamp meta.Time `json:"allocation_timestamp,omitempty"`
+	// 签收时间
+	ReceiptTimestamp meta.Time `json:"receipt_timestamp,omitempty"`
+	// 回收时间
+	ReclaimTimestamp meta.Time `json:"reclaim_timestamp,omitempty"`
+}
+
+// 前置机申请
+type FrontEndProcessorRequest struct {
+	// 所属部门
+	Department FrontEndProcessorDepartment `json:"department,omitempty"`
+	// 联系人
+	Contact FrontEndProcessorContact `json:"contact,omitempty"`
+	// 申报意见
+	Comment string `json:"comment,omitempty"`
+	// 是否为草稿
+	IsDraft bool `json:"is_draft,omitempty"`
+}
+
+// 前置机所属部门
+type FrontEndProcessorDepartment struct {
+	// 部门 ID
+	ID string `json:"id,omitempty"`
+	// 单位地址
+	Address string `json:"address,omitempty"`
+}
+
+// 前置机联系人
+type FrontEndProcessorContact struct {
+	// 姓名
+	Name string `json:"name,omitempty"`
+	// 电话
+	Phone string `json:"phone,omitempty"`
+	// 手机
+	Mobile string `json:"mobile,omitempty"`
+	// 邮件
+	Mail string `json:"mail,omitempty"`
+}
+
+// 前置机节点信息
+type FrontEndProcessorNode struct {
+	IP string `json:"ip,omitempty"`
+	// 端口
+	Port int `json:"port,omitempty"`
+	// 节点名称
+	Name string `json:"name,omitempty"`
+	// 技术负责人
+	Administrator FrontEndProcessorNodeAdministrator `json:"administrator,omitempty"`
+}
+
+// 前置机节点的技术负责人
+type FrontEndProcessorNodeAdministrator struct {
+	// 姓名
+	Name string `json:"name,omitempty"`
+	// 电话
+	Phone string `json:"phone,omitempty"`
+}
+
+// 前置机状态
+type FrontEndProcessorStatus struct {
+	// 所处生命周期的阶段
+	Phase FrontEndProcessorPhase
+	// workflow 审核的 ApplyID
+	ApplyID string
+}
+
+// 前置机在生命周期中所处的阶段
+type FrontEndProcessorPhase string
+
+// 前置机在生命周期中所处的阶段
+const (
+	// 待处理，用户创建了前置机申请，但未上报。
+	FrontEndProcessorPending FrontEndProcessorPhase = "Pending"
+	// 审核中，用户的前置机申请正在被审核。
+	FrontEndProcessorAuditing FrontEndProcessorPhase = "Auditing"
+	// 分配中，用户的前置机申请已经被批准，正在分配前置机。
+	FrontEndProcessorAllocating FrontEndProcessorPhase = "Allocating"
+	// 已分配，已经分配前置机，等待用户签收。
+	FrontEndProcessorAllocated FrontEndProcessorPhase = "Allocated"
+	// 使用中，用户已经签收前置机，前置机在使用中。
+	FrontEndProcessorInUse FrontEndProcessorPhase = "InUse"
+	// 已回收，前置机已经被回收。
+	FrontEndProcessorReclaimed FrontEndProcessorPhase = "Reclaimed"
+)
+
+// 聚合的前置机，与 FrontEndProcessor 相比包括所引用资源的属性
+type AggregatedFrontEndProcessor struct {
+	// 元数据
+	AggregatedFrontEndProcessorMetadata
+	// 申请
+	Request AggregatedFrontEndProcessorRequest `json:"request,omitempty"`
+	// 节点
+	Node *FrontEndProcessorNode `json:"node,omitempty"`
+	// 状态
+	Status AggregatedFrontEndProcessorStatus `json:"status,omitempty"`
+}
+
+// 聚合的前置机元数据，与 FrontEndProcessorMetadata 相比包括所引用用户的姓名
+type AggregatedFrontEndProcessorMetadata struct {
+	FrontEndProcessorMetadata
+
+	// 创建者姓名
+	CreatorName string `json:"creator_name,omitempty"`
+	// 更新者姓名
+	UpdaterName string `json:"updater_name,omitempty"`
+	// 申请者姓名
+	RequesterName string `json:"requester_name,omitempty"`
+	// 签收者姓名
+	RecipientName string `json:"recipient_name,omitempty"`
+}
+
+// 聚合的前置机申请，与 FrontEndProcessorRequest 相比包括所属部门的属性
+type AggregatedFrontEndProcessorRequest struct {
+	// 所属部门
+	Department AggregatedFrontEndProcessorDepartment `json:"department,omitempty"`
+	// 联系人
+	Contact FrontEndProcessorContact `json:"contact,omitempty"`
+	// 申报意见
+	Comment string `json:"comment,omitempty"`
+	// 是否为草稿
+	IsDraft bool `json:"is_draft,omitempty"`
+}
+
+// 聚合的前置机所属部门，与 FrontEndProcessorDepartment 相比包括部门及其上级部门的路径
+type AggregatedFrontEndProcessorDepartment struct {
+	FrontEndProcessorDepartment
+
+	// 部门及其上级部门的路径
+	Path string `json:"path,omitempty"`
+}
+
+// 聚合的前置机状态，与 FrontEndProcessorStatus 相比包括其他资源的属性
+type AggregatedFrontEndProcessorStatus struct {
+	// 所处生命周期的阶段
+	Phase FrontEndProcessorPhase `json:"phase,omitempty"`
+	// workflow 审核状态
+	Audit *AggregatedWorkflowAudit `json:"audit,omitempty"`
+}
+
+// 聚合的 workflow 审核状态，包括结果、意见
+type AggregatedWorkflowAudit struct {
+	// doc_audit_rest_v1.Apply.ID
+	ID string `json:"id,omitempty"`
+	// doc_audit_rest_v1.Apply.BizID
+	BizID string `json:"biz_id,omitempty"`
+	// doc_audit_rest_v1.Apply.AuditStatus
+	AuditStatus doc_audit_rest_v1.AuditStatus `json:"audit_status,omitempty"`
+	// doc_audit_rest_v1.Apply.AuditMsg
+	AuditMsg string `json:"audit_msg,omitempty"`
+	// doc_audit_rest_v1.Apply.AuditStatus
+	TaskID string `json:"task_id,omitempty"`
+}
+
+// 前置机列表
+type FrontEndProcessorList meta.List[FrontEndProcessor]
+
+// 聚合的前置机列表
+type AggregatedFrontEndProcessorList meta.List[AggregatedFrontEndProcessor]
+
+// 获取前置机列表的选项
+type FrontEndProcessorListOptions struct {
+	meta.ListOptions
+	// 单号，非空时模糊匹配
+	OrderID string `json:"order_id,omitempty"`
+	// 节点 IP，非空时模糊匹配
+	NodeIP string `json:"node_ip,omitempty"`
+	// Phase 列表，非空时过滤指定 phase 的前置机
+	Phases []FrontEndProcessorPhase `json:"phases,omitempty"`
+	// 部门 ID 列表，非空时过滤属于指定部门的前置机
+	DepartmentIDs []string `json:"department_i_ds,omitempty"`
+	// 申请时间，起始值，非空时返回不早于此时申请的前置机
+	RequestTimestampStart meta.Time `json:"request_timestamp_start,omitempty"`
+	// 申请时间，终止值，非空时返回不晚于此时申请的前置机
+	RequestTimestampEnd meta.Time `json:"request_timestamp_end,omitempty"`
+}
+
+// 概览
+type FrontEndProcessorsOverview struct {
+	// 已分配的数量
+	AllocatedCount int `json:"allocated_count,omitempty"`
+	// 使用中的数量
+	InUseCount int `json:"in_use_count,omitempty"`
+	// 已回收的数量
+	ReclaimedCount int `json:"reclaimed_count,omitempty"`
+	// 总数量
+	TotalCount int `json:"total_count,omitempty"`
+
+	// 近一年，每个月使用中的前置机新增数量
+	LastYearInUse []int `json:"last_year_in_use,omitempty"`
+	// 近一年，每个月新增回收的前置机数量
+	LastYearReclaimed []int `json:"last_year_reclaimed,omitempty"`
+
+	// 部门的前置机数量 TOP 15
+	DepartmentsTOP15 []DepartmentNameFrontEndProcessorCount `json:"departments_top_15,omitempty"`
+}
+
+// 部门及属其前置机数量
+type DepartmentNameFrontEndProcessorCount struct {
+	// 部门名称
+	Name string `json:"name,omitempty"`
+	// 前置机数量
+	Count int `json:"count,omitempty"`
+}
+
+type FrontEndProcessorsOverviewGetOptions struct {
+	// 开始时间
+	Start meta.Time `json:"start,omitempty" form:"start"`
+	// 结束时间
+	End meta.Time `json:"end,omitempty" form:"end"`
 }

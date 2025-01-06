@@ -26,6 +26,7 @@ require (
 	go.uber.org/mock v0.4.0
 	go.uber.org/zap v1.24.0
 	gorm.io/gorm v1.24.5
+	sigs.k8s.io/yaml v1.2.0
 )
 
 require (

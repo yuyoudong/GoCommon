@@ -116,7 +116,7 @@ func (d *DatabaseCallback) Entry(db *gorm.DB, ormMethod, position string) {
 		return
 	}
 	tableName := extractTableName(sql, db)
-	//如果没有注册的，那也放弃
+	//如果没有注册的，放弃
 	if !d.transporter.HasRegistered(tableName) {
 		fmt.Printf("not valid callback model %v \n", sql)
 		return
@@ -159,15 +159,16 @@ func (d *DatabaseCallback) Run() {
 	}
 }
 
+// handle 顺序执行
 func (d *DatabaseCallback) handle(record *Record) {
 	i := <-d.gc
-	go func() {
-		//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
-		//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
-		d.WaitTx(record)
-		d.transporter.Handle(record)
-		d.gc <- i
-	}()
+	//go func() {
+	//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
+	//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
+	//d.WaitTx(record)
+	d.transporter.Handle(record)
+	d.gc <- i
+	//}()
 }
 
 // WaitTx 等待事务结束，如果true代表可以继续执行下去，如果不是，代表不可以执行下去
