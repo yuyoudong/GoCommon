@@ -106,7 +106,7 @@ type Indicator struct {
 }
 
 func (c *Indicator) ShellID() string {
-	return ""
+	return c.Uuid
 }
 
 //endregion
