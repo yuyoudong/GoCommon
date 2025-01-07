@@ -135,256 +135,133 @@ const (
 	FrontEndProcessorAuditScope Scope = -92
 	// 前置机分配
 	FrontEndProcessorAllocationScope Scope = -93
+	HomePage                Scope = -94 // 首页
 
-	AddressBookScope Scope = -94 // 通讯录管理
+	AddressBookScope Scope = -95 // 通讯录管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
 type ScopeTransfer struct {
-	NormalBusinessDomain    int32 `type:"-1"` //业务域
-	NormalBusinessStructure int32 `type:"-2"` //业务架构
-	NormalBusinessModel     int32 `type:"-3"` //主干业务
-	NormalBusinessForm      int32 `type:"-4"` //业务表
-	NormalBusinessFlowchart int32 `type:"-5"` //业务流程图
-	NormalBusinessIndicator int32 `type:"-6"` //指标
-	//NormalBusinessReport           int32 `type:"-7"`  //业务诊断
-	NormalProject                  int32 `type:"-8"`  //项目列表
-	NormalPipelineKanban           int32 `type:"-9"`  //流水线看板
-	NormalTaskKanban               int32 `type:"-10"` //任务看板
-	NormalTask                     int32 `type:"-11"` //任务列表
-	NormalPipeline                 int32 `type:"-12"` //流水线
-	NormalRole                     int32 `type:"-13"` //角色
-	NormalBusinessStandard         int32 `type:"-14"` //业务标准
-	NormalBusinessKnowledgeNetwork int32 `type:"-15"` //业务知识网络
-	NormalDataConnect              int32 `type:"-17"` //数据连接
-	NormalMetadata                 int32 `type:"-18"` //元数据管理
-	NormalDataSecurity             int32 `type:"-19"` //数据安全
-	NormalDataQuality              int32 `type:"-20"` //数据质量
-	NormalDataUnderstand           int32 `type:"-22"` //数据理解
-	BusinessModelingTask           int32 `type:"-23"` //业务建模任务
-	BusinessStandardizationTask    int32 `type:"-24"` //业务标准化任务
-	BusinessIndicatorTask          int32 `type:"-25"` //业务指标梳理任务
-	TaskBusinessModel              int32 `type:"-26"` //任务下主干业务
-	TaskBusinessForm               int32 `type:"-27"` //任务下业务表
-	TaskBusinessFlowchart          int32 `type:"-28"` //任务下业务流程图
-	TaskBusinessIndicator          int32 `type:"-29"` //任务下指标
-	NormalNewStandard              int32 `type:"-30"` //新建标准
-	TaskNewStandard                int32 `type:"-31"` //任务下新建标准
-	NormalDataAcquisition          int32 `type:"-32"` //数据采集
-	TaskDataAcquisition            int32 `type:"-33"` //任务下数据采集
-	NormalDataProcessing           int32 `type:"-34"` //数据加工
-	TaskDataProcessing             int32 `type:"-35"` //任务下数据加工
-	TaskStdCreate                  int32 `type:"-36"` //标准化-标准创建任务表
-	NormalDataSource               int32 `type:"-37"` //数据源
+	BusinessDomain    int32 `type:"-1" json:"business_domain"`         //业务域
+	BusinessStructure int32 `type:"-2" json:"enterprise_architecture"` //业务架构
+	BusinessModel     int32 `type:"-3" json:"business_model"`          //主干业务
+	BusinessForm      int32 `type:"-4" json:"business_form"`           //业务表
+	BusinessFlowchart int32 `type:"-5" json:"business_flowchart"`      //业务流程图
+	BusinessIndicator int32 `type:"-6" json:"business_indicator"`      //指标
+	//BusinessReport           int32 `type:"-7"`  //业务诊断
+	Project                     int32 `type:"-8" json:"project"`                        //项目列表
+	PipelineKanban              int32 `type:"-9" json:"pipeline_kanban"`                //流水线看板
+	TaskKanban                  int32 `type:"-10" json:"task_kanban"`                   //任务看板
+	Task                        int32 `type:"-11" json:"task"`                          //任务列表
+	Pipeline                    int32 `type:"-12" json:"pipeline"`                      //流水线
+	Role                        int32 `type:"-13" json:"role"`                          //角色
+	BusinessStandard            int32 `type:"-14" json:"business_standard"`             //业务标准
+	BusinessKnowledgeNetwork    int32 `type:"-15" json:"business_knowledge_network"`    //业务知识网络
+	DataConnect                 int32 `type:"-17" json:"data_connection"`               //数据连接
+	Metadata                    int32 `type:"-18" json:"metadata"`                      //元数据管理
+	DataSecurity                int32 `type:"-19" json:"data_security"`                 //数据安全
+	DataQuality                 int32 `type:"-20" json:"data_quality"`                  //数据质量
+	DataUnderstand              int32 `type:"-22" json:"data_understand"`               //数据理解
+	BusinessModelingTask        int32 `type:"-23" json:"business_modeling_task"`        //业务建模任务
+	BusinessStandardizationTask int32 `type:"-24" json:"business_standardization_task"` //业务标准化任务
+	BusinessIndicatorTask       int32 `type:"-25" json:"business_indicator_task"`       //业务指标梳理任务
+	TaskBusinessModel           int32 `type:"-26" json:"task_business_model"`           //任务下主干业务
+	TaskBusinessForm            int32 `type:"-27" json:"task_business_form"`            //任务下业务表
+	TaskBusinessFlowchart       int32 `type:"-28" json:"task_business_flowchart"`       //任务下业务流程图
+	TaskBusinessIndicator       int32 `type:"-29" json:"task_business_indicator"`       //任务下指标
+	NewStandard                 int32 `type:"-30" json:"new_standard"`                  //新建标准
+	TaskNewStandard             int32 `type:"-31" json:"task_new_standard"`             //任务下新建标准
+	DataAcquisition             int32 `type:"-32" json:"data_acquisition"`              //数据采集
+	TaskDataAcquisition         int32 `type:"-33" json:"task_data_acquisition"`         //任务下数据采集
+	DataProcessing              int32 `type:"-34" json:"data_processing"`               //数据加工
+	TaskDataProcessing          int32 `type:"-35" json:"task_data_processing"`          //任务下数据加工
+	TaskStdCreate               int32 `type:"-36" json:"task_std_create"`               //标准化-标准创建任务表
+	DataSource                  int32 `type:"-37" json:"datasource"`                    //数据源
 
-	//NormalGlossaryAndBusinessDomainDefinition int32 `type:"-38"` //术语表和业务域定义
-	NormalCatalogCategory int32 `type:"-39"` //目录分类
+	//GlossaryAndBusinessDomainDefinition int32 `type:"-38"` //术语表和业务域定义
+	CatalogCategory int32 `type:"-39" json:"catalog_category"` //目录分类
 
-	NormalDataAssetOverviewScope                 int32 `type:"-40"`
-	NormalDataResourceCatalogBusinessObjectScope int32 `type:"-41"`
-	NormalDataResourceCatalogDataCatalogScope    int32 `type:"-42"`
-	NormalDataResourceCatalogDataFeatureScope    int32 `type:"-43"`
-	NormalDataResourceCatalogApplyListScope      int32 `type:"-44"`
+	DataAssetOverviewScope                 int32 `type:"-40" json:"data_asset_overview"`
+	DataResourceCatalogBusinessObjectScope int32 `type:"-41" json:"data_resource_catalog_business_object"`
+	DataResourceCatalogDataCatalogScope    int32 `type:"-42" json:"data_resource_catalog_data_catalog"`
+	DataResourceCatalogDataFeatureScope    int32 `type:"-43" json:"data_resource_catalog_data_feature"`
+	DataResourceCatalogApplyListScope      int32 `type:"-44" json:"data_resource_catalog_apply_list"`
 
-	NormalDataResourceCatalogScope int32 `type:"-45"`
-	NormalDataFeatureScope         int32 `type:"-46"`
-	NormalDataFeatureAnalyzeScope  int32 `type:"-47"`
+	DataResourceCatalogScope int32 `type:"-45" json:"data_resource_catalog"`
+	DataFeatureScope         int32 `type:"-46" json:"data_feature"`
+	DataFeatureAnalyzeScope  int32 `type:"-47" json:"data_feature_analyze"`
 
-	NormalGlossaryScope     int32 `type:"-48"`
-	NormalDataStandardScope int32 `type:"-49"`
+	GlossaryScope     int32 `type:"-48" json:"glossary"`
+	DataStandardScope int32 `type:"-49" json:"data_standard"`
 
-	NormalServiceManagementScope int32 `type:"-50"`
+	ServiceManagementScope int32 `type:"-50" json:"service_management"`
 
-	NormalDataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `type:"-51"`
-	TaskDataExplorationUnderstandingDataResourceCatalogUnderstanding        int32 `type:"-51"`
+	DataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `type:"-51" json:"data_exploration_understanding_data_resource_catalog_understanding"`
+	TaskDataExplorationUnderstandingDataResourceCatalogUnderstanding  int32 `type:"-51" json:"task_data_exploration_understanding_data_resource_catalog_understanding"`
 
-	NormalIndependentDataAcquisitionTask int32 `type:"-52"`
-	NormalIndependentDataProcessingTask  int32 `type:"-53"`
-	AuditProcessScope                    int32 `type:"-54"`
-	AuditStrategyScope                   int32 `type:"-55"`
-	AuditPendingScope                    int32 `type:"-56"`
+	IndependentDataAcquisitionTask int32 `type:"-52" json:"independent_data_acquisition_task"`
+	IndependentDataProcessingTask  int32 `type:"-53" json:"independent_data_processing_task"`
+	AuditProcessScope              int32 `type:"-54" json:"audit_process"`
+	AuditStrategyScope             int32 `type:"-55" json:"audit_strategy"`
+	AuditPendingScope              int32 `type:"-56" json:"audit_pending"`
 
-	NormalServiceManagementFrontScope int32 `type:"-57"`
+	ServiceManagementFrontScope int32 `type:"-57" json:"service_management_front"`
 
-	InfoSystemScope          int32 `type:"-58"`
-	SceneAnalysisScope       int32 `type:"-59"`
-	FormViewScope            int32 `type:"-60"`
-	IndicatorManagementScope int32 `type:"-61"`
-	DataModelScope           int32 `type:"-62"`
-	SubjectDomainScope       int32 `type:"-63"`
-	BusinessDiagnosisScope   int32 `type:"-64"` // 业务诊断
-	AuthServiceScope         int32 `type:"-65"` // 权限服务
+	InfoSystemScope          int32 `type:"-58" json:"info_system"`
+	SceneAnalysisScope       int32 `type:"-59" json:"scene_analysis"`
+	FormViewScope            int32 `type:"-60" json:"form_view"`
+	IndicatorManagementScope int32 `type:"-61" json:"indicator_management"`
+	DataModelScope           int32 `type:"-62" json:"data_model"`
+	SubjectDomainScope       int32 `type:"-63" json:"subject_domain"`
+	BusinessDiagnosisScope   int32 `type:"-64" json:"business_diagnosis_scope"` // 业务诊断
+	AuthServiceScope         int32 `type:"-65" json:"auth_service"`             // 权限服务
 
-	CodeGenerationRuleScope    int32 `type:"-66"`
-	DataUsingTypeScope         int32 `type:"-68"`
-	TimestampBlacklistScope    int32 `type:"-70"`
-	DownloadTaskScope          int32 `type:"-71"`
-	ExploreTaskScope           int32 `type:"-72"`
-	CompletionScope            int32 `type:"-73"`
-	ApplicationManagementScope int32 `type:"-74"`
-	AppsScope                  int32 `type:"-75"`
-
-	// 权限服务 - 子视图（行列规则）
-	AuthServiceSubViewScope int32 `type:"-76"`
-	// 权限服务 - 逻辑视图授权申请
-	AuthServiceLogicViewAuthorizingRequestScope int32 `type:"-77"`
-	// 权限服务 - 指标授权申请
-	AuthServiceIndicatorAuthorizingRequestScope int32 `type:"-78"`
-	// 权限服务 - 接口授权申请
-	AuthServiceAPIAuthorizingRequestScope int32 `type:"-79"`
-
-	// 审计日志
-	AuditScope int32 `type:"-80"`
-
-	DATA_DICT_Scope int32 `type:"-81"`
-
-	ProvinceAppsReportScope int32 `type:"-82"`
-	AppsAuditScope          int32 `type:"-83"`
-	SharedDeclarationScope  int32 `type:"-84"`
-	CategoryLabelScope      int32 `type:"-85"` //分类标签
-	CategoryAppsAuthScope   int32 `type:"-86"` //分类标签应用授权
-	WorkOrderScope          int32 `type:"-87"` // 工单
-
-	FirmsScope int32 `type:"-88"` // 厂商管理
-
-	// 前置机概览
-	FrontEndProcessorsOverviewScope int32 `type:"-89"`
-	// 前置机申请
-	FrontEndProcessorRequestScope int32 `type:"-90"`
-	// 前置机签收
-	FrontEndProcessorReceiptScope int32 `type:"-91"`
-	// 前置机审核
-	FrontEndProcessorAuditScope int32 `type:"-92"`
-	// 前置机分配
-	FrontEndProcessorAllocationScope int32 `type:"-93"`
-
-	AddressBookScope int32 `type:"-94"` // 通讯录管理
-}
-
-// AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
-type AccessControl struct {
-	Normal Normal     `json:"normal"`
-	Task   TaskStruct `json:"task"`
-}
-type Normal struct {
-	NormalBusinessDomain    int32 `json:"business_domain"`         //业务域
-	NormalBusinessStructure int32 `json:"enterprise_architecture"` //业务架构
-	NormalBusinessModel     int32 `json:"business_model"`          //主干业务
-	NormalBusinessForm      int32 `json:"business_form"`           //业务表
-	NormalBusinessFlowchart int32 `json:"business_flowchart"`      //业务流程图
-	NormalBusinessIndicator int32 `json:"business_indicator"`      //指标
-	//NormalBusinessReport           int32 `json:"business_report"`            //业务诊断
-	NormalProject                  int32 `json:"project"`                    //项目列表
-	NormalPipelineKanban           int32 `json:"pipeline_kanban"`            //流水线看板
-	NormalTaskKanban               int32 `json:"task_kanban"`                //任务看板
-	NormalTask                     int32 `json:"task"`                       //任务列表
-	NormalPipeline                 int32 `json:"pipeline"`                   //流水线
-	NormalRole                     int32 `json:"role"`                       //角色
-	NormalBusinessStandard         int32 `json:"business_standard"`          //业务标准
-	NormalBusinessKnowledgeNetwork int32 `json:"business_knowledge_network"` //业务知识网络
-	NormalDataAcquisition          int32 `json:"data_acquisition"`           //数据采集
-	NormalDataConnect              int32 `json:"data_connection"`            //数据连接
-	NormalMetadata                 int32 `json:"metadata"`                   //元数据管理
-	NormalDataSecurity             int32 `json:"data_security"`              //数据安全
-	NormalDataQuality              int32 `json:"data_quality"`               //数据质量
-	NormalDataProcessing           int32 `json:"data_processing"`            //数据加工
-	NormalDataUnderstand           int32 `json:"data_understand"`            //数据理解
-	NormalNewStandard              int32 `json:"new_standard"`               //新建标准
-	NormalDataSource               int32 `json:"datasource"`                 //数据源
-
-	//NormalGlossaryAndBusinessDomainDefinition int32 `json:"glossary_and_business_domain_definition"` //术语表和业务域定义
-	NormalCatalogCategory int32 `json:"catalog_category"` //目录分类
-
-	NormalDataAssetOverviewScope                 int32 `json:"data_asset_overview"`
-	NormalDataResourceCatalogBusinessObjectScope int32 `json:"data_resource_catalog_business_object"`
-	NormalDataResourceCatalogDataCatalogScope    int32 `json:"data_resource_catalog_data_catalog"`
-	NormalDataResourceCatalogDataFeatureScope    int32 `json:"data_resource_catalog_data_feature"`
-	NormalDataResourceCatalogApplyListScope      int32 `json:"data_resource_catalog_apply_list"`
-	NormalDataResourceCatalogScope               int32 `json:"data_resource_catalog"`
-	NormalDataFeatureScope                       int32 `json:"data_feature"`
-	NormalDataFeatureAnalyzeScope                int32 `json:"data_feature_analyze"`
-
-	NormalGlossaryScope     int32 `json:"glossary"`
-	NormalDataStandardScope int32 `json:"data_standard"`
-
-	NormalServiceManagementScope int32 `json:"service_management"`
-
-	NormalDataExplorationUnderstandingDataResourceCatalogUnderstandingScope int32 `json:"data_exploration_understanding_data_resource_catalog_understanding"`
-
-	NormalIndependentDataAcquisitionTask int32 `json:"independent_data_acquisition_task"`
-	NormalIndependentDataProcessingTask  int32 `json:"independent_data_processing_task"`
-	AuditProcessScope                    int32 `json:"audit_process"`
-	AuditStrategyScope                   int32 `json:"audit_strategy"`
-	AuditPendingScope                    int32 `json:"audit_pending"`
-
-	NormalServiceManagementFrontScope int32 `json:"service_management_front"`
-
-	InfoSystemScope          int32 `json:"info_system"`
-	SceneAnalysisScope       int32 `json:"scene_analysis"`
-	FormViewScope            int32 `json:"form_view"`
-	IndicatorManagementScope int32 `json:"indicator_management"`
-	DataModelScope           int32 `json:"data_model"`
-	SubjectDomainScope       int32 `json:"subject_domain"`
-	BusinessDiagnosisScope   int32 `json:"business_diagnosis_scope"` // 业务诊断
-	AuthServiceScope         int32 `json:"auth_service"`             // 权限服务
-
-	CodeGenerationRuleScope    int32 `json:"code_generation_rule"`
-	DataUsingTypeScope         int32 `json:"general_config"`
-	TimestampBlacklistScope    int32 `json:"timestamp_blacklist"`
-	DownloadTaskScope          int32 `json:"download_task"`
-	ExploreTaskScope           int32 `json:"explore_task"`
-	CompletionScope            int32 `json:"completion"`
-	ApplicationManagementScope int32 `json:"application_management"`
-	AppsScope                  int32 `json:"apps"`
-	ProvinceAppsReportScope    int32 `json:"province_apps_report"`
-	AppsAuditScope             int32 `json:"apps_audit"`
-	DATA_DICT_Scope            int32 `json:"dict"`
-	CategoryLabelScope         int32 `json:"category_label"`     //分类标签
-	CategoryAppsAuthScope      int32 `json:"category_apps_auth"` //分类标签应用授权
+	CodeGenerationRuleScope    int32 `type:"-66" json:"code_generation_rule"`
+	DataUsingTypeScope         int32 `type:"-68" json:"general_config"`
+	TimestampBlacklistScope    int32 `type:"-70" json:"timestamp_blacklist"`
+	DownloadTaskScope          int32 `type:"-71" json:"download_task"`
+	ExploreTaskScope           int32 `type:"-72" json:"explore_task"`
+	CompletionScope            int32 `type:"-73" json:"completion"`
+	ApplicationManagementScope int32 `type:"-74" json:"application_management"`
+	AppsScope                  int32 `type:"-75" json:"apps"`
 
 	// 权限服务 - 子视图（行列规则）
-	AuthServiceSubViewScope int32 `json:"auth_service_sub_view"`
+	AuthServiceSubViewScope int32 `type:"-76" json:"auth_service_sub_view"`
 	// 权限服务 - 逻辑视图授权申请
-	AuthServiceLogicViewAuthorizingRequestScope int32 `json:"auth_service_logic_view_authorizing_request"`
+	AuthServiceLogicViewAuthorizingRequestScope int32 `type:"-77" json:"auth_service_logic_view_authorizing_request"`
 	// 权限服务 - 指标授权申请
-	AuthServiceIndicatorAuthorizingRequestScope int32 `json:"auth_service_indicator_authorizing_request"`
+	AuthServiceIndicatorAuthorizingRequestScope int32 `type:"-78" json:"auth_service_indicator_authorizing_request"`
 	// 权限服务 - 接口授权申请
-	AuthServiceAPIAuthorizingRequestScope int32 `json:"auth_service_api_authorizing_request"`
+	AuthServiceAPIAuthorizingRequestScope int32 `type:"-79" json:"auth_service_api_authorizing_request"`
 
 	// 审计日志
-	AuditScope             int32 `json:"audit"`
-	SharedDeclarationScope int32 `json:"shared_declaration"`
-	// 工单
-	WorkOrderScope int32 `json:"work_order"`
+	AuditScope int32 `type:"-80" json:"audit"`
 
-	// 厂商管理
-	FirmsScope int32 `json:"firms"`
+	DATA_DICT_Scope int32 `type:"-81" json:"dict"`
+
+	ProvinceAppsReportScope int32 `type:"-82" json:"province_apps_report"`
+	AppsAuditScope          int32 `type:"-83" json:"apps_audit"`
+	SharedDeclarationScope  int32 `type:"-84" json:"shared_declaration"`
+	CategoryLabelScope      int32 `type:"-85" json:"category_label"` //分类标签
+	CategoryAppsAuthScope   int32 `type:"-86" json:"category_apps_auth"` //分类标签应用授权
+	WorkOrderScope          int32 `type:"-87" json:"work_order"` // 工单
+
+	FirmsScope int32 `type:"-88" json:"firms"` // 厂商管理
 
 	// 前置机概览
-	FrontEndProcessorsOverviewScope int32 `json:"front_end_processor_overview"`
+	FrontEndProcessorsOverviewScope int32 `type:"-89" json:"front_end_processor_overview"`
 	// 前置机申请
-	FrontEndProcessorRequestScope int32 `json:"front_end_processor_request"`
+	FrontEndProcessorRequestScope int32 `type:"-90" json:"front_end_processor_request"`
 	// 前置机签收
-	FrontEndProcessorReceiptScope int32 `json:"front_end_processor_receipt"`
+	FrontEndProcessorReceiptScope int32 `type:"-91" json:"front_end_processor_receipt"`
 	// 前置机审核
-	FrontEndProcessorAuditScope int32 `json:"front_end_processor_audit"`
+	FrontEndProcessorAuditScope int32 `type:"-92" json:"front_end_processor_audit"`
 	// 前置机分配
-	FrontEndProcessorAllocationScope int32 `json:"front_end_processor_allocation"`
+	FrontEndProcessorAllocationScope int32 `type:"-93" json:"front_end_processor_allocation"`
 
-	// 通讯录管理
-	AddressBookScope int32 `json:"address_book"`
-}
-type TaskStruct struct {
-	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
-	TaskBusinessForm      int32 `json:"business_form"`      //业务表
-	TaskBusinessFlowchart int32 `json:"business_flowchart"` //业务流程图
-	TaskBusinessIndicator int32 `json:"business_indicator"` //指标
-	TaskNewStandard       int32 `json:"new_standard"`       //新建标准
-	TaskDataAcquisition   int32 `json:"data_acquisition"`   //数据采集
-	TaskDataProcessing    int32 `json:"data_processing"`    //数据加工
-	TaskStdCreate         int32 `json:"std_create"`         //标准化-标准创建任务表
+	HomePage                int32 `type:"-94" json:"home_page"`
 
-	TaskDataExplorationUnderstandingDataResourceCatalogUnderstanding int32 `json:"data_exploration_understanding_data_resource_catalog_understanding"`
+	AddressBookScope int32 `type:"-95" json:"address_book"`// 通讯录管理
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————

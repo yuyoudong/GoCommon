@@ -99,7 +99,7 @@ type Indicator struct {
 	OwnerName        string `json:"owner_name"`        //数据owner名称
 	DepartmentId     string `json:"department_id"`     //所属部门id
 	DepartmentName   string `json:"department_name"`   //所属部门名称
-	ColumnUuids      string `json:"column_uuids"`      //依赖的字段的uuid
+	ColumnUniqueIDs  string `json:"column_unique_ids"` //依赖的字段的uuid
 	ActionType       string `json:"action_type"`       //操作类型:insert,update,delete
 	CreatedAt        string `json:"created_at"`        //创建时间
 	UpdatedAt        string `json:"updated_at"`        //更新时间

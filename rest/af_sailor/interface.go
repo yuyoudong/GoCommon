@@ -14,9 +14,9 @@ type QueryRecommendLabelReq struct {
 
 type RecommendLabelReq struct {
 	Name         string `json:"name" form:"name" binding:"required,VerifyXssString,max=128" example:"A表"`                  // 名称
-	Description  string `json:"description" form:"description" binding:"VerifyXssString,max=300" example:"用于信息系统建设的业务表"`   // 描述
+	Description  string `json:"desc" form:"desc" binding:"VerifyXssString,max=300" example:"用于信息系统建设的业务表"`                 // 描述
 	CategoryId   string `json:"category_id" form:"category_id" binding:"omitempty,ValidateSnowflakeID,max=20" example:"1"` //标签分类ID
-	RangeTypeKey string `json:"range_type_key" form:"range_type_key" binding:"omitempty,max=64" example:"3"`               // 应用范围类型值（字典项码值）
+	RangeTypeKey string `json:"range_type" form:"range_type" binding:"omitempty,max=64" example:"3"`                       // 应用范围类型值（字典项码值）
 }
 
 type QueryBatchRecommendLabelResp struct {

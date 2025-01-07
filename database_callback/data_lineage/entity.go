@@ -70,21 +70,21 @@ type LineageField struct {
 }
 
 type LineageIndicator struct {
-	UUID           string `json:"uuid"`
-	Name           string `json:"name"`
-	Description    string `json:"description"`
-	Code           string `json:"code"`
-	IndicatorType  string `json:"indicator_type"`
-	Expression     string `json:"expression"`      //表达式
-	ExecSQL        string `json:"exec_sql"`        //执行SQL
-	IndicatorUUIDS string `json:"indicator_uuids"` //引用的指标ID
-	ColumnUIDS     string `json:"column_uuids"`    //引用的字段
-	OwnerUID       string `json:"owner_uid"`
-	OwnerName      string `json:"owner_name"`
-	DepartmentID   string `json:"department_id"`
-	DepartmentName string `json:"department_name"`
-	CreatedAt      string `json:"created_at"`
-	UpdatedAt      string `json:"updated_at"`
+	UUID            string `json:"uuid"`
+	Name            string `json:"name"`
+	Description     string `json:"description"`
+	Code            string `json:"code"`
+	IndicatorType   string `json:"indicator_type"`
+	Expression      string `json:"expression"`        //表达式
+	ExecSQL         string `json:"exec_sql"`          //执行SQL
+	IndicatorUUIDS  string `json:"indicator_uuids"`   //引用的指标ID
+	ColumnUniqueIDs string `json:"column_unique_ids"` //依赖的字段的uuid
+	OwnerUID        string `json:"owner_uid"`
+	OwnerName       string `json:"owner_name"`
+	DepartmentID    string `json:"department_id"`
+	DepartmentName  string `json:"department_name"`
+	CreatedAt       string `json:"created_at"`
+	UpdatedAt       string `json:"updated_at"`
 }
 
 // region fetcherModel
