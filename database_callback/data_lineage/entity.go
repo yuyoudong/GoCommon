@@ -45,6 +45,8 @@ type LineageTable struct {
 	CatalogName    string `json:"catalog_name"`
 	CatalogAddr    string `json:"catalog_addr"`
 	CatalogType    string `json:"catalog_type"`
+	CreateSQL      string `json:"create_sql"`
+	InsertSQL      string `json:"insert_sql"`
 	DataViewSource string `json:"-"`
 	SceneID        string `json:"-"`
 }
