@@ -25,7 +25,7 @@ type Content struct {
 
 // LineageProcessModel 数据加工采集模型
 type LineageProcessModel struct {
-	ModelID       string `json:"model_id"`
+	ID            string `json:"id"`
 	SourceTableID string `json:"source_table_id"`
 	TargetTableID string `json:"target_table_id"`
 	CreateSQL     string `json:"create_sql"`
