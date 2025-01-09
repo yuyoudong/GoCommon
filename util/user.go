@@ -25,17 +25,17 @@ func ObtainToken(c context.Context) string {
 	return token
 }
 
-func ObtainUserInfo(ctx context.Context) (*middleware.User, error) {
+func ObtainUserInfo(ctx context.Context) *middleware.User {
 	user := &middleware.User{}
 	value := ctx.Value(interception.InfoName)
 	if value == nil {
-		return user, nil
+		return user
 	}
 	user, ok := value.(*middleware.User)
 	if !ok {
-		return user, nil
+		return user
 	}
-	return user, nil
+	return user
 }
 
 // Deprecated: Use GoCommon/interception's AuthFromContext or

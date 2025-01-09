@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -14,7 +15,6 @@ import (
 	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -131,7 +131,6 @@ func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven
 	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s/details", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	//request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
@@ -174,7 +173,11 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {

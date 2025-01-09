@@ -70,7 +70,11 @@ func (c *ConfigurationCenterDriven) HasAccessPermission(ctx context.Context, uid
 	}
 
 	request, _ := http.NewRequest("GET", urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return false, err
+	}
+	request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.WithContext(ctx).Error("DrivenConfigurationCenter HasAccessPermission client.Do error", zap.Error(err))
@@ -104,7 +108,11 @@ func (c *ConfigurationCenterDriven) GetRolesInfo(ctx context.Context, rid, uid s
 
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/roles/%s/%s", c.baseURL, rid, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return false, err
+	}
+	request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request)
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
@@ -218,7 +226,11 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 	}
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
@@ -260,7 +272,11 @@ func (c *ConfigurationCenterDriven) GetDataSourcesByType(ctx context.Context, da
 	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource?type=%s&limit=2000", c.baseURL, dataBaseType)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	request.Header.Set("Authorization", ctx.Value(interception.Token).(string))
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))
