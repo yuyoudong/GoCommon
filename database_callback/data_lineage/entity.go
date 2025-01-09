@@ -23,6 +23,13 @@ type Content struct {
 	Entities  []any  `json:"entities"`
 }
 
+// LineageProcessModel 数据加工采集模型
+type LineageProcessModel struct {
+	ModelID       string `json:"model_id"`
+	SourceTableID string `json:"source_table_id"`
+	TargetTableID string `json:"target_table_id"`
+}
+
 // LineageTable   血缘图谱的表
 type LineageTable struct {
 	UniqueID       string `json:"unique_id"`
@@ -45,8 +52,6 @@ type LineageTable struct {
 	CatalogName    string `json:"catalog_name"`
 	CatalogAddr    string `json:"catalog_addr"`
 	CatalogType    string `json:"catalog_type"`
-	CreateSQL      string `json:"create_sql"`
-	InsertSQL      string `json:"insert_sql"`
 	DataViewSource string `json:"-"`
 	SceneID        string `json:"-"`
 }
