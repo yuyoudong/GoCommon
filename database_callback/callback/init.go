@@ -10,7 +10,8 @@ const (
 	LineageEntityTypeTable     string = "table"     //血缘的数据表实体类
 	LineageEntityTypeField     string = "column"    //血缘的数据表字段
 	LineageEntityTypeIndicator string = "indicator" //血缘的指标
-	LineageEntityTypeProcess   string = "process"   //血缘的采集加工数据
+	LineageEntityTypeProcess   string = "process"   //血缘的加工数据
+	LineageEntityTypeCollect   string = "collect"   //血缘的采集数据
 )
 
 const (

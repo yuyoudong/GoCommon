@@ -28,6 +28,8 @@ type LineageProcessModel struct {
 	ModelID       string `json:"model_id"`
 	SourceTableID string `json:"source_table_id"`
 	TargetTableID string `json:"target_table_id"`
+	CreateSQL     string `json:"create_sql"`
+	InsertSQL     string `json:"insert_sql"`
 }
 
 // LineageTable   血缘图谱的表
