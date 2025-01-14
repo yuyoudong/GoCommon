@@ -136,6 +136,8 @@ const (
 	// 前置机分配
 	FrontEndProcessorAllocationScope Scope = -93
 	HomePage                Scope = -94 // 首页
+
+	AddressBookScope Scope = -95 // 通讯录管理
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -258,6 +260,8 @@ type ScopeTransfer struct {
 	FrontEndProcessorAllocationScope int32 `type:"-93" json:"front_end_processor_allocation"`
 
 	HomePage                int32 `type:"-94" json:"home_page"`
+
+	AddressBookScope int32 `type:"-95" json:"address_book"`// 通讯录管理
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
