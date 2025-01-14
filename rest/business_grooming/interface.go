@@ -7,11 +7,25 @@ import (
 )
 
 type Driven interface {
-	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
-	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
+	BusinessDomain
+	BusinessForm
+	Processing
+}
+
+type BusinessDomain interface {
+	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
+}
+
+type BusinessForm interface {
 	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
 	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
-	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
+}
+
+type Processing interface {
+	QueryDataTable(ctx context.Context, datasourceID string, tableName string) ([]*DataTableFieldInfo, error)
+	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
+	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
+	CheckTableName(ctx context.Context, datasourceID, tableName string) (bool, error)
 }
 
 type CollectingModelCreateReq struct {

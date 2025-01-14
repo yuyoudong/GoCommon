@@ -10,6 +10,22 @@ import (
 	"net/http"
 )
 
+func POST[R any](ctx context.Context, client *http.Client, url string, args any) (R, error) {
+	return Call[R](ctx, client, http.MethodPost, url, args)
+}
+
+func GET[R any](ctx context.Context, client *http.Client, url string, args any) (R, error) {
+	return Call[R](ctx, client, http.MethodGet, url, args)
+}
+
+func PUT[R any](ctx context.Context, client *http.Client, url string, args any) (R, error) {
+	return Call[R](ctx, client, http.MethodPut, url, args)
+}
+
+func DELETE[R any](ctx context.Context, client *http.Client, url string, args any) (R, error) {
+	return Call[R](ctx, client, http.MethodDelete, url, args)
+}
+
 func Call[R any](ctx context.Context, client *http.Client, method, url string, args any) (R, error) {
 	var respData R
 	req, err := NewRequest(ctx, method, url, args)

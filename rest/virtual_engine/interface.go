@@ -28,6 +28,7 @@ type TargetFieldObject struct {
 	Index          int    `json:"index"`
 	TargetTypeName string `json:"targetTypeName"`
 	Precision      int    `json:"precision,omitempty"`
+	DecimalDigits  int32  `json:"decimalDigits,omitempty"`
 }
 
 type TableWithFieldsResp struct {

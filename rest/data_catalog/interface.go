@@ -3,12 +3,21 @@ package data_catalog
 import "context"
 
 type Driven interface {
+	Catalog
+	DataPush
+}
+
+type Catalog interface {
 	//GetDataCatalogDetail 获取目录详情
 	GetDataCatalogDetail(ctx context.Context, catalogID string) (*GetDataCatalogDetailResp, error)
 	//GetDataCatalogColumnList  获取目录的信息项
 	GetDataCatalogColumnList(ctx context.Context, catalogID string) (*GetDataCatalogColumnsRes, error)
 	//GetDataCatalogMountList  获取目录挂载的列表
 	GetDataCatalogMountList(ctx context.Context, catalogID string) (*GetDataCatalogMountListRes, error)
+}
+
+type DataPush interface {
+	CreateDataPush(ctx context.Context, req *DataPushCreateReq) (string, error)
 }
 
 type QueryCatalogIDReq struct {

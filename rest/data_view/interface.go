@@ -136,6 +136,7 @@ type GetFormViewDetailsRes struct {
 
 type GetFieldsRes struct {
 	FieldsRes             []*FieldsRes `json:"fields"`
+	ID                    string       `json:"id"`                       // 逻辑视图ID
 	LastPublishTime       int64        `json:"last_publish_time"`        // 最新发布时间（已发布）
 	TechnicalName         string       `json:"technical_name"`           // 表技术名称
 	BusinessName          string       `json:"business_name"`            // 表业务名称
@@ -148,6 +149,7 @@ type GetFieldsRes struct {
 	ExploreJobVer         int          `json:"explore_job_version"`      // 探查作业版本
 	BusinessUpdateTime    string       `json:"business_update_time"`     // 业务更新时间
 }
+
 type FieldsRes struct {
 	ID                string  `json:"id"`                 // 列uuid
 	TechnicalName     string  `json:"technical_name"`     // 列技术名称
@@ -173,7 +175,8 @@ type FieldsRes struct {
 	LabelID           string  `json:"label_id"`           // 标签ID
 	LabelName         string  `json:"label_name"`         // 标签名称
 	LabelIcon         string  `json:"label_icon"`         // 标签颜色
-	LabelPath         string  `json:"label_path"`         //标签路径
+	LabelPath         string  `json:"label_path"`         // 标签路径
+	Comment           string  `json:"comment"`            // 列备注
 	ClassfityType     *int    `json:"classfity_type"`     // 属性分类
 }
 
