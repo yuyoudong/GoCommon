@@ -3,17 +3,17 @@ package nsq
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"time"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
-	mq_common "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/mq/common"
-
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"github.com/avast/retry-go"
 	"github.com/nsqio/go-nsq"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
+	mq_common "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/mq/common"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 type nsqSt struct {
@@ -61,7 +61,11 @@ func (m *nsqSt) createTopic(topic string) error {
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return errors.New("create topic error %v")
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			return fmt.Errorf("create topic error, status: %s, header: %v, read response body fail: %w", resp.Status, resp.Header, err)
+		}
+		return fmt.Errorf("create topic error, status: %s, header: %v, body: %s", resp.Status, resp.Header, body)
 	}
 	return nil
 }
