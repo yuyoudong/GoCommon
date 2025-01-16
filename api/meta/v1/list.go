@@ -1,5 +1,10 @@
 package v1
 
+import (
+	"net/url"
+	"strconv"
+)
+
 type List[T any] struct {
 	// 对象列表
 	Entries []T `json:"entries"`
@@ -16,6 +21,30 @@ type ListOptions struct {
 	Sort string `json:"sort,omitempty" form:"sort"`
 	// 排序的方向
 	Direction Direction `json:"direction,omitempty" form:"direction"`
+}
+
+func (opts *ListOptions) UnmarshalQuery(data url.Values) (err error) {
+	for k, values := range data {
+		for _, v := range values {
+			switch k {
+			case "offset":
+				if opts.Offset, err = strconv.Atoi(v); err != nil {
+					return
+				}
+			case "limit":
+				if opts.Limit, err = strconv.Atoi(v); err != nil {
+					return
+				}
+			case "sort":
+				opts.Sort = v
+			case "direction":
+				opts.Direction = Direction(v)
+			default:
+				continue
+			}
+		}
+	}
+	return nil
 }
 
 // 排序方向
