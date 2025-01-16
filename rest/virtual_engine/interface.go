@@ -5,6 +5,7 @@ import "context"
 type Driven interface {
 	DatabaseTypeMapping(ctx context.Context, req *DatabaseTypeMappingReq) (*DatabaseTypeMappingResp, error)
 	TableFieldsDetail(ctx context.Context, catalog, schema, table string) ([]DataTableFieldResp, error)
+	DBConnectorConfig(ctx context.Context, connector string) (*ConnectorConfigResp, error)
 }
 
 type DatabaseTypeMappingReq struct {
@@ -57,4 +58,19 @@ type DataTableFieldResp struct {
 	OrigType       string `json:"origType"`        //来源类型
 	Length         *int   `json:"length"`          // 字段长度
 	FieldPrecision *int   `json:"field_precision"` // 字段精度
+}
+
+type ConnectorConfigResp struct {
+	ConnectorName string                   `json:"connectorName"`
+	SchemaExist   bool                     `json:"schemaExist"`
+	URL           string                   `json:"url"`
+	Type          []*ConnectorConfigColumn `json:"type"`
+}
+
+type ConnectorConfigColumn struct {
+	SourceType    string `json:"sourceType"`
+	OlkSearchType string `json:"olkSearchType"`
+	OlkWriteType  string `json:"olkWriteType"`
+	MinTypeLength int    `json:"minTypeLength"`
+	MaxTypeLength int    `json:"maxTypeLength"`
 }

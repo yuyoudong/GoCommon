@@ -28,6 +28,9 @@ func DELETE[R any](ctx context.Context, client *http.Client, url string, args an
 
 func Call[R any](ctx context.Context, client *http.Client, method, url string, args any) (R, error) {
 	var respData R
+	if args == nil {
+		args = EmptyArgs{}
+	}
 	req, err := NewRequest(ctx, method, url, args)
 	if err != nil {
 		return respData, errorcode.Detail(errorcode.BadRequestError, err.Error())

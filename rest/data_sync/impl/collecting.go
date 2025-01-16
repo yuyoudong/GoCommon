@@ -26,7 +26,7 @@ func (d DrivenImpl) UpdateCollectingModel(ctx context.Context, id string, model 
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
-	url := d.baseURL + "/api/data-sync/v1/model" + id
+	url := d.baseURL + "/api/data-sync/v1/model/" + id
 	_, err = base.PUT[driven.CsCommonResp[any]](ctx, d.httpClient, url, model)
 	return err
 }
@@ -35,7 +35,7 @@ func (d DrivenImpl) DeleteCollectingModel(ctx context.Context, id string) (err e
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
-	url := d.baseURL + "/api/data-sync/v1/model" + id
+	url := d.baseURL + "/api/data-sync/v1/model/" + id
 	_, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
 	return err
 }

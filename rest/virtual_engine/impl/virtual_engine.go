@@ -61,3 +61,13 @@ func (d DrivenImpl) TableFieldsDetail(ctx context.Context, catalog, schema, tabl
 	}
 	return res, err
 }
+
+func (d DrivenImpl) DBConnectorConfig(ctx context.Context, connector string) (*virtual_engine.ConnectorConfigResp, error) {
+	path := "/api/virtual_engine_service/v1/connectors/config/" + connector
+	url0 := d.baseURL + path
+	resp, err := base.GET[virtual_engine.ConnectorConfigResp](ctx, d.httpClient, url0, nil)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}

@@ -197,6 +197,7 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
 			return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
 		}
+		res.ID = id
 		return res, nil
 	} else {
 		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {

@@ -7,6 +7,7 @@ import (
 
 type Driven interface {
 	CollectingModel
+	ProcessingModel
 	SchedulePlan
 	ModelTask
 	TaskLog
@@ -20,6 +21,12 @@ type CollectingModel interface {
 	CreateCollectingModel(ctx context.Context, id string, model *CollectModelReq) error
 	UpdateCollectingModel(ctx context.Context, id string, model *CollectModelReq) error
 	DeleteCollectingModel(ctx context.Context, id string) error
+}
+
+type ProcessingModel interface {
+	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
+	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
+	DeleteProcessingModel(ctx context.Context, id string) error
 }
 
 type SchedulePlan interface {
@@ -75,8 +82,13 @@ type Field struct {
 }
 
 type WorkflowCreateReq struct {
-	ID string `json:"process_uuid"`
-	WorkflowReq
+	ID           string            `json:"process_uuid"`
+	Crontab      string            `json:"crontab"`
+	ProcessName  string            `json:"process_name"`
+	StartTime    string            `json:"start_time"`
+	EndTime      string            `json:"end_time"`
+	OnlineStatus int               `json:"crontab_status"` //是否启用改表达式，0禁用，1启用
+	Models       []CollectionModel `json:"models"`
 }
 
 type WorkflowReq struct {
@@ -84,13 +96,13 @@ type WorkflowReq struct {
 	ProcessName  string            `json:"process_name"`
 	StartTime    string            `json:"start_time"`
 	EndTime      string            `json:"end_time"`
-	OnlineStatus int               `json:"crontab_status"`
+	OnlineStatus int               `json:"crontab_status"` //是否启用改表达式，0禁用，1启用
 	Models       []CollectionModel `json:"models"`
 }
 
 type CollectionModel struct {
 	Uuid       string `json:"model_uuid"`
-	ModelType  int8   `json:"model_type"`
+	ModelType  int8   `json:"model_type"` //模型类型，默认1 同步，2 加工
 	Dependency string `json:"dependency"`
 }
 
@@ -136,4 +148,23 @@ type TaskLogInfo struct {
 	StepName          string `json:"step_name"`           //步骤名称，uuid
 	StepId            string `json:"step_id"`             //步骤ID，序号
 	ProcessInstanceId string `json:"process_instance_id"` //处理实例ID
+}
+
+type ProcessModelCreateReq struct {
+	ID                string        `json:"model_uuid"`
+	Name              string        `json:"model_name"`
+	TargetDsId        string        `json:"target_ds_id"`
+	TargetTableName   string        `json:"target_table_name"`
+	TargetTableSql    string        `json:"target_table_sql"`
+	TargetTableInsert string        `json:"target_table_insert"`
+	AdvancedParams    []interface{} `json:"advanced_params"`
+}
+
+type ProcessModelCUReq struct {
+	Name              string        `json:"model_name"`
+	TargetDsId        string        `json:"target_ds_id"`
+	TargetTableName   string        `json:"target_table_name"`
+	TargetTableSql    string        `json:"target_table_sql"`
+	TargetTableInsert string        `json:"target_table_insert"`
+	AdvancedParams    []interface{} `json:"advanced_params"`
 }

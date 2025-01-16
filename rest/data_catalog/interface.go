@@ -18,6 +18,7 @@ type Catalog interface {
 
 type DataPush interface {
 	CreateDataPush(ctx context.Context, req *DataPushCreateReq) (string, error)
+	UpdateDataPush(ctx context.Context, req *UpdateReq) (string, error)
 }
 
 type QueryCatalogIDReq struct {
