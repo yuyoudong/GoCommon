@@ -35,6 +35,8 @@ type DataAggregationInventory struct {
 	CreatorID string `json:"creator_id,omitempty"`
 	// 申请时间，因为需要根据申请时间排序，但 workflow 不支持，所以在本地记录
 	RequestedAt *meta_v1.Time `json:"requested_at,omitempty"`
+	// 申请人 ID，提交归集清单申请的人的 ID
+	RequesterID string `json:"requester_id,omitempty"`
 }
 
 // 数据归集清单创建方式
@@ -201,6 +203,8 @@ type AggregatedDataAggregationInventory struct {
 	CreatorName string `json:"creator_name,omitempty"`
 	// 申请时间，因为需要根据申请时间过滤，但 workflow 不支持，所以在本地记录
 	RequestedAt *meta_v1.Time `json:"requested_at,omitempty"`
+	// 申请人的显示名称，提交归集清单申请的人
+	RequesterName string `json:"requester_name,omitempty"`
 }
 
 // 聚合的数据归集资源，与 DataAggregationResource 相比包含其引用的其他资源
