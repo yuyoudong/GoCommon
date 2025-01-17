@@ -41,7 +41,6 @@ var Rest = wire.NewSet(
 	workflow_impl.NewWorkflowDriven,
 	virtual_engine_impl.NewDrivenImpl,
 	hydra_impl.NewHydraByService,
-	hydra_impl.NewHydraByService,
 	label_impl.NewBigDataDriven,
 	sailor_impl.NewSailorDriven,
 	data_sync_impl.NewDataSyncDriven,
