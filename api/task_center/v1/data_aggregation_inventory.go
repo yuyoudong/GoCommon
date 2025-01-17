@@ -31,6 +31,8 @@ type DataAggregationInventory struct {
 	Status DataAggregationInventoryStatus `json:"status,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.Time `json:"created_at,omitempty"`
+	// 创建人，创建清单的人的 ID
+	CreatorID string `json:"creator_id,omitempty"`
 	// 申请时间，因为需要根据申请时间排序，但 workflow 不支持，所以在本地记录
 	RequestedAt *meta_v1.Time `json:"requested_at,omitempty"`
 }
@@ -179,24 +181,24 @@ type AggregatedDataAggregationInventory struct {
 	Code string `json:"code,omitempty"`
 	// 名称
 	Name string `json:"name,omitempty"`
-	// 来源
-	// Source DataAggregationInventorySource `json:"source,omitempty"`
 	// 创建方式
 	CreationMethod DataAggregationInventoryCreationMethod `json:"creation_method,omitempty"`
 	// 数源单位
-	DepartmentPath string `json:"department,omitempty"`
+	DepartmentPath string `json:"department_path,omitempty"`
 	// 相关的业务表列表
 	BusinessForms []AggregatedBusinessFormReference `json:"business_forms,omitempty"`
 	// 数据归集资源列表
 	Resources []AggregatedDataAggregationResource `json:"resources,omitempty"`
 	// 工单
-	WorkOrderName string `json:"work_order,omitempty"`
+	WorkOrderName string `json:"work_order_name,omitempty"`
 	// Workflow 文档审核详情
 	DocAudit *doc_audit_rest_v1.Apply `json:"doc_audit,omitempty"`
 	// 状态
 	Status DataAggregationInventoryStatus `json:"status,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.Time `json:"created_at,omitempty"`
+	// 创建人的显示名称
+	CreatorName string `json:"creator_name,omitempty"`
 	// 申请时间，因为需要根据申请时间过滤，但 workflow 不支持，所以在本地记录
 	RequestedAt *meta_v1.Time `json:"requested_at,omitempty"`
 }
