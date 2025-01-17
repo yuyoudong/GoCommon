@@ -129,7 +129,7 @@ type TaskLogReq struct {
 }
 
 type TaskLogDetail struct {
-	Total       int            `json:"total"`        //总数
+	Total       int64          `json:"total"`        //总数
 	TotalPage   int            `json:"total_page"`   //总页数
 	PageSize    int            `json:"page_size"`    //每页数量
 	CurrentPage int            `json:"current_page"` //当前页码

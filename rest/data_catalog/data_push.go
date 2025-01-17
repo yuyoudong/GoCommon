@@ -9,7 +9,7 @@ type DataPushCreateReq struct {
 	//推送内容
 	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
 	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
-	SourceCatalogID    models.ModelID         `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
+	SourceCatalogID    uint64                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`    // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`        // 目标表ID，视图的ID
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`   //目标表名称
@@ -44,14 +44,14 @@ type SyncModelCheckField struct {
 
 type UpdateReq struct {
 	//基本信息
-	ID                  models.ModelID `json:"id" uri:"id" query:"id" binding:"required"`
-	Name                string         `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
-	Description         string         `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
-	ResponsiblePersonID string         `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
+	ID                  uint64 `json:"id" uri:"id" query:"id" binding:"required"`
+	Name                string `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
+	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
+	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
 	//推送内容
 	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
 	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
-	SourceCatalogID    models.ModelID         `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
+	SourceCatalogID    uint64                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`    // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`        // 目标表ID，视图的ID
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`   //目标表名称
