@@ -20,6 +20,7 @@ type Driven interface {
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
 	// GetLogicViewReportInfo 获取逻辑视图上报信息
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error)
+	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 }
 
 // region DeleteRelated
@@ -203,6 +204,21 @@ type ReportInfo struct {
 
 type GetLogicViewReportInfoRes struct {
 	ReportInfos map[string]*ReportInfo `json:"report_infos"`
+}
+
+//endregion
+
+//region basicInfo
+
+type ViewBasicInfo struct {
+	Id                 string      `json:"id"`
+	UniformCatalogCode string      `json:"uniform_catalog_code"`
+	TechnicalName      string      `json:"technical_name"`
+	BusinessName       string      `json:"business_name"`
+	Type               int         `json:"type"`
+	DatasourceId       string      `json:"datasource_id"`
+	PublishAt          interface{} `json:"publish_at"`
+	EditStatus         int         `json:"edit_status"`
 }
 
 //endregion

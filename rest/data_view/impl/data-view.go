@@ -297,3 +297,14 @@ func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.Get
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetDataViewBasic(ctx context.Context, ids []string) ([]*driven.ViewBasicInfo, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/logic-view/simple"
+	args := struct {
+		ID []string `query:"id"`
+	}{
+		ID: ids,
+	}
+	resp, err := base.GET[[]*driven.ViewBasicInfo](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}

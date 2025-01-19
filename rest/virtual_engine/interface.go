@@ -23,13 +23,14 @@ type SourceFieldObject struct {
 	Index          int    `json:"index"`
 	SourceTypeName string `json:"sourceTypeName"`
 	Precision      int    `json:"precision,omitempty"`
+	DecimalDigits  int    `json:"decimalDigits,omitempty"`
 }
 
 type TargetFieldObject struct {
 	Index          int    `json:"index"`
 	TargetTypeName string `json:"targetTypeName"`
 	Precision      int    `json:"precision,omitempty"`
-	DecimalDigits  int32  `json:"decimalDigits,omitempty"`
+	DecimalDigits  int    `json:"decimalDigits,omitempty"`
 }
 
 type TableWithFieldsResp struct {
