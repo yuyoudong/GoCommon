@@ -39,3 +39,8 @@ func (c CommonResponse[T]) ErrorCode() error {
 		Cause:       "",
 	})
 }
+
+type PageResult[T any] struct {
+	Entries    []*T  `json:"entries" binding:"required"`                       // 对象列表
+	TotalCount int64 `json:"total_count" binding:"required,gte=0" example:"3"` // 当前筛选条件下的对象数量
+}

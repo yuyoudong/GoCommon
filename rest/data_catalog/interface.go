@@ -1,6 +1,9 @@
 package data_catalog
 
-import "context"
+import (
+	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+)
 
 type Driven interface {
 	Catalog
@@ -19,6 +22,7 @@ type Catalog interface {
 type DataPush interface {
 	CreateDataPush(ctx context.Context, req *DataPushCreateReq) (string, error)
 	UpdateDataPush(ctx context.Context, req *UpdateReq) (string, error)
+	History(ctx context.Context, req *TaskExecuteHistoryReq) (*base.PageResult[TaskLogInfo], error)
 }
 
 type QueryCatalogIDReq struct {
