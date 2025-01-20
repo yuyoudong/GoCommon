@@ -35,3 +35,15 @@ func (d *DrivenImpl) History(ctx context.Context, req *driven.TaskExecuteHistory
 	}
 	return &resp, err
 }
+
+// BatchUpdateStatus 批量更新草稿状态的推送
+// 返回成功的参数，中途遇到错误不会中止，同步执行，需要等到执行完毕才返回
+func (d *DrivenImpl) BatchUpdateStatus(ctx context.Context, req *driven.BatchUpdateStatusReq) ([]uint64, error) {
+	url := d.baseURL + "/api/data-catalog/v1/data-push/statues"
+	//处理参数
+	resp, err := base.PUT[[]uint64](ctx, d.httpClient, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}

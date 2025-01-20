@@ -22,6 +22,7 @@ type Catalog interface {
 type DataPush interface {
 	CreateDataPush(ctx context.Context, req *DataPushCreateReq) (string, error)
 	UpdateDataPush(ctx context.Context, req *UpdateReq) (string, error)
+	BatchUpdateStatus(ctx context.Context, req *BatchUpdateStatusReq) ([]uint64, error)
 	History(ctx context.Context, req *TaskExecuteHistoryReq) (*base.PageResult[TaskLogInfo], error)
 }
 

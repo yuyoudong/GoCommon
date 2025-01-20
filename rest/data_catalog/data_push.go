@@ -92,3 +92,7 @@ type TaskLogInfo struct {
 	StepId            string `json:"step_id"`             //步骤ID，序号
 	ProcessInstanceId string `json:"process_instance_id"` //处理实例ID
 }
+
+type BatchUpdateStatusReq struct {
+	ModelID []uint64 `json:"model_id"  binding:"required"`
+}
