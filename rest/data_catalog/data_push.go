@@ -5,10 +5,7 @@ type DataPushCreateReq struct {
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
 	Channel             int32  `json:"channel" binding:"required,oneof=1 2 3"`            // 数据提供方法，1web 2share_apply 3catalog_report  不填默认是web
-
-	PushStatus *int32 `json:"push_status" binding:"omitempty,oneof=0 1 2 3 4 5"` // 推送状态，不填默认是1
-	Operation  int32  `json:"operation"  binding:"required,oneof=1 2 3 4"`       // 操作,1发布审核，2变更审核，3停用审核，4启用审核
-
+	
 	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
 	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
 	SourceCatalogID    uint64                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
@@ -47,9 +44,6 @@ type UpdateReq struct {
 	Name                string `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
-
-	PushStatus *int32 `json:"push_status" binding:"omitempty,oneof=0 1 2 3 4 5"` // 推送状态，不填默认是1
-	Operation  int32  `json:"operation"  binding:"required,oneof=2 3 4"`         // 操作,2变更审核，3停用审核，4启用审核
 
 	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
 	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
