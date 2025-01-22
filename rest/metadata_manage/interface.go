@@ -12,6 +12,11 @@ type Driven interface {
 	GetLineageData(ctx context.Context, entityType string, id ...string) (*QueryLineageTableResp, error)
 	//GetLineageColumns 查询血缘表的字段ID，没有的返回空数组
 	GetLineageColumns(ctx context.Context, tableID string) ([]string, error)
+
+	SyncTableInfo(ctx context.Context, req *PayloadTableReq) (*SyncLineageResp, error)
+	SyncColumnDetail(ctx context.Context, req *PayloadColumnReq) (*SyncLineageResp, error)
+	SyncTaskTableInfo(ctx context.Context, req *PayloadTaskTableReq) (*SyncLineageResp, error)
+	SyncTaskColumnDetail(ctx context.Context, req *PayloadTaskColumnReq) (*SyncLineageResp, error)
 }
 
 // QueryLineageNodes region
@@ -135,3 +140,101 @@ type QueryLineageTableColumnResp struct {
 }
 
 //endregion
+
+// 第三方血缘同步k开始
+
+type PayloadTableReq struct {
+	Type       string            `json:"type" binding:"required,max=10,oneof=batch stream" example:"stream"`                //离线或实时类型
+	ActionType string            `json:"action_type"  binding:"required,max=6,oneof=insert delete update" example:"insert"` //操作类型（insert新增、delete删除、update更新）
+	DbType     *int              `json:"db_type"  binding:"required,max=1,oneof=0 1" example:"0"`                           //数据库类型1私有（不与AnyFabric共用数仓）、0共用（与AnyFabric共用数仓）
+	Entities   []*TableEntityReq `json:"entities"  binding:"gte=0,lte=100,required,dive"`                                   //表信息的数组
+}
+
+type TableEntityReq struct {
+	Type         string `json:"type"  binding:"required,max=36" example:"hive"`                           //table的数据库类型（hive、mysql、clickhouse等）
+	Host         string `json:"host"  binding:"required,max=15" example:"127.0.0.1"`                      //数据源ip
+	Port         *int   `json:"port"  binding:"required,max=65535,lte=65535" example:"3306"`              //数据源端口
+	DatabaseName string `json:"database_name" binding:"required,max=36" example:"dwd"`                    //数据库名(英文)
+	TableName    string `json:"table_name"  binding:"required,max=36" example:"t_user"`                   //数据表名(英文)
+	Comment      string `json:"comment" binding:"omitempty,max=128" example:"用户表"`                        //数据表描述
+	CreatedAt    string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //创建时间（原表创建时间），为空时自动填充接入时间
+	UpdatedAt    string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //更新时间（原表更新时间），为空时自动填充接入时间
+}
+
+type PayloadColumnReq struct {
+	Type       string             `json:"type" binding:"required,max=10,oneof=batch stream" example:"stream"`                //离线或实时类型
+	ActionType string             `json:"action_type"  binding:"required,max=6,oneof=insert delete update" example:"insert"` //操作类型（insert新增、delete删除、update更新）
+	DbType     *int               `json:"db_type"  binding:"required,max=1,oneof=0 1" example:"0"`                           //数据库类型1私有（不与AnyFabric共用数仓）、0共用（与AnyFabric共用数仓）
+	Entities   []*ColumnEntityReq `json:"entities"  binding:"gte=0,lte=500,required,dive"`                                   //字段信息的数组
+}
+type ColumnEntityReq struct {
+	Type         string `json:"type"  binding:"required,max=36" example:"hive"`                           //table的数据库类型（hive、mysql、clickhouse等）
+	Host         string `json:"host"  binding:"required,max=15" example:"127.0.0.1"`                      //数据源ip
+	Port         *int   `json:"port"  binding:"required,max=65535,lte=65535" example:"3306"`              //数据源端口
+	DatabaseName string `json:"database_name" binding:"required,max=36" example:"dwd"`                    //数据库名(英文)
+	TableName    string `json:"table_name"  binding:"required,max=36" example:"t_user"`                   //数据表名(英文)
+	ColumnName   string `json:"column_name"  binding:"required,max=36" example:"f_name"`                  //字段名(英文)
+	DataType     string `json:"data_type"  binding:"required,max=20" example:"varchar(10)"`               //字段类型varchar(10)、int(10)等
+	Comment      string `json:"comment"  binding:"omitempty,max=128" example:"名称"`                        //字段描述
+	CreatedAt    string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //创建时间（原表创建时间），为空时自动填充接入时间
+	UpdatedAt    string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //更新时间（原表更新时间），为空时自动填充接入时间
+}
+
+type TaskTableEntityReq struct {
+	Type              string `json:"type"  binding:"required,max=36" example:"hive"`                              //table的数据库类型（hive、mysql、clickhouse等）
+	Host              string `json:"host"  binding:"required,max=15" example:"127.0.0.1"`                         //目标数据源ip
+	Port              *int   `json:"port"  binding:"required,max=65535,lte=65535" example:"3306"`                 //目标数据源端口
+	DatabaseName      string `json:"database_name" binding:"required,max=36" example:"dwd"`                       //目标数据库名(英文)
+	TableName         string `json:"table_name"  binding:"required,max=36" example:"t_user"`                      //目标数据表名(英文)
+	Comment           string `json:"comment" binding:"omitempty,max=128" example:"用户表"`                           //目标数据表描述
+	CreatedAt         string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`    //创建时间（原表创建时间），为空时自动填充接入时间
+	UpdatedAt         string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`    //更新时间（原表更新时间），为空时自动填充接入时间
+	TaskExecutionInfo string `json:"task_execution_info"  binding:"required,max=128" example:"dwd_insert_user加工"` //表加工任务的相关名称
+}
+
+type PayloadTaskTableReq struct {
+	Type       string                `json:"type" binding:"required,max=10,oneof=batch stream" example:"stream"`                //离线或实时类型
+	ActionType string                `json:"action_type"  binding:"required,max=6,oneof=insert delete update" example:"insert"` //操作类型（insert新增、delete删除、update更新）
+	DbType     *int                  `json:"db_type"  binding:"required,max=1,oneof=0 1" example:"0"`                           //数据库类型1私有（不与AnyFabric共用数仓）、0共用（与AnyFabric共用数仓）
+	Entities   []*TaskTableEntityReq `json:"entities"  binding:"gte=0,lte=100,required,dive"`                                   //任务的表信息数组
+}
+
+type ColumnDependencyReq struct {
+	Type         string `json:"type"  binding:"required,max=36" example:"hive"`              //table的数据库类型（hive、mysql、clickhouse等）
+	Host         string `json:"host"  binding:"required,max=15" example:"127.0.0.1"`         //数据源ip
+	Port         *int   `json:"port"  binding:"required,max=65535,lte=65535" example:"3306"` //数据源端口
+	DatabaseName string `json:"database_name" binding:"required,max=36" example:"dwd"`       //数据库名(英文)
+	TableName    string `json:"table_name"  binding:"required,max=36" example:"t_user"`      //数据表名(英文)
+	ColumnName   string `json:"column_name"  binding:"required,max=36" example:"f_name"`     //字段名(英文)
+}
+
+type TaskColumnEntityReq struct {
+	Type           string                 `json:"type"  binding:"required,max=36" example:"hive"`                                                                                   //table的数据库类型（hive、mysql、clickhouse等）
+	Host           string                 `json:"host"  binding:"required,max=15" example:"127.0.0.1"`                                                                              //数据源ip
+	Port           *int                   `json:"port"  binding:"required,max=65535,lte=65535" example:"3306"`                                                                      //数据源端口
+	DatabaseName   string                 `json:"database_name" binding:"required,max=36" example:"dwd"`                                                                            //数据库名(英文)
+	TableName      string                 `json:"table_name"  binding:"required,max=36" example:"t_user"`                                                                           //数据表名(英文)
+	ColumnName     string                 `json:"column_name"  binding:"required,max=36" example:"f_name"`                                                                          //字段名(英文)
+	DataType       string                 `json:"data_type"  binding:"required,max=20" example:"varchar(10)"`                                                                       //字段类型varchar(10)、int(10)等
+	Comment        string                 `json:"comment"  binding:"omitempty,max=128" example:"名称"`                                                                                //字段描述
+	CreatedAt      string                 `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`                                                         //创建时间（原表创建时间），为空时自动填充接入时间
+	UpdatedAt      string                 `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`                                                         //更新时间（原表更新时间），为空时自动填充接入时间
+	ExpressionName string                 `json:"expression_name" binding:"required,max=65535" example:"CASE WHEN salary BETWEEN 1000 AND 5000 THEN A ELSE D END AS salary_grade;"` //任务脚本（生成表达式或加工口径或sql）
+	ColumnEtlDeps  []*ColumnDependencyReq `json:"column_etl_deps"  binding:"gte=0,lte=100,required,dive"`                                                                           //来源表字段合并运行变量（依赖的列）
+}
+
+type PayloadTaskColumnReq struct {
+	Type       string                 `json:"type" binding:"required,max=10,oneof=batch stream" example:"stream"`                //离线或实时类型
+	ActionType string                 `json:"action_type"  binding:"required,max=6,oneof=insert delete update" example:"insert"` //操作类型（insert新增、delete删除、update更新）
+	DbType     *int                   `json:"db_type"  binding:"required,max=1,oneof=0 1" example:"0"`                           //数据库类型1私有（不与AnyFabric共用数仓）、0共用（与AnyFabric共用数仓）
+	Entities   []*TaskColumnEntityReq `json:"entities"  binding:"gte=0,lte=500,required,dive"`                                   //任务的字段信息的数组
+}
+
+type SyncLineageResp struct {
+	Code        string `json:"code"  binding:"required" example:"0"` //成功为0，否则失败
+	Description string `json:"description"`                          //描述
+	Detail      string `json:"detail"`                               //详情
+	Solution    string `json:"solution"`                             //错误原因
+}
+
+// 第三方血缘同步k开始

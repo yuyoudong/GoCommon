@@ -93,3 +93,47 @@ func (d DrivenImpl) GetLineageColumns(ctx context.Context, tableID string) ([]st
 	}
 	return strings.Split(resp.Data, ","), nil
 }
+
+func (d DrivenImpl) SyncTableInfo(ctx context.Context, req *driven.PayloadTableReq) (*driven.SyncLineageResp, error) {
+	path := "/api/metadata-manage/v1/kafka/produce"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+func (d DrivenImpl) SyncColumnDetail(ctx context.Context, req *driven.PayloadColumnReq) (*driven.SyncLineageResp, error) {
+	path := "/api/metadata-manage/v1/kafka/produce"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+func (d DrivenImpl) SyncTaskTableInfo(ctx context.Context, req *driven.PayloadTaskTableReq) (*driven.SyncLineageResp, error) {
+	path := "/api/metadata-manage/v1/kafka/produce"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+func (d DrivenImpl) SyncTaskColumnDetail(ctx context.Context, req *driven.PayloadTaskColumnReq) (*driven.SyncLineageResp, error) {
+	path := "/api/metadata-manage/v1/kafka/produce"
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
