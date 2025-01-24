@@ -14,7 +14,7 @@ type DrivenImpl struct {
 // NewDataSyncDriven    数据同步
 func NewDataSyncDriven(httpClient *http.Client) driven.Driven {
 	return &DrivenImpl{
-		baseURL:    base.Service.DataViewHost,
+		baseURL:    base.Service.DataSyncHost,
 		httpClient: httpClient,
 	}
 }
