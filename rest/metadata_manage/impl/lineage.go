@@ -95,7 +95,7 @@ func (d DrivenImpl) GetLineageColumns(ctx context.Context, tableID string) ([]st
 }
 
 func (d DrivenImpl) SyncTableInfo(ctx context.Context, req *driven.PayloadTableReq) (*driven.SyncLineageResp, error) {
-	path := "/api/metadata-manage/v1/kafka/produce"
+	path := "/api/metadata-manage/v1/kafka/data-lineage/table-info"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
@@ -106,7 +106,7 @@ func (d DrivenImpl) SyncTableInfo(ctx context.Context, req *driven.PayloadTableR
 }
 
 func (d DrivenImpl) SyncColumnDetail(ctx context.Context, req *driven.PayloadColumnReq) (*driven.SyncLineageResp, error) {
-	path := "/api/metadata-manage/v1/kafka/produce"
+	path := "/api/metadata-manage/v1/kafka/data-lineage/column-detail"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
@@ -117,7 +117,7 @@ func (d DrivenImpl) SyncColumnDetail(ctx context.Context, req *driven.PayloadCol
 }
 
 func (d DrivenImpl) SyncTaskTableInfo(ctx context.Context, req *driven.PayloadTaskTableReq) (*driven.SyncLineageResp, error) {
-	path := "/api/metadata-manage/v1/kafka/produce"
+	path := "/api/metadata-manage/v1/kafka/data-lineage/task-table-info"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
@@ -128,7 +128,7 @@ func (d DrivenImpl) SyncTaskTableInfo(ctx context.Context, req *driven.PayloadTa
 }
 
 func (d DrivenImpl) SyncTaskColumnDetail(ctx context.Context, req *driven.PayloadTaskColumnReq) (*driven.SyncLineageResp, error) {
-	path := "/api/metadata-manage/v1/kafka/produce"
+	path := "/api/metadata-manage/v1/kafka/data-lineage/task-column-detail"
 	url := d.baseURL + path
 	//处理参数
 	resp, err := base.Call[driven.SyncLineageResp](ctx, d.httpClient, http.MethodPost, url, req)
