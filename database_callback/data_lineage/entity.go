@@ -34,28 +34,29 @@ type LineageProcessModel struct {
 
 // LineageTable   血缘图谱的表
 type LineageTable struct {
-	UniqueID       string `json:"unique_id"`
-	UUID           string `json:"uuid"`
-	BusinessName   string `json:"business_name"`
-	TechnicalName  string `json:"technical_name"`
-	Comment        string `json:"comment"`
-	TableType      string `json:"table_type"`
-	CreatedAt      string `json:"created_at"`
-	UpdatedAt      string `json:"updated_at"`
-	DatasourceID   string `json:"datasource_id"`
-	DatasourceName string `json:"datasource_name"`
-	OwnerId        string `json:"owner_id"`
-	OwnerName      string `json:"owner_name"`
-	DepartmentID   string `json:"department_id"`
-	DepartmentName string `json:"department_name"`
-	InfoSystemID   string `json:"info_system_id"`
-	InfoSystemName string `json:"info_system_name"`
-	DatabaseName   string `json:"database_name"`
-	CatalogName    string `json:"catalog_name"`
-	CatalogAddr    string `json:"catalog_addr"`
-	CatalogType    string `json:"catalog_type"`
-	DataViewSource string `json:"-"`
-	SceneID        string `json:"-"`
+	UniqueID          string `json:"unique_id"`
+	UUID              string `json:"uuid"`
+	BusinessName      string `json:"business_name"`
+	TechnicalName     string `json:"technical_name"`
+	Comment           string `json:"comment"`
+	TableType         string `json:"table_type"`
+	CreatedAt         string `json:"created_at"`
+	UpdatedAt         string `json:"updated_at"`
+	TaskExecutionInfo string `json:"task_execution_info"`
+	DatasourceID      string `json:"datasource_id"`
+	DatasourceName    string `json:"datasource_name"`
+	OwnerId           string `json:"owner_id"`
+	OwnerName         string `json:"owner_name"`
+	DepartmentID      string `json:"department_id"`
+	DepartmentName    string `json:"department_name"`
+	InfoSystemID      string `json:"info_system_id"`
+	InfoSystemName    string `json:"info_system_name"`
+	DatabaseName      string `json:"database_name"`
+	CatalogName       string `json:"catalog_name"`
+	CatalogAddr       string `json:"catalog_addr"`
+	CatalogType       string `json:"catalog_type"`
+	DataViewSource    string `json:"-"`
+	SceneID           string `json:"-"`
 }
 
 func (t *LineageTable) GenUniqueID() string {
