@@ -70,7 +70,7 @@ type ServiceConfig struct {
 	VirtualEngineHost string `env:"VIRTUAL_ENGINE_HOST" host:"af-vega-gateway:8099"`
 	AfSailorHost      string `env:"AF_SAILOR_HOST" host:"af-sailor:9797"`
 	BasicBigDataHost  string `env:"BASIC_BIGDATA_HOST" host:"basic-bigdata-service:8287"`
-	DataSyncHost      string `env:"DATA_SYNC_CONNECT_HOST:" host:"data-sync-connect:80"`
+	DataSyncHost      string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
 }
 
 func fixSchema(s string) string {
