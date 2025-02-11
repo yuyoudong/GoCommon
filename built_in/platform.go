@@ -6,4 +6,5 @@ const (
 	DataResourceManagementBackupPlatform                         // 数据资源管理平台-后台
 	DataResourceManagementPortalPlatform                         // 数据资源管理平台-门户
 	CognitiveApplicationPlatform                                 // 认知应用平台
+	CognitiveDiagnosisPlatform                                   // 业务认知分析平台
 )
