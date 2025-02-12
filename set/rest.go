@@ -3,6 +3,7 @@ package set
 import (
 	middlewareImpl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/v1"
 	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
+	basic_bigdata_service "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	"github.com/google/wire"
@@ -44,6 +45,7 @@ var Rest = wire.NewSet(
 	label_impl.NewBigDataDriven,
 	sailor_impl.NewSailorDriven,
 	data_sync_impl.NewDataSyncDriven,
+	basic_bigdata_service.NewDriven,
 )
 
 // Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
