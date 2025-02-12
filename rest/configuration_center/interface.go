@@ -66,6 +66,8 @@ type DepartmentService interface {
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
+	// 删除部门关联文件
+	DeleteFile(ctx context.Context, deptID string) (err error)
 }
 
 type GlobalConfig interface {
