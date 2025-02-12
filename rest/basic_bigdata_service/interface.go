@@ -1,6 +1,10 @@
 package basic_bigdata_service
 
-import "context"
+import (
+	"context"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/enum"
+)
 
 type Driven interface {
 	// 上传文件
@@ -60,3 +64,13 @@ type DownloadRes struct {
 	Name    string
 	Content []byte
 }
+
+// [办公文档文件类型]
+type EnumOfficeDocumentFileType enum.Object
+
+var (
+	EnumStandardSpecification      = enum.New[EnumOfficeDocumentFileType](1, "standard_spec", "标准规范")
+	EnumThreeDefinedResponsibility = enum.New[EnumOfficeDocumentFileType](2, "3_def_response", "三定职责")
+	EnumConstructionBasis          = enum.New[EnumOfficeDocumentFileType](3, "construct_basis", "建设依据")
+	EnumConstructionContent        = enum.New[EnumOfficeDocumentFileType](4, "construct_content", "建设内容")
+) // [/]
