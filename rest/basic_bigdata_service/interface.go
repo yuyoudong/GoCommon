@@ -39,10 +39,11 @@ type DeleteReq struct {
 }
 
 type QueryReq struct {
-	Type     string   `json:"type"`                                                                                       // 文件类型
-	IDs      []string `json:"ids"`                                                                                        // ID列表
-	PageNum  int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`          // 页码，默认1
-	PageSize int      `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"` // 每页大小，默认12
+	Type             string   `json:"type"`                                                                                       // 文件类型
+	IDs              []string `json:"ids"`                                                                                        // ID列表
+	RelatedObjectIDs []string `json:"related_object_ids"`                                                                         // 关联对象ID列表
+	PageNum          int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`          // 页码，默认1
+	PageSize         int      `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"` // 每页大小，默认12
 }
 
 type FileInfo struct {
