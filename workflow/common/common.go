@@ -1,6 +1,9 @@
 package common
 
-import "context"
+import (
+	"context"
+	"encoding/json"
+)
 
 const ( // 消费消息类型
 	MSG_TYPE_AUDIT_PROCESS      = iota + 1 // 审核进度消息类型
@@ -47,7 +50,8 @@ type ActivityInfo struct {
 
 // ProcessResultFields 流程节点审核结果信息
 type ProcessResultFields struct {
-	AuditIdea   bool   `json:"auditIdea,string"` // 审核结果 true 通过 false 拒绝
+	AuditIdea   bool   `json:"-"`                // 审核结果 true 通过 false 拒绝
+	AuditIdeaV2 *bool  `json:"auditIdea,string"` // 审核结果 true 通过 false 拒绝
 	AuditMsg    string `json:"auditMsg"`         // 审批意见（超过200字超出部分会被截断替换为...）
 	BizType     string `json:"bizType"`          // 业务类型
 	ApplyID     string `json:"bizId"`            // 审核申请id
@@ -69,6 +73,22 @@ type AuditProcessMsg struct {
 		WFCurComment string              `json:"wf_curComment"` // 完整审批意见
 		Fields       ProcessResultFields `json:"fields"`
 	} `json:"processInputModel"`
+}
+
+func (apm *AuditProcessMsg) UnmarshalJSON(data []byte) error {
+	type Alias AuditProcessMsg
+	aux := &struct {
+		*Alias
+	}{
+		Alias: (*Alias)(apm),
+	}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	if aux.ProcessInputModel.Fields.AuditIdeaV2 != nil && *aux.ProcessInputModel.Fields.AuditIdeaV2 {
+		aux.ProcessInputModel.Fields.AuditIdea = true
+	}
+	return nil
 }
 
 func (apm *AuditProcessMsg) GetAuditMsg() *string {
