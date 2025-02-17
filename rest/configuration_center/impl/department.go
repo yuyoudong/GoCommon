@@ -2,16 +2,18 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
 	"strings"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, orgCode string) (*configuration_center.DepartmentObject, error) {
@@ -75,4 +77,17 @@ func (c *ConfigurationCenterDriven) GetDepartments(ctx context.Context, orgCodes
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
 	}
 	return depts.Entries, nil
+}
+
+func (c *ConfigurationCenterDriven) DeleteFile(ctx context.Context, deptID string) (err error) {
+	url := fmt.Sprintf("%s/api/configuration-center/v1/objects/%s", c.baseURL, deptID)
+	req := map[string]any{
+		"id": deptID,
+		"attribute": map[string]string{
+			"file_specification_id":   "",
+			"file_specification_name": "",
+		},
+	}
+	_, err = base.Call[[]*base.IDNameResp](ctx, c.client, http.MethodPut, url, req)
+	return
 }
