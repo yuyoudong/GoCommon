@@ -22,4 +22,5 @@ const TCDataOperationEngineer = "00004606-f318-450f-bc53-f0720b27acff"   //数�
 const TCDataDevelopmentEngineer = "00005871-cedd-4216-bde0-94ced210e898" //数据开发工程师
 const TCNormal = "0000663b-46a9-45e4-b6f7-a6bd8c18bd46"                  //普通用户
 const ApplicationDeveloper = "00007030-4e75-4c5e-aa56-f1bdf7044791"      //应用开发者
+const SecurityMgm = "00008516-45b3-44c9-9188-ca656969e20f"               //安全管理员
 //endregion
