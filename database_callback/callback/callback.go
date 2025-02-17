@@ -203,10 +203,10 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 			return false
 		case <-ti.C:
 			lock.Lock()
-			hasCommited := CheckTxDone(r.db)
+			hasFinished := CheckTxFinished(r.db.ConnPool)
 			lock.Unlock()
 
-			if hasCommited {
+			if hasFinished {
 				d.ReleaseGroup(r.ID)
 				return true
 			}

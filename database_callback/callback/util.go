@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/samber/lo"
 	"gorm.io/gorm"
@@ -255,12 +256,12 @@ func QueryFromDB[T QueryFromRawType](ctx context.Context, db *gorm.DB, data Data
 	return QueryFromRaw[T](ctx, db, fmt.Sprintf("%v", id))
 }
 
-// CheckTxDone 一般咱们数据库没有遇到过死锁的情况，所以该方法可以暂时使用
-func CheckTxDone(db *gorm.DB) bool {
-	checkSQL := "select * from INFORMATION_SCHEMA.INNODB_TRX;"
-	total := int64(0)
-	if err := db.Raw(checkSQL).Count(&total).Error; err != nil {
-		return false
+func CheckTxFinished(connPool gorm.ConnPool) bool {
+	tx, ok := connPool.(*sql.Tx)
+	if !ok || tx == nil {
+		return true
 	}
-	return total == 0
+	//如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
+	_, err := tx.Exec("select 1 where 1=0;")
+	return errors.Is(err, sql.ErrTxDone)
 }
