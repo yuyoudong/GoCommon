@@ -19,6 +19,7 @@ type BusinessDomain interface {
 type BusinessForm interface {
 	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
 	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
+	GetFormViewTableDict(ctx context.Context, ids []string) (res map[string]string, err error)
 }
 
 type Processing interface {

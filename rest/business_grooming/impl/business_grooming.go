@@ -42,3 +42,13 @@ func (d DrivenImpl) GetBusinessNodesBrief(ctx context.Context, ids []string) (re
 	res, err = base.Call[[]*driven.BusinessNode](ctx, d.httpClient, http.MethodGet, url, struct{}{})
 	return
 }
+
+func (d DrivenImpl) GetFormViewTableDict(ctx context.Context, ids []string) (res map[string]string, err error) {
+	url := "/api/internal/business-grooming/v1/business-model/forms/view"
+	args := struct {
+		ID []string `query:"id"`
+	}{
+		ID: ids,
+	}
+	return base.GET[map[string]string](ctx, d.httpClient, url, args)
+}
