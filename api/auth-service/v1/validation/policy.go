@@ -19,7 +19,7 @@ func ValidatePolicy(p *auth_service_v1.Policy, fldPath *field.Path) (allErrs fie
 }
 
 // 验证 Policies
-func ValidateVolumes(polices []auth_service_v1.Policy, fldPath *field.Path) (allErrs field.ErrorList) {
+func ValidatePolicies(polices []auth_service_v1.Policy, fldPath *field.Path) (allErrs field.ErrorList) {
 	for i, p := range polices {
 		allErrs = append(allErrs, ValidatePolicy(&p, fldPath.Index(i))...)
 	}
