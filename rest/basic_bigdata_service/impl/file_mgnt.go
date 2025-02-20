@@ -23,7 +23,7 @@ func NewDriven(client *http.Client) basic_bigdata_service.Driven {
 
 // 上传文件
 func (d *driven) Upload(ctx context.Context, req *basic_bigdata_service.UploadReq) (res *basic_bigdata_service.UploadRes, err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management", d.baseURL)
+	url := fmt.Sprintf("%s/api/internal/v1/file-management/upload", d.baseURL)
 	res, err = base.Call[*basic_bigdata_service.UploadRes](ctx, d.httpClient, http.MethodPost, url, req)
 	return
 }
