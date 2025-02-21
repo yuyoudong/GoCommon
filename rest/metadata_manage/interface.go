@@ -33,7 +33,7 @@ type QueryLineageResp struct {
 
 type LineageEdge struct {
 	Id      string   `json:"id"`     //实体的unique_id
-	Type    int      `json:"type"`   ////实体类型，1:column, 2:indicator
+	Type    int      `json:"type"`   //实体类型，1:column, 2:indicator
 	Parent  string   `json:"parent"` //父节点的unique_id数组
 	Parents []string `json:"parents"`
 	Child   string   `json:"child"` //子节点的unique_id数组

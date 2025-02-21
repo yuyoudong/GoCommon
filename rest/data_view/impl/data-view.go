@@ -125,6 +125,25 @@ func (d *DrivenImpl) QueryViewFieldInfo(ctx context.Context, isOperator bool, id
 	return resp.Data, err
 }
 
+func (d *DrivenImpl) BatchQueryViewFieldInfo(ctx context.Context, ids ...string) ([]*driven.GetViewFieldsResp, error) {
+	if len(ids) <= 0 {
+		return make([]*driven.GetViewFieldsResp, 0), nil
+	}
+	path := "/api/internal/data-view/v1/form-view/fields"
+	args := struct {
+		ID []string `query:"id"`
+	}{
+		ID: ids,
+	}
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[[]*driven.GetViewFieldsResp](ctx, d.httpClient, http.MethodGet, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven.GetFormViewDetailsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewDetails"
 

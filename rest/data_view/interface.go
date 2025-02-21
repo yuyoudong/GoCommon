@@ -14,12 +14,9 @@ type Driven interface {
 	QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*SubjectFormViewInfo, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
-	// 获取子视图（行列规则）ID 列表
-	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)
-	// 获取子视图（行列规则）所属逻辑视图的 ID
-	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)
-	// GetLogicViewReportInfo 获取逻辑视图上报信息
-	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error)
+	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
+	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
+	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 }
 
@@ -108,6 +105,29 @@ type SubjectProp struct {
 	Name     string `json:"name"`      //属性的名称
 	PathID   string `json:"path_id"`   //ID的路径
 	PathName string `json:"path_name"` //属性的名称路径
+}
+
+type GetViewFieldsResp struct {
+	FormViewID    string             `json:"form_view_id"`
+	BusinessName  string             `json:"business_name"`
+	TechnicalName string             `json:"technical_name"`
+	Fields        []*SimpleViewField `json:"fields"`
+}
+
+type SimpleViewField struct {
+	ID            string `json:"id"`             // 视图ID
+	BusinessName  string `json:"business_name"`  // 业务名称
+	TechnicalName string `json:"technical_name"` // 技术名称
+	PrimaryKey    bool   `json:"primary_key"`    // 是否主键
+	Comment       string `json:"comment"`        // 列注释
+	DataType      string `json:"data_type"`      // 数据类型
+	DataLength    int32  `json:"data_length"`    // 数据长度
+	DataAccuracy  int32  `json:"data_accuracy"`  // 数据精度（仅DECIMAL类型）
+	IsNullable    string `json:"is_nullable"`    // 是否为空 (YES/NO)
+	StandardCode  string `json:"standard_code"`  // 数据标准code
+	StandardName  string `json:"standard_name"`  // 数据标准名称
+	CodeTableID   string `json:"code_table_id"`  // 码表ID
+	Index         int    `json:"index"`          // 字段顺序
 }
 
 type GetFormViewDetailsRes struct {
