@@ -12,6 +12,7 @@ type Driven interface {
 	QueryViewCount(ctx context.Context, flag string, isOperator bool, id ...string) (*QueryViewDetailBySubjectIDResp, error)
 	QueryViewCountInMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error)
 	QueryViewFieldInfo(ctx context.Context, isOperator bool, id ...string) ([]*SubjectFormViewInfo, error)
+	BatchQueryViewFieldInfo(ctx context.Context, ids ...string) ([]*GetViewFieldsResp, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
@@ -128,6 +129,20 @@ type SimpleViewField struct {
 	StandardName  string `json:"standard_name"`  // 数据标准名称
 	CodeTableID   string `json:"code_table_id"`  // 码表ID
 	Index         int    `json:"index"`          // 字段顺序
+}
+
+func (s *SimpleViewField) IsPrimaryKey() int32 {
+	if s.PrimaryKey {
+		return 1
+	}
+	return 0
+}
+
+func (s *SimpleViewField) IsRequired() int32 {
+	if s.IsNullable == "YES" {
+		return 0
+	}
+	return 1
 }
 
 type GetFormViewDetailsRes struct {
