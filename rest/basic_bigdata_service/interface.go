@@ -8,13 +8,13 @@ import (
 
 type Driven interface {
 	// 上传文件
-	Upload(ctx context.Context, req *UploadReq) (res *UploadRes, err error)
+	Upload(ctx context.Context, req *UploadReq) (res *UploadResp, err error)
 	// 删除文件
 	Delete(ctx context.Context, req *DeleteReq) (err error)
 	// 查询文件列表
-	Query(ctx context.Context, req *QueryReq) (res *QueryRes, err error)
+	Query(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
 	// 下载文件
-	Download(ctx context.Context, req *DownloadReq) (res *DownloadRes, err error)
+	Download(ctx context.Context, req *DownloadReq) (res *DownloadResp, err error)
 }
 
 type UploadReq struct {
@@ -22,10 +22,10 @@ type UploadReq struct {
 	Type            string `json:"type"`
 	RelatedObjectID string `json:"related_object_id"`
 	OssID           string `json:"oss_id"`  // 此项不为空则用它下载文件
-	Content         []byte `json:"content"` // OssID为空时此项生效f
+	Content         []byte `json:"content"` // OssID为空时此项生效
 }
 
-type UploadRes struct {
+type UploadResp struct {
 	OssID string `json:"oss_id"`
 }
 
@@ -38,12 +38,12 @@ type DeleteReq struct {
 	ID string `uri:"id"`
 }
 
-type QueryReq struct {
-	Type             string   `json:"type"`                                                                                       // 文件类型
-	IDs              []string `json:"ids"`                                                                                        // ID列表
-	RelatedObjectIDs []string `json:"related_object_ids"`                                                                         // 关联对象ID列表
-	PageNum          int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`          // 页码，默认1
-	PageSize         int      `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"` // 每页大小，默认12
+type QueryPageReq struct {
+	Type            string `json:"type"  form:"type" binding:"required,oneof=standard_spec 3_def_response construct_basis construct_content" example:"standard_spec"` // 文件类型standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容
+	ID              string `json:"id"  form:"id"`                                                                                                                     //文件ID,文件雪花id
+	RelatedObjectID string `json:"related_object_id"  form:"related_object_id"`                                                                                       // 关联对象ID数组（部门ID、业务领域id、信息系统id)                                                                   // 关联对象ID列表
+	Offset          int    `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`                                                 // 页码，默认1
+	Limit           int    `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"`                                        // 每页大小，默认12
 }
 
 type FileInfo struct {
@@ -56,12 +56,12 @@ type FileInfo struct {
 	CreateAt        int    `json:"create_at"`
 }
 
-type QueryRes struct {
+type QueryResp struct {
 	TotalCount int         `json:"total_count"`
 	Entries    []*FileInfo `json:"entries"`
 }
 
-type DownloadRes struct {
+type DownloadResp struct {
 	Name    string
 	Content []byte
 }
