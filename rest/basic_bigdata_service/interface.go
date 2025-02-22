@@ -8,13 +8,15 @@ import (
 
 type Driven interface {
 	// 上传文件
-	Upload(ctx context.Context, req *UploadReq) (res *UploadResp, err error)
+	UploadFile(ctx context.Context, req *UploadReq) (res *UploadResp, err error)
 	// 删除文件
-	Delete(ctx context.Context, req *DeleteReq) (err error)
-	// 查询文件列表
-	Query(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
+	DeleteFile(ctx context.Context, req *DeleteReq) (err error)
+	// 根据ossId 删除文件
+	DeleteOssFile(ctx context.Context, req *DeleteReq) (err error)
+	// 分页查询文件列表
+	QueryPageFile(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
 	// 下载文件
-	Download(ctx context.Context, req *DownloadReq) (res *DownloadResp, err error)
+	DownloadFile(ctx context.Context, req *DownloadReq) (res *DownloadResp, err error)
 }
 
 type UploadReq struct {
