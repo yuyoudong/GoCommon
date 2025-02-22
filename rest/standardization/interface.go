@@ -8,6 +8,8 @@ type Driven interface {
 	GetDataElementDetailByID(ctx context.Context, value ...string) ([]*DataResp, error)
 	GetStandardMapByID(ctx context.Context, value ...string) (map[string]*DataResp, error)
 	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
+	// 删除标准文件
+	DeleteStandFile(ctx context.Context, standFileID string) error
 }
 
 const (

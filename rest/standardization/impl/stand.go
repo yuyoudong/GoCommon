@@ -107,3 +107,14 @@ func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []strin
 	return
 
 }
+
+func (s StandardizationDriven) DeleteStandFile(ctx context.Context, standFileID string) error {
+	path := "api/standardization/v1/std-file/internal/delete/" + standFileID
+	url := s.baseURL + path
+	//处理参数
+	_, err := base.Call[any](ctx, s.httpClient, http.MethodDelete, url, nil)
+	if err != nil {
+		return err
+	}
+	return nil
+}
