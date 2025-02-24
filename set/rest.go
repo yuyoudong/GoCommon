@@ -22,6 +22,7 @@ import (
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
 	scene_analysis_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis/impl"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
+	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
 	virtual_engine_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine/impl"
 	workflow_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow/impl"
 )
@@ -72,4 +73,5 @@ var Common = wire.NewSet(
 	middlewareImpl.NewMiddleware,
 	label_impl.NewBigDataDriven,
 	sailor_impl.NewSailorDriven,
+	task_center.NewDriven,
 )

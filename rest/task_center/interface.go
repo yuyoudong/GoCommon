@@ -6,7 +6,7 @@ import (
 
 type Driven interface {
 	GetTaskDetailById(ctx context.Context, id string) (*GetTaskDetailByIdRes, error)
-	GetStandardFormAggregationInfo(ctx context.Context, formID string) (string, error)
+	GetStandardFormAggregationInfo(ctx context.Context, formID string) (*StandardFormAggregationInfo, error)
 }
 
 // region GetTaskDetailById
@@ -47,3 +47,16 @@ type GetTaskDetailByIdRes struct {
 }
 
 //endregion
+
+//region StandardFormAggregationInfo
+
+type StandardFormAggregationInfo struct {
+	StandardFormId        string   `json:"standard_form_id"`    //ID
+	StandardFormName      string   `json:"standard_form_name"`  //技术名
+	ViewsBusinessName     []string `json:"views_business_name"` //归集的逻辑逻辑视图的业务名称
+	DatasourceID          string   `json:"datasource_id"`       //数据源ID
+	DatasourceCatalogName string   `json:"data_catalog_name"`   //数据源的catalogName
+	DatasourceSchema      string   `json:"datasource_schema"`   //数据源的库的schema
+}
+
+//endRegion
