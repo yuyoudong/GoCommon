@@ -6,6 +6,7 @@ import (
 
 type Driven interface {
 	GetTaskDetailById(ctx context.Context, id string) (*GetTaskDetailByIdRes, error)
+	GetStandardFormAggregationInfo(ctx context.Context, formID string) (string, error)
 }
 
 // region GetTaskDetailById
