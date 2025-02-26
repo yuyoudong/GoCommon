@@ -76,4 +76,5 @@ var (
 	EnumThreeDefinedResponsibility = enum.New[EnumOfficeDocumentFileType](2, "3_def_response", "三定职责")
 	EnumConstructionBasis          = enum.New[EnumOfficeDocumentFileType](3, "construct_basis", "建设依据")
 	EnumConstructionContent        = enum.New[EnumOfficeDocumentFileType](4, "construct_content", "建设内容")
+	EnumFileResource               = enum.New[EnumOfficeDocumentFileType](5, "file_resource", "文件资源")
 ) // [/]
