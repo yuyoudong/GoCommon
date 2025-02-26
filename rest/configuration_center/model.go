@@ -255,6 +255,7 @@ const (
 	GenerateCodeIdInfoCatalog     = "d6aaf704-91e5-438a-bb6b-c1e1b83d50c9"
 	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
 	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
+	GenerateCodeIdFileResource    = "7b83283c-ecff-11ef-a99d-cad97a383659"
 )
 
 //endregion
