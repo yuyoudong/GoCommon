@@ -61,3 +61,16 @@ func (d *DrivenImpl) GetDataCatalogMountList(ctx context.Context, catalogID stri
 	}
 	return &resp, nil
 }
+
+func (d *DrivenImpl) GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*driven.GetCatalogByStandardFormItem, error) {
+	const path = "/api/internal/data-catalog/v1/standard/catalog"
+
+	args := &driven.GetCatalogByStandardForm{
+		StandardFormID: formID,
+	}
+	resp, err := base.GET[[]*driven.GetCatalogByStandardFormItem](ctx, d.httpClient, d.baseURL+path, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}

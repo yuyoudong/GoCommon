@@ -17,6 +17,8 @@ type Catalog interface {
 	GetDataCatalogColumnList(ctx context.Context, catalogID string) (*GetDataCatalogColumnsRes, error)
 	//GetDataCatalogMountList  获取目录挂载的列表
 	GetDataCatalogMountList(ctx context.Context, catalogID string) (*GetDataCatalogMountListRes, error)
+	//GetInfoCatalogByStandardForm  通过业务标准表查询信息资源目录
+	GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*GetCatalogByStandardFormItem, error)
 }
 
 type DataPush interface {
@@ -210,4 +212,16 @@ type Body struct {
 	Type       string `json:"type"`        //int32 int64 float double byte binary date date-time boolean
 	IsArray    bool   `json:"is_array"`    //是否数组
 	HasContent bool   `json:"has_content"` //是否有内容
+}
+
+// [通过业务标准表查询目录]
+type GetCatalogByStandardForm struct {
+	StandardFormID []string `query:"standard_form_id"` // 业务标准表ID
+}
+
+type GetCatalogByStandardFormItem struct {
+	ID             string `json:"id"`               // 信息类ID
+	Name           string `json:"name"`             // 信息类名称
+	Code           string `json:"code"`             // 信息类编码
+	BusinessFormID string `json:"business_form_id"` //业务标准表ID
 }
