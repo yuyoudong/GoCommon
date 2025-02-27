@@ -30,7 +30,7 @@ func (d *driven) UploadFile(ctx context.Context, req *basic_bigdata_service.Uplo
 
 // 删除文件
 func (d *driven) DeleteFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/basic-bigdata-service/v1/file-management/%s", d.baseURL, req.ID)
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
@@ -44,7 +44,7 @@ func (d *driven) DeleteFiles(ctx context.Context, req *basic_bigdata_service.Del
 
 // 根据ossId 删除文件
 func (d *driven) DeleteOssFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/%s", d.baseURL, req.ID)
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/fileByOssId/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
