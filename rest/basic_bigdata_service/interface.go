@@ -11,6 +11,8 @@ type Driven interface {
 	UploadFile(ctx context.Context, req *UploadReq) (res *UploadResp, err error)
 	// 删除文件
 	DeleteFile(ctx context.Context, req *DeleteReq) (err error)
+	// 根据关联对象id批量删除文件
+	DeleteFiles(ctx context.Context, req *DeleteReq) (err error)
 	// 根据ossId 删除文件
 	DeleteOssFile(ctx context.Context, req *DeleteReq) (err error)
 	// 分页查询文件列表
@@ -52,6 +54,7 @@ type FileInfo struct {
 	ID              string `json:"id"`
 	Name            string `json:"name"`
 	Type            string `json:"type"`
+	Size            int64  `json:"size"`
 	RelatedObjectID string `json:"related_object_id"`
 	ExportOssID     string `json:"export_oss_id"`
 	PreviewOssID    string `json:"preview_oss_id"`
