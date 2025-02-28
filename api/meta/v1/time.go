@@ -70,6 +70,12 @@ func Unix(sec int64, nsec int64) Time {
 	return Time{time.Unix(sec, nsec)}
 }
 
+// UnixMilli returns the local Time corresponding to the given Unix time by
+// wrapping time.Unix.
+func UnixMilli(msec int64) Time {
+	return Time{time.UnixMilli(msec)}
+}
+
 // Rfc3339Copy returns a copy of the Time at second-level precision.
 func (t Time) Rfc3339Copy() Time {
 	copied, _ := time.Parse(time.RFC3339, t.Format(time.RFC3339))
