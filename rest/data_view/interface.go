@@ -116,19 +116,20 @@ type GetViewFieldsResp struct {
 }
 
 type SimpleViewField struct {
-	ID            string `json:"id"`             // 视图ID
-	BusinessName  string `json:"business_name"`  // 业务名称
-	TechnicalName string `json:"technical_name"` // 技术名称
-	PrimaryKey    bool   `json:"primary_key"`    // 是否主键
-	Comment       string `json:"comment"`        // 列注释
-	DataType      string `json:"data_type"`      // 数据类型
-	DataLength    int32  `json:"data_length"`    // 数据长度
-	DataAccuracy  int32  `json:"data_accuracy"`  // 数据精度（仅DECIMAL类型）
-	IsNullable    string `json:"is_nullable"`    // 是否为空 (YES/NO)
-	StandardCode  string `json:"standard_code"`  // 数据标准code
-	StandardName  string `json:"standard_name"`  // 数据标准名称
-	CodeTableID   string `json:"code_table_id"`  // 码表ID
-	Index         int    `json:"index"`          // 字段顺序
+	ID               string `json:"id"`                 // 视图ID
+	BusinessName     string `json:"business_name"`      // 业务名称
+	TechnicalName    string `json:"technical_name"`     // 技术名称
+	PrimaryKey       bool   `json:"primary_key"`        // 是否主键
+	Comment          string `json:"comment"`            // 列注释
+	DataType         string `json:"data_type"`          // 数据类型
+	DataLength       int32  `json:"data_length"`        // 数据长度
+	OriginalDataType string `json:"original_data_type"` // 原始数据类型
+	DataAccuracy     int32  `json:"data_accuracy"`      // 数据精度（仅DECIMAL类型）
+	IsNullable       string `json:"is_nullable"`        // 是否为空 (YES/NO)
+	StandardCode     string `json:"standard_code"`      // 数据标准code
+	StandardName     string `json:"standard_name"`      // 数据标准名称
+	CodeTableID      string `json:"code_table_id"`      // 码表ID
+	Index            int    `json:"index"`              // 字段顺序
 }
 
 func (s *SimpleViewField) IsPrimaryKey() int32 {
