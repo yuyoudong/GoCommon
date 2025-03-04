@@ -2,10 +2,18 @@ package impl
 
 import (
 	"context"
-	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
+	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/task_center/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 )
 
 // GetStandardFormAggregationInfo  获取业务标准表的归集信息,  待对接好再补上这个方法
-func (d *DrivenImpl) GetStandardFormAggregationInfo(ctx context.Context, formID string) (*driven.StandardFormAggregationInfo, error) {
-	return &driven.StandardFormAggregationInfo{}, nil
+func (d *DrivenImpl) GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error) {
+	urlStr := d.baseURL + "/api/internal/task-center/v1/data-aggregation-inventories/data-tables"
+	args := struct {
+		ID []string `query:"id"`
+	}{
+		ID: formID,
+	}
+	resp, err := base.GET[[]*task_center_v1.BusinessFormDataTableItem](ctx, d.httpClient, urlStr, args)
+	return resp, err
 }
