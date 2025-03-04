@@ -257,3 +257,11 @@ type AggregatedBusinessFormReference struct {
 	// 业务表 - 更新人 - 名称
 	UpdaterName string `json:"updater_name,omitempty"`
 }
+
+type BusinessFormDataTableItem struct {
+	DataTableName      string `json:"data_table_name,omitempty"`       //业务标准表物化的数据表，由华傲加工平台返回
+	TargetDataSourceID string `json:"target_data_source_id,omitempty"` //目标数据源 ID
+	TargetCatalogName  string `json:"target_catalog_name,omitempty"`   //目标数据源 catalog
+	TargetSchema       string `json:"target_schema,omitempty"`         //目标数据源 schema
+	BusinessFormID     string `json:"business_form_id,omitempty"`      //关联业务表ID
+}
