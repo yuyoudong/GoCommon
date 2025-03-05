@@ -91,3 +91,30 @@ func (c *ConfigurationCenterDriven) DeleteFile(ctx context.Context, deptID strin
 	_, err = base.Call[[]*base.IDNameResp](ctx, c.client, http.MethodPut, url, req)
 	return
 }
+
+func (c *ConfigurationCenterDriven) GetDepartmentsByUserID(ctx context.Context, userID string) ([]*configuration_center.DepartmentObject, error) {
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/%s/depart", c.baseURL, userID)
+	request, _ := http.NewRequest("GET", urlStr, nil)
+	resp, err := c.client.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByUserID client.Do error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	defer func() {
+		_ = resp.Body.Close()
+	}()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByUserID io.ReadAll error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	var dept []*configuration_center.DepartmentObject
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
+	}
+	if err = json.Unmarshal(body, &dept); err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByUserID json.Unmarshal error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	return dept, nil
+}
