@@ -23,35 +23,35 @@ func NewDriven(client *http.Client) basic_bigdata_service.Driven {
 
 // 上传文件
 func (d *driven) UploadFile(ctx context.Context, req *basic_bigdata_service.UploadReq) (res *basic_bigdata_service.UploadResp, err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management/upload", d.baseURL)
+	url := fmt.Sprintf("%s/api/basic-bigdata-service/internal/v1/file-management/upload", d.baseURL)
 	res, err = base.Call[*basic_bigdata_service.UploadResp](ctx, d.httpClient, http.MethodPost, url, req)
 	return
 }
 
 // 删除文件
 func (d *driven) DeleteFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management/%s", d.baseURL, req.ID)
+	url := fmt.Sprintf("%s/api/basic-bigdata-service/internal/v1/file-management/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
 
 // 根据ossId 删除文件
 func (d *driven) DeleteOssFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management/fileByOssId/%s", d.baseURL, req.ID)
+	url := fmt.Sprintf("%s/api/basic-bigdata-service/internal/v1/file-management/fileByOssId/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
 
 // 分页查询文件列表
 func (d *driven) QueryPageFile(ctx context.Context, req *basic_bigdata_service.QueryPageReq) (res *basic_bigdata_service.QueryResp, err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management/page?type=%s&related_object_id=%s", d.baseURL, req.Type, req.RelatedObjectID)
+	url := fmt.Sprintf("%s/api/basic-bigdata-service/internal/v1/file-management/page?type=%s&related_object_id=%s", d.baseURL, req.Type, req.RelatedObjectID)
 	res, err = base.Call[*basic_bigdata_service.QueryResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
 
 // 下载文件
 func (d *driven) DownloadFile(ctx context.Context, req *basic_bigdata_service.DownloadReq) (res *basic_bigdata_service.DownloadResp, err error) {
-	url := fmt.Sprintf("%s/api/internal/v1/file-management?id=%s&oss_id=%s", d.baseURL, req.ID, req.OssID)
+	url := fmt.Sprintf("%s/api/basic-bigdata-service/internal/v1/file-management?id=%s&oss_id=%s", d.baseURL, req.ID, req.OssID)
 	res, err = base.Call[*basic_bigdata_service.DownloadResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
