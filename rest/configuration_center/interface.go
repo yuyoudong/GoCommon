@@ -67,7 +67,7 @@ type DepartmentService interface {
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	// 删除部门关联文件
-	DeleteFile(ctx context.Context, deptID string) (err error)
+	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
 	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
 }
 
