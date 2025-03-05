@@ -42,6 +42,13 @@ func (d *driven) DeleteOssFile(ctx context.Context, req *basic_bigdata_service.D
 	return
 }
 
+// 根据关联对象批量删除文件
+func (d *driven) DeleteFiles(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batch/%s", d.baseURL, req.ID)
+	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
+	return
+}
+
 // 分页查询文件列表
 func (d *driven) QueryPageFile(ctx context.Context, req *basic_bigdata_service.QueryPageReq) (res *basic_bigdata_service.QueryResp, err error) {
 	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/page?type=%s&related_object_id=%s", d.baseURL, req.Type, req.RelatedObjectID)

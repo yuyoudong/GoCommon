@@ -13,6 +13,8 @@ type Driven interface {
 	DeleteFile(ctx context.Context, req *DeleteReq) (err error)
 	// 根据ossId 删除文件
 	DeleteOssFile(ctx context.Context, req *DeleteReq) (err error)
+	// 根据关联对象id批量删除文件
+	DeleteFiles(ctx context.Context, req *DeleteReq) (err error)
 	// 分页查询文件列表
 	QueryPageFile(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
 	// 下载文件
