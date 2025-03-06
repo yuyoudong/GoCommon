@@ -31,7 +31,7 @@ type UploadReq struct {
 	RelatedObjectID string `json:"related_object_id" binding:"required"  example:"1"`                                                                                   // 关联对象ID数组（部门ID、业务领域id、信息系统id）
 	OssID           string `json:"oss_id"  binding:"required"  example:"1"`                                                                                             // 此项不为空则用它下载文件
 	Content         []byte `json:"content"`                                                                                                                             // OssID为空时此项生效(字节流方式)
-	FileSize        int8   `json:"file_size"`                                                                                                                           //文件大小
+	FileSize        int64  `json:"file_size"`                                                                                                                           //文件大小
 }
 
 type UploadResp struct {
