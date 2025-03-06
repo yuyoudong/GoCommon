@@ -324,6 +324,8 @@ type DepartmentObject struct {
 	Expand           bool   `json:"expand"`  // 是否能展开
 	ObjectAttributes `json:"attributes"`
 	DeletedAt        int32 `json:"deleted_at"` // 删除时间(逻辑删除)
+	Subtype          int32 `json:"subtype"`    // 对象子类型，用于对象类型二次分类，有效值包括0-未分类 1-行政区 2-部门 3-处（科）室
+
 }
 
 //endregion

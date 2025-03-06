@@ -35,16 +35,16 @@ func (d *driven) DeleteFile(ctx context.Context, req *basic_bigdata_service.Dele
 	return
 }
 
-// 根据关联对象id批量删除文件
-func (d *driven) DeleteFiles(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batch/%s", d.baseURL, req.ID)
+// 根据ossId 删除文件
+func (d *driven) DeleteOssFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/fileByOssId/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
 
-// 根据ossId 删除文件
-func (d *driven) DeleteOssFile(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/fileByOssId/%s", d.baseURL, req.ID)
+// 根据关联对象批量删除文件
+func (d *driven) DeleteFiles(ctx context.Context, req *basic_bigdata_service.DeleteReq) (err error) {
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batch/%s", d.baseURL, req.ID)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
