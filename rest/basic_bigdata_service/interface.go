@@ -67,7 +67,7 @@ type FileInfo struct {
 	RelatedObjectID string `json:"related_object_id"`
 	ExportOssID     string `json:"export_oss_id"`
 	PreviewOssID    string `json:"preview_oss_id"`
-	CreateAt        int    `json:"create_at"`
+	CreatedAt       int64  `json:"created_at"`
 }
 
 type QueryResp struct {
