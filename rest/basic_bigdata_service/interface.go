@@ -22,7 +22,7 @@ type Driven interface {
 	// 根据关联对象id获取对应文件数量
 	GetCountsByIds(ctx context.Context, req *GetCountsByIdsReq) (res *GetCountsByIdsResp, err error)
 	// 根据关联对象id批量删除不包括这些文件ID的文件
-	DeleteExcludeFiles(ctx context.Context, req *DeleteExcludeReq) (err error)
+	DeleteExcludeFiles(ctx context.Context, req *DeleteExcludeOssIdsReq) (err error)
 }
 
 type UploadReq struct {
@@ -42,9 +42,9 @@ type DownloadReq struct {
 	OssID string `form:"oss_id"`
 }
 
-type DeleteExcludeReq struct {
-	ID            string `uri:"id" json:"id"  form:"id"` //关联对象Id
-	ExcludeOssIDs string `json:"exclude_oss_ids"  form:"exclude_oss_ids"`
+type DeleteExcludeOssIdsReq struct {
+	RelatedObjectId string `json:"related_object_id"  form:"related_object_id"  binding:"required"  example:"12222"`   //关联对象Id
+	ExcludeOssIDs   string `json:"exclude_oss_ids"  form:"exclude_oss_ids"  binding:"required"  example:"12222,33333"` //排除的ossID,多个用“,”分割
 }
 
 type DeleteReq struct {

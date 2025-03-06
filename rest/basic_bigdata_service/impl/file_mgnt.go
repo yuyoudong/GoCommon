@@ -74,11 +74,11 @@ func (d *driven) GetCountsByIds(ctx context.Context, req *basic_bigdata_service.
 }
 
 // 根据关联对象id批量删除不包括这些文件ID的文件
-func (d *driven) DeleteExcludeFiles(ctx context.Context, req *basic_bigdata_service.DeleteExcludeReq) (err error) {
+func (d *driven) DeleteExcludeFiles(ctx context.Context, req *basic_bigdata_service.DeleteExcludeOssIdsReq) (err error) {
 	if len(req.ExcludeOssIDs) <= 0 {
 		return
 	}
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batchExcludeOssIds/%s?exclude_oss_ids=%s", d.baseURL, req.ID, req.ExcludeOssIDs)
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batchExcludeOssIds?related_object_id=%s&exclude_oss_ids=%s", d.baseURL, req.RelatedObjectId, req.ExcludeOssIDs)
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
