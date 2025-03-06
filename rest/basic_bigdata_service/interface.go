@@ -19,6 +19,8 @@ type Driven interface {
 	QueryPageFile(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
 	// 下载文件
 	DownloadFile(ctx context.Context, req *DownloadReq) (res *DownloadResp, err error)
+	// 根据关联对象id批量删除不包括这些文件ID的文件
+	DeleteExcludeFiles(ctx context.Context, req *DeleteExcludeReq) (err error)
 }
 
 type UploadReq struct {
@@ -36,6 +38,11 @@ type UploadResp struct {
 type DownloadReq struct {
 	ID    string `form:"id"`
 	OssID string `form:"oss_id"`
+}
+
+type DeleteExcludeReq struct {
+	ID            string `uri:"id" json:"id"  form:"id"` //关联对象Id
+	ExcludeOssIDs string `json:"exclude_oss_ids"  form:"exclude_oss_ids"`
 }
 
 type DeleteReq struct {

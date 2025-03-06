@@ -62,3 +62,13 @@ func (d *driven) DownloadFile(ctx context.Context, req *basic_bigdata_service.Do
 	res, err = base.Call[*basic_bigdata_service.DownloadResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
+
+// 根据关联对象id批量删除不包括这些文件ID的文件
+func (d *driven) DeleteExcludeFiles(ctx context.Context, req *basic_bigdata_service.DeleteExcludeReq) (err error) {
+	if len(req.ExcludeOssIDs) <= 0 {
+		return
+	}
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/batchExcludeOssIds/%s?exclude_oss_ids=%s", d.baseURL, req.ID, req.ExcludeOssIDs)
+	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
+	return
+}
