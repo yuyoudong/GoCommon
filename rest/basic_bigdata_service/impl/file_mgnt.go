@@ -58,7 +58,17 @@ func (d *driven) QueryPageFile(ctx context.Context, req *basic_bigdata_service.Q
 
 // 下载文件
 func (d *driven) DownloadFile(ctx context.Context, req *basic_bigdata_service.DownloadReq) (res *basic_bigdata_service.DownloadResp, err error) {
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management?id=%s&oss_id=%s", d.baseURL, req.ID, req.OssID)
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/down?id=%s&oss_id=%s", d.baseURL, req.ID, req.OssID)
 	res, err = base.Call[*basic_bigdata_service.DownloadResp](ctx, d.httpClient, http.MethodGet, url, req)
+	return
+}
+
+func (d *driven) GetCountsByIds(ctx context.Context, req *basic_bigdata_service.GetCountsByIdsReq) (res *basic_bigdata_service.GetCountsByIdsResp, err error) {
+	idStr := ""
+	for _, id := range req.IDs {
+		idStr += "&ids=" + id
+	}
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/countsByIds?type=%s%s", d.baseURL, req.Type, idStr)
+	res, err = base.Call[*basic_bigdata_service.GetCountsByIdsResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
