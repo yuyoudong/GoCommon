@@ -19,14 +19,16 @@ type Driven interface {
 	QueryPageFile(ctx context.Context, req *QueryPageReq) (res *QueryResp, err error)
 	// 下载文件
 	DownloadFile(ctx context.Context, req *DownloadReq) (res *DownloadResp, err error)
+	// 根据关联对象id获取对应文件数量
+	GetCountsByIds(ctx context.Context, req *GetCountsByIdsReq) (res *GetCountsByIdsResp, err error)
 }
 
 type UploadReq struct {
-	Name            string `json:"name"  binding:"required" example:"1.docx"`                                                                             // 文件名称(包括后缀名)
+	Name            string `json:"name"  binding:"required" example:"1.docx"`                                                                                           // 文件名称(包括后缀名)
 	Type            string `json:"type"  binding:"required,oneof=standard_spec 3_def_response construct_basis construct_content file_resource" example:"standard_spec"` // 文件类型standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容，file_resource文件资源
-	RelatedObjectID string `json:"related_object_id" binding:"required"  example:"1"`                                                                     // 关联对象ID数组（部门ID、业务领域id、信息系统id）
-	OssID           string `json:"oss_id"  binding:"required"  example:"1"`                                                                               // 此项不为空则用它下载文件
-	Content         []byte `json:"content"`                                                                                                               // OssID为空时此项生效(字节流方式)
+	RelatedObjectID string `json:"related_object_id" binding:"required"  example:"1"`                                                                                   // 关联对象ID数组（部门ID、业务领域id、信息系统id）
+	OssID           string `json:"oss_id"  binding:"required"  example:"1"`                                                                                             // 此项不为空则用它下载文件
+	Content         []byte `json:"content"`                                                                                                                             // OssID为空时此项生效(字节流方式)
 }
 
 type UploadResp struct {
@@ -69,6 +71,20 @@ type QueryResp struct {
 type DownloadResp struct {
 	Name    string
 	Content []byte
+}
+
+type GetCountsByIdsReq struct {
+	Type string   `json:"type"  binding:"required,oneof=standard_spec 3_def_response construct_basis construct_content file_resource" example:"standard_spec"` // 文件类型standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容，file_resource文件资源
+	IDs  []string `json:"ids" binding:"required"`                                                                                                              // ID列表
+}
+
+type GetCountsByIdsResp struct {
+	Entries []*CountInfo `json:"entries"`
+}
+
+type CountInfo struct {
+	ID    string `json:"id" binding:"required"`    // 关联对象id
+	Count int64  `json:"count" binding:"required"` // 关联文件的数量
 }
 
 // [办公文档文件类型]

@@ -62,3 +62,13 @@ func (d *driven) DownloadFile(ctx context.Context, req *basic_bigdata_service.Do
 	res, err = base.Call[*basic_bigdata_service.DownloadResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
+
+func (d *driven) GetCountsByIds(ctx context.Context, req *basic_bigdata_service.GetCountsByIdsReq) (res *basic_bigdata_service.GetCountsByIdsResp, err error) {
+	idStr := ""
+	for _, id := range req.IDs {
+		idStr += "&ids=" + id
+	}
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/countsByIds?type=%s%s", d.baseURL, req.Type, idStr)
+	res, err = base.Call[*basic_bigdata_service.GetCountsByIdsResp](ctx, d.httpClient, http.MethodGet, url, req)
+	return
+}
