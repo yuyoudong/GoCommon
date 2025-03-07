@@ -5,10 +5,10 @@ type DataPushCreateReq struct {
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
 	Channel             int32  `json:"channel" binding:"required,oneof=1 2 3"`            // 数据提供方法，1web 2share_apply 3catalog_report  不填默认是web
-	
-	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
-	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
-	SourceCatalogID    uint64                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
+
+	PushStatus *int32 `json:"push_status" binding:"omitempty,oneof=0 1 2"` // 推送状态，不填默认是2
+
+	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`    // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`        // 目标表ID，物理表的ID
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`   // 目标表名称
@@ -18,7 +18,7 @@ type DataPushCreateReq struct {
 	TransmitMode       int32  `json:"transmit_mode" binding:"required,oneof=1 2"`            // 传输模式，1 增量 ; 2 全量
 	IncrementField     string `json:"increment_field" binding:"TrimSpace,omitempty,max=128"` // 增量字段，当推送类型选择增量时，选一个字段作为增量字段，（技术名称）
 	IncrementTimeStamp int64  `json:"increment_timestamp" binding:"omitempty"`               // 增量时间戳值，单位毫秒；当推送类型选择增量时，该字段必填
-	PrimaryKey         string `json:"primary_key" binding:"omitempty,uuid"`                  // 主键，技术名称，当推送类型选择增量时，该字段必填
+	PrimaryKey         string `json:"primary_key" binding:"omitempty"`                       // 主键，技术名称，当推送类型选择增量时，该字段必填
 
 	ScheduleType  string `json:"schedule_type" binding:"required,oneof=ONCE PERIOD"` // 调度计划:once一次性,timely定时
 	ScheduleTime  string `json:"schedule_time" binding:"omitempty,LocalDateTime"`    // 调度时间，格式 2006-01-02 15:04:05;  空：立即执行；非空：定时执行
@@ -45,14 +45,13 @@ type UpdateReq struct {
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
 
-	SourceDataSourceID string                 `json:"-"`                                               // 来源表所在的数据源ID
-	SourceTableID      string                 `json:"-"`                                               // 来源视图的UUID
-	SourceCatalogID    uint64                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
-	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`    // 数据源（目标端）
-	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`        // 目标表ID，视图的ID
-	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`   // 目标表名称
-	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"` // 同步模型选定的字段
-	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`          // 过滤表达式，SQL后面的where条件
+	PushStatus         *int32                 `json:"push_status" binding:"omitempty,oneof=0 1 2 3 4 5 6"` // 推送状态，不填不修改
+	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`                // 来源视图编目的数据目录ID，冗余字段
+	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`        // 数据源（目标端）
+	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`            // 目标表ID，视图的ID
+	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`       // 目标表名称
+	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"`     // 同步模型选定的字段
+	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`              // 过滤表达式，SQL后面的where条件
 
 	TransmitMode       int32  `json:"transmit_mode" binding:"required,oneof=1 2"`            // 传输模式，1 增量 ; 2 全量
 	IncrementField     string `json:"increment_field" binding:"TrimSpace,omitempty,max=128"` // 增量字段，当推送类型选择增量时，选一个字段作为增量字段，（技术名称）
