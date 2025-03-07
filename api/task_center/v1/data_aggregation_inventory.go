@@ -59,6 +59,8 @@ const (
 	DataAggregationInventoryDraft DataAggregationInventoryStatus = "Draft"
 	// 审核中
 	DataAggregationInventoryAuditing DataAggregationInventoryStatus = "Auditing"
+	// 被拒绝
+	DataAggregationInventoryReject DataAggregationInventoryStatus = "Reject"
 	// 已完成，直接创建的数据归集清单被批准、或通过工单创建的数据归集清单。
 	DataAggregationInventoryCompleted DataAggregationInventoryStatus = "Completed"
 )
