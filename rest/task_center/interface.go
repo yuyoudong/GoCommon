@@ -35,16 +35,16 @@ type GetTaskDetailByIdRes struct {
 	CreatedAt                   int64    `json:"created_at"`                     // 创建时间
 	UpdatedBy                   string   `json:"updated_by"`                     // 修改人
 	UpdatedAt                   int64    `json:"updated_at"`                     // 修改时间
-	OrgType                     *int     `json:"org_type,omitempty"`             //标准分类
+	OrgType                     *int     `json:"org_type,omitempty"`             // 标准分类
 	TaskType                    string   `json:"task_type"`                      // 任务类型
-	DomainId                    string   `json:"domain_id,omitempty"`            //业务流程id
-	DomainName                  string   `json:"domain_name,omitempty"`          //业务流程名字
-	BusinessModelID             string   `json:"business_model_id,omitempty"`    //主干业务id
-	BusinessModelName           string   `json:"business_model_name,omitempty"`  //主干业务id
-	ParentTaskId                string   `json:"parent_task_id,omitempty"`       //父任务的Id
-	NewMainBusinessId           string   `json:"new_main_business_id"`           //新建主干业务任务的主干业务ID,只有新建主干业务有
-	DataCatalogID               []string `json:"data_catalog_id"`                //关联数据资源目录
-	DataComprehensionTemplateID string   `json:"data_comprehension_template_id"` //关联数据理解模板
+	DomainId                    string   `json:"domain_id,omitempty"`            // 业务流程id
+	DomainName                  string   `json:"domain_name,omitempty"`          // 业务流程名字
+	BusinessModelID             string   `json:"business_model_id,omitempty"`    // 主干业务id
+	BusinessModelName           string   `json:"business_model_name,omitempty"`  // 主干业务id
+	ParentTaskId                string   `json:"parent_task_id,omitempty"`       // 父任务的Id
+	NewMainBusinessId           string   `json:"new_main_business_id"`           // 新建主干业务任务的主干业务ID,只有新建主干业务有
+	DataCatalogID               []string `json:"data_catalog_id"`                // 关联数据资源目录
+	DataComprehensionTemplateID string   `json:"data_comprehension_template_id"` // 关联数据理解模板
 }
 
 //endregion

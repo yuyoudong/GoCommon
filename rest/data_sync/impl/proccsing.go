@@ -31,11 +31,12 @@ func (d DrivenImpl) UpdateProcessingModel(ctx context.Context, id string, model 
 	return err
 }
 
-func (d DrivenImpl) DeleteProcessingModel(ctx context.Context, id string) (err error) {
+func (d DrivenImpl) DeleteProcessingModel(ctx context.Context, id string) (code string, err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/compose/model/" + id
-	_, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
-	return err
+	var resp driven.CsCommonResp[any]
+	resp, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
+	return resp.Code, err
 }
