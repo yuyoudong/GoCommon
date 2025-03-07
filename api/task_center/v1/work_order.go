@@ -1,0 +1,65 @@
+package v1
+
+import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+
+// 工单
+type WorkOrder struct {
+	// 名称
+	Name string `json:"name,omitempty"`
+	// 工单类型：数据理解、数据归集
+	Type WorkOrderType `json:"type,omitempty"`
+	// 责任人
+	ResponsibleUID string `json:"responsible_uid,omitempty"`
+	// 优先级
+	Priority WorkOrderPriority `json:"priority,omitempty"`
+	// 截止日期
+	FinishedAt meta_v1.Time `json:"finished_at,omitempty"`
+	// 关联数据资源目录
+	CatalogIDs []string `json:"catalog_ids,omitempty"`
+	// 工单说明
+	Description string `json:"description,omitempty"`
+	// 备注
+	Remark string `json:"remark,omitempty"`
+	// 来源类型
+	SourceType WorkOrderSourceType `json:"source_type,omitempty"`
+	// 来源id
+	SourceID string `json:"source_id,omitempty"`
+	// 来源 id 列表。如果同时指定 SourceId 和 SourceIDs, 要求 SourceID 与
+	// SourceIDs 的第一项相同
+	SourceIDs []string `json:"source_ids,omitempty"`
+}
+
+// 工单类型
+type WorkOrderType string
+
+const (
+	// 数据理解
+	WorkOrderDataComprehension WorkOrderType = "data_comprehension"
+	// 数据归集
+	WorkOrderDataAggregation WorkOrderType = "data_comprehension"
+)
+
+// common emergent urgent
+// 工单优先级
+type WorkOrderPriority string
+
+const (
+	// 普通
+	WorkOrderCommon WorkOrderPriority = "common"
+	// 紧急
+	WorkOrderEmergent WorkOrderPriority = "emergent"
+	// 非常紧急
+	WorkOrderUrgent WorkOrderPriority = "urgent"
+)
+
+// 工单来源类型
+type WorkOrderSourceType string
+
+const (
+	// 无来源、独立
+	WorkOrderStandalone WorkOrderSourceType = "standalone"
+	// 计划
+	WorkOrderPlan WorkOrderSourceType = "plan"
+	// 业务表
+	WorkOrderBusinessForm WorkOrderSourceType = "business_form"
+)
