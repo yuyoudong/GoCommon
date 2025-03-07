@@ -44,8 +44,8 @@ const (
 	AuditTypeInfoCatalogOnline AuditType = "af-info-catalog-online"
 
 	AuditTypeInfoCatalogPublish AuditType = "af-info-catalog-publish"
-	// 数据归集清单申请
-	AuditTypeTasksDataAggregationInventoryRequest AuditType = "af-data-aggregation-inventory-request"
+	// 数据归集清单审核
+	AuditTypeTasksDataAggregationInventoryRequest AuditType = "af-data-aggregation-inventory"
 
 	AuditTypeTasksDataAggregationPlan AuditType = "af-task-center-data-aggregation-plan"
 
