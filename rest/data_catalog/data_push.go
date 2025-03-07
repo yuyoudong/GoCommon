@@ -11,6 +11,7 @@ type DataPushCreateReq struct {
 	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`            // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`    // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`        // 目标表ID，物理表的ID
+	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`          // 目标表在本次推送是否存在，0不存在，1存在
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`   // 目标表名称
 	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"` // 同步模型选定的字段
 	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`          // 过滤表达式，SQL后面的where条件
@@ -49,6 +50,7 @@ type UpdateReq struct {
 	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`                // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`        // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`            // 目标表ID，视图的ID
+	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`          // 目标表在本次推送是否存在，0不存在，1存在
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`       // 目标表名称
 	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"`     // 同步模型选定的字段
 	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`              // 过滤表达式，SQL后面的where条件
