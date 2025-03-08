@@ -81,13 +81,14 @@ func (c *ConfigurationCenterDriven) GetDepartments(ctx context.Context, orgCodes
 
 func (c *ConfigurationCenterDriven) DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error) {
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/objects/file/%s", c.baseURL, deptID)
-	req := map[string]any{
-		"id":        deptID,
-		"file_id":   ossID,
-		"file_name": fileName,
+	req := &configuration_center.ObjectUpdateFileReq{
+		FileId:   ossID,
+		FileName: fileName,
 	}
-	_, err = base.Call[[]*base.IDNameResp](ctx, c.client, http.MethodPut, urlStr, req)
-	return
+	if _, err := base.Call[any](ctx, c.client, http.MethodPut, urlStr, req); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *ConfigurationCenterDriven) GetDepartmentsByUserID(ctx context.Context, userID string) ([]*configuration_center.DepartmentObject, error) {
