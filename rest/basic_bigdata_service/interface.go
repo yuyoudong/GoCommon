@@ -27,7 +27,7 @@ type UploadReq struct {
 	Name            string `json:"name"  binding:"required" example:"1.docx"`                                                                                           // 文件名称(包括后缀名)
 	Type            string `json:"type"  binding:"required,oneof=standard_spec 3_def_response construct_basis construct_content file_resource" example:"standard_spec"` // 文件类型standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容，file_resource文件资源
 	RelatedObjectID string `json:"related_object_id" binding:"required"  example:"1"`                                                                                   // 关联对象ID数组（部门ID、业务领域id、信息系统id）
-	OssID           string `json:"oss_id"  binding:"required"  example:"1"`                                                                                             // 此项不为空则用它下载文件
+	OssID           string `json:"oss_id" example:"1"`                                                                                                                  // 此项不为空则用它下载文件
 	Content         []byte `json:"content"`                                                                                                                             // OssID为空时此项生效(字节流方式)
 }
 
@@ -60,7 +60,7 @@ type FileInfo struct {
 	RelatedObjectID string `json:"related_object_id"`
 	ExportOssID     string `json:"export_oss_id"`
 	PreviewOssID    string `json:"preview_oss_id"`
-	CreateAt        int    `json:"create_at"`
+	CreateAt        int    `json:"created_at"`
 }
 
 type QueryResp struct {
