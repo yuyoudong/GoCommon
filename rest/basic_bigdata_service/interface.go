@@ -52,28 +52,13 @@ type DeleteReq struct {
 	ID string `uri:"id"`
 }
 
-type PageInfo struct {
-	Offset    int    `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`                                                  // 页码，默认1
-	Limit     int    `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"`                                         // 每页大小，默认12
-	Direction string `json:"direction" form:"direction,default=desc" binding:"omitempty,oneof=asc desc" default:"desc"  example:"desc"`                          // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
-	Sort      string `json:"sort" form:"sort,default=created_at" binding:"omitempty,oneof=created_at updated_at name" default:"created_at" example:"updated_at"` // 排序类型，枚举：created_at：按创建时间排序；updated_at：按更新时间排序; name: 按名称排序。默认按创建时间排序
-}
-
-type KeywordInfo struct {
-	Keyword string `json:"keyword" form:"keyword" binding:"VerifyXssString,omitempty,min=1,max=128"` // 关键字查询，字符无限制
-}
-
-type PageInfoWithKeyword struct {
-	PageInfo
-	KeywordInfo
-}
-
 type QueryPageReq struct {
-	PageInfoWithKeyword
-	Type             string   `json:"type"  form:"type" binding:"omitempty,oneof=standard_spec 3_def_response construct_basis construct_content file_resource" example:"standard_spec"` // 文件类型全部传空，standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容，file_resource文件资源
-	IDs              []string `json:"id"  form:"id" binding:"omitempty,lte=20,dive,max=36"`                                                                                             //文件ID数组，最多20个，文件雪花id
-	RelatedObjectIDs []string `json:"related_object_id"  form:"related_object_id" binding:"omitempty,lte=30,dive,max=36"`                                                               // 关联对象ID数组（部门ID、业务领域id、信息系统id），最多30个
-	UnClassType      int8     `json:"un_class_type"  form:"un_class_type,default=0" binding:"omitempty,oneof=0 1" default:"0" example:"0" `                                             //是否未分类1是，0否；未分类时不查询ID和关联的对象ID
+	Keyword          string   `json:"keyword" form:"keyword" binding:"VerifyXssString,omitempty,min=1,max=128"`                                                                        // 关键字查询，字符无限制
+	Type             string   `json:"type"  form:"type" binding:"required,oneof=standard_spec 3_def_response construct_basis construct_content file_resource" example:"standard_spec"` // 文件类型standard_spec标准规范，3_def_response三定职责，construct_basis建设依据，construct_content建设内容，file_resource文件资源
+	IDs              []string `json:"id"  form:"id" binding:"omitempty,lte=20,dive,max=36"`                                                                                            //文件ID数组，最多20个，文件雪花id
+	RelatedObjectIDs []string `json:"related_object_id"  form:"related_object_id" binding:"omitempty,lte=30,dive,max=36"`                                                              // 关联对象ID数组（部门ID、业务领域id、信息系统id），最多30个
+	Offset           int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"  example:"1"`                                                               // 页码，默认1
+	Limit            int      `json:"limit" form:"limit,default=12" binding:"omitempty,min=1,max=120" default:"12"  example:"12"`                                                      // 每页大小，默认12
 }
 
 type FileInfo struct {
