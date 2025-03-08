@@ -70,9 +70,9 @@ type Auditor struct {
 
 // ApplyDetail 表示申请详情
 type ApplyDetail struct {
-	Process  Process  `json:"process"`  // 流程信息
-	Data     string   `json:"data"`     // 申请数据，JSON字符串
-	Workflow Workflow `json:"workflow"` // 工作流信息
+	Process  Process             `json:"process"`  // 流程信息
+	Data     string              `json:"data"`     // 申请数据，JSON字符串
+	Workflow ApplyDetailWorkflow `json:"workflow"` // 工作流信息
 }
 
 func (a ApplyDetail) DecodeData() map[string]any {
@@ -89,6 +89,17 @@ type Process struct {
 	ApplyID         string `json:"apply_id"`                    // 申请ID
 	ProcDefKey      string `json:"proc_def_key"`                // 流程定义键
 	AuditType       string `json:"audit_type"`                  // 审核类型
+}
+
+// ApplyDetailWorkflow 表示工作流信息
+type ApplyDetailWorkflow struct {
+	TopCSF          int             `json:"top_csf"`            // 顶级CSF值
+	MsgForEmail     *string         `json:"msg_for_email"`      // 邮件消息，可为空
+	MsgForLog       *string         `json:"msg_for_log"`        // 日志消息，可为空
+	Content         *string         `json:"content"`            // 内容，可为空
+	AbstractInfo    string          `json:"abstract_info"`      // 摘要信息
+	FrontPluginInfo FrontPluginInfo `json:"front_plugin_info"`  // 前端插件信息
+	Webhooks        []Webhook       `json:"webhooks,omitempty"` // Webhook列表，可选
 }
 
 // Workflow 表示工作流信息

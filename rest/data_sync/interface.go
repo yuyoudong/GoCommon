@@ -26,13 +26,13 @@ type CollectingModel interface {
 type ProcessingModel interface {
 	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
 	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
-	DeleteProcessingModel(ctx context.Context, id string) error
+	DeleteProcessingModel(ctx context.Context, id string) (string, error)
 }
 
 type SchedulePlan interface {
 	CreateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
 	UpdateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
-	DeleteWorkflow(ctx context.Context, id string) error
+	DeleteWorkflow(ctx context.Context, id string) (string, error)
 	UpdateWorkflowOnline(ctx context.Context, workflowOnline *WorkflowOnline) error
 	UpdateWorkflowTimer(ctx context.Context, workflowOnline *WorkflowTimer) error
 }

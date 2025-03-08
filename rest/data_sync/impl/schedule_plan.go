@@ -30,13 +30,14 @@ func (d DrivenImpl) UpdateWorkflow(ctx context.Context, id string, plan *driven.
 	return err
 }
 
-func (d DrivenImpl) DeleteWorkflow(ctx context.Context, id string) (err error) {
+func (d DrivenImpl) DeleteWorkflow(ctx context.Context, id string) (code string, err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/process/" + id
-	_, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
-	return err
+	var resp driven.CsCommonResp[any]
+	resp, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
+	return resp.Code, err
 }
 
 func (d DrivenImpl) UpdateWorkflowOnline(ctx context.Context, workflowOnline *driven.WorkflowOnline) (err error) {
