@@ -51,7 +51,15 @@ func (d *driven) DeleteFiles(ctx context.Context, req *basic_bigdata_service.Del
 
 // 分页查询文件列表
 func (d *driven) QueryPageFile(ctx context.Context, req *basic_bigdata_service.QueryPageReq) (res *basic_bigdata_service.QueryResp, err error) {
-	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/page?type=%s&related_object_id=%s", d.baseURL, req.Type, req.RelatedObjectID)
+	str := ""
+	for _, id := range req.IDs {
+		str += "&id=" + id
+	}
+	for _, relatedObjectId := range req.RelatedObjectIDs {
+		str += "&related_object_id=" + relatedObjectId
+	}
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/page?offset=%d&limit=%d&direction=%s&sort=%s&keyword=%s&type=%s&un_class_type=%d%s",
+		d.baseURL, req.Offset, req.Limit, req.Direction, req.Sort, req.Keyword, req.Type, req.UnClassType, str)
 	res, err = base.Call[*basic_bigdata_service.QueryResp](ctx, d.httpClient, http.MethodGet, url, req)
 	return
 }
