@@ -120,12 +120,14 @@ type WorkflowTimer struct {
 }
 
 type TaskLogReq struct {
-	Offset    int    `query:"offset"`
-	Limit     int    `query:"limit"`
-	Direction string `query:"direction"`
-	Sort      string `query:"sort"`
-	Step      string `query:"step"`
-	ModelUUID string `query:"model_uuid"`
+	Offset          int    `query:"offset"`
+	Limit           int    `query:"limit"`
+	Direction       string `query:"direction"`
+	Sort            string `query:"sort"`
+	Step            string `query:"step"`
+	Status          string `query:"status"`          //执行状态，SUCCESS FAILURE RUNNING_EXECUTION
+	ScheduleExecute string `query:"scheduleExecute"` //执行方式，手动执行还是自动执行
+	ModelUUID       string `query:"model_uuid"`
 }
 
 type TaskLogDetail struct {
