@@ -132,6 +132,8 @@ const (
 	FrontEndProcessorsOverview Resource = 78
 
 	AddressBook Resource = 79 // 通讯录管理
+
+	SecurityManagement Resource = 80 // 安全管理
 )
 
 func (i Resource) ToInt32() int32 {
