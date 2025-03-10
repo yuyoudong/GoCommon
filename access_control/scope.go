@@ -264,6 +264,8 @@ type ScopeTransfer struct {
 	HomePage int32 `type:"-94" json:"home_page"`
 
 	AddressBookScope int32 `type:"-95" json:"address_book"` // 通讯录管理
+
+	SecurityManagementScope int32 `type:"-96" json:"security_management"` // 安全管理
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
