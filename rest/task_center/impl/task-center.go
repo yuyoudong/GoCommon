@@ -21,12 +21,13 @@ func NewDriven(httpClient *http.Client) driven.Driven {
 	}
 }
 
-func (d *DrivenImpl) GetTaskDetailById(ctx context.Context, id string) (res *driven.GetTaskDetailByIdRes, err error) {
+func (d *DrivenImpl) GetTaskDetailById(ctx context.Context, id string) (*driven.GetTaskDetailByIdRes, error) {
 	urlStr := fmt.Sprintf("%s/api/task-center/v1/projects/tasks/%s", d.baseURL, id)
 	log.Infof("task_center Driven GetTaskDetailById url:%s \n", urlStr)
-	err = base.CallWithToken(ctx, d.httpClient, "task_center Driven GetTaskDetailById", http.MethodGet, urlStr, nil, res)
+	res := &driven.GetTaskDetailByIdRes{}
+	err := base.CallWithToken(ctx, d.httpClient, "task_center Driven GetTaskDetailById", http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
 	}
-	return
+	return res, nil
 }
