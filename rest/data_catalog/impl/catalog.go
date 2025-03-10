@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"net/http"
 )
 
@@ -73,4 +74,16 @@ func (d *DrivenImpl) GetInfoCatalogByStandardForm(ctx context.Context, formID []
 		return nil, err
 	}
 	return resp, nil
+}
+
+func (d *DrivenImpl) GetTemplateDetail(ctx context.Context, id string) (*driven.TemplateReq, error) {
+	errorMsg := "CatalogDrivenImpl GetTemplateDetail "
+	url := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/template/detail?id=" + id
+	res := &driven.TemplateReq{}
+	log.Infof(errorMsg+" url:%s \n ", url)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
 }
