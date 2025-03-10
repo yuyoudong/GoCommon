@@ -41,7 +41,7 @@ type SyncModelCheckField struct {
 }
 
 type UpdateReq struct {
-	ID                  string `json:"id" uri:"id" query:"id" binding:"required"`
+	ID                  string `json:"id"`
 	Name                string `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
