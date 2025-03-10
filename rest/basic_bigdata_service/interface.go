@@ -23,6 +23,8 @@ type Driven interface {
 	GetCountsByIds(ctx context.Context, req *GetCountsByIdsReq) (res *GetCountsByIdsResp, err error)
 	// 根据关联对象id批量删除不包括这些文件ID的文件
 	DeleteExcludeFiles(ctx context.Context, req *DeleteExcludeOssIdsReq) (err error)
+	// 预览文件链接
+	PreviewPdfHref(ctx context.Context, req *PreviewPdfReq) (res *PreviewPdfResp, err error)
 }
 
 type UploadReq struct {
@@ -94,6 +96,17 @@ type GetCountsByIdsResp struct {
 type CountInfo struct {
 	ID    string `json:"id" binding:"required"`    // 关联对象id
 	Count int64  `json:"count" binding:"required"` // 关联文件的数量
+}
+
+type PreviewPdfReq struct {
+	ID        string `form:"id"  binding:"required"  example:"12"`            //文件id
+	PreviewID string `form:"preview_id"  binding:"required"  example:"12222"` //文件预览对象存储id
+}
+
+type PreviewPdfResp struct {
+	ID        string `json:"id"  binding:"required"  example:"12"`                                      //文件id
+	PreviewID string `json:"preview_id"  binding:"required"  example:"12222"`                           //文件预览对象存储id
+	HrefUrl   string `json:"href_url"  binding:"required"  example:"http://xxx.xxx.xxx/ddd/sss?ss.pdf"` //预览链接地址
 }
 
 // [办公文档文件类型]
