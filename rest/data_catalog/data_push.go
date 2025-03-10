@@ -41,7 +41,7 @@ type SyncModelCheckField struct {
 }
 
 type UpdateReq struct {
-	ID                  uint64 `json:"id" uri:"id" query:"id" binding:"required"`
+	ID                  string `json:"id" uri:"id" query:"id" binding:"required"`
 	Name                string `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
@@ -50,7 +50,7 @@ type UpdateReq struct {
 	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`                // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`        // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`            // 目标表ID，视图的ID
-	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`          // 目标表在本次推送是否存在，0不存在，1存在
+	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`              // 目标表在本次推送是否存在，0不存在，1存在
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`       // 目标表名称
 	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"`     // 同步模型选定的字段
 	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`              // 过滤表达式，SQL后面的where条件
