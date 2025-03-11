@@ -234,7 +234,7 @@ type AggregatedDataAggregationResource struct {
 	// 数据库，即数据源的数据库名称
 	DatabaseName string `json:"database_name,omitempty"`
 	// 价值评估状态
-	ValueAssessmentStatus DataAggregationResourceValueAssessmentStatus `json:"value_assessment_status,omitempty"`
+	ValueAssessmentStatus bool `json:"value_assessment_status,omitempty"`
 }
 
 // 数据归集资源价值评估状态
