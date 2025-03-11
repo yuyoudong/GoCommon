@@ -68,14 +68,14 @@ type UpdateReq struct {
 }
 
 type TaskExecuteHistoryReq struct {
-	Direction       *string `query:"direction" binding:"oneof=asc desc" default:"desc"`             // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
-	Sort            *string `query:"sort" binding:"oneof=start_time end_time" default:"updated_at"` // 排序类型，枚举：updated_at：按更新时间排序。默认按创建时间排序
-	Offset          *int    `query:"offset" binding:"min=1" default:"1" example:"1"`                // 页码，默认1
-	Limit           *int    `query:"limit" binding:"min=0,max=2000" default:"10" example:"2"`       // 每页大小，默认10 limit=0不分页
-	Step            string  `query:"step"  binding:"omitempty"`                                     //执行的,参考采集加工，传的是insert
-	Status          string  `query:"status"`                                                        //执行状态，SUCCESS FAILURE RUNNING_EXECUTION
-	ScheduleExecute string  `query:"scheduleExecute"`                                               //执行方式，手动执行还是自动执行
-	ModelUUID       string  `query:"model_uuid" binding:"required"`                                 //推送模型的ID
+	Direction       string `query:"direction" binding:"oneof=asc desc" default:"desc"`             // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
+	Sort            string `query:"sort" binding:"oneof=start_time end_time" default:"updated_at"` // 排序类型，枚举：updated_at：按更新时间排序。默认按创建时间排序
+	Offset          int    `query:"offset" binding:"min=1" default:"1" example:"1"`                // 页码，默认1
+	Limit           int    `query:"limit" binding:"min=0,max=2000" default:"10" example:"2"`       // 每页大小，默认10 limit=0不分页
+	Step            string `query:"step"  binding:"omitempty"`                                     //执行的,参考采集加工，传的是insert
+	Status          string `query:"status"`                                                        //执行状态，SUCCESS FAILURE RUNNING_EXECUTION
+	ScheduleExecute string `query:"scheduleExecute"`                                               //执行方式，手动执行还是自动执行
+	ModelUUID       string `query:"model_uuid" binding:"required"`                                 //推送模型的ID
 }
 
 type TaskLogInfo struct {
