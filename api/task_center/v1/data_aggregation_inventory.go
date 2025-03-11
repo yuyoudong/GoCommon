@@ -245,6 +245,8 @@ type AggregatedDataAggregationInventoryList meta_v1.List[AggregatedDataAggregati
 
 // AggregatedBusinessFormReference 代表包含其他资源的业务表引用
 type AggregatedBusinessFormReference struct {
+	// 业务表 - ID
+	ID string `json:"id,omitempty"`
 	// 业务表 - 名称
 	Name string `json:"name,omitempty"`
 	// 业务表 - 描述
