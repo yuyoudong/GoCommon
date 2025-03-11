@@ -27,7 +27,7 @@ func (d *DrivenImpl) UpdateDataPush(ctx context.Context, req *driven.UpdateReq) 
 }
 
 func (d *DrivenImpl) History(ctx context.Context, req *driven.TaskExecuteHistoryReq) (*base.PageResult[driven.TaskLogInfo], error) {
-	url := d.baseURL + "/api/data-catalog/v1/data-push/schedule/history"
+	url := d.baseURL + "/api/internal/data-catalog/v1/data-push/schedule/history"
 	//处理参数
 	resp, err := base.GET[base.PageResult[driven.TaskLogInfo]](ctx, d.httpClient, url, req)
 	if err != nil {
