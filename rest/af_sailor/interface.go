@@ -2,10 +2,13 @@ package af_sailor
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 )
 
 type Driven interface {
 	QueryRecLabelList(ctx context.Context, req *QueryRecommendLabelReq) (*SailorResp, error) // 获取标签推荐列表
+	StandardConsistency(ctx context.Context, tables []*StandardConsistencyTableInfo) ([][]*StandardConsistencyTableInfo, error)
+	IndicatorConsistency(ctx context.Context, indicators []*IndicatorConsistency) ([][][]*base.IDNameResp, error)
 }
 
 type QueryRecommendLabelReq struct {
@@ -49,4 +52,59 @@ type SailorDataListResp struct {
 	CategoryName string `json:"category_name" form:"category_name" binding:"required,min=1,max=50" example:"信息系统"` // 标签分类名称
 	RangeTypeKey string `json:"range_type" form:"range_type" example:"1"`                                          // 应用范围类型值（字典项码值）
 	//Description string   `json:"description" form:"description" binding:"max=300" example:"用于信息系统建设的业务表的标签"` // 标签描述
+}
+
+//一致性诊断
+
+type CommonConsistencyReq struct {
+	Query any `json:"query"`
+}
+
+type SailorCommonResp[T any] struct {
+	Code int    `json:"code"`
+	Msg  string `json:"msg"`
+	Data T      `json:"data"`
+}
+
+// SailorCommonRecBody 标准一致性诊断结果
+type SailorCommonRecBody[T any] struct {
+	Rate   string `json:"rate"`
+	Reason string `json:"reason"`
+	Rec    []T    `json:"rec"`
+}
+
+// StandardConsistencyTableInfo  标准一致性请求参数
+type StandardConsistencyTableInfo struct {
+	TableId   string                         `json:"table_id"`
+	TableName string                         `json:"table_name"`
+	TableDesc string                         `json:"table_desc"`
+	Fields    []StandardConsistencyFieldInfo `json:"fields"`
+}
+
+type StandardConsistencyFieldInfo struct {
+	FieldId      string `json:"field_id"`
+	FieldName    string `json:"field_name"`
+	FieldDesc    string `json:"field_desc"`
+	StandardId   string `json:"standard_id"`
+	StandardName string `json:"standard_name"`
+	StandardType string `json:"standard_type"`
+}
+
+// StandardConsistencyRespRec  标准一致性的请求结果
+type StandardConsistencyRespRec struct {
+	Correct      bool              `json:"correct"`
+	Group        []base.IDNameResp `json:"group"`
+	StandardName string            `json:"standard_name"`
+	StandardType string            `json:"standard_type"`
+}
+
+// IndicatorConsistency 指标一致性
+type IndicatorConsistency struct {
+	IndicatorId      string `json:"indicator_id"`
+	IndicatorName    string `json:"indicator_name"`
+	IndicatorDesc    string `json:"indicator_desc"`
+	IndicatorFormula string `json:"indicator_formula"`
+	IndicatorUnit    string `json:"indicator_unit"`
+	IndicatorCycle   string `json:"indicator_cycle"`
+	IndicatorCaliber string `json:"indicator_caliber"`
 }

@@ -8,7 +8,7 @@ import (
 	"github.com/jinzhu/copier"
 )
 
-func (d DrivenImpl) CreateProcessingModel(ctx context.Context, id string, model *driven.ProcessModelCUReq) (err error) {
+func (d DrivenImpl) CreateProcessingModel(ctx context.Context, id string, model *driven.ProcessModelCUReq) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
@@ -18,24 +18,24 @@ func (d DrivenImpl) CreateProcessingModel(ctx context.Context, id string, model 
 	copier.Copy(args, model)
 
 	url := d.baseURL + "/api/data-sync/v1/compose/model"
-	_, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, args)
-	return err
+	resp, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, args)
+	return resp, err
 }
 
-func (d DrivenImpl) UpdateProcessingModel(ctx context.Context, id string, model *driven.ProcessModelCUReq) (err error) {
+func (d DrivenImpl) UpdateProcessingModel(ctx context.Context, id string, model *driven.ProcessModelCUReq) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/compose/model/" + id
-	_, err = base.PUT[driven.CsCommonResp[any]](ctx, d.httpClient, url, model)
-	return err
+	resp, err = base.PUT[driven.CsCommonResp[any]](ctx, d.httpClient, url, model)
+	return resp, err
 }
 
-func (d DrivenImpl) DeleteProcessingModel(ctx context.Context, id string) (err error) {
+func (d DrivenImpl) DeleteProcessingModel(ctx context.Context, id string) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/compose/model/" + id
-	_, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
-	return err
+	resp, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
+	return resp, err
 }

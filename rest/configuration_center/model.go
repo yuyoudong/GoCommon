@@ -255,6 +255,7 @@ const (
 	GenerateCodeIdInfoCatalog     = "d6aaf704-91e5-438a-bb6b-c1e1b83d50c9"
 	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
 	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
+	GenerateCodeIdFileResource    = "7b83283c-ecff-11ef-a99d-cad97a383659"
 )
 
 //endregion
@@ -328,3 +329,8 @@ type DepartmentObject struct {
 }
 
 //endregion
+
+type ObjectUpdateFileReq struct {
+	FileId   string `json:"file_id" binding:"required,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 文件ID
+	FileName string `json:"file_name" binding:"required" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"`    // 文件名称
+}

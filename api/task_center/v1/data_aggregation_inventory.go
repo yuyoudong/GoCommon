@@ -59,6 +59,8 @@ const (
 	DataAggregationInventoryDraft DataAggregationInventoryStatus = "Draft"
 	// 审核中
 	DataAggregationInventoryAuditing DataAggregationInventoryStatus = "Auditing"
+	// 被拒绝
+	DataAggregationInventoryReject DataAggregationInventoryStatus = "Reject"
 	// 已完成，直接创建的数据归集清单被批准、或通过工单创建的数据归集清单。
 	DataAggregationInventoryCompleted DataAggregationInventoryStatus = "Completed"
 )
@@ -144,7 +146,8 @@ func (opts *DataAggregationInventoryListOptions) UnmarshalQuery(data url.Values)
 				for _, s := range strings.Split(v, ",") {
 					fields.Insert(DataAggregationInventoryListKeywordField(s))
 				}
-			case "statuses":
+			// 虽然是列表，但是与其他筛选条件保持一致使用单数
+			case "status":
 				for _, s := range strings.Split(v, ",") {
 					statuses.Insert(DataAggregationInventoryStatus(s))
 				}
@@ -225,12 +228,16 @@ type AggregatedDataAggregationResource struct {
 	CollectedAt meta_v1.Time `json:"collected_at,omitempty"`
 	// 同步频率
 	SyncFrequency DataAggregationResourceSyncFrequency `json:"sync_frequency,omitempty"`
+	// 关联业务表 ID
+	BusinessFormID string `json:"business_form_id,omitempty"`
+	// 目标数据源 ID
+	TargetDatasourceID string `json:"target_datasource_id,omitempty"`
 	// 目标数据源，即数据源名称，数据资源被归集到这个数据源
 	TargetDatasourceName string `json:"target_datasource_name,omitempty"`
 	// 数据库，即数据源的数据库名称
 	DatabaseName string `json:"database_name,omitempty"`
 	// 价值评估状态
-	ValueAssessmentStatus DataAggregationResourceValueAssessmentStatus `json:"value_assessment_status,omitempty"`
+	ValueAssessmentStatus bool `json:"value_assessment_status,omitempty"`
 }
 
 // 数据归集资源价值评估状态
@@ -241,6 +248,8 @@ type AggregatedDataAggregationInventoryList meta_v1.List[AggregatedDataAggregati
 
 // AggregatedBusinessFormReference 代表包含其他资源的业务表引用
 type AggregatedBusinessFormReference struct {
+	// 业务表 - ID
+	ID string `json:"id,omitempty"`
 	// 业务表 - 名称
 	Name string `json:"name,omitempty"`
 	// 业务表 - 描述

@@ -215,7 +215,7 @@ func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context,
 // GetDataSourcePrecision 批量查询
 func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, ids []string) ([]*configuration_center.DataSourcesPrecision, error) {
 	errorMsg := "DrivenConfigurationCenter GetDataSourcePrecision "
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource/precision", c.baseURL)
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/datasource/precision", c.baseURL)
 
 	params := make([]string, 0, len(ids))
 	for _, id := range ids {
@@ -226,11 +226,6 @@ func (c *ConfigurationCenterDriven) GetDataSourcePrecision(ctx context.Context, 
 	}
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request.WithContext(ctx))
 	if err != nil {
 		log.Error(errorMsg+"client.Do error", zap.Error(err))

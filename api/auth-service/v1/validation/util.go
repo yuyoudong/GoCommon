@@ -23,6 +23,8 @@ func validateRequiredUUID(id string, fldPath *field.Path) (allErrs field.ErrorLi
 }
 
 // validateUUID 验证 id 是一个 uuid
+//
+// Deprecated: Use GoCommon/util/validation.ValidateUUID instead.
 func validateUUID(id string, fldPath *field.Path) (allErrs field.ErrorList) {
 	if _, err := uuid.Parse(id); err != nil {
 		allErrs = append(allErrs, field.Invalid(fldPath, id, fmt.Sprintf("%s 必须是一个有效的 uuid", fldPath)))
@@ -30,6 +32,7 @@ func validateUUID(id string, fldPath *field.Path) (allErrs field.ErrorList) {
 	return
 }
 
+// Deprecated: Use GoCommon/util/validation.ValidateUTF8EncodedString instead.
 func validateUTF8EncodedStringWithMaxLength(s string, maxLength int, fldPath *field.Path) (allErrs field.ErrorList) {
 	if len(s) == 0 {
 		allErrs = append(allErrs, field.Required(fldPath, ""))
