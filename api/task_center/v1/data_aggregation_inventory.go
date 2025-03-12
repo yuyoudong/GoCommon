@@ -228,6 +228,8 @@ type AggregatedDataAggregationResource struct {
 	CollectedAt meta_v1.Time `json:"collected_at,omitempty"`
 	// 同步频率
 	SyncFrequency DataAggregationResourceSyncFrequency `json:"sync_frequency,omitempty"`
+	// 关联业务表 ID
+	BusinessFormID string `json:"business_form_id,omitempty"`
 	// 目标数据源 ID
 	TargetDatasourceID string `json:"target_datasource_id,omitempty"`
 	// 目标数据源，即数据源名称，数据资源被归集到这个数据源
