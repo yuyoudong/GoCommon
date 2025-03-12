@@ -194,6 +194,8 @@ type AggregatedDataAggregationInventory struct {
 	BusinessForms []AggregatedBusinessFormReference `json:"business_forms,omitempty"`
 	// 数据归集资源列表
 	Resources []AggregatedDataAggregationResource `json:"resources,omitempty"`
+	//数据归集资源的数量，就是 Resources 的长度
+	ResourcesCount int `json:"resources_count,omitempty"`
 	// 工单
 	WorkOrderName string `json:"work_order_name,omitempty"`
 	// Workflow 文档审核详情
