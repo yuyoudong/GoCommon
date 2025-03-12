@@ -146,7 +146,8 @@ func (opts *DataAggregationInventoryListOptions) UnmarshalQuery(data url.Values)
 				for _, s := range strings.Split(v, ",") {
 					fields.Insert(DataAggregationInventoryListKeywordField(s))
 				}
-			case "statuses":
+			// 虽然是列表，但是与其他筛选条件保持一致使用单数
+			case "status":
 				for _, s := range strings.Split(v, ",") {
 					statuses.Insert(DataAggregationInventoryStatus(s))
 				}
