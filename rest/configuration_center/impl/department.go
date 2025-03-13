@@ -32,7 +32,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByCode(ctx context.Context, or
 		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByCode io.ReadAll error, %v", err)
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
 	}
-	var dept *configuration_center.DepartmentObject
+	dept := &configuration_center.DepartmentObject{}
 	if resp.StatusCode != http.StatusOK {
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
 	}
@@ -59,7 +59,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByCodeInternal(ctx context.Con
 		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetDepartmentsByCodeInternal io.ReadAll error, %v", err)
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
 	}
-	var dept *configuration_center.DepartmentObject
+	dept := &configuration_center.DepartmentObject{}
 	if resp.StatusCode != http.StatusOK {
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
 	}
