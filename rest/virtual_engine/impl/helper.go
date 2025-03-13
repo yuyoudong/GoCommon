@@ -9,13 +9,17 @@ import (
 func parsePrecision(oriType string) (*int, *int) {
 	olen := len(oriType)
 	start := strings.Index(oriType, "(")
-	end := strings.Index(oriType, "(")
+	end := strings.Index(oriType, ")")
 	if start == -1 || end == -1 || start >= olen || end >= olen {
 		return nil, nil
 	}
 	pstr := oriType[start+1 : end]
 	ps := strings.Split(pstr, ",")
 	if len(ps) != 2 {
+		length, _ := strconv.Atoi(pstr)
+		if length > 0 {
+			return &length, nil
+		}
 		return nil, nil
 	}
 	var lenPtr, prePtr *int
