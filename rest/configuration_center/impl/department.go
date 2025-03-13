@@ -119,7 +119,7 @@ func (c *ConfigurationCenterDriven) DeleteFile(ctx context.Context, deptID strin
 }
 
 func (c *ConfigurationCenterDriven) GetDepartmentsByUserID(ctx context.Context, userID string) ([]*configuration_center.DepartmentObject, error) {
-	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/%s/depart", c.baseURL, userID)
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/%s/depart", c.baseURL, userID)
 	request, _ := http.NewRequest("GET", urlStr, nil)
 	resp, err := c.client.Do(request)
 	if err != nil {
