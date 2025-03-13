@@ -44,14 +44,14 @@ func (d *DrivenImpl) StandardConsistency(ctx context.Context, tables []*driven.S
 	return resp.Data.Rec, nil
 }
 
-func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*driven.IndicatorConsistency) ([][][]*base.IDNameResp, error) {
+func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*driven.IndicatorConsistency) ([][]*driven.IndicatorConsistencyRespRec, error) {
 	path := "/api/af-sailor/v1/internal/recommend/check/indicator"
 	url := d.baseURL + path
 	//处理参数
 	args := &driven.CommonConsistencyReq{
 		Query: indicators,
 	}
-	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[][]*base.IDNameResp]]](ctx, d.httpClient, url, args)
+	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.IndicatorConsistencyRespRec]]](ctx, d.httpClient, url, args)
 	if err != nil {
 		return nil, err
 	}

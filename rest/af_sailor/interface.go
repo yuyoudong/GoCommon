@@ -8,7 +8,7 @@ import (
 type Driven interface {
 	QueryRecLabelList(ctx context.Context, req *QueryRecommendLabelReq) (*SailorResp, error) // 获取标签推荐列表
 	StandardConsistency(ctx context.Context, tables []*StandardConsistencyTableInfo) ([][]*StandardConsistencyTableInfo, error)
-	IndicatorConsistency(ctx context.Context, indicators []*IndicatorConsistency) ([][][]*base.IDNameResp, error)
+	IndicatorConsistency(ctx context.Context, indicators []*IndicatorConsistency) ([][]*IndicatorConsistencyRespRec, error)
 }
 
 type QueryRecommendLabelReq struct {
@@ -100,11 +100,20 @@ type StandardConsistencyRespRec struct {
 
 // IndicatorConsistency 指标一致性
 type IndicatorConsistency struct {
-	IndicatorId      string `json:"indicator_id"`
-	IndicatorName    string `json:"indicator_name"`
-	IndicatorDesc    string `json:"indicator_desc"`
-	IndicatorFormula string `json:"indicator_formula"`
-	IndicatorUnit    string `json:"indicator_unit"`
-	IndicatorCycle   string `json:"indicator_cycle"`
-	IndicatorCaliber string `json:"indicator_caliber"`
+	IndicatorId        string `json:"indicator_id"`
+	IndicatorName      string `json:"indicator_name"`
+	IndicatorDesc      string `json:"indicator_desc"`
+	IndicatorFormula   string `json:"indicator_formula"`
+	IndicatorUnit      string `json:"indicator_unit"`
+	IndicatorCycle     string `json:"indicator_cycle"`
+	IndicatorCaliber   string `json:"indicator_caliber"`
+	BusinessDomainID   string `json:"business_domain_id"`
+	BusinessDomainName string `json:"business_domain_name"`
+}
+
+type IndicatorConsistencyRespRec struct {
+	Correct            bool              `json:"correct"`
+	Group              []base.IDNameResp `json:"group"`
+	BusinessDomainID   string            `json:"business_domain_id"`
+	BusinessDomainName string            `json:"business_domain_name"`
 }
