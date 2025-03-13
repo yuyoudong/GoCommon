@@ -64,7 +64,7 @@ func (d *DrivenImpl) GetDataCatalogMountList(ctx context.Context, catalogID stri
 }
 
 func (d *DrivenImpl) GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*driven.GetCatalogByStandardFormItem, error) {
-	const path = "/api/internal/data-catalog/v1/standard/catalog"
+	const path = "/api/internal/data-catalog/v1/data-catalog/standard/catalog"
 
 	args := &driven.GetCatalogByStandardForm{
 		StandardFormID: formID,
