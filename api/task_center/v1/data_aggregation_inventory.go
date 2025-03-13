@@ -26,7 +26,11 @@ type DataAggregationInventory struct {
 	// Workflow 审核的 ApplyID
 	ApplyID string `json:"apply_id,omitempty"`
 	// 工单 ID。处理归集工单时，选择已存在的归集清单或新建归集清单
+	//
+	// Deprecated: Use WorkOrderIDs instead
 	WorkOrderID string `json:"work_order_id,omitempty"`
+	// 工单 ID 列表
+	WorkOrderIDs []string `json:"work_order_i_ds,omitempty"`
 	// 状态
 	Status DataAggregationInventoryStatus `json:"status,omitempty"`
 	// 创建时间
