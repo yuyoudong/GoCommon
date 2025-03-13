@@ -201,7 +201,11 @@ type AggregatedDataAggregationInventory struct {
 	//数据归集资源的数量，就是 Resources 的长度
 	ResourcesCount int `json:"resources_count,omitempty"`
 	// 工单
+	//
+	// Deprecated: Use WorkOrderNames instead.
 	WorkOrderName string `json:"work_order_name,omitempty"`
+	// 工单名称列表
+	WorkOrderNames []string `json:"work_order_names,omitempty"`
 	// Workflow 文档审核详情
 	DocAudit *doc_audit_rest_v1.Apply `json:"doc_audit,omitempty"`
 	// 状态
