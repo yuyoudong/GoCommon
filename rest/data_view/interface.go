@@ -19,6 +19,7 @@ type Driven interface {
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
+	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
 }
 
 // region DeleteRelated
@@ -258,3 +259,48 @@ type ViewBasicInfo struct {
 }
 
 //endregion
+
+// region pre-view
+
+type DataPreviewReq struct {
+	DataPreviewReqParamBody `param_type:"body"`
+}
+
+type DataPreviewReqParamBody struct {
+	FormViewId  string    `json:"form_view_id" form:"form_view_id" binding:"required,uuid" example:"88f78432-ee4e-43df-804c-4ccc4ff17f15"` // 逻辑视图id
+	Fields      []string  `json:"fields" form:"fields" binding:"required,dive,uuid"`                                                       // 输出字段
+	Direction   string    `json:"direction" form:"direction,default=desc" binding:"omitempty,oneof=asc desc" default:"desc"`               // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
+	SortFieldId string    `json:"sort_field_id" form:"sort_field_id" binding:"omitempty,uuid"`                                             // 排序字段id
+	Filters     []*Member `json:"filters" form:"filters" binding:"omitempty,dive"`                                                         // 过滤规则
+	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
+	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
+}
+
+type Member struct {
+	FieldObjV1        // 字段对象
+	Operator   string `json:"operator" form:"field_id" binding:"required"` // 限定条件
+	Value      string `json:"value" form:"value"`                          // 限定比较值
+}
+
+type FieldObjV1 struct {
+	ID       string `json:"id" form:"id" binding:"omitempty,uuid" example:"0130dc92-2660-44dd-8de8-171d1ef125aa"` // 字段ID
+	Name     string `json:"name" form:"name" binding:"omitempty,VerifyName255NoSpace"`                            // 字段名称
+	NameEn   string `json:"name_en" form:"name_en" binding:"omitempty,VerifyName255NoSpace"`                      // 原字段名称
+	DataType string `json:"data_type" form:"data_type" binding:"omitempty"`                                       // 字段类型
+}
+
+type DataPreviewResp struct {
+	FetchDataRes
+}
+
+type FetchDataRes struct {
+	TotalCount int       `json:"total_count"`
+	Columns    []*Column `json:"columns"`
+	Data       [][]any   `json:"data"`
+}
+type Column struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+// endregin

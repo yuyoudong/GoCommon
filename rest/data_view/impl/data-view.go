@@ -327,3 +327,27 @@ func (d *DrivenImpl) GetDataViewBasic(ctx context.Context, ids []string) ([]*dri
 	resp, err := base.GET[[]*driven.ViewBasicInfo](ctx, d.httpClient, urlStr, args)
 	return resp, err
 }
+
+func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
+	errorMsg := "dataViewDriven GetDataPreview "
+
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+
+	res := &driven.DataPreviewResp{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
+	}
+	return res, nil
+}
