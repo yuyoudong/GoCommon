@@ -16,6 +16,8 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
+const EnginePathPattern = "/api/virtual_engine_service"
+
 const (
 	ParamTypeStructTag = "param_type"
 
@@ -108,6 +110,9 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 	contentType := header.Get("Content-Type")
 	if contentType != "" {
 		newReq.Header.Set("Content-Type", contentType)
+	}
+	if strings.Contains(path, EnginePathPattern) {
+		newReq.Header.Set("X-Presto-User", "admin")
 	}
 	// 添加认证信息
 	interception.SeAuthorizationIfEmpty(ctx, newReq.Header)

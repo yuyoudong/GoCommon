@@ -9,6 +9,7 @@ import (
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
+	points_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/points_management/impl"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
 	"github.com/google/wire"
@@ -26,4 +27,5 @@ var Set = wire.NewSet(
 	sailor_impl.NewSailorDriven,
 	label_impl.NewBigDataDriven,
 	task_center.NewDriven,
+	points_management_impl.NewPointsEventPubRepoImpl,
 )

@@ -24,17 +24,17 @@ type CollectingModel interface {
 }
 
 type ProcessingModel interface {
-	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
-	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
-	DeleteProcessingModel(ctx context.Context, id string) (string, error)
+	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) (CsCommonResp[any], error)
+	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) (CsCommonResp[any], error)
+	DeleteProcessingModel(ctx context.Context, id string) (CsCommonResp[any], error)
 }
 
 type SchedulePlan interface {
-	CreateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
-	UpdateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
-	DeleteWorkflow(ctx context.Context, id string) (string, error)
-	UpdateWorkflowOnline(ctx context.Context, workflowOnline *WorkflowOnline) error
-	UpdateWorkflowTimer(ctx context.Context, workflowOnline *WorkflowTimer) error
+	CreateWorkflow(ctx context.Context, id string, plan *WorkflowReq) (CsCommonResp[any], error)
+	UpdateWorkflow(ctx context.Context, id string, plan *WorkflowReq) (CsCommonResp[any], error)
+	DeleteWorkflow(ctx context.Context, id string) (CsCommonResp[any], error)
+	UpdateWorkflowOnline(ctx context.Context, workflowOnline *WorkflowOnline) (CsCommonResp[any], error)
+	UpdateWorkflowTimer(ctx context.Context, workflowOnline *WorkflowTimer) (CsCommonResp[any], error)
 }
 type ModelTask interface {
 	Run(ctx context.Context, mid string) error

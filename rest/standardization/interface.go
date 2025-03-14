@@ -33,6 +33,7 @@ type DataResp struct {
 	DataPrecision *int   `json:"data_precision"` // 数据精度
 	DataRange     string `json:"data_range"`     // 值域
 	StdType       int    `json:"std_type"`       // 制定依据
+	StdTypeName   string `json:"std_type_name"`
 	State         string `json:"state"`
 	Deleted       bool   `json:"deleted"`
 	DictID        string `json:"dict_id"`      // 码表id

@@ -139,7 +139,18 @@ const (
 
 	AddressBookScope Scope = -95 // 通讯录管理
 
-	SecurityManagementScope Scope = -96 // 安全管理
+	SecurityManagementScope Scope = -96 //
+
+	// 供需对接 - 申请清单
+	FrontEndRequireListScope Scope = -97
+	// 供需对接 - 分析
+	FrontEndRequirAnalysisScope Scope = -98
+	// 供需对接 - 资源确认
+	FrontEndRequirConfirmScope Scope = -99
+	// 供需对接 - 实施
+	FrontEndRequirImplementScope Scope = -100
+	// 供需对接 - 审核
+	FrontEndRequirAuditScope Scope = -101
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -266,6 +277,17 @@ type ScopeTransfer struct {
 	AddressBookScope int32 `type:"-95" json:"address_book"` // 通讯录管理
 
 	SecurityManagementScope int32 `type:"-96" json:"security_management"` // 安全管理
+
+	// 供需对接 - 申请清单
+	FrontEndRequireListScope int32 `type:"-97" json:"front_end_require_list"`
+	// 供需对接 - 分析
+	FrontEndRequirAnalysisScope int32 `type:"-98" json:"front_end_require_analysis"`
+	// 供需对接 - 资源确认
+	FrontEndRequirConfirmScope int32 `type:"-99" json:"front_end_require_confirm"`
+	// 供需对接 - 实施
+	FrontEndRequirImplementScope int32 `type:"-100" json:"front_end_require_implement"`
+	// 供需对接 - 审核
+	FrontEndRequirAuditScope int32 `type:"-101" json:"front_end_require_audit"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
