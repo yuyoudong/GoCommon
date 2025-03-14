@@ -263,10 +263,6 @@ type ViewBasicInfo struct {
 // region pre-view
 
 type DataPreviewReq struct {
-	DataPreviewReqParamBody `param_type:"body"`
-}
-
-type DataPreviewReqParamBody struct {
 	FormViewId  string    `json:"form_view_id" form:"form_view_id" binding:"required,uuid" example:"88f78432-ee4e-43df-804c-4ccc4ff17f15"` // 逻辑视图id
 	Fields      []string  `json:"fields" form:"fields" binding:"required,dive,uuid"`                                                       // 输出字段
 	Direction   string    `json:"direction" form:"direction,default=desc" binding:"omitempty,oneof=asc desc" default:"desc"`               // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
@@ -274,6 +270,7 @@ type DataPreviewReqParamBody struct {
 	Filters     []*Member `json:"filters" form:"filters" binding:"omitempty,dive"`                                                         // 过滤规则
 	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
 	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
+
 }
 
 type Member struct {
