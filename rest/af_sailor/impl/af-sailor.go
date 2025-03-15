@@ -30,14 +30,14 @@ func (d *DrivenImpl) QueryRecLabelList(ctx context.Context, req *driven.QueryRec
 	return &resp, nil
 }
 
-func (d *DrivenImpl) StandardConsistency(ctx context.Context, tables []*driven.StandardConsistencyTableInfo) ([][]*driven.StandardConsistencyTableInfo, error) {
+func (d *DrivenImpl) StandardConsistency(ctx context.Context, tables []*driven.StandardConsistencyTableInfo) ([][]*driven.StandardConsistencyRespRec, error) {
 	path := "/api/af-sailor/v1/internal/recommend/check/code"
 	url := d.baseURL + path
 	//处理参数
 	args := &driven.CommonConsistencyReq{
 		Query: tables,
 	}
-	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.StandardConsistencyTableInfo]]](ctx, d.httpClient, url, args)
+	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.StandardConsistencyRespRec]]](ctx, d.httpClient, url, args)
 	if err != nil {
 		return nil, err
 	}

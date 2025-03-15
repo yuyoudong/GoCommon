@@ -19,6 +19,14 @@ type Driven interface {
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
+	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
+	FormViewExplore
+}
+
+// FormViewExplore 原数据视图探查相关
+type FormViewExplore interface {
+	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
+	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 }
 
 // region DeleteRelated
