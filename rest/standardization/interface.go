@@ -41,6 +41,9 @@ type DataResp struct {
 	DictNameEN    string `json:"dict_name_en"` // 码表英文名称
 	DictState     string `json:"dict_state"`   // 码表状态
 	DictDeleted   bool   `json:"dict_deleted"` // 码表状态
+	RuleID        string `json:"rule_id"`      // 编码规则id
+	RuleName      string `json:"rule_name"`    // 编码规则中文名称
+	CatalogName   string `json:"catalog_name"` // 目录名称
 
 }
 
