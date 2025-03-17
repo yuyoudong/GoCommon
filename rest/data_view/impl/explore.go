@@ -39,7 +39,22 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 	if err != nil {
 		return exploreResult, err
 	}
-	copier.Copy(exploreResult, exportDetail)
+	copier.Copy(exploreResult, exportDetail.Overview)
+	if exploreResult.ConsistencyScore != nil {
+		*exploreResult.ConsistencyScore *= float64(100)
+	}
+	if exploreResult.CompletenessScore != nil {
+		*exploreResult.CompletenessScore *= float64(100)
+	}
+	if exploreResult.AccuracyScore != nil {
+		*exploreResult.AccuracyScore *= float64(100)
+	}
+	if exploreResult.StandardizationScore != nil {
+		*exploreResult.StandardizationScore *= float64(100)
+	}
+	if exploreResult.UniquenessScore != nil {
+		*exploreResult.UniquenessScore *= float64(100)
+	}
 	//step2: 接下来解析及时性
 	if len(exportDetail.ExploreViewDetails) <= 0 {
 		return exploreResult, nil
@@ -89,5 +104,9 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 		score := float64(100)
 		exploreResult.TimelinessScore = &score
 	}
+	if exploreResult.TimelinessScore != nil {
+		*exploreResult.TimelinessScore *= float64(100)
+	}
+
 	return exploreResult, nil
 }
