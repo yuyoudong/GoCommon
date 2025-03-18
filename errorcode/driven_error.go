@@ -32,6 +32,7 @@ const (
 	GetSubjectListError               = drivenPreCoder + "GetSubjectListError"
 	GetAuditListError                 = drivenPreCoder + "GetAuditListError"
 	GetAuditLogsError                 = drivenPreCoder + "GetAuditLogsError"
+	GetStandardRuleError              = drivenPreCoder + "GetStandardRuleError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -146,6 +147,11 @@ var drivenErrorMap = ErrorCode{
 		Description: "获取审核日志失败",
 		Cause:       "",
 		Solution:    "请重试",
+	},
+	GetStandardRuleError: {
+		Description: "获取数据标准编码规则失败",
+		Cause:       "",
+		Solution:    "检查standardization-backend服务",
 	},
 }
 

@@ -10,6 +10,7 @@ type Driven interface {
 	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
 	// 删除标准文件
 	DeleteStandFile(ctx context.Context, standFileID string) error
+	GetStandardRule(ctx context.Context, ids []string) (data map[string]RuleResp, err error) //编码规则ids批量获取编码规则信息
 }
 
 const (
@@ -43,7 +44,6 @@ type DataResp struct {
 	DictDeleted   bool   `json:"dict_deleted"` // 码表状态
 	RuleID        string `json:"rule_id"`      // 编码规则id
 	RuleName      string `json:"rule_name"`    // 编码规则中文名称
-	CatalogName   string `json:"catalog_name"` // 目录名称
 
 }
 
@@ -56,6 +56,20 @@ type StandardDictResp struct {
 type DictResp struct {
 	ID      string `json:"id"`
 	NameZh  string `json:"ch_name"`
+	NameEN  string `json:"en_name"`
+	State   string `json:"state"`
+	Deleted bool   `json:"deleted"`
+}
+
+type StandardRuleResp struct {
+	Code        string     `json:"code"`
+	Description string     `json:"description"`
+	Data        []RuleResp `json:"data"`
+}
+
+type RuleResp struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
 	State   string `json:"state"`
 	Deleted bool   `json:"deleted"`
 }
