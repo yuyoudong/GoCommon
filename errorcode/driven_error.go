@@ -33,6 +33,7 @@ const (
 	GetAuditListError                 = drivenPreCoder + "GetAuditListError"
 	GetAuditLogsError                 = drivenPreCoder + "GetAuditLogsError"
 	GetStandardRuleError              = drivenPreCoder + "GetStandardRuleError"
+	GetWorkOrderListError             = drivenPreCoder + "GetWorkOrderListError"
 )
 
 var drivenErrorMap = ErrorCode{
@@ -152,6 +153,11 @@ var drivenErrorMap = ErrorCode{
 		Description: "获取数据标准编码规则失败",
 		Cause:       "",
 		Solution:    "检查standardization-backend服务",
+	},
+	GetWorkOrderListError: {
+		Description: "获取工单失败",
+		Cause:       "",
+		Solution:    "检查task-center服务",
 	},
 }
 
