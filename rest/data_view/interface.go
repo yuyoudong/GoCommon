@@ -277,7 +277,7 @@ type DataPreviewReq struct {
 	Filters     []*Member `json:"filters" form:"filters" binding:"omitempty,dive"`                                                         // 过滤规则
 	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
 	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
-
+	Configs     string    `json:"configs" form:"configs" binding:"omitempty" default:""`
 }
 
 type Member struct {
