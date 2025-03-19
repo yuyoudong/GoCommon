@@ -170,6 +170,13 @@ type GetFormViewDetailsRes struct {
 	CreatedByUser         string `json:"created_by"`               // 创建人
 	UpdatedAt             int64  `json:"updated_at"`               // 编辑时间
 	UpdatedByUser         string `json:"updated_by"`               // 编辑人
+
+	Sheet            string `json:"sheet"`               // sheet页,逗号分隔
+	StartCell        string `json:"start_cell"`          // 起始单元格
+	EndCell          string `json:"end_cell"`            // 结束单元格
+	HasHeaders       bool   `json:"has_headers"`         // 是否首行作为列名
+	SheetAsNewColumn bool   `json:"sheet_as_new_column"` // 是否将sheet作为新列
+	ExcelFileName    string `json:"excel_file_name"`     // excel文件名
 }
 
 type GetFieldsRes struct {
