@@ -19,6 +19,8 @@ type RuleResult struct {
 	RuleDescription string `json:"rule_description"` // 规则描述
 	Dimension       string `json:"dimension"`        // 维度属性 0准确性,1及时性,2完整性,3唯一性，4一致性,5规范性
 	Result          string `json:"result"`           // 规则输出结果 []any规则输出列级结果
+	InspectedCount  int64  `json:"inspected_count"`  // 检测数据量
+	IssueCount      int64  `json:"issue_count"`      // 问题数据量
 	DimensionScores
 }
 
