@@ -6,8 +6,8 @@ import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 type AlarmRule struct {
 	// 告警规则ID
 	ID string `json:"id,omitempty"`
-	// 规则类型，data_quality 数据质量
-	Type string `json:"type,omitempty"`
+	// 规则类型
+	Type AlarmRuleType `json:"type,omitempty"`
 	// 截止告警时间
 	DeadlineTime meta_v1.Time `json:"deadline_time,omitempty"`
 	// 截止告警内容
@@ -21,3 +21,10 @@ type AlarmRule struct {
 	// 更新用户ID
 	UpdatedBy string `json:"updated_by,omitempty"`
 }
+
+type AlarmRuleType string
+
+const (
+	// 数据质量
+	AlarmRuleDataQuality AlarmRuleType = "data_quality"
+)

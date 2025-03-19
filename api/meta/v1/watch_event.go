@@ -20,3 +20,12 @@ const (
 	Modified WatchEventType = "MODIFIED"
 	Deleted  WatchEventType = "DELETED"
 )
+
+type WatchEventV2[T any] struct {
+	Type WatchEventType `json:"type,omitempty"`
+
+	// Type
+	//  - Added, Modified：创建、更新后的资源
+	//  - Deleted: 被删除前的资源
+	Resource T `json:"resource,omitempty"`
+}
