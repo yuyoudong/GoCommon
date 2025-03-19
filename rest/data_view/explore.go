@@ -3,9 +3,10 @@ package data_view
 // region 视图探查结果
 
 type ExploreReportResp struct {
-	ExploreTime        int64           `json:"explore_time,omitempty"` // 探查时间
-	Overview           *ReportOverview `json:"overview,omitempty"`     // 总览信息
-	ExploreViewDetails []*RuleResult   `json:"explore_view_details"`   // 视图级探查结果详情
+	ExploreTime         int64                 `json:"explore_time,omitempty"` // 探查时间
+	Overview            *ReportOverview       `json:"overview,omitempty"`     // 总览信息
+	ExploreViewDetails  []*RuleResult         `json:"explore_view_details"`   // 视图级探查结果详情
+	ExploreFieldDetails []*ExploreFieldDetail `json:"explore_field_details"`  // 字段级探查结果详情
 }
 
 type ReportOverview struct {
@@ -46,4 +47,11 @@ type ViewExploreDetail struct {
 	StandardizationScore *float64 `json:"standardizationScore"` // 规范性维度评分，缺省为NULL
 	ConsistencyScore     *float64 `json:"consistencyScore"`     // 一致性分数
 	TimelinessScore      *float64 `json:"timelinessScore"`      // 及时性分数
+}
+
+type ExploreFieldDetail struct {
+	FieldId  string        `json:"field_id"`  // 字段id
+	CodeInfo string        `json:"code_info"` // 码表信息
+	Details  []*RuleResult `json:"details"`   // 规则结果明细（仅返回部分需要呈现的字段规则输出结果）
+	DimensionScores
 }
