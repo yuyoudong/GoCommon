@@ -43,12 +43,12 @@ type GetBusinessUpdateTimeResp struct {
 }
 
 type ViewExploreDetail struct {
-	UniquenessScore      *float64 `json:"uniquenessScore"`      // 唯一性分数
-	CompletenessScore    *float64 `json:"completenessScore"`    // 完整性分数
-	AccuracyScore        *float64 `json:"accuracyScore"`        // 准确性分数
-	StandardizationScore *float64 `json:"standardizationScore"` // 规范性维度评分，缺省为NULL
-	ConsistencyScore     *float64 `json:"consistencyScore"`     // 一致性分数
-	TimelinessScore      *float64 `json:"timelinessScore"`      // 及时性分数
+	UniquenessScore      *float64 `json:"uniqueness_score"`      // 唯一性分数
+	CompletenessScore    *float64 `json:"completeness_score"`    // 完整性分数
+	AccuracyScore        *float64 `json:"accuracy_score"`        // 准确性分数
+	StandardizationScore *float64 `json:"standardization_score"` // 规范性维度评分，缺省为NULL
+	ConsistencyScore     *float64 `json:"consistency_score"`     // 一致性分数
+	TimelinessScore      *float64 `json:"timeliness_score"`      // 及时性分数
 }
 
 type ExploreFieldDetail struct {
