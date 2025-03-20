@@ -20,7 +20,7 @@ type Driven interface {
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
-	GetViewInfo(ctx context.Context, ids []string) (*GetViewInfoResp, error)
+	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
 	FormViewExplore
 }
 
@@ -272,11 +272,14 @@ type ViewBasicInfo struct {
 //region GetViewInfoReq
 
 type GetViewInfoReq struct {
-	IDs []string `json:"ids" binding:"required"` //视图id
+	IDs    []string `json:"ids" binding:"required"`                   // 视图id
+	Offset int      `json:"offset" binding:"omitempty,min=1"`         // 页码
+	Limit  int      `json:"limit" binding:"omitempty,min=0,max=1000"` // 每页大小,默认10，0不分页
 }
 
 type GetViewInfoResp struct {
-	ViewInfos []*ViewInfo `json:"view_infos"`
+	Entries    []*ViewInfo `json:"entries" binding:"omitempty"`         // 逻辑视图列表
+	TotalCount int64       `json:"total_count" binding:"required,ge=0"` // 总数量
 }
 
 type ViewInfo struct {
