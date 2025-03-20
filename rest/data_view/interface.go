@@ -20,6 +20,7 @@ type Driven interface {
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
+	GetViewInfoMap(ctx context.Context, req *GetViewInfoReqParam) (map[string]*ViewInfo, error)
 	FormViewExplore
 }
 
@@ -264,6 +265,36 @@ type ViewBasicInfo struct {
 	DatasourceId       string      `json:"datasource_id"`
 	PublishAt          interface{} `json:"publish_at"`
 	EditStatus         int         `json:"edit_status"`
+}
+
+//endregion
+
+//region GetViewInfoReq
+
+type GetViewInfoReqParam struct {
+	GetViewInfoReq `param_type:"query"`
+}
+
+type GetViewInfoReq struct {
+	IDs []string `json:"ids" binding:"omitempty"` //视图id
+}
+
+type GetViewInfoResp struct {
+	ViewInfos []*ViewInfo `json:"view_infos"`
+}
+
+type ViewInfo struct {
+	ID                    string `json:"id"`                       // ID
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	Type                  string `json:"type"`                     // 视图类型
+	DatasourceName        string `json:"datasource_name"`          // 数据源名称
+	Description           string `json:"description"`              // 描述
+	DepartmentID          string `json:"department_id"`            // 所属部门id
+	Department            string `json:"department"`               // 所属部门
+	DepartmentPath        string `json:"department_path"`          // 所属部门路径
+	IsAuditRuleConfigured bool   `json:"is_audit_rule_configured"` // 是否已配置稽核规则
 }
 
 //endregion

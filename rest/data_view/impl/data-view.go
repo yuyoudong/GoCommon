@@ -340,3 +340,16 @@ func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceI
 	resp, err := base.GET[*driven.GetViewFieldsResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
 }
+
+func (d *DrivenImpl) GetViewInfoMap(ctx context.Context, req *driven.GetViewInfoReqParam) (map[string]*driven.ViewInfo, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/logic-view/getByIds"
+	resp, err := base.Call[driven.GetViewInfoResp](ctx, d.httpClient, http.MethodPost, urlStr, req)
+	if err != nil {
+		return nil, err
+	}
+	data := make(map[string]*driven.ViewInfo)
+	for _, res := range resp.ViewInfos {
+		data[res.ID] = res
+	}
+	return data, nil
+}
