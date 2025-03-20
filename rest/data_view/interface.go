@@ -272,11 +272,11 @@ type ViewBasicInfo struct {
 //region GetViewInfoReq
 
 type GetViewInfoReqParam struct {
-	GetViewInfoReq `param_type:"query"`
+	GetViewInfoReq `param_type:"body"`
 }
 
 type GetViewInfoReq struct {
-	IDs []string `json:"ids" binding:"omitempty"` //视图id
+	IDs []string `json:"ids" binding:"required"` //视图id
 }
 
 type GetViewInfoResp struct {
