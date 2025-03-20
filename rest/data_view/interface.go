@@ -20,7 +20,7 @@ type Driven interface {
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
-	GetViewInfoMap(ctx context.Context, req *GetViewInfoReqParam) (map[string]*ViewInfo, error)
+	GetViewInfo(ctx context.Context, ids []string) (*GetViewInfoResp, error)
 	FormViewExplore
 }
 
@@ -270,10 +270,6 @@ type ViewBasicInfo struct {
 //endregion
 
 //region GetViewInfoReq
-
-type GetViewInfoReqParam struct {
-	GetViewInfoReq `param_type:"body"`
-}
 
 type GetViewInfoReq struct {
 	IDs []string `json:"ids" binding:"required"` //视图id
