@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
@@ -334,7 +335,7 @@ func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreview
 	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
-
+	d.httpClient.Timeout = 20 * time.Second
 	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
