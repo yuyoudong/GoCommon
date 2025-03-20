@@ -1,0 +1,37 @@
+package demand_management
+
+import "context"
+
+type Driven interface {
+	GetShareApply(ctx context.Context, req *GetShareApplyReq) (*GetShareApplyResp, error)
+}
+
+type GetShareApplyReq struct {
+	Limit     int    `json:"limit"`
+	Offset    int    `json:"offset"`
+	Sort      string `json:"sort"`
+	Direction string `json:"direction"`
+	IsAll     bool   `json:"is_all"`
+}
+
+type GetShareApplyResp struct {
+	Entries []struct {
+		Id           string `json:"id"`
+		Code         string `json:"code"`
+		Name         string `json:"name"`
+		Status       string `json:"status"`
+		AuditStatus  string `json:"audit_status"`
+		RejectReason string `json:"reject_reason"`
+		ApplyOrgCode string `json:"apply_org_code"`
+		ApplyOrgName string `json:"apply_org_name"`
+		ApplyOrgPath string `json:"apply_org_path"`
+		Applier      string `json:"applier"`
+		Phone        string `json:"phone"`
+		ViewNum      int    `json:"view_num"`
+		ApiNum       int    `json:"api_num"`
+		CreatedAt    int64  `json:"created_at"`
+		CreatedBy    string `json:"created_by"`
+		FinishDate   int64  `json:"finish_date"`
+	} `json:"entries"`
+	TotalCount int `json:"total_count"`
+}

@@ -66,11 +66,12 @@ type ServiceConfig struct {
 	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST" host:"workflow-rest:9800"`
 	DocAuditRestHost           string `env:"DOC_AUDIT_REST_HOST" host:"doc-audit-rest:9800"`
 	// AnyRobot host, such as https://anyrobot.example.org
-	AnyRobotHost      string `env:"ANYROBOT_HOST"`
-	VirtualEngineHost string `env:"VIRTUAL_ENGINE_HOST" host:"af-vega-gateway:8099"`
-	AfSailorHost      string `env:"AF_SAILOR_HOST" host:"af-sailor:9797"`
-	BasicBigDataHost  string `env:"BASIC_BIGDATA_HOST" host:"basic-bigdata-service:8287"`
-	DataSyncHost      string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
+	AnyRobotHost         string `env:"ANYROBOT_HOST"`
+	VirtualEngineHost    string `env:"VIRTUAL_ENGINE_HOST" host:"af-vega-gateway:8099"`
+	AfSailorHost         string `env:"AF_SAILOR_HOST" host:"af-sailor:9797"`
+	BasicBigDataHost     string `env:"BASIC_BIGDATA_HOST" host:"basic-bigdata-service:8287"`
+	DataSyncHost         string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
+	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8200"`
 }
 
 func fixSchema(s string) string {
