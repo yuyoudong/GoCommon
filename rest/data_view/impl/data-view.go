@@ -329,6 +329,28 @@ func (d *DrivenImpl) GetDataViewBasic(ctx context.Context, ids []string) ([]*dri
 	return resp, err
 }
 
+func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceID string) (*driven.GetViewFieldsResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/simple"
+	args := struct {
+		Name         string `query:"name"`
+		DatasourceID string `query:"datasource_id"`
+	}{
+		Name:         name,
+		DatasourceID: datasourceID,
+	}
+	resp, err := base.GET[*driven.GetViewFieldsResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
+func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq) (*driven.GetViewInfoResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/logic-view/getByIds"
+	resp, err := base.Call[driven.GetViewInfoResp](ctx, d.httpClient, http.MethodPost, urlStr, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
 func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
 	errorMsg := "dataViewDriven GetDataPreview "
 

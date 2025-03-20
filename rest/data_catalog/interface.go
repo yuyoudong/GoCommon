@@ -21,6 +21,7 @@ type Catalog interface {
 	GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*GetCatalogByStandardFormItem, error)
 
 	GetTemplateDetail(ctx context.Context, id string) (res *TemplateReq, err error)
+	GetColumnMapByIds(ctx context.Context, req *GetColumnListByIdsReq) (map[uint64]*ColumnNameInfo, error)
 }
 
 type DataPush interface {
@@ -258,3 +259,19 @@ type TemplateConfig struct {
 	ProtectControl *bool `json:"protect_control" binding:"required"` //保护/控制什么
 	PromotePush    *bool `json:"promote_push" binding:"required"`    //促进/推动什么
 }
+
+//region GetColumnListByIds
+
+type GetColumnListByIdsReq struct {
+	IDs []uint64 `json:"ids"` // 信息项id
+}
+type GetColumnListByIdsResp struct {
+	Columns []*ColumnNameInfo `json:"columns"` // 信息项
+}
+type ColumnNameInfo struct {
+	ID            uint64 `json:"id" binding:"required" example:"1"`
+	BusinessName  string `json:"business_name" binding:"required,min=1,max=255" example:"业务名称"`  // 信息项业务名称
+	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255" example:"技术名称"` // 信息项技术名称
+}
+
+//endregion

@@ -20,6 +20,16 @@ type Driven interface {
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
+	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
+	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
+	FormViewExplore
+}
+
+// FormViewExplore 原数据视图探查相关
+type FormViewExplore interface {
+	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
+	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
+	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
 }
 
 // region DeleteRelated
@@ -263,6 +273,35 @@ type ViewBasicInfo struct {
 	DatasourceId       string      `json:"datasource_id"`
 	PublishAt          interface{} `json:"publish_at"`
 	EditStatus         int         `json:"edit_status"`
+}
+
+//endregion
+
+//region GetViewInfoReq
+
+type GetViewInfoReq struct {
+	IDs    []string `json:"ids" binding:"required"`                   // 视图id
+	Offset int      `json:"offset" binding:"omitempty,min=1"`         // 页码
+	Limit  int      `json:"limit" binding:"omitempty,min=0,max=1000"` // 每页大小,默认10，0不分页
+}
+
+type GetViewInfoResp struct {
+	Entries    []*ViewInfo `json:"entries" binding:"omitempty"`         // 逻辑视图列表
+	TotalCount int64       `json:"total_count" binding:"required,ge=0"` // 总数量
+}
+
+type ViewInfo struct {
+	ID                    string `json:"id"`                       // ID
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	Type                  string `json:"type"`                     // 视图类型
+	DatasourceName        string `json:"datasource_name"`          // 数据源名称
+	Description           string `json:"description"`              // 描述
+	DepartmentID          string `json:"department_id"`            // 所属部门id
+	Department            string `json:"department"`               // 所属部门
+	DepartmentPath        string `json:"department_path"`          // 所属部门路径
+	IsAuditRuleConfigured bool   `json:"is_audit_rule_configured"` // 是否已配置稽核规则
 }
 
 //endregion

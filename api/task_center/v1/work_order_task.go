@@ -8,8 +8,7 @@ import (
 
 // WorkOrderTask 代表工单任务
 //
-// TODO: 跳转到华傲的任务详情、异常信息展示、异常信息处理的方式在与华傲对接后再
-// 确定
+// TODO: 跳转到华傲的任务详情、异常信息展示、异常信息处理的方式在与华傲对接后再确定
 type WorkOrderTask struct {
 	// ID，格式 UUID v7
 	ID string `json:"id,omitempty"`
@@ -40,11 +39,13 @@ type WorkOrderTask struct {
 	//
 	// 适用工单类型：
 	//  1. 数据标准
+	//  2、数据融合加工
 	Datasource string `json:"datasource,omitempty" form:"max=128"`
 	// 标准化数据表，标准化的数据表名称，最大长度 128
 	//
 	// 适用工单类型：
 	//  1. 数据标准
+	//  2、数据融合加工
 	DataTable string `json:"data_table,omitempty" form:"max=128"`
 	// 引用规则，业务标准表的名称，最大长度 128
 	//
