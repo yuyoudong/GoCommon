@@ -71,7 +71,7 @@ type ServiceConfig struct {
 	AfSailorHost         string `env:"AF_SAILOR_HOST" host:"af-sailor:9797"`
 	BasicBigDataHost     string `env:"BASIC_BIGDATA_HOST" host:"basic-bigdata-service:8287"`
 	DataSyncHost         string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
-	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8200"`
+	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8280"`
 }
 
 func fixSchema(s string) string {
