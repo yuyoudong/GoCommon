@@ -31,3 +31,15 @@ func (d *DrivenImpl) GetShareApply(ctx context.Context, req *driven.GetShareAppl
 	}
 	return &resp, err
 }
+
+func (d *DrivenImpl) GetUserShareApplyResource(ctx context.Context, req *driven.UserShareApplyResourceReq) (*driven.UserShareApplyResourceResp, error) {
+	path := "/api/demand-management/v1/share-apply/user-resources"
+
+	url := d.baseURL + path
+	//处理参数
+	resp, err := base.Call[driven.UserShareApplyResourceResp](ctx, d.httpClient, http.MethodGet, url, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}

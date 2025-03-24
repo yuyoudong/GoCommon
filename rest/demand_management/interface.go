@@ -4,6 +4,7 @@ import "context"
 
 type Driven interface {
 	GetShareApply(ctx context.Context, req *GetShareApplyReq) (*GetShareApplyResp, error)
+	GetUserShareApplyResource(ctx context.Context, req *UserShareApplyResourceReq) (*UserShareApplyResourceResp, error)
 }
 
 type GetShareApplyReq struct {
@@ -34,4 +35,18 @@ type GetShareApplyResp struct {
 		FinishDate   int64  `json:"finish_date"`
 	} `json:"entries"`
 	TotalCount int `json:"total_count"`
+}
+
+type UserShareApplyResourceReq struct {
+	Type   int    `form:"type" binding:"required,oneof=0 1 2"` // 1 目录 2 接口服务 0 全部
+	UserId string `form:"user_id" binding:"required"`
+}
+
+type UserShareApplyResourceResp struct {
+	Entries []UserShareApplyResourceItem `json:"entries"`
+}
+
+type UserShareApplyResourceItem struct {
+	ResId   string `json:"res_id"`   // 资源id
+	ResType int    `json:"res_type"` // 资源类型
 }
