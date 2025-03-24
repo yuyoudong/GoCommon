@@ -87,3 +87,17 @@ func (d *DrivenImpl) GetTemplateDetail(ctx context.Context, id string) (*driven.
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColumnListByIdsReq) (map[uint64]*driven.ColumnNameInfo, error) {
+	const path = "/api/internal/data-catalog/v1/data-catalog/column"
+
+	resp, err := base.Call[driven.GetColumnListByIdsResp](ctx, d.httpClient, http.MethodPost, d.baseURL+path, req)
+	if err != nil {
+		return nil, err
+	}
+	data := make(map[uint64]*driven.ColumnNameInfo)
+	for _, res := range resp.Columns {
+		data[res.ID] = res
+	}
+	return data, nil
+}

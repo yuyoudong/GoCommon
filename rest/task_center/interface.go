@@ -80,11 +80,13 @@ type WorkOrderInfo struct {
 	FinishedAt         int64       `json:"finished_at"`          // 截止日期
 	TaskInfo           []*TaskInfo `json:"tasks"`                // 工单任务信息
 	CompletedTaskCount int64       `json:"completed_task_count"` // 已完成任务数量
+	FusionTableName    string      `json:"fusion_table_name"`    // 融合表名称，融合工单使用
 }
 
 type TaskInfo struct {
-	TaskId   string `json:"task_id"`   // 任务id
-	TaskName string `json:"task_name"` // 任务名称
+	TaskId       string `json:"task_id"`        // 任务id
+	TaskName     string `json:"task_name"`      // 任务名称
+	DataSourceId string `json:"data_source_id"` // 数据源id，融合工单任务使用
 }
 
 //endregion

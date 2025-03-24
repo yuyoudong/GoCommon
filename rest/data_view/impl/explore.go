@@ -81,7 +81,7 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 	if ruleConfig.UpdatePeriod == nil {
 		return exploreResult, nil
 	}
-	updateTime, err := time.Parse(base.LOCAL_TIME_MS_FORMAT, lastUpdateTimeInfo.BusinessUpdateTime)
+	updateTime, err := time.Parse(base.ExploreBusinessUpdateTimeFormat, lastUpdateTimeInfo.BusinessUpdateTime)
 	if err != nil {
 		return exploreResult, nil
 	}
@@ -104,9 +104,5 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 		score := float64(100)
 		exploreResult.TimelinessScore = &score
 	}
-	if exploreResult.TimelinessScore != nil {
-		*exploreResult.TimelinessScore *= float64(100)
-	}
-
 	return exploreResult, nil
 }

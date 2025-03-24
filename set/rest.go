@@ -16,6 +16,7 @@ import (
 	data_subject_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_subject/data_subject_impl"
 	data_sync_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_sync/impl"
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
+	demand_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/demand_management/impl"
 	hydra_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
@@ -47,6 +48,7 @@ var Rest = wire.NewSet(
 	sailor_impl.NewSailorDriven,
 	data_sync_impl.NewDataSyncDriven,
 	basic_bigdata_service.NewDriven,
+	demand_management_impl.NewDemandManagementDriven,
 )
 
 // Common 囊括所有的注入, 保证冲突,  目前缺个审计日志，不好弄，
@@ -74,4 +76,5 @@ var Common = wire.NewSet(
 	label_impl.NewBigDataDriven,
 	sailor_impl.NewSailorDriven,
 	task_center.NewDriven,
+	demand_management_impl.NewDemandManagementDriven,
 )
