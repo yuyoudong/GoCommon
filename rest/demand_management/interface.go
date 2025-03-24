@@ -38,8 +38,8 @@ type GetShareApplyResp struct {
 }
 
 type UserShareApplyResourceReq struct {
-	Type   int    `form:"type" binding:"required,oneof=0 1 2"` // 1 目录 2 接口服务 0 全部
-	UserId string `form:"user_id" binding:"required"`
+	Type   int    `json:"type"` // 1 目录 2 接口服务 0 全部
+	UserId string `json:"user_id"`
 }
 
 type UserShareApplyResourceResp struct {
