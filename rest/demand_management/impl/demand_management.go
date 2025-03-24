@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/demand_management"
+	"fmt"
 	"net/http"
 )
 
@@ -33,7 +34,7 @@ func (d *DrivenImpl) GetShareApply(ctx context.Context, req *driven.GetShareAppl
 }
 
 func (d *DrivenImpl) GetUserShareApplyResource(ctx context.Context, req *driven.UserShareApplyResourceReq) (*driven.UserShareApplyResourceResp, error) {
-	path := "/api/demand-management/v1/share-apply/user-resources"
+	path := fmt.Sprintf("/api/demand-management/v1/share-apply/user-resources?type=%d&user_id=%s", req.Type, req.UserId)
 
 	url := d.baseURL + path
 	//处理参数
