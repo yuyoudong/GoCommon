@@ -1,0 +1,48 @@
+package v1
+
+import "github.com/google/uuid"
+
+type Rule struct {
+	// 名称
+	Name string `json:"name,omitempty"`
+	// 列、字段列表
+	Fields []Field `json:"fields,omitempty"`
+	// 行过滤规则
+	RowFilters RowFilters `json:"row_filters,omitempty"`
+}
+
+// 列、字段
+type Field struct {
+	// 字段 ID
+	ID uuid.UUID `json:"id,omitempty"`
+	// 中文名称、业务名称
+	Name string `json:"name,omitempty"`
+	// 英文名称、技术名称
+	NameEn string `json:"name_en,omitempty"`
+	// 数据类型,由逻辑视图定义。
+	DataType string `json:"data_type,omitempty"`
+}
+
+// 行过滤条件
+type RowFilters struct {
+	// 条件组间关系
+	WhereRelation string `json:"where_relation,omitempty"`
+	// 条件组列表
+	Where []Where `json:"where,omitempty"`
+}
+
+// 过滤条件
+type Where struct {
+	// 限定对象
+	Member []Member `json:"member,omitempty"`
+	// 限定关系
+	Relation string `json:"relation,omitempty"`
+}
+
+type Member struct {
+	Field `json:",inline"`
+	// 限定条件
+	Operator string `json:"operator,omitempty"`
+	// 限定比较值
+	Value string `json:"value,omitempty"`
+}

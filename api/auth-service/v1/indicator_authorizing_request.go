@@ -2,6 +2,8 @@ package v1
 
 import (
 	"time"
+
+	"github.com/google/uuid"
 )
 
 // IndicatorAuthorizingRequest 定义指标授权申请
@@ -27,13 +29,26 @@ type IndicatorAuthorizingRequestWithReferences struct {
 // 辑视图、行列规则，执行哪些动作的授权。
 type IndicatorAuthorizingRequestSpec struct {
 	// 指标的 ID
+	//
+	// TODO: Use uuid.UUID stead of string
 	ID string `json:"id,omitempty"`
-	// 对逻辑视图所申请的授权列表。如果只申请行列规则（子视图），则不需要配置此字段。
+	// 指标维度规则
+	Rule *IndicatorDimensionalRuleAuthorizingRequestSpec
+	// 对指标、指标维度规则所申请的授权列表。如果只申请行列规则（子视图），则不需要配置此字段。
 	Policies []SubjectPolicy `json:"policies,omitempty"`
 	// 创建逻辑视图授权申请的用户的 ID
 	RequesterID string `json:"requester_id,omitempty"`
 	// 发起授权申请的原因
 	Reason string `json:"reason,omitempty"`
+}
+
+// 指标维度规则授权申请
+type IndicatorDimensionalRuleAuthorizingRequestSpec struct {
+	// 指标维度规则 ID，申请被批准后将授权这个指标维度规则。与 Template 互斥
+	ID uuid.UUID `json:"id,omitempty"`
+	// 指标维度规则模板，申请被批准后将按照这个模板创建维度规则并授权。与 ID 互
+	// 斥。
+	Template *IndicatorDimensionalRuleSpec `json:"template,omitempty"`
 }
 
 // IndicatorAuthorizingRequestStatus 描述了逻辑视图授权申请当前的状态，处于当前
