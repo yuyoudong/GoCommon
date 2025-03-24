@@ -5,6 +5,8 @@ import "context"
 type Driven interface {
 	GetShareApply(ctx context.Context, req *GetShareApplyReq) (*GetShareApplyResp, error)
 	GetUserShareApplyResource(ctx context.Context, req *UserShareApplyResourceReq) (*UserShareApplyResourceResp, error)
+	// 通过分析场景产物ID查询产物及需求名称
+	GetNameByAnalOutputItemID(ctx context.Context, analOutputItemID string) (*NameGetResp, error)
 }
 
 type GetShareApplyReq struct {
@@ -49,4 +51,11 @@ type UserShareApplyResourceResp struct {
 type UserShareApplyResourceItem struct {
 	ResId   string `json:"res_id"`   // 资源id
 	ResType int    `json:"res_type"` // 资源类型
+}
+
+type NameGetResp struct {
+	AnalOutputItemID   string `json:"anal_output_item_id"`   // 分析场景产物ID
+	AnalOutputItemName string `json:"anal_output_item_name"` // 分析场景产物名称
+	DataAnalReqID      string `json:"data_anal_req_id"`      // 数据分析需求ID
+	DataAnalReqName    string `json:"data_anal_req_name"`    // 数据分析需求名称
 }
