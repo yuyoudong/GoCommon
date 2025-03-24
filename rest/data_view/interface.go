@@ -282,7 +282,7 @@ type ViewBasicInfo struct {
 type GetViewInfoReq struct {
 	IDs    []string `json:"ids" binding:"required"`                   // 视图id
 	Offset int      `json:"offset" binding:"omitempty,min=1"`         // 页码
-	Limit  int      `json:"limit" binding:"omitempty,min=0,max=1000"` // 每页大小,默认10，0不分页
+	Limit  int      `json:"limit" binding:"omitempty,min=0,max=1000"` // 每页大小,0不分页
 }
 
 type GetViewInfoResp struct {
