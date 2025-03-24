@@ -145,6 +145,8 @@ const (
 	FrontEndRequirImplement Resource = 84
 	// 供需对接 - 审核
 	FrontEndRequirAudit Resource = 85
+
+	ShareApplication Resource = 86 // 共享申请
 )
 
 func (i Resource) ToInt32() int32 {
