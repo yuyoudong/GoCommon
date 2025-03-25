@@ -33,6 +33,8 @@ type WorkOrder struct {
 	// 来源 id 列表。如果同时指定 SourceId 和 SourceIDs, 要求 SourceID 与
 	// SourceIDs 的第一项相同
 	SourceIDs []uuid.UUID `json:"source_ids,omitempty"`
+	// 创建时间
+	CreatedAt meta_v1.TimestampUnixMilli `json:"created_at,omitempty"`
 }
 
 // 工单类型
