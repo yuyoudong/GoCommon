@@ -360,17 +360,17 @@ func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreview
 	d.httpClient.Timeout = 20 * time.Second
 	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
 	if err != nil {
-		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
 	}
 
 	if statusCode != http.StatusOK {
-		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+		return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
 	}
 
 	res := &driven.DataPreviewResp{}
 	if err = jsoniter.Unmarshal(body, &res); err != nil {
 		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.GetDataSubjectByPathError, err.Error())
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return res, nil
 }
