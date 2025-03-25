@@ -401,7 +401,7 @@ func (u *usermgntSvc) GetDepIDsByUserID(ctx context.Context, userID string) (pat
 }
 
 func (u *usermgntSvc) GetUserInfoByID(ctx context.Context, userID string) (userInfo UserInfo, err error) {
-	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, "groups,account,name,csf_level,frozen,roles,email,telephone,third_attr,third_id,parent_deps")
+	target := fmt.Sprintf("%s/v1/users/%s/%s", u.baseURL, userID, "groups,account,name,csf_level,frozen,email,telephone,third_attr,third_id,parent_deps")
 	resp, err := u.httpClient.Get(ctx, target, nil)
 	if err != nil {
 		//u.log.WithContext(ctx).Errorf("GetUserInfoByID failed:%v, url:%v", err, target)
