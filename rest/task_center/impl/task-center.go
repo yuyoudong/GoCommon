@@ -2,9 +2,13 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"fmt"
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
 	"net/http"
 )
 
@@ -15,16 +19,38 @@ type DrivenImpl struct {
 
 func NewDriven(httpClient *http.Client) driven.Driven {
 	return &DrivenImpl{
-		baseURL:    base.Service.DataViewHost,
+		baseURL:    base.Service.TaskCenterHost,
 		httpClient: httpClient,
 	}
 }
 
-func (d *DrivenImpl) GetTaskDetailById(ctx context.Context, id string) (res *driven.GetTaskDetailByIdRes, err error) {
+func (d *DrivenImpl) GetTaskDetailById(ctx context.Context, id string) (*driven.GetTaskDetailByIdRes, error) {
 	urlStr := fmt.Sprintf("%s/api/task-center/v1/projects/tasks/%s", d.baseURL, id)
-	err = base.CallWithToken(ctx, d.httpClient, "task_center Driven GetTaskDetailById", http.MethodGet, urlStr, nil, res)
+	log.Infof("task_center Driven GetTaskDetailById url:%s \n", urlStr)
+	res := &driven.GetTaskDetailByIdRes{}
+	err := base.CallWithToken(ctx, d.httpClient, "task_center Driven GetTaskDetailById", http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
+	}
+	return res, nil
+}
+
+func (d *DrivenImpl) GetWorkOrderList(ctx context.Context, req *driven.GetWorkOrderListReq) (data *driven.GetWorkOrderListResp, err error) {
+	errorMsg := "task_center GetWorkOrderList "
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/work-order/list", d.baseURL)
+	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s", errorMsg, urlStr)
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetWorkOrderListError, err.Error())
+	}
+	if statusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK(errorMsg, statusCode, body)
+	}
+	data = &driven.GetWorkOrderListResp{}
+	err = jsoniter.Unmarshal(body, &data)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return data, errorcode.Detail(errorcode.GetWorkOrderListError, err.Error())
 	}
 	return
 }

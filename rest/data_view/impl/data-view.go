@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
@@ -326,4 +327,62 @@ func (d *DrivenImpl) GetDataViewBasic(ctx context.Context, ids []string) ([]*dri
 	}
 	resp, err := base.GET[[]*driven.ViewBasicInfo](ctx, d.httpClient, urlStr, args)
 	return resp, err
+}
+
+func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceID string) (*driven.GetViewFieldsResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/simple"
+	args := struct {
+		Name         string `query:"name"`
+		DatasourceID string `query:"datasource_id"`
+	}{
+		Name:         name,
+		DatasourceID: datasourceID,
+	}
+	resp, err := base.GET[*driven.GetViewFieldsResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
+func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq) (*driven.GetViewInfoResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/logic-view/getByIds"
+	resp, err := base.Call[driven.GetViewInfoResp](ctx, d.httpClient, http.MethodPost, urlStr, req)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
+	errorMsg := "dataViewDriven GetDataPreview "
+
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
+	d.httpClient.Timeout = 20 * time.Second
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDataViewDetailsError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+
+	res := &driven.DataPreviewResp{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
+	}
+	return res, nil
+}
+
+func (d *DrivenImpl) GetViewBasicInfoByName(ctx context.Context, req *driven.GetViewListByTechnicalNameInMultiDatasourceReq) (*driven.GetViewListByTechnicalNameInMultiDatasourceRes, error) {
+	errorMsg := "dataViewDriven GetViewBasicInfoByName "
+	urlStr := d.baseURL + driven.GetViewListByTechnicalNameInMultiDatasourceUrl
+	res := &driven.GetViewListByTechnicalNameInMultiDatasourceRes{}
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
 }

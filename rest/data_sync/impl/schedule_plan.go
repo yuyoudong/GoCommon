@@ -8,7 +8,7 @@ import (
 	"github.com/jinzhu/copier"
 )
 
-func (d DrivenImpl) CreateWorkflow(ctx context.Context, id string, plan *driven.WorkflowReq) (err error) {
+func (d DrivenImpl) CreateWorkflow(ctx context.Context, id string, plan *driven.WorkflowReq) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
@@ -17,42 +17,42 @@ func (d DrivenImpl) CreateWorkflow(ctx context.Context, id string, plan *driven.
 	}
 	copier.Copy(args, plan)
 	url := d.baseURL + "/api/data-sync/v1/process"
-	_, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, args)
-	return err
+	resp, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, args)
+	return resp, err
 }
 
-func (d DrivenImpl) UpdateWorkflow(ctx context.Context, id string, plan *driven.WorkflowReq) (err error) {
+func (d DrivenImpl) UpdateWorkflow(ctx context.Context, id string, plan *driven.WorkflowReq) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/process/" + id
-	_, err = base.PUT[driven.CsCommonResp[any]](ctx, d.httpClient, url, plan)
-	return err
+	resp, err = base.PUT[driven.CsCommonResp[any]](ctx, d.httpClient, url, plan)
+	return resp, err
 }
 
-func (d DrivenImpl) DeleteWorkflow(ctx context.Context, id string) (err error) {
+func (d DrivenImpl) DeleteWorkflow(ctx context.Context, id string) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/process/" + id
-	_, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
-	return err
+	resp, err = base.DELETE[driven.CsCommonResp[any]](ctx, d.httpClient, url, nil)
+	return resp, err
 }
 
-func (d DrivenImpl) UpdateWorkflowOnline(ctx context.Context, workflowOnline *driven.WorkflowOnline) (err error) {
+func (d DrivenImpl) UpdateWorkflowOnline(ctx context.Context, workflowOnline *driven.WorkflowOnline) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/process/cron/online"
-	_, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, workflowOnline)
-	return err
+	resp, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, workflowOnline)
+	return resp, err
 }
 
-func (d DrivenImpl) UpdateWorkflowTimer(ctx context.Context, workflowOnline *driven.WorkflowTimer) (err error) {
+func (d DrivenImpl) UpdateWorkflowTimer(ctx context.Context, workflowOnline *driven.WorkflowTimer) (resp driven.CsCommonResp[any], err error) {
 	ctx, _ = trace.StartInternalSpan(ctx)
 	defer trace.EndSpan(ctx, err)
 
 	url := d.baseURL + "/api/data-sync/v1/process/cron"
-	_, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, workflowOnline)
-	return err
+	resp, err = base.POST[driven.CsCommonResp[any]](ctx, d.httpClient, url, workflowOnline)
+	return resp, err
 }

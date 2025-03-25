@@ -29,3 +29,31 @@ func (d *DrivenImpl) QueryRecLabelList(ctx context.Context, req *driven.QueryRec
 	}
 	return &resp, nil
 }
+
+func (d *DrivenImpl) StandardConsistency(ctx context.Context, tables []*driven.StandardConsistencyTableInfo) ([][]*driven.StandardConsistencyRespRec, error) {
+	path := "/api/af-sailor/v1/internal/recommend/check/code"
+	url := d.baseURL + path
+	//处理参数
+	args := &driven.CommonConsistencyReq{
+		Query: tables,
+	}
+	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.StandardConsistencyRespRec]]](ctx, d.httpClient, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Data.Rec, nil
+}
+
+func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*driven.IndicatorConsistency) ([][]*driven.IndicatorConsistencyRespRec, error) {
+	path := "/api/af-sailor/v1/internal/recommend/check/indicator"
+	url := d.baseURL + path
+	//处理参数
+	args := &driven.CommonConsistencyReq{
+		Query: indicators,
+	}
+	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.IndicatorConsistencyRespRec]]](ctx, d.httpClient, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Data.Rec, nil
+}

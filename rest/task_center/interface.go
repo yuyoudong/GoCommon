@@ -8,6 +8,7 @@ import (
 type Driven interface {
 	GetTaskDetailById(ctx context.Context, id string) (*GetTaskDetailByIdRes, error)
 	GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error)
+	GetWorkOrderList(ctx context.Context, req *GetWorkOrderListReq) (*GetWorkOrderListResp, error)
 }
 
 // region GetTaskDetailById
@@ -35,16 +36,57 @@ type GetTaskDetailByIdRes struct {
 	CreatedAt                   int64    `json:"created_at"`                     // 创建时间
 	UpdatedBy                   string   `json:"updated_by"`                     // 修改人
 	UpdatedAt                   int64    `json:"updated_at"`                     // 修改时间
-	OrgType                     *int     `json:"org_type,omitempty"`             //标准分类
+	OrgType                     *int     `json:"org_type,omitempty"`             // 标准分类
 	TaskType                    string   `json:"task_type"`                      // 任务类型
-	DomainId                    string   `json:"domain_id,omitempty"`            //业务流程id
-	DomainName                  string   `json:"domain_name,omitempty"`          //业务流程名字
-	BusinessModelID             string   `json:"business_model_id,omitempty"`    //主干业务id
-	BusinessModelName           string   `json:"business_model_name,omitempty"`  //主干业务id
-	ParentTaskId                string   `json:"parent_task_id,omitempty"`       //父任务的Id
-	NewMainBusinessId           string   `json:"new_main_business_id"`           //新建主干业务任务的主干业务ID,只有新建主干业务有
-	DataCatalogID               []string `json:"data_catalog_id"`                //关联数据资源目录
-	DataComprehensionTemplateID string   `json:"data_comprehension_template_id"` //关联数据理解模板
+	DomainId                    string   `json:"domain_id,omitempty"`            // 业务流程id
+	DomainName                  string   `json:"domain_name,omitempty"`          // 业务流程名字
+	BusinessModelID             string   `json:"business_model_id,omitempty"`    // 主干业务id
+	BusinessModelName           string   `json:"business_model_name,omitempty"`  // 主干业务id
+	ParentTaskId                string   `json:"parent_task_id,omitempty"`       // 父任务的Id
+	NewMainBusinessId           string   `json:"new_main_business_id"`           // 新建主干业务任务的主干业务ID,只有新建主干业务有
+	DataCatalogID               []string `json:"data_catalog_id"`                // 关联数据资源目录
+	DataComprehensionTemplateID string   `json:"data_comprehension_template_id"` // 关联数据理解模板
+}
+
+//endregion
+
+// region GetWorkOrderList
+
+type GetWorkOrderListReq struct {
+	Type       string   `json:"type" form:"type" binding:"omitempty,oneof=data_comprehension data_aggregation data_standardization data_fusion"` // 工单类型: 数据理解data_comprehension 数据归集data_aggregation 数据标准化data_standardization 数据融合data_fusion
+	SourceType string   `json:"source_type" form:"source_type" binding:"omitempty,oneof=standalone plan business_form data_analysis"`            // 来源类型: 无standalone 计划plan 业务表business_form 数据分析data_analysis
+	SourceIds  []string `json:"source_ids" form:"source_ids" binding:"omitempty"`                                                                // 来源id列表
+}
+
+type GetWorkOrderListResp struct {
+	Entries []*WorkOrderInfo `json:"entries" binding:"required"` // 对象列表
+}
+
+type WorkOrderInfo struct {
+	WorkOrderId        string      `json:"work_order_id"`        // 工单id
+	Name               string      `json:"name"`                 // 名称
+	Code               string      `json:"code"`                 // 工单编号
+	AuditStatus        string      `json:"audit_status"`         // 审核状态
+	AuditDescription   string      `json:"audit_description"`    // 审核描述
+	Status             string      `json:"status"`               // 工单状态
+	Draft              bool        `json:"draft,omitempty"`      //是否是草稿
+	Type               string      `json:"type"`                 // 工单类型
+	Priority           string      `json:"priority"`             // 优先级
+	ResponsibleUID     string      `json:"responsible_uid"`      // 责任人
+	ResponsibleUName   string      `json:"responsible_uname"`    // 责任人名称
+	SourceId           string      `json:"source_id"`            // 来源id
+	SourceType         string      `json:"source_type"`          // 来源类型
+	CreatedAt          int64       `json:"created_at"`           // 创建时间
+	FinishedAt         int64       `json:"finished_at"`          // 截止日期
+	TaskInfo           []*TaskInfo `json:"tasks"`                // 工单任务信息
+	CompletedTaskCount int64       `json:"completed_task_count"` // 已完成任务数量
+	FusionTableName    string      `json:"fusion_table_name"`    // 融合表名称，融合工单使用
+}
+
+type TaskInfo struct {
+	TaskId       string `json:"task_id"`        // 任务id
+	TaskName     string `json:"task_name"`      // 任务名称
+	DataSourceId string `json:"data_source_id"` // 数据源id，融合工单任务使用
 }
 
 //endregion

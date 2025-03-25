@@ -63,11 +63,13 @@ type LabelService interface {
 type DepartmentService interface {
 	GetDepartments(ctx context.Context, orgCodes []string) ([]*DepartmentObject, error)  //获取部门列表，省市直达用，其他服务慎用
 	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentObject, error) //获取部门列表，省市直达用，其他服务慎用
+	GetDepartmentsByCodeInternal(ctx context.Context, orgCode string) (*DepartmentObject, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	// 删除部门关联文件
-	DeleteFile(ctx context.Context, deptID string) (err error)
+	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
+	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
 }
 
 type GlobalConfig interface {

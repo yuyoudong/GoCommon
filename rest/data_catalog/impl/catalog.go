@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"net/http"
 )
 
@@ -60,4 +61,43 @@ func (d *DrivenImpl) GetDataCatalogMountList(ctx context.Context, catalogID stri
 		return nil, err
 	}
 	return &resp, nil
+}
+
+func (d *DrivenImpl) GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*driven.GetCatalogByStandardFormItem, error) {
+	const path = "/api/internal/data-catalog/v1/data-catalog/standard/catalog"
+
+	args := &driven.GetCatalogByStandardForm{
+		StandardFormID: formID,
+	}
+	resp, err := base.GET[[]*driven.GetCatalogByStandardFormItem](ctx, d.httpClient, d.baseURL+path, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (d *DrivenImpl) GetTemplateDetail(ctx context.Context, id string) (*driven.TemplateReq, error) {
+	errorMsg := "CatalogDrivenImpl GetTemplateDetail "
+	url := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/template/detail?id=" + id
+	res := &driven.TemplateReq{}
+	log.Infof(errorMsg+" url:%s \n ", url)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
+}
+
+func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColumnListByIdsReq) (map[uint64]*driven.ColumnNameInfo, error) {
+	const path = "/api/internal/data-catalog/v1/data-catalog/column"
+
+	resp, err := base.Call[driven.GetColumnListByIdsResp](ctx, d.httpClient, http.MethodPost, d.baseURL+path, req)
+	if err != nil {
+		return nil, err
+	}
+	data := make(map[uint64]*driven.ColumnNameInfo)
+	for _, res := range resp.Columns {
+		data[res.ID] = res
+	}
+	return data, nil
 }

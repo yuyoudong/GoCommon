@@ -17,6 +17,11 @@ type Catalog interface {
 	GetDataCatalogColumnList(ctx context.Context, catalogID string) (*GetDataCatalogColumnsRes, error)
 	//GetDataCatalogMountList  获取目录挂载的列表
 	GetDataCatalogMountList(ctx context.Context, catalogID string) (*GetDataCatalogMountListRes, error)
+	//GetInfoCatalogByStandardForm  通过业务标准表查询信息资源目录
+	GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*GetCatalogByStandardFormItem, error)
+
+	GetTemplateDetail(ctx context.Context, id string) (res *TemplateReq, err error)
+	GetColumnMapByIds(ctx context.Context, req *GetColumnListByIdsReq) (map[uint64]*ColumnNameInfo, error)
 }
 
 type DataPush interface {
@@ -211,3 +216,62 @@ type Body struct {
 	IsArray    bool   `json:"is_array"`    //是否数组
 	HasContent bool   `json:"has_content"` //是否有内容
 }
+
+// [通过业务标准表查询目录]
+type GetCatalogByStandardForm struct {
+	StandardFormID []string `query:"standard_form_id"` // 业务标准表ID
+}
+
+type GetCatalogByStandardFormItem struct {
+	ID             string `json:"id"`               // 信息类ID
+	Name           string `json:"name"`             // 信息类名称
+	Code           string `json:"code"`             // 信息类编码
+	BusinessFormID string `json:"business_form_id"` //业务标准表ID
+}
+
+type TemplateReq struct {
+	Name           string         `json:"name" binding:"required,min=1,max=255" example:"xxxx"`                    //理解模板名称
+	Description    string         `json:"description" binding:"TrimSpace,omitempty,lte=300" example:"description"` //理解模板描述
+	TemplateConfig TemplateConfig `json:"template_config" binding:"required"`                                      //理解模板配置
+}
+type TemplateConfig struct {
+	BusinessObject *bool `json:"business_object"  binding:"required"` //业务对象
+
+	//时间维度
+
+	TimeRange              *bool `json:"time_range" binding:"required"`               //时间范围
+	TimeFieldComprehension *bool `json:"time_field_comprehension" binding:"required"` //时间字段理解
+
+	//空间维度
+
+	SpatialRange              *bool `json:"spatial_range" binding:"required"`               //空间范围
+	SpatialFieldComprehension *bool `json:"spatial_field_comprehension" binding:"required"` //空间字段理解
+
+	BusinessSpecialDimension *bool `json:"business_special_dimension" binding:"required"` //业务特殊维度
+	CompoundExpression       *bool `json:"compound_expression" binding:"required"`        //复合表达
+	ServiceRange             *bool `json:"service_range" binding:"required"`              //服务范围
+	ServiceAreas             *bool `json:"service_areas" binding:"required"`              //服务领域
+	FrontSupport             *bool `json:"front_support" binding:"required"`              //正面支撑
+	NegativeSupport          *bool `json:"negative_support" binding:"required"`           //负面支撑
+
+	//业务规则
+
+	ProtectControl *bool `json:"protect_control" binding:"required"` //保护/控制什么
+	PromotePush    *bool `json:"promote_push" binding:"required"`    //促进/推动什么
+}
+
+//region GetColumnListByIds
+
+type GetColumnListByIdsReq struct {
+	IDs []uint64 `json:"ids"` // 信息项id
+}
+type GetColumnListByIdsResp struct {
+	Columns []*ColumnNameInfo `json:"columns"` // 信息项
+}
+type ColumnNameInfo struct {
+	ID            uint64 `json:"id" binding:"required" example:"1"`
+	BusinessName  string `json:"business_name" binding:"required,min=1,max=255" example:"业务名称"`  // 信息项业务名称
+	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255" example:"技术名称"` // 信息项技术名称
+}
+
+//endregion

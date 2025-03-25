@@ -26,7 +26,11 @@ type DataAggregationInventory struct {
 	// Workflow 审核的 ApplyID
 	ApplyID string `json:"apply_id,omitempty"`
 	// 工单 ID。处理归集工单时，选择已存在的归集清单或新建归集清单
+	//
+	// Deprecated: Use WorkOrderIDs instead
 	WorkOrderID string `json:"work_order_id,omitempty"`
+	// 工单 ID 列表
+	WorkOrderIDs []string `json:"work_order_i_ds,omitempty"`
 	// 状态
 	Status DataAggregationInventoryStatus `json:"status,omitempty"`
 	// 创建时间
@@ -59,6 +63,8 @@ const (
 	DataAggregationInventoryDraft DataAggregationInventoryStatus = "Draft"
 	// 审核中
 	DataAggregationInventoryAuditing DataAggregationInventoryStatus = "Auditing"
+	// 被拒绝
+	DataAggregationInventoryReject DataAggregationInventoryStatus = "Reject"
 	// 已完成，直接创建的数据归集清单被批准、或通过工单创建的数据归集清单。
 	DataAggregationInventoryCompleted DataAggregationInventoryStatus = "Completed"
 )
@@ -144,7 +150,8 @@ func (opts *DataAggregationInventoryListOptions) UnmarshalQuery(data url.Values)
 				for _, s := range strings.Split(v, ",") {
 					fields.Insert(DataAggregationInventoryListKeywordField(s))
 				}
-			case "statuses":
+			// 虽然是列表，但是与其他筛选条件保持一致使用单数
+			case "status":
 				for _, s := range strings.Split(v, ",") {
 					statuses.Insert(DataAggregationInventoryStatus(s))
 				}
@@ -191,8 +198,14 @@ type AggregatedDataAggregationInventory struct {
 	BusinessForms []AggregatedBusinessFormReference `json:"business_forms,omitempty"`
 	// 数据归集资源列表
 	Resources []AggregatedDataAggregationResource `json:"resources,omitempty"`
+	//数据归集资源的数量，就是 Resources 的长度
+	ResourcesCount int `json:"resources_count,omitempty"`
 	// 工单
+	//
+	// Deprecated: Use WorkOrderNames instead.
 	WorkOrderName string `json:"work_order_name,omitempty"`
+	// 工单名称列表
+	WorkOrderNames []string `json:"work_order_names,omitempty"`
 	// Workflow 文档审核详情
 	DocAudit *doc_audit_rest_v1.Apply `json:"doc_audit,omitempty"`
 	// 状态
@@ -225,12 +238,16 @@ type AggregatedDataAggregationResource struct {
 	CollectedAt meta_v1.Time `json:"collected_at,omitempty"`
 	// 同步频率
 	SyncFrequency DataAggregationResourceSyncFrequency `json:"sync_frequency,omitempty"`
+	// 关联业务表 ID
+	BusinessFormID string `json:"business_form_id,omitempty"`
+	// 目标数据源 ID
+	TargetDatasourceID string `json:"target_datasource_id,omitempty"`
 	// 目标数据源，即数据源名称，数据资源被归集到这个数据源
 	TargetDatasourceName string `json:"target_datasource_name,omitempty"`
 	// 数据库，即数据源的数据库名称
 	DatabaseName string `json:"database_name,omitempty"`
 	// 价值评估状态
-	ValueAssessmentStatus DataAggregationResourceValueAssessmentStatus `json:"value_assessment_status,omitempty"`
+	ValueAssessmentStatus bool `json:"value_assessment_status,omitempty"`
 }
 
 // 数据归集资源价值评估状态
@@ -241,6 +258,8 @@ type AggregatedDataAggregationInventoryList meta_v1.List[AggregatedDataAggregati
 
 // AggregatedBusinessFormReference 代表包含其他资源的业务表引用
 type AggregatedBusinessFormReference struct {
+	// 业务表 - ID
+	ID string `json:"id,omitempty"`
 	// 业务表 - 名称
 	Name string `json:"name,omitempty"`
 	// 业务表 - 描述
@@ -259,10 +278,9 @@ type AggregatedBusinessFormReference struct {
 }
 
 type BusinessFormDataTableItem struct {
-	DataTableName      string   `json:"data_table_name,omitempty"`       //业务标准表物化的数据表，由华傲加工平台返回
-	TargetDataSourceID string   `json:"target_data_source_id,omitempty"` //目标数据源 ID
-	TargetCatalogName  string   `json:"target_catalog_name,omitempty"`   //目标数据源 catalog
-	TargetSchema       string   `json:"target_schema,omitempty"`         //目标数据源 schema
-	BusinessFormID     string   `json:"business_form_id,omitempty"`      //关联业务表ID
-	DataViewID         []string `json:"data_view_id,omitempty"`          //逻辑视图 ID
+	DataTableName      string `json:"data_table_name,omitempty"`       //业务标准表物化的数据表，由华傲加工平台返回
+	TargetDataSourceID string `json:"target_data_source_id,omitempty"` //目标数据源 ID
+	TargetCatalogName  string `json:"target_catalog_name,omitempty"`   //目标数据源 catalog
+	TargetSchema       string `json:"target_schema,omitempty"`         //目标数据源 schema
+	BusinessFormID     string `json:"business_form_id,omitempty"`      //关联业务表ID
 }

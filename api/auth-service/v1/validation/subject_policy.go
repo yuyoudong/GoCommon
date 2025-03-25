@@ -6,21 +6,6 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/validation/field"
 )
 
-var supportedSubjectTypes = sets.New(
-	v1.SubjectAPP,
-	v1.SubjectUser,
-)
-var supportedObjectTypes = sets.New(
-	v1.ObjectAPI,
-	v1.ObjectDataView,
-	v1.ObjectIndicator,
-	v1.ObjectSubView,
-)
-var supportedActions = sets.New(
-	v1.ActionDownload,
-	v1.ActionRead,
-)
-
 type validateSubjectPolicyOptions struct {
 	// subject policy 支持的 action
 	supportedActions sets.Set[v1.Action]

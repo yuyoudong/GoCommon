@@ -135,9 +135,22 @@ const (
 	FrontEndProcessorAuditScope Scope = -92
 	// 前置机分配
 	FrontEndProcessorAllocationScope Scope = -93
-	HomePage                Scope = -94 // 首页
+	HomePage                         Scope = -94 // 首页
 
 	AddressBookScope Scope = -95 // 通讯录管理
+
+	SecurityManagementScope Scope = -96 //
+
+	// 供需对接 - 申请清单
+	FrontEndRequireListScope Scope = -97
+	// 供需对接 - 分析
+	FrontEndRequirAnalysisScope Scope = -98
+	// 供需对接 - 资源确认
+	FrontEndRequirConfirmScope Scope = -99
+	// 供需对接 - 实施
+	FrontEndRequirImplementScope Scope = -100
+	// 供需对接 - 审核
+	FrontEndRequirAuditScope Scope = -101
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -242,9 +255,9 @@ type ScopeTransfer struct {
 	ProvinceAppsReportScope int32 `type:"-82" json:"province_apps_report"`
 	AppsAuditScope          int32 `type:"-83" json:"apps_audit"`
 	SharedDeclarationScope  int32 `type:"-84" json:"shared_declaration"`
-	CategoryLabelScope      int32 `type:"-85" json:"category_label"` //分类标签
+	CategoryLabelScope      int32 `type:"-85" json:"category_label"`     //分类标签
 	CategoryAppsAuthScope   int32 `type:"-86" json:"category_apps_auth"` //分类标签应用授权
-	WorkOrderScope          int32 `type:"-87" json:"work_order"` // 工单
+	WorkOrderScope          int32 `type:"-87" json:"work_order"`         // 工单
 
 	FirmsScope int32 `type:"-88" json:"firms"` // 厂商管理
 
@@ -259,9 +272,22 @@ type ScopeTransfer struct {
 	// 前置机分配
 	FrontEndProcessorAllocationScope int32 `type:"-93" json:"front_end_processor_allocation"`
 
-	HomePage                int32 `type:"-94" json:"home_page"`
+	HomePage int32 `type:"-94" json:"home_page"`
 
-	AddressBookScope int32 `type:"-95" json:"address_book"`// 通讯录管理
+	AddressBookScope int32 `type:"-95" json:"address_book"` // 通讯录管理
+
+	SecurityManagementScope int32 `type:"-96" json:"security_management"` // 安全管理
+
+	// 供需对接 - 申请清单
+	FrontEndRequireListScope int32 `type:"-97" json:"front_end_require_list"`
+	// 供需对接 - 分析
+	FrontEndRequirAnalysisScope int32 `type:"-98" json:"front_end_require_analysis"`
+	// 供需对接 - 资源确认
+	FrontEndRequirConfirmScope int32 `type:"-99" json:"front_end_require_confirm"`
+	// 供需对接 - 实施
+	FrontEndRequirImplementScope int32 `type:"-100" json:"front_end_require_implement"`
+	// 供需对接 - 审核
+	FrontEndRequirAuditScope int32 `type:"-101" json:"front_end_require_audit"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————

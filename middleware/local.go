@@ -10,8 +10,8 @@ func LocalToken() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		tokenID := c.GetHeader("Authorization")
 		userInfo := &User{
-			ID:   "admin",
-			Name: "266c6a42-6131-4d62-8f39-853e7093701c",
+			ID:   "266c6a42-6131-4d62-8f39-853e7093701c",
+			Name: "admin",
 		}
 		c.Set(interception.InfoName, userInfo)
 		c.Set(interception.Token, tokenID)

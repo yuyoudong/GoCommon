@@ -24,7 +24,7 @@ func (d DrivenImpl) DatabaseTypeMapping(ctx context.Context, req *virtual_engine
 	path := "/api/virtual_engine_service/v1/connectors/type/mapping"
 	url := d.baseURL + path
 	//处理参数
-	resp, err := base.Call[virtual_engine.DatabaseTypeMappingResp](ctx, d.httpClient, http.MethodPost, url, req)
+	resp, err := base.POST[virtual_engine.DatabaseTypeMappingResp](ctx, d.httpClient, url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -34,11 +34,11 @@ func (d DrivenImpl) DatabaseTypeMapping(ctx context.Context, req *virtual_engine
 func (d DrivenImpl) queryTableDetail(ctx context.Context, catalog, schema, table string) ([]virtual_engine.TableWithFieldsResp, error) {
 	path := "/api/virtual_engine_service/v1/metadata/columns/" + catalog + "/" + strings.ToLower(schema) + "/" + table
 	url0 := d.baseURL + path
-	resp, err := base.Call[[]virtual_engine.TableWithFieldsResp](ctx, d.httpClient, http.MethodPost, url0, nil)
+	resp, err := base.GET[base.CommonResponse[[]virtual_engine.TableWithFieldsResp]](ctx, d.httpClient, url0, nil)
 	if err != nil {
 		return nil, err
 	}
-	return resp, err
+	return resp.Data, err
 }
 
 func (d DrivenImpl) TableFieldsDetail(ctx context.Context, catalog, schema, table string) ([]virtual_engine.DataTableFieldResp, error) {

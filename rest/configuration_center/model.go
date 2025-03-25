@@ -255,6 +255,7 @@ const (
 	GenerateCodeIdInfoCatalog     = "d6aaf704-91e5-438a-bb6b-c1e1b83d50c9"
 	GenerateCodeIdApi             = "15d8b9f8-f87b-11ee-aeae-005056b4b3fc"
 	GenerateCodeIdDataRequirement = "cef39a5e-dc4f-11ee-b798-005056b4b3fc"
+	GenerateCodeIdFileResource    = "7b83283c-ecff-11ef-a99d-cad97a383659"
 )
 
 //endregion
@@ -323,6 +324,13 @@ type DepartmentObject struct {
 	Expand           bool   `json:"expand"`  // 是否能展开
 	ObjectAttributes `json:"attributes"`
 	DeletedAt        int32 `json:"deleted_at"` // 删除时间(逻辑删除)
+	Subtype          int32 `json:"subtype"`    // 对象子类型，用于对象类型二次分类，有效值包括0-未分类 1-行政区 2-部门 3-处（科）室
+
 }
 
 //endregion
+
+type ObjectUpdateFileReq struct {
+	FileId   string `json:"file_id" binding:"required,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 文件ID
+	FileName string `json:"file_name" binding:"required" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"`    // 文件名称
+}
