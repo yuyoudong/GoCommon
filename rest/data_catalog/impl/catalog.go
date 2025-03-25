@@ -101,3 +101,16 @@ func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColum
 	}
 	return data, nil
 }
+
+func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([]*driven.ColumnInfo, error) {
+	path := d.baseURL + "/api/internal/data-catalog/v1/data-catalog/resource/:id/column"
+	args := &struct {
+		ID string `uri:"id"`
+	}{ID: id}
+
+	resp, err := base.GET[[]*driven.ColumnInfo](ctx, d.httpClient, path, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
