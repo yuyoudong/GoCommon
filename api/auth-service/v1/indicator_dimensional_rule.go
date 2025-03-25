@@ -3,8 +3,6 @@ package v1
 import (
 	"net/url"
 
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -31,7 +29,7 @@ type IndicatorDimensionalRuleList meta_v1.List[IndicatorDimensionalRule]
 type IndicatorDimensionalRuleListOptions struct {
 	meta_v1.ListOptions
 	// 未指定且非空时返回属于指定指标的维度规则
-	IndicatorID uuid.UUID `json:"indicator_id,omitempty"`
+	IndicatorID string `json:"indicator_id,omitempty"`
 }
 
 func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values) (err error) {
@@ -43,9 +41,7 @@ func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values)
 			switch k {
 			// 指标维度规则所属的指标 ID
 			case "indicator_id":
-				if opts.IndicatorID, err = uuid.Parse(v); err != nil {
-					return
-				}
+				opts.IndicatorID = v
 			default:
 				continue
 			}

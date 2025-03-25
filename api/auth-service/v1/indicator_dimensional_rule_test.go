@@ -4,7 +4,6 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -24,7 +23,7 @@ func TestIndicatorDimensionalRuleListOptions_UnmarshalQuery(t *testing.T) {
 		{
 			name:    "specified indicator id",
 			data:    url.Values{"indicator_id": []string{"00000000-0000-0000-1111-000000000000"}},
-			want:    IndicatorDimensionalRuleListOptions{IndicatorID: uuid.MustParse("00000000-0000-0000-1111-000000000000")},
+			want:    IndicatorDimensionalRuleListOptions{IndicatorID: "00000000-0000-0000-1111-000000000000"},
 			wantErr: require.NoError,
 		},
 		{
@@ -34,7 +33,7 @@ func TestIndicatorDimensionalRuleListOptions_UnmarshalQuery(t *testing.T) {
 				"00000000-0000-0000-2222-000000000000",
 				"00000000-0000-0000-3333-000000000000",
 			}},
-			want:    IndicatorDimensionalRuleListOptions{IndicatorID: uuid.MustParse("00000000-0000-0000-3333-000000000000")},
+			want:    IndicatorDimensionalRuleListOptions{IndicatorID: "00000000-0000-0000-3333-000000000000"},
 			wantErr: require.NoError,
 		},
 		{
