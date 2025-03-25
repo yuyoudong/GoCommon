@@ -374,3 +374,15 @@ func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreview
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetViewBasicInfoByName(ctx context.Context, req *driven.GetViewListByTechnicalNameInMultiDatasourceReq) (*driven.GetViewListByTechnicalNameInMultiDatasourceRes, error) {
+	errorMsg := "dataViewDriven GetViewBasicInfoByName "
+	urlStr := d.baseURL + driven.GetViewListByTechnicalNameInMultiDatasourceUrl
+	res := &driven.GetViewListByTechnicalNameInMultiDatasourceRes{}
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
+}

@@ -346,4 +346,40 @@ type Column struct {
 	Type string `json:"type"`
 }
 
-// endregin
+// endregion
+
+// region GetViewListByTechnicalNameInMultiDatasource
+
+var GetViewListByTechnicalNameInMultiDatasourceUrl = "/api/internal/data-view/v1/form-view/did-te-name"
+
+type GetViewListByTechnicalNameInMultiDatasourceReq struct {
+	Datasource []*GetViewListDatasource `json:"datasource"`
+}
+type GetViewListDatasource struct {
+	DatasourceID  string   `json:"datasource_id"`
+	TechnicalName []string `json:"technical_name"`
+}
+type GetViewListByTechnicalNameInMultiDatasourceRes struct {
+	FormViews []*FormView `json:"form_views"`
+}
+
+type FormView struct {
+	ID                    string `json:"id"`                       // 逻辑视图uuid
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	Type                  string `json:"type"`                     // 逻辑视图来源
+	DatasourceId          string `json:"datasource_id"`            // 数据源id
+	Datasource            string `json:"datasource"`               // 数据源
+	DatasourceType        string `json:"datasource_type"`          // 数据源类型
+	DatasourceCatalogName string `json:"datasource_catalog_name"`  // 数据源catalog
+	Status                string `json:"status"`                   // 逻辑视图状态\扫描结果
+	PublishAt             int64  `json:"publish_at"`               // 发布时间
+	OnlineTime            int64  `json:"online_time"`              // 上线时间
+	OnlineStatus          string `json:"online_status"`            // 上线状态
+	AuditAdvice           string `json:"audit_advice"`             // 审核意见，仅驳回时有用
+	EditStatus            string `json:"edit_status"`              // 内容状态
+	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
+}
+
+//endregion
