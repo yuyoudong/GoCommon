@@ -13,7 +13,7 @@ import (
 
 func NewKafkaMsgHandleFunc[T any](r Reconciler[T]) kafkax.MsgHandleFunc {
 	return func(ctx context.Context, msg *kafkax.Message) bool {
-		var event meta_v1.WatchEventV2[T]
+		var event meta_v1.WatchEvent[T]
 		// 反序列化 Kafka 消息
 		if err := json.Unmarshal(msg.Value, &event); err != nil {
 			log.Warn("unmarshal kafka message value fail", zap.Error(err), zap.Any("msg", msg))
