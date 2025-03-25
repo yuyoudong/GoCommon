@@ -47,6 +47,8 @@ const (
 	WorkOrderDataComprehension WorkOrderType = "data_comprehension"
 	// 数据归集
 	WorkOrderDataAggregation WorkOrderType = "data_comprehension"
+	// 数据质量
+	WorkOrderDataQuality WorkOrderType = "data_quality"
 )
 
 // common emergent urgent
