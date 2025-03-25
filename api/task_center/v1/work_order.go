@@ -16,6 +16,8 @@ type WorkOrder struct {
 	Name string `json:"name,omitempty"`
 	// 工单类型：数据理解、数据归集
 	Type WorkOrderType `json:"type,omitempty"`
+	// 工单状态
+	Status WorkOrderStatus `json:"status,omitempty"`
 	// 责任人
 	ResponsibleUID uuid.UUID `json:"responsible_uid,omitempty"`
 	// 优先级
@@ -49,6 +51,20 @@ const (
 	WorkOrderDataAggregation WorkOrderType = "data_comprehension"
 	// 数据质量
 	WorkOrderDataQuality WorkOrderType = "data_quality"
+)
+
+// 工单状态
+type WorkOrderStatus string
+
+const (
+	// 待签收
+	WorkOrderStatusPendingSignature WorkOrderStatus = "pending_signature"
+	// 已签收
+	WorkOrderStatusSignedFor WorkOrderStatus = "signed_for"
+	// 进行中
+	WorkOrderStatusOngoing WorkOrderStatus = "ongoing"
+	// 已完成
+	WorkOrderStatusFinished WorkOrderStatus = "finished"
 )
 
 // common emergent urgent
