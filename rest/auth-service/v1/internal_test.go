@@ -17,6 +17,40 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/test"
 )
 
+func TestAuthServiceInternalV1Client_Enforce(t *testing.T) {
+	ctx := context.Background()
+
+	// testdata
+	var (
+		baseURL  = test.ShouldGetenv(t, "TEST_BASE_URL")
+		requests = []v1.EnforceRequest{
+			{
+				Subject: v1.Subject{
+					Type: v1.SubjectUser,
+					ID:   "93c3270e-d9f3-11ef-80d6-6238c1ff10ce",
+				},
+				Object: v1.Object{
+					Type: v1.ObjectIndicator,
+					ID:   "558576462530098376",
+				},
+				Action: "read",
+			},
+		}
+	)
+
+	base, _ := url.Parse(baseURL)
+
+	client := AuthServiceInternalV1Client{base: base, client: &http.Client{Transport: newDebuggingRoundTripper(http.DefaultTransport, t)}}
+
+	responses, err := client.Enforce(ctx, requests)
+	require.NoError(t, err)
+
+	responsesJSON, err := json.MarshalIndent(responses, "", "  ")
+	require.NoError(t, err)
+
+	t.Logf("responses: %s", responsesJSON)
+}
+
 func TestAuthServiceInternalV1Client_ListPolicies(t *testing.T) {
 	// testdata
 	var (
