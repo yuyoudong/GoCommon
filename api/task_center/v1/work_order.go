@@ -10,6 +10,8 @@ import (
 type WorkOrder struct {
 	// ID
 	ID uuid.UUID `json:"id,omitempty"`
+	// 工单 ID，与 ID 相同
+	WorkOrderID uuid.UUID `json:"work_order_id,omitempty"`
 	// 名称
 	Name string `json:"name,omitempty"`
 	// 工单类型：数据理解、数据归集
