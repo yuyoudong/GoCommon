@@ -7,5 +7,5 @@ import (
 )
 
 type Reconciler[T any] interface {
-	Reconcile(context.Context, *meta_v1.WatchEventV2[T]) error
+	Reconcile(context.Context, *meta_v1.WatchEvent[T]) error
 }
