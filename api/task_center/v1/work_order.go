@@ -20,8 +20,8 @@ type WorkOrder struct {
 	ResponsibleUID uuid.UUID `json:"responsible_uid,omitempty"`
 	// 优先级
 	Priority WorkOrderPriority `json:"priority,omitempty"`
-	// 截止日期
-	FinishedAt meta_v1.Time `json:"finished_at,omitempty"`
+	// 截止日期，空代表工单无截止日期
+	FinishedAt *meta_v1.Time `json:"finished_at,omitempty"`
 	// 关联数据资源目录
 	CatalogIDs []uuid.UUID `json:"catalog_ids,omitempty"`
 	// 工单说明
