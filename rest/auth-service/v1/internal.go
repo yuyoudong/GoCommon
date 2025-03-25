@@ -19,6 +19,8 @@ import (
 type AuthServiceInternalV1Interface interface {
 	// 获取权限策略列表
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)
+	// 获取指标维度规则列表
+	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)
 }
 
 type AuthServiceInternalV1Client struct {
@@ -78,4 +80,48 @@ func (c *AuthServiceInternalV1Client) ListPolicies(ctx context.Context, opts *v1
 	}
 
 	return result, nil
+}
+
+// 获取指标维度规则列表
+func (c *AuthServiceInternalV1Client) ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error) {
+	ctx, span := trace.StartInternalSpan(ctx)
+	defer span.End()
+
+	// endpoint
+	base := *c.base
+	// path
+	base.Path = path.Join(base.Path, "indicator-dimensional-rules")
+	// query
+	query, err := opts.MarshalQuery()
+	if err != nil {
+		return nil, err
+	}
+	base.RawQuery = query.Encode()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.DoRequestError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.ReadResponseError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewListPoliciesFailure(resp.StatusCode, body)
+	}
+
+	var result v1.IndicatorDimensionalRuleList
+	if err := json.Unmarshal(body, &result); err != nil {
+		return nil, errorcode.NewUnmarshalResponseError(err, body)
+	}
+
+	return &result, nil
 }

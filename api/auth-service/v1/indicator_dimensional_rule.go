@@ -32,6 +32,19 @@ type IndicatorDimensionalRuleListOptions struct {
 	IndicatorID string `json:"indicator_id,omitempty"`
 }
 
+func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, error) {
+	q, err := opts.ListOptions.MarshalQuery()
+	if err != nil {
+		return nil, err
+	}
+
+	if opts.IndicatorID != "" {
+		q.Set("indicator_id", opts.IndicatorID)
+	}
+
+	return q, nil
+}
+
 func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values) (err error) {
 	if err = opts.ListOptions.UnmarshalQuery(data); err != nil {
 		return
