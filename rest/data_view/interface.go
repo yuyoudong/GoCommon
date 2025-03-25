@@ -350,7 +350,7 @@ type Column struct {
 
 // region GetViewListByTechnicalNameInMultiDatasource
 
-var GetViewListByTechnicalNameInMultiDatasourceUrl = "/api/internal/data-view/v1/form-view/did-te-name"
+var GetViewListByTechnicalNameInMultiDatasourceUrl = "/api/internal/data-view/v1/datasource/form-view/te-name"
 
 type GetViewListByTechnicalNameInMultiDatasourceReq struct {
 	Datasource []*GetViewListDatasource `json:"datasource"`
