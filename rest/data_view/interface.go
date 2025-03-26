@@ -23,6 +23,7 @@ type Driven interface {
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
 	FormViewExplore
+	InternalFormView
 }
 
 // FormViewExplore 原数据视图探查相关
@@ -30,6 +31,9 @@ type FormViewExplore interface {
 	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+}
+type InternalFormView interface {
+	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
 }
 
 // region DeleteRelated
