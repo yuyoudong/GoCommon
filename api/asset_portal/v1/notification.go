@@ -77,11 +77,3 @@ func (opts *NotificationListOptions) UnmarshalQuery(data url.Values) (err error)
 	}
 	return
 }
-
-// NotificationUpdateOptions 代表更新通知的选项
-// type NotificationUpdateOptions struct {
-// 	// 更新指定收件人的通知，空代表不限制收件人
-// 	RecipientID string `json:"recipient_id,omitempty"`
-// 	// 上一次查看通知的时间，在此之后收到的通知不会被标记为已读。默认为当前时间。
-// 	LastReadAt meta_v1.Time `json:"last_read_at,omitempty"`
-// }
