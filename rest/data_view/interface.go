@@ -284,14 +284,11 @@ type ViewBasicInfo struct {
 //region GetViewInfoReq
 
 type GetViewInfoReq struct {
-	IDs    []string `json:"ids" binding:"required"`                   // 视图id
-	Offset int      `json:"offset" binding:"omitempty,min=1"`         // 页码
-	Limit  int      `json:"limit" binding:"omitempty,min=0,max=1000"` // 每页大小,0不分页
+	IDs []string `json:"ids" form:"ids" binding:"required"` // 视图id
 }
 
 type GetViewInfoResp struct {
-	Entries    []*ViewInfo `json:"entries" binding:"omitempty"`         // 逻辑视图列表
-	TotalCount int64       `json:"total_count" binding:"required,ge=0"` // 总数量
+	Entries []*ViewInfo `json:"entries" binding:"omitempty"` // 逻辑视图列表
 }
 
 type ViewInfo struct {
