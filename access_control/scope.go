@@ -151,6 +151,9 @@ const (
 	FrontEndRequirImplementScope Scope = -100
 	// 供需对接 - 审核
 	FrontEndRequirAuditScope Scope = -101
+
+	// 业务认知分析平台 - 数据查询
+	CognitionAnalysisDataQueryScope Scope = -102
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -288,6 +291,9 @@ type ScopeTransfer struct {
 	FrontEndRequirImplementScope int32 `type:"-100" json:"front_end_require_implement"`
 	// 供需对接 - 审核
 	FrontEndRequirAuditScope int32 `type:"-101" json:"front_end_require_audit"`
+
+	// 业务认知分析平台 - 数据查询
+	CognitionAnalysisDataQueryScope int32 `type:"-102" json:"cognition_analysis_data_query"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
