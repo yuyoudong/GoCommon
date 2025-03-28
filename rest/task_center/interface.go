@@ -95,10 +95,11 @@ type TaskInfo struct {
 //region GetProjectModels
 
 type ProjectModelInfo struct {
-	ID       string   `json:"id"`
-	Name     string   `json:"name"`
-	Status   string   `json:"status"`
-	DomainID []string `json:"domain_id"` //任务关联的业务流程ID
+	ID               string   `json:"id"`
+	Name             string   `json:"name"`
+	Status           string   `json:"status"`
+	BusinessDomainID []string `json:"business_domain_id"` //任务关联的业务流程ID
+	DataDomainID     []string `json:"data_domain_id"`     //任务关联的业务流程ID
 }
 
 //endregion
