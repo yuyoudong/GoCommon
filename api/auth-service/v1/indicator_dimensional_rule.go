@@ -2,6 +2,7 @@ package v1
 
 import (
 	"net/url"
+	"strconv"
 
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
@@ -17,7 +18,7 @@ type IndicatorDimensionalRule struct {
 // 指标维度规则，复用 Rule
 type IndicatorDimensionalRuleSpec struct {
 	// 维度规则所属指标的 ID
-	IndicatorID string `json:"indicator_id,omitempty"`
+	IndicatorID int `json:"indicator_id,omitempty,string"`
 	// 规则
 	Rule
 }
@@ -29,7 +30,7 @@ type IndicatorDimensionalRuleList meta_v1.List[IndicatorDimensionalRule]
 type IndicatorDimensionalRuleListOptions struct {
 	meta_v1.ListOptions
 	// 未指定且非空时返回属于指定指标的维度规则
-	IndicatorID string `json:"indicator_id,omitempty"`
+	IndicatorID int `json:"indicator_id,omitempty"`
 }
 
 func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, error) {
@@ -38,8 +39,8 @@ func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, err
 		return nil, err
 	}
 
-	if opts.IndicatorID != "" {
-		q.Set("indicator_id", opts.IndicatorID)
+	if opts.IndicatorID != 0 {
+		q.Set("indicator_id", strconv.Itoa(opts.IndicatorID))
 	}
 
 	return q, nil
@@ -54,7 +55,9 @@ func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values)
 			switch k {
 			// 指标维度规则所属的指标 ID
 			case "indicator_id":
-				opts.IndicatorID = v
+				if opts.IndicatorID, err = strconv.Atoi(v); err != nil {
+					return
+				}
 			default:
 				continue
 			}

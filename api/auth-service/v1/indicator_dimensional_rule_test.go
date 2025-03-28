@@ -1,12 +1,65 @@
 package v1
 
 import (
+	"encoding/json"
 	"net/url"
+	"os"
+	"path/filepath"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestIndicatorDimensionalRuleSpec_MarshalJSON(t *testing.T) {
+	want, err := os.ReadFile(filepath.Join("testdata", "indicator_dimensional_rule_spec.json"))
+	require.NoError(t, err)
+
+	spec := &IndicatorDimensionalRuleSpec{
+		IndicatorID: 12450,
+		Rule: Rule{
+			Name: "NAME",
+			Fields: []Field{
+				{
+					ID:       uuid.MustParse("0195dc12-6d61-7d4a-9be0-e18176addcae"),
+					Name:     "名称",
+					NameEn:   "NAME EN",
+					DataType: "DATA TYPE",
+				},
+			},
+		},
+	}
+	got, err := json.Marshal(spec)
+	require.NoError(t, err)
+
+	assert.JSONEq(t, string(want), string(got))
+}
+
+func TestIndicatorDimensionalRuleSpec_UnmarshalJSON(t *testing.T) {
+	want := &IndicatorDimensionalRuleSpec{
+		IndicatorID: 12450,
+		Rule: Rule{
+			Name: "NAME",
+			Fields: []Field{
+				{
+					ID:       uuid.MustParse("0195dc12-6d61-7d4a-9be0-e18176addcae"),
+					Name:     "名称",
+					NameEn:   "NAME EN",
+					DataType: "DATA TYPE",
+				},
+			},
+		},
+	}
+
+	data, err := os.ReadFile(filepath.Join("testdata", "indicator_dimensional_rule_spec.json"))
+	require.NoError(t, err)
+
+	got := &IndicatorDimensionalRuleSpec{}
+	require.NoError(t, json.Unmarshal(data, got))
+
+	assert.Equal(t, want, got)
+}
 
 func TestIndicatorDimensionalRuleListOptions_UnmarshalQuery(t *testing.T) {
 	tests := []struct {
@@ -22,23 +75,23 @@ func TestIndicatorDimensionalRuleListOptions_UnmarshalQuery(t *testing.T) {
 		},
 		{
 			name:    "specified indicator id",
-			data:    url.Values{"indicator_id": []string{"00000000-0000-0000-1111-000000000000"}},
-			want:    IndicatorDimensionalRuleListOptions{IndicatorID: "00000000-0000-0000-1111-000000000000"},
+			data:    url.Values{"indicator_id": []string{"1111"}},
+			want:    IndicatorDimensionalRuleListOptions{IndicatorID: 1111},
 			wantErr: require.NoError,
 		},
 		{
 			name: "specified multi indicator ids",
 			data: url.Values{"indicator_id": []string{
-				"00000000-0000-0000-1111-000000000000",
-				"00000000-0000-0000-2222-000000000000",
-				"00000000-0000-0000-3333-000000000000",
+				"1111",
+				"2222",
+				"3333",
 			}},
-			want:    IndicatorDimensionalRuleListOptions{IndicatorID: "00000000-0000-0000-3333-000000000000"},
+			want:    IndicatorDimensionalRuleListOptions{IndicatorID: 3333},
 			wantErr: require.NoError,
 		},
 		{
 			name:    "invalid indicator id",
-			data:    url.Values{"indicator_id": []string{"00000000-0000-0000-xxxx-000000000000"}},
+			data:    url.Values{"indicator_id": []string{"xxxx"}},
 			wantErr: require.Error,
 		},
 	}
