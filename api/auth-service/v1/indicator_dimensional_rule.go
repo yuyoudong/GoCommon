@@ -9,7 +9,7 @@ import (
 // 指标维度规则
 type IndicatorDimensionalRule struct {
 	// 元数据
-	meta_v1.Metadata
+	meta_v1.Metadata `json:"metadata,omitempty"`
 	// 指标维度规则的内容
 	Spec IndicatorDimensionalRuleSpec `json:"spec,omitempty"`
 }
