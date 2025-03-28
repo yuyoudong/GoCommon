@@ -9,6 +9,7 @@ type Driven interface {
 	GetTaskDetailById(ctx context.Context, id string) (*GetTaskDetailByIdRes, error)
 	GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error)
 	GetWorkOrderList(ctx context.Context, req *GetWorkOrderListReq) (*GetWorkOrderListResp, error)
+	GetProjectModels(ctx context.Context, id string) (*ProjectModelInfo, error)
 }
 
 // region GetTaskDetailById
@@ -87,6 +88,17 @@ type TaskInfo struct {
 	TaskId       string `json:"task_id"`        // 任务id
 	TaskName     string `json:"task_name"`      // 任务名称
 	DataSourceId string `json:"data_source_id"` // 数据源id，融合工单任务使用
+}
+
+//endregion
+
+//region GetProjectModels
+
+type ProjectModelInfo struct {
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Status   string   `json:"status"`
+	DomainID []string `json:"domain_id"` //任务关联的业务流程ID
 }
 
 //endregion
