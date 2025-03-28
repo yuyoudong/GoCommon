@@ -33,7 +33,7 @@ type IndicatorAuthorizingRequestSpec struct {
 	// TODO: Use uuid.UUID stead of string
 	ID string `json:"id,omitempty"`
 	// 指标维度规则
-	Rule *IndicatorDimensionalRuleAuthorizingRequestSpec
+	Rule *IndicatorDimensionalRuleAuthorizingRequestSpec `json:"rule,omitempty"`
 	// 对指标、指标维度规则所申请的授权列表。如果只申请行列规则（子视图），则不需要配置此字段。
 	Policies []SubjectPolicy `json:"policies,omitempty"`
 	// 创建逻辑视图授权申请的用户的 ID
