@@ -7,8 +7,8 @@ type Rule struct {
 	Name string `json:"name,omitempty"`
 	// 列、字段列表
 	Fields []Field `json:"fields,omitempty"`
-	// 行过滤规则
-	RowFilters RowFilters `json:"row_filters,omitempty"`
+	// 行过滤规则，nil 代表没有过滤规则
+	RowFilters *RowFilters `json:"row_filters,omitempty"`
 }
 
 // 列、字段
