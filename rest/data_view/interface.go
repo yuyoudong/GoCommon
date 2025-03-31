@@ -318,6 +318,7 @@ type DataPreviewReq struct {
 	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
 	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
 	Configs     string    `json:"configs" form:"configs" binding:"omitempty" default:""`
+	IfCount     int       `json:"if_count" form:"if_count" binding:"omitempty" default:"0"`
 }
 
 type Member struct {
