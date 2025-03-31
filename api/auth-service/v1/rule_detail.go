@@ -28,7 +28,9 @@ type RowFilters struct {
 	// 条件组间关系
 	WhereRelation string `json:"where_relation,omitempty"`
 	// 条件组列表
-	Where []Where `json:"where,omitempty"`
+	//
+	// 前端要求空列表序列化 json 为 `[]` 所以不能使用 json tag omitempty
+	Where []Where `json:"where"`
 }
 
 // 过滤条件
