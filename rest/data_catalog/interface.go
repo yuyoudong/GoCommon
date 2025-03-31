@@ -19,6 +19,12 @@ type Catalog interface {
 	GetDataCatalogMountList(ctx context.Context, catalogID string) (*GetDataCatalogMountListRes, error)
 	//GetInfoCatalogByStandardForm  通过业务标准表查询信息资源目录
 	GetInfoCatalogByStandardForm(ctx context.Context, formID []string) ([]*GetCatalogByStandardFormItem, error)
+
+	GetTemplateDetail(ctx context.Context, id string) (res *TemplateReq, err error)
+
+	GetColumnMapByIds(ctx context.Context, req *GetColumnListByIdsReq) (map[uint64]*ColumnNameInfo, error)
+
+	GetCatalogColumnByViewID(ctx context.Context, id string) ([]*ColumnInfo, error)
 }
 
 type DataPush interface {
@@ -61,14 +67,14 @@ type GetDataCatalogDetailResp struct {
 	UpdateCycle        int32           `json:"update_cycle" binding:"omitempty,min=1,max=9"`               // 更新频率 参考数据字典：GXZQ，1不定时 2实时 3每日 4每周 5每月 6每季度 7每半年 8每年 9其他
 	DataClassify       int32           `json:"data_classify" binding:"required"`                           // 数据分级
 	Description        string          `json:"description" binding:"omitempty,VerifyDescription,max=1000"` // 数据资源目录描述
-	SharedOpenInfo                     //共享开放信息
-	MoreInfo                           //更多信息
-	PublishStatus      string          `json:"publish_status"` // 发布状态
-	PublishAt          int64           `json:"publish_at"`     // 发布时间
-	OnlineStatus       string          `json:"online_status"`  // 上线状态
-	OnlineTime         int64           `json:"online_time"`    // 上线时间
-	CreatedAt          int64           `json:"created_at"`     // 创建时间
-	UpdatedAt          int64           `json:"updated_at"`     // 编辑时间
+	SharedOpenInfo                                                                                         //共享开放信息
+	MoreInfo                                                                                               //更多信息
+	PublishStatus      string          `json:"publish_status"`                                             // 发布状态
+	PublishAt          int64           `json:"publish_at"`                                                 // 发布时间
+	OnlineStatus       string          `json:"online_status"`                                              // 上线状态
+	OnlineTime         int64           `json:"online_time"`                                                // 上线时间
+	CreatedAt          int64           `json:"created_at"`                                                 // 创建时间
+	UpdatedAt          int64           `json:"updated_at"`                                                 // 编辑时间
 }
 type ReportInfo struct {
 	DataDomain            int32  `json:"data_domain" binding:"omitempty,min=1,max=27"`                                              // 数据所属领域
@@ -194,10 +200,10 @@ type MountResource struct {
 	ResourceID   string `json:"resource_id"`   // 挂接资源ID
 	//上报属性
 	SchedulingInfo         // 调度信息
-	RequestFormat  string  `json:"request_format"`  // 服务请求报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
+	RequestFormat  string  `json:"request_format"` // 服务请求报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
 	ResponseFormat string  `json:"response_format"` // 服务响应报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
-	RequestBody    []*Body `json:"request_body"`    // 请求体
-	ResponseBody   []*Body `json:"response_body"`   // 响应体
+	RequestBody    []*Body `json:"request_body"` // 请求体
+	ResponseBody   []*Body `json:"response_body"` // 响应体
 }
 
 type SchedulingInfo struct {
@@ -225,3 +231,50 @@ type GetCatalogByStandardFormItem struct {
 	Code           string `json:"code"`             // 信息类编码
 	BusinessFormID string `json:"business_form_id"` //业务标准表ID
 }
+
+type TemplateReq struct {
+	Name           string         `json:"name" binding:"required,min=1,max=255" example:"xxxx"`                    //理解模板名称
+	Description    string         `json:"description" binding:"TrimSpace,omitempty,lte=300" example:"description"` //理解模板描述
+	TemplateConfig TemplateConfig `json:"template_config" binding:"required"`                                      //理解模板配置
+}
+type TemplateConfig struct {
+	BusinessObject *bool `json:"business_object"  binding:"required"` //业务对象
+
+	//时间维度
+
+	TimeRange              *bool `json:"time_range" binding:"required"`               //时间范围
+	TimeFieldComprehension *bool `json:"time_field_comprehension" binding:"required"` //时间字段理解
+
+	//空间维度
+
+	SpatialRange              *bool `json:"spatial_range" binding:"required"`               //空间范围
+	SpatialFieldComprehension *bool `json:"spatial_field_comprehension" binding:"required"` //空间字段理解
+
+	BusinessSpecialDimension *bool `json:"business_special_dimension" binding:"required"` //业务特殊维度
+	CompoundExpression       *bool `json:"compound_expression" binding:"required"`        //复合表达
+	ServiceRange             *bool `json:"service_range" binding:"required"`              //服务范围
+	ServiceAreas             *bool `json:"service_areas" binding:"required"`              //服务领域
+	FrontSupport             *bool `json:"front_support" binding:"required"`              //正面支撑
+	NegativeSupport          *bool `json:"negative_support" binding:"required"`           //负面支撑
+
+	//业务规则
+
+	ProtectControl *bool `json:"protect_control" binding:"required"` //保护/控制什么
+	PromotePush    *bool `json:"promote_push" binding:"required"`    //促进/推动什么
+}
+
+//region GetColumnListByIds
+
+type GetColumnListByIdsReq struct {
+	IDs []uint64 `json:"ids"` // 信息项id
+}
+type GetColumnListByIdsResp struct {
+	Columns []*ColumnNameInfo `json:"columns"` // 信息项
+}
+type ColumnNameInfo struct {
+	ID            uint64 `json:"id" binding:"required" example:"1"`
+	BusinessName  string `json:"business_name" binding:"required,min=1,max=255" example:"业务名称"`  // 信息项业务名称
+	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255" example:"技术名称"` // 信息项技术名称
+}
+
+//endregion

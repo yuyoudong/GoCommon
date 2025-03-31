@@ -11,14 +11,28 @@ import (
 )
 
 const (
-	WorkOrderNameLengthLimit             = 128
-	WorkOrderDepartmentLengthLimit       = 512
-	WorkOrderTaskExecutionCountLimit     = math.MaxUint32
+	// 工单任务名称的长度限制
+	WorkOrderNameLengthLimit = 128
+	// 工单任务所属部门的长度限制
+	WorkOrderDepartmentLengthLimit = 512
+	// 工单任务执行次数的限制
+	WorkOrderTaskExecutionCountLimit = math.MaxUint32
+	// 工单任务采集数量的限制
 	WorkOrderTaskCollectionQuantityLimit = math.MaxUint32
+	// 工单任务数据源名称的长度限制
+	WorkOrderTaskDatasourceLengthLimit = 128
+	// 工单任务数据表的长度限制
+	WorkOrderTaskDataTableLengthLimit = 128
+	// 工单任务业务标准表的长度限制
+	WorkOrderTaskBusinessStandardTableLengthLimit = 128
+	// 工单任务的长度限制
+	WorkOrderTaskReasonLengthLimit = 512
 )
 
 var supportedWorkOrderTaskStatuses = sets.New(
+	task_center_v1.WorkOrderTaskRunning,
 	task_center_v1.WorkOrderTaskCompleted,
+	task_center_v1.WorkOrderTaskFailed,
 )
 
 // ValidateWorkOrderTaskCreate 验证工单任务，创建
@@ -41,9 +55,13 @@ func ValidateWorkOrderTaskCreate(task *task_center_v1.WorkOrderTask, fldPath *fi
 	if task.CollectionQuantity > WorkOrderTaskCollectionQuantityLimit {
 		allErrs = append(allErrs, field.Invalid(fldPath.Child("collection_quantity"), task.CollectionQuantity, fmt.Sprintf("不能超过 %d", WorkOrderTaskCollectionQuantityLimit)))
 	}
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.Datasource, fldPath.Child("datasource"), &validation.UTF8EncodedStringValidationOptions{AllowEmpty: true, LengthLimit: WorkOrderTaskDatasourceLengthLimit})...)
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.DataTable, fldPath.Child("data_table"), &validation.UTF8EncodedStringValidationOptions{AllowEmpty: true, LengthLimit: WorkOrderTaskDataTableLengthLimit})...)
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.BusinessStandardTable, fldPath.Child("business_standard_table"), &validation.UTF8EncodedStringValidationOptions{AllowEmpty: true, LengthLimit: WorkOrderTaskBusinessStandardTableLengthLimit})...)
 	if task.Status != "" {
 		allErrs = append(allErrs, field.Forbidden(fldPath.Child("status"), ""))
 	}
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.Reason, fldPath.Child("reason"), &validation.UTF8EncodedStringValidationOptions{LengthLimit: WorkOrderTaskReasonLengthLimit})...)
 	return
 }
 
@@ -65,8 +83,12 @@ func ValidateWorkOrderTaskUpdate(task *task_center_v1.WorkOrderTask, fldPath *fi
 	if task.CollectionQuantity > WorkOrderTaskCollectionQuantityLimit {
 		allErrs = append(allErrs, field.Invalid(fldPath.Child("collection_quantity"), task.CollectionQuantity, fmt.Sprintf("不能超过 %d", WorkOrderTaskCollectionQuantityLimit)))
 	}
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.Datasource, fldPath.Child("datasource"), &validation.UTF8EncodedStringValidationOptions{LengthLimit: WorkOrderTaskDatasourceLengthLimit})...)
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.DataTable, fldPath.Child("data_table"), &validation.UTF8EncodedStringValidationOptions{LengthLimit: WorkOrderTaskDataTableLengthLimit})...)
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.BusinessStandardTable, fldPath.Child("business_standard_table"), &validation.UTF8EncodedStringValidationOptions{LengthLimit: WorkOrderTaskBusinessStandardTableLengthLimit})...)
 	if !supportedWorkOrderTaskStatuses.Has(task.Status) {
 		allErrs = append(allErrs, field.NotSupported(fldPath.Child("status"), task.Status, sets.List(supportedWorkOrderTaskStatuses)))
 	}
+	allErrs = append(allErrs, validation.ValidateUTF8EncodedString(task.Reason, fldPath.Child("reason"), &validation.UTF8EncodedStringValidationOptions{LengthLimit: WorkOrderTaskReasonLengthLimit})...)
 	return
 }

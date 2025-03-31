@@ -132,6 +132,21 @@ const (
 	FrontEndProcessorsOverview Resource = 78
 
 	AddressBook Resource = 79 // 通讯录管理
+
+	SecurityManagement Resource = 80 // 安全管理
+
+	// 供需对接 - 申请清单
+	FrontEndRequireList Resource = 81
+	// 供需对接 - 分析
+	FrontEndRequirAnalysis Resource = 82
+	// 供需对接 - 资源确认
+	FrontEndRequirConfirm Resource = 83
+	// 供需对接 - 实施
+	FrontEndRequirImplement Resource = 84
+	// 供需对接 - 审核
+	FrontEndRequirAudit Resource = 85
+
+	ShareApplication Resource = 86 // 共享申请
 )
 
 func (i Resource) ToInt32() int32 {

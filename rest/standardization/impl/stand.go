@@ -118,3 +118,34 @@ func (s StandardizationDriven) DeleteStandFile(ctx context.Context, standFileID 
 	}
 	return nil
 }
+
+func (s *StandardizationDriven) GetStandardRule(ctx context.Context, ids []string) (data map[string]driven.RuleResp, err error) {
+	errorMsg := "DrivenStandardizationRepo GetStandardRule "
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/rule/queryByIds", s.baseURL)
+	bodyReq := map[string][]string{
+		"ids": ids,
+	}
+	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
+	}
+	if statusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK(errorMsg, statusCode, body)
+	}
+
+	var standardDetail driven.StandardRuleResp
+	err = jsoniter.Unmarshal(body, &standardDetail)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return data, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
+	}
+	data = make(map[string]driven.RuleResp)
+	// standardDetail to map[string]standardizationbackend.RuleResp
+	for _, preRule := range standardDetail.Data {
+		data[preRule.ID] = preRule
+	}
+	return
+
+}

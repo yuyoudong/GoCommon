@@ -19,6 +19,21 @@ type Driven interface {
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
+	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
+	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
+	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
+	FormViewExplore
+	InternalFormView
+}
+
+// FormViewExplore 原数据视图探查相关
+type FormViewExplore interface {
+	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
+	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
+	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+}
+type InternalFormView interface {
+	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
 }
 
 // region DeleteRelated
@@ -169,6 +184,13 @@ type GetFormViewDetailsRes struct {
 	CreatedByUser         string `json:"created_by"`               // 创建人
 	UpdatedAt             int64  `json:"updated_at"`               // 编辑时间
 	UpdatedByUser         string `json:"updated_by"`               // 编辑人
+
+	Sheet            string `json:"sheet"`               // sheet页,逗号分隔
+	StartCell        string `json:"start_cell"`          // 起始单元格
+	EndCell          string `json:"end_cell"`            // 结束单元格
+	HasHeaders       bool   `json:"has_headers"`         // 是否首行作为列名
+	SheetAsNewColumn bool   `json:"sheet_as_new_column"` // 是否将sheet作为新列
+	ExcelFileName    string `json:"excel_file_name"`     // excel文件名
 }
 
 type GetFieldsRes struct {
@@ -255,6 +277,110 @@ type ViewBasicInfo struct {
 	DatasourceId       string      `json:"datasource_id"`
 	PublishAt          interface{} `json:"publish_at"`
 	EditStatus         int         `json:"edit_status"`
+}
+
+//endregion
+
+//region GetViewInfoReq
+
+type GetViewInfoReq struct {
+	IDs []string `json:"ids" form:"ids" binding:"required"` // 视图id
+}
+
+type GetViewInfoResp struct {
+	Entries []*ViewInfo `json:"entries" binding:"omitempty"` // 逻辑视图列表
+}
+
+type ViewInfo struct {
+	ID                    string `json:"id"`                       // ID
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	Type                  string `json:"type"`                     // 视图类型
+	DatasourceName        string `json:"datasource_name"`          // 数据源名称
+	Description           string `json:"description"`              // 描述
+	DepartmentID          string `json:"department_id"`            // 所属部门id
+	Department            string `json:"department"`               // 所属部门
+	DepartmentPath        string `json:"department_path"`          // 所属部门路径
+	IsAuditRuleConfigured bool   `json:"is_audit_rule_configured"` // 是否已配置稽核规则
+}
+
+//endregion
+
+// region pre-view
+
+type DataPreviewReq struct {
+	FormViewId  string    `json:"form_view_id" form:"form_view_id" binding:"required,uuid" example:"88f78432-ee4e-43df-804c-4ccc4ff17f15"` // 逻辑视图id
+	Fields      []string  `json:"fields" form:"fields" binding:"required,dive,uuid"`                                                       // 输出字段
+	Direction   string    `json:"direction" form:"direction,default=desc" binding:"omitempty,oneof=asc desc" default:"desc"`               // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
+	SortFieldId string    `json:"sort_field_id" form:"sort_field_id" binding:"omitempty,uuid"`                                             // 排序字段id
+	Filters     []*Member `json:"filters" form:"filters" binding:"omitempty,dive"`                                                         // 过滤规则
+	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
+	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
+	Configs     string    `json:"configs" form:"configs" binding:"omitempty" default:""`
+}
+
+type Member struct {
+	FieldObjV1        // 字段对象
+	Operator   string `json:"operator" form:"field_id" binding:"required"` // 限定条件
+	Value      string `json:"value" form:"value"`                          // 限定比较值
+}
+
+type FieldObjV1 struct {
+	ID       string `json:"id" form:"id" binding:"omitempty,uuid" example:"0130dc92-2660-44dd-8de8-171d1ef125aa"` // 字段ID
+	Name     string `json:"name" form:"name" binding:"omitempty,VerifyName255NoSpace"`                            // 字段名称
+	NameEn   string `json:"name_en" form:"name_en" binding:"omitempty,VerifyName255NoSpace"`                      // 原字段名称
+	DataType string `json:"data_type" form:"data_type" binding:"omitempty"`                                       // 字段类型
+}
+
+type DataPreviewResp struct {
+	FetchDataRes
+}
+
+type FetchDataRes struct {
+	TotalCount int       `json:"total_count"`
+	Columns    []*Column `json:"columns"`
+	Data       [][]any   `json:"data"`
+}
+type Column struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+// endregion
+
+// region GetViewListByTechnicalNameInMultiDatasource
+
+var GetViewListByTechnicalNameInMultiDatasourceUrl = "/api/internal/data-view/v1/datasource/form-view/te-name"
+
+type GetViewListByTechnicalNameInMultiDatasourceReq struct {
+	Datasource []*GetViewListDatasource `json:"datasource"`
+}
+type GetViewListDatasource struct {
+	DatasourceID  string   `json:"datasource_id"`
+	TechnicalName []string `json:"technical_name"`
+}
+type GetViewListByTechnicalNameInMultiDatasourceRes struct {
+	FormViews []*FormView `json:"form_views"`
+}
+
+type FormView struct {
+	ID                    string `json:"id"`                       // 逻辑视图uuid
+	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
+	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	BusinessName          string `json:"business_name"`            // 表业务名称
+	Type                  string `json:"type"`                     // 逻辑视图来源
+	DatasourceId          string `json:"datasource_id"`            // 数据源id
+	Datasource            string `json:"datasource"`               // 数据源
+	DatasourceType        string `json:"datasource_type"`          // 数据源类型
+	DatasourceCatalogName string `json:"datasource_catalog_name"`  // 数据源catalog
+	Status                string `json:"status"`                   // 逻辑视图状态\扫描结果
+	PublishAt             int64  `json:"publish_at"`               // 发布时间
+	OnlineTime            int64  `json:"online_time"`              // 上线时间
+	OnlineStatus          string `json:"online_status"`            // 上线状态
+	AuditAdvice           string `json:"audit_advice"`             // 审核意见，仅驳回时有用
+	EditStatus            string `json:"edit_status"`              // 内容状态
+	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
 }
 
 //endregion

@@ -10,6 +10,7 @@ type Driven interface {
 	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
 	// 删除标准文件
 	DeleteStandFile(ctx context.Context, standFileID string) error
+	GetStandardRule(ctx context.Context, ids []string) (data map[string]RuleResp, err error) //编码规则ids批量获取编码规则信息
 }
 
 const (
@@ -33,6 +34,7 @@ type DataResp struct {
 	DataPrecision *int   `json:"data_precision"` // 数据精度
 	DataRange     string `json:"data_range"`     // 值域
 	StdType       int    `json:"std_type"`       // 制定依据
+	StdTypeName   string `json:"std_type_name"`
 	State         string `json:"state"`
 	Deleted       bool   `json:"deleted"`
 	DictID        string `json:"dict_id"`      // 码表id
@@ -40,6 +42,8 @@ type DataResp struct {
 	DictNameEN    string `json:"dict_name_en"` // 码表英文名称
 	DictState     string `json:"dict_state"`   // 码表状态
 	DictDeleted   bool   `json:"dict_deleted"` // 码表状态
+	RuleID        string `json:"rule_id"`      // 编码规则id
+	RuleName      string `json:"rule_name"`    // 编码规则中文名称
 
 }
 
@@ -52,6 +56,20 @@ type StandardDictResp struct {
 type DictResp struct {
 	ID      string `json:"id"`
 	NameZh  string `json:"ch_name"`
+	NameEN  string `json:"en_name"`
+	State   string `json:"state"`
+	Deleted bool   `json:"deleted"`
+}
+
+type StandardRuleResp struct {
+	Code        string     `json:"code"`
+	Description string     `json:"description"`
+	Data        []RuleResp `json:"data"`
+}
+
+type RuleResp struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
 	State   string `json:"state"`
 	Deleted bool   `json:"deleted"`
 }

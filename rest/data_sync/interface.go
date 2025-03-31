@@ -24,17 +24,17 @@ type CollectingModel interface {
 }
 
 type ProcessingModel interface {
-	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
-	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) error
-	DeleteProcessingModel(ctx context.Context, id string) (string, error)
+	CreateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) (CsCommonResp[any], error)
+	UpdateProcessingModel(ctx context.Context, id string, model *ProcessModelCUReq) (CsCommonResp[any], error)
+	DeleteProcessingModel(ctx context.Context, id string) (CsCommonResp[any], error)
 }
 
 type SchedulePlan interface {
-	CreateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
-	UpdateWorkflow(ctx context.Context, id string, plan *WorkflowReq) error
-	DeleteWorkflow(ctx context.Context, id string) (string, error)
-	UpdateWorkflowOnline(ctx context.Context, workflowOnline *WorkflowOnline) error
-	UpdateWorkflowTimer(ctx context.Context, workflowOnline *WorkflowTimer) error
+	CreateWorkflow(ctx context.Context, id string, plan *WorkflowReq) (CsCommonResp[any], error)
+	UpdateWorkflow(ctx context.Context, id string, plan *WorkflowReq) (CsCommonResp[any], error)
+	DeleteWorkflow(ctx context.Context, id string) (CsCommonResp[any], error)
+	UpdateWorkflowOnline(ctx context.Context, workflowOnline *WorkflowOnline) (CsCommonResp[any], error)
+	UpdateWorkflowTimer(ctx context.Context, workflowOnline *WorkflowTimer) (CsCommonResp[any], error)
 }
 type ModelTask interface {
 	Run(ctx context.Context, mid string) error
@@ -120,12 +120,14 @@ type WorkflowTimer struct {
 }
 
 type TaskLogReq struct {
-	Offset    int    `query:"offset"`
-	Limit     int    `query:"limit"`
-	Direction string `query:"direction"`
-	Sort      string `query:"sort"`
-	Step      string `query:"step"`
-	ModelUUID string `query:"model_uuid"`
+	Offset          int    `query:"offset"`
+	Limit           int    `query:"limit"`
+	Direction       string `query:"direction"`
+	Sort            string `query:"sort"`
+	Step            string `query:"step"`
+	Status          string `query:"status"`          //执行状态，SUCCESS FAILURE RUNNING_EXECUTION
+	ScheduleExecute string `query:"scheduleExecute"` //执行方式，手动执行还是自动执行
+	ModelUUID       string `query:"model_uuid"`
 }
 
 type TaskLogDetail struct {

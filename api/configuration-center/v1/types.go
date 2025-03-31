@@ -342,21 +342,21 @@ type FrontEndProcessorListOptions struct {
 // 概览
 type FrontEndProcessorsOverview struct {
 	// 已分配的数量
-	AllocatedCount int `json:"allocated_count,omitempty"`
+	AllocatedCount int `json:"allocated_count"`
 	// 使用中的数量
-	InUseCount int `json:"in_use_count,omitempty"`
+	InUseCount int `json:"in_use_count"`
 	// 已回收的数量
-	ReclaimedCount int `json:"reclaimed_count,omitempty"`
+	ReclaimedCount int `json:"reclaimed_count"`
 	// 总数量
-	TotalCount int `json:"total_count,omitempty"`
+	TotalCount int `json:"total_count"`
 
 	// 近一年，每个月使用中的前置机新增数量
-	LastYearInUse []int `json:"last_year_in_use,omitempty"`
+	LastYearInUse []int `json:"last_year_in_use"`
 	// 近一年，每个月新增回收的前置机数量
-	LastYearReclaimed []int `json:"last_year_reclaimed,omitempty"`
+	LastYearReclaimed []int `json:"last_year_reclaimed"`
 
 	// 部门的前置机数量 TOP 15
-	DepartmentsTOP15 []DepartmentNameFrontEndProcessorCount `json:"departments_top_15,omitempty"`
+	DepartmentsTOP15 []DepartmentNameFrontEndProcessorCount `json:"departments_top_15"`
 }
 
 // 部门及属其前置机数量

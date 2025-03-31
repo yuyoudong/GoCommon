@@ -5,10 +5,12 @@ import (
 	configuration_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	data_application_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service/impl"
 	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
+	demand_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/demand_management/impl"
 	hydra_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
 	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
 	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
+	points_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/points_management/impl"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
 	"github.com/google/wire"
@@ -26,4 +28,6 @@ var Set = wire.NewSet(
 	sailor_impl.NewSailorDriven,
 	label_impl.NewBigDataDriven,
 	task_center.NewDriven,
+	points_management_impl.NewPointsEventPubRepoImpl,
+	demand_management_impl.NewDemandManagementDriven,
 )

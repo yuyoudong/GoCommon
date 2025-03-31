@@ -41,7 +41,7 @@ type SyncModelCheckField struct {
 }
 
 type UpdateReq struct {
-	ID                  uint64 `json:"id" uri:"id" query:"id" binding:"required"`
+	ID                  string `json:"id"`
 	Name                string `json:"name" binding:"required,TrimSpace,max=128"`         // 数据推送模型名称
 	Description         string `json:"description" binding:"TrimSpace,omitempty,max=300"` // 描述
 	ResponsiblePersonID string `json:"responsible_person_id" binding:"required,uuid"`     // 责任人ID
@@ -50,7 +50,7 @@ type UpdateReq struct {
 	SourceCatalogID    string                 `json:"source_catalog_id" binding:"required"`                // 来源视图编目的数据目录ID，冗余字段
 	TargetDatasourceID string                 `json:"target_datasource_id" binding:"required,uuid"`        // 数据源（目标端）
 	TargetTableID      string                 `json:"target_table_id" binding:"omitempty,uuid"`            // 目标表ID，视图的ID
-	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`          // 目标表在本次推送是否存在，0不存在，1存在
+	TargetTableExists  *bool                  `json:"target_table_exists" binding:"required"`              // 目标表在本次推送是否存在，0不存在，1存在
 	TargetTableName    string                 `json:"target_table_name"  binding:"required,max=255"`       // 目标表名称
 	SyncModelFields    []*SyncModelCheckField `json:"sync_model_fields" binding:"required,min=1,dive"`     // 同步模型选定的字段
 	FilterCondition    string                 `json:"filter_condition"   binding:"omitempty"`              // 过滤表达式，SQL后面的where条件
@@ -68,12 +68,14 @@ type UpdateReq struct {
 }
 
 type TaskExecuteHistoryReq struct {
-	Direction *string `query:"direction" binding:"oneof=asc desc" default:"desc"`             // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
-	Sort      *string `query:"sort" binding:"oneof=start_time end_time" default:"updated_at"` // 排序类型，枚举：updated_at：按更新时间排序。默认按创建时间排序
-	Offset    *int    `query:"offset" binding:"min=1" default:"1" example:"1"`                // 页码，默认1
-	Limit     *int    `query:"limit" binding:"min=0,max=2000" default:"10" example:"2"`       // 每页大小，默认10 limit=0不分页
-	Step      string  `query:"step"  binding:"omitempty"`                                     //执行的,参考采集加工，传的是insert
-	ModelUUID string  `query:"model_uuid" binding:"required"`                                 //推送模型的ID
+	Direction       string `query:"direction" binding:"oneof=asc desc" default:"desc"`             // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
+	Sort            string `query:"sort" binding:"oneof=start_time end_time" default:"updated_at"` // 排序类型，枚举：updated_at：按更新时间排序。默认按创建时间排序
+	Offset          int    `query:"offset" binding:"min=1" default:"1" example:"1"`                // 页码，默认1
+	Limit           int    `query:"limit" binding:"min=0,max=2000" default:"10" example:"2"`       // 每页大小，默认10 limit=0不分页
+	Step            string `query:"step"  binding:"omitempty"`                                     //执行的,参考采集加工，传的是insert
+	Status          string `query:"status"`                                                        //执行状态，SUCCESS FAILURE RUNNING_EXECUTION
+	ScheduleExecute string `query:"scheduleExecute"`                                               //执行方式，手动执行还是自动执行
+	ModelUUID       string `query:"model_uuid" binding:"required"`                                 //推送模型的ID
 }
 
 type TaskLogInfo struct {

@@ -90,3 +90,10 @@ func (d *driven) DeleteExcludeFiles(ctx context.Context, req *basic_bigdata_serv
 	_, err = base.Call[any](ctx, d.httpClient, http.MethodDelete, url, nil)
 	return
 }
+
+// 下载文件
+func (d *driven) PreviewPdfHref(ctx context.Context, req *basic_bigdata_service.PreviewPdfReq) (res *basic_bigdata_service.PreviewPdfResp, err error) {
+	url := fmt.Sprintf("%s/api/internal/basic-bigdata-service/v1/file-management/preview-pdf-href?id=%s&preview_id=%s", d.baseURL, req.ID, req.PreviewID)
+	res, err = base.Call[*basic_bigdata_service.PreviewPdfResp](ctx, d.httpClient, http.MethodGet, url, req)
+	return
+}
