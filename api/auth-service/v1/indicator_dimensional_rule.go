@@ -31,6 +31,10 @@ type IndicatorDimensionalRuleListOptions struct {
 	meta_v1.ListOptions
 	// 未指定且非空时返回属于指定指标的维度规则
 	IndicatorID int `json:"indicator_id,omitempty"`
+	// 排序的依据,为空时不排序
+	Sort IndicatorDimensionalRuleSort `form:"sort" json:"sort,omitempty"`
+	// 排序的方向
+	Direction meta_v1.Direction `form:"direction,default=asc" json:"direction,omitempty"`
 }
 
 func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, error) {
@@ -41,6 +45,12 @@ func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, err
 
 	if opts.IndicatorID != 0 {
 		q.Set("indicator_id", strconv.Itoa(opts.IndicatorID))
+	}
+	if opts.Sort != "" {
+		q.Set("sort", string(opts.Sort))
+	}
+	if opts.Direction != "" {
+		q.Set("direction", string(opts.Direction))
 	}
 
 	return q, nil
@@ -58,6 +68,12 @@ func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values)
 				if opts.IndicatorID, err = strconv.Atoi(v); err != nil {
 					return
 				}
+			// 指标维度规则的排序依据
+			case "sort":
+				opts.Sort = IndicatorDimensionalRuleSort(v)
+			// 排序的方向
+			case "direction":
+				opts.Direction = meta_v1.Direction(v)
 			default:
 				continue
 			}
@@ -65,3 +81,13 @@ func (opts *IndicatorDimensionalRuleListOptions) UnmarshalQuery(data url.Values)
 	}
 	return
 }
+
+// IndicatorDimensionalRuleSort 定义指标维度规则的排序依据
+type IndicatorDimensionalRuleSort string
+
+const (
+	// 根据当前用户指标维度规则是否拥有权限排序。升序：无权限在前，有权限
+	// 在后。降序：有权限在前，无权限在后。拥有 read 权限即为有权
+	// 限
+	IndicatorDimensionalRuleSortIsAuthorized IndicatorDimensionalRuleSort = "is_authorized"
+)

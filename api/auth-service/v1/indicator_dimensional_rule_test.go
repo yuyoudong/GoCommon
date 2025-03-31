@@ -10,6 +10,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 func TestIndicatorDimensionalRuleSpec_MarshalJSON(t *testing.T) {
@@ -93,6 +95,19 @@ func TestIndicatorDimensionalRuleListOptions_UnmarshalQuery(t *testing.T) {
 			name:    "invalid indicator id",
 			data:    url.Values{"indicator_id": []string{"xxxx"}},
 			wantErr: require.Error,
+		},
+		{
+			name: "sort",
+			data: url.Values{"sort": []string{"is_authorized"}, "direction": []string{"desc"}},
+			want: IndicatorDimensionalRuleListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Sort:      string(IndicatorDimensionalRuleSortIsAuthorized),
+					Direction: meta_v1.Descending,
+				},
+				Sort:      IndicatorDimensionalRuleSortIsAuthorized,
+				Direction: meta_v1.Descending,
+			},
+			wantErr: require.NoError,
 		},
 	}
 	for _, tt := range tests {
