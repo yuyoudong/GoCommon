@@ -54,3 +54,13 @@ func (d *DrivenImpl) GetWorkOrderList(ctx context.Context, req *driven.GetWorkOr
 	}
 	return
 }
+
+func (d *DrivenImpl) GetProjectModels(ctx context.Context, id string) (data *driven.ProjectModelInfo, err error) {
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/projects/%s/process", d.baseURL, id)
+	log.Infof("task_center Driven GetProjectModels url:%s \n", urlStr)
+	data, err = base.GET[*driven.ProjectModelInfo](ctx, d.httpClient, urlStr, nil)
+	if err != nil {
+		return nil, err
+	}
+	return data, nil
+}

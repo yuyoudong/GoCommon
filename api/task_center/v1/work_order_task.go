@@ -35,6 +35,11 @@ type WorkOrderTask struct {
 	// 适用工单类型：
 	//  1. 数据归集
 	CollectionQuantity int `json:"collection_quantity,omitempty"`
+	// 数据源ID
+	//
+	// 适用工单类型：
+	//  1. 数据融合
+	DatasourceID string `json:"datasource_id,omitempty"`
 	// 数据源， 数据源的名称，最大长度 128
 	//
 	// 适用工单类型：

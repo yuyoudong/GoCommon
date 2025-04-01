@@ -21,6 +21,17 @@ func (t *Time) DeepCopyInto(out *Time) {
 	*out = *t
 }
 
+// DeepCopy is an deep-copy function , copying the receiver, creating a new
+// Time.
+func (t *Time) DeepCopy() *Time {
+	if t == nil {
+		return nil
+	}
+	out := new(Time)
+	t.DeepCopyInto(out)
+	return out
+}
+
 // NewTime returns a wrapped instance of the provided time
 func NewTime(time time.Time) Time {
 	return Time{time}
