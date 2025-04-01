@@ -32,4 +32,6 @@ const (
 	ObjectSubView ObjectType = "sub_view"
 	// 指标
 	ObjectIndicator ObjectType = "indicator"
+	// 指标维度规则
+	ObjectIndicatorDimensionalRule ObjectType = "indicator_dimensional_rule"
 )

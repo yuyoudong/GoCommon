@@ -19,9 +19,11 @@ var supportedSubjectTypeObjectTypeBindings = sets.New(
 	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectAPI},
 	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectDataView},
 	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectIndicator},
+	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectIndicatorDimensionalRule},
 	subjectTypeObjectTypeBinding{v1.SubjectAPP, v1.ObjectSubView},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectDataView},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectIndicator},
+	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectIndicatorDimensionalRule},
 	subjectTypeObjectTypeBinding{v1.SubjectUser, v1.ObjectSubView},
 )
 
