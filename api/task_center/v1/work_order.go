@@ -6,6 +6,8 @@ import (
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
+//go:generate protoc --go_out=. --go_opt=paths=source_relative work_order.proto
+
 // 工单
 type WorkOrder struct {
 	// ID
@@ -48,7 +50,7 @@ const (
 	// 数据理解
 	WorkOrderDataComprehension WorkOrderType = "data_comprehension"
 	// 数据归集
-	WorkOrderDataAggregation WorkOrderType = "data_comprehension"
+	WorkOrderDataAggregation WorkOrderType = "data_aggregation"
 	// 数据质量
 	WorkOrderDataQuality WorkOrderType = "data_quality"
 )
