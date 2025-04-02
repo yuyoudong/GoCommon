@@ -79,9 +79,29 @@ message DataAggregationDetail {
 message DataComprehensionDetail {}
 
 // 工单内容：数据融合
-//
-// TODO: 待定义
-message DataFusionDetail {}
+message DataFusionDetail {
+    string table_name =1;
+    repeated FusionField fields =2;
+}
+message FusionField  {
+    string c_name =1;
+    string e_name =2;
+    optional string standard_id =3;
+    optional string code_table_id =4;
+    optional string code_rule_id =5;
+    optional string data_range =6;
+    optional int32 data_type =7;
+    optional int32 data_length =8;
+    optional int32 data_accuracy =9;
+    optional bool primary_key =10;
+    optional bool is_required =11;
+    optional bool is_increment =12;
+    optional bool is_standard =13;
+    string field_relationship =14;
+    optional string catalog_id =15;
+    optional string info_item_id =16;
+    optional string index =17;
+}
 
 // 工单内容：数据质量
 //
