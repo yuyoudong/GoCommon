@@ -303,6 +303,7 @@ type ViewInfo struct {
 	Department            string `json:"department"`               // 所属部门
 	DepartmentPath        string `json:"department_path"`          // 所属部门路径
 	IsAuditRuleConfigured bool   `json:"is_audit_rule_configured"` // 是否已配置稽核规则
+	Status                string `json:"status"`                   // 逻辑视图状态\扫描结果
 }
 
 //endregion
