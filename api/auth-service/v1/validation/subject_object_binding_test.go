@@ -46,6 +46,10 @@ func TestValidateSubjectTypeAndObjectType(t *testing.T) {
 		},
 		{
 			st: v1.SubjectUser,
+			ot: v1.ObjectIndicatorDimensionalRule,
+		},
+		{
+			st: v1.SubjectUser,
 			ot: v1.ObjectSubView,
 		},
 		{
@@ -59,6 +63,10 @@ func TestValidateSubjectTypeAndObjectType(t *testing.T) {
 		{
 			st: v1.SubjectAPP,
 			ot: v1.ObjectIndicator,
+		},
+		{
+			st: v1.SubjectAPP,
+			ot: v1.ObjectIndicatorDimensionalRule,
 		},
 		{
 			st: v1.SubjectAPP,

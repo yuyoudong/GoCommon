@@ -4,6 +4,7 @@ import "github.com/google/uuid"
 
 // 元数据
 type Metadata struct {
+	// ID
 	ID uuid.UUID `json:"id,omitempty"`
 	// 创建时间
 	CreatedAt Time `json:"created_at,omitempty"`

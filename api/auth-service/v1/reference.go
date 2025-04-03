@@ -8,6 +8,8 @@ type ReferenceSource struct {
 	Department *DepartmentSource `json:"department,omitempty"`
 	// user 代表引用的用户
 	User *UserSource `json:"user,omitempty"`
+	// IndicatorDimensionalRule 代表指标维度规则
+	IndicatorDimensionalRule *IndicatorDimensionalRule `json:"indicator_dimensional_rule,omitempty"`
 }
 
 // ApplicationSource 定义引用的应用

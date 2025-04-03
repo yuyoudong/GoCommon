@@ -11,6 +11,7 @@ var supportedObjectTypes = sets.New(
 	v1.ObjectAPI,
 	v1.ObjectDataView,
 	v1.ObjectIndicator,
+	v1.ObjectIndicatorDimensionalRule,
 	v1.ObjectSubView,
 )
 
