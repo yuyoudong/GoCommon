@@ -1,0 +1,20 @@
+package grpc
+
+import (
+	"google.golang.org/grpc"
+
+	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/grpc/task_center/v1"
+)
+
+type Client struct {
+	conn grpc.ClientConnInterface
+}
+
+// TaskCenterV1 implements Interface.
+func (c *Client) TaskCenterV1() task_center_v1.Interface {
+	return task_center_v1.New(c.conn)
+}
+
+// WorkOrder implements Interface.
+
+var _ Interface = &Client{}
