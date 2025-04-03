@@ -47,6 +47,12 @@ message WorkOrderApprovedEvent {
 
 // 工单内容：数据归集
 message DataAggregationDetail {
+    // 归集资源列表
+    repeated DataAggregationResource resources = 1;
+}
+
+// 工单内容：数据归集 - 归集资源
+message DataAggregationResource {
     // 逻辑视图 ID，即来源表 ID
     string dataViewID = 1;
     // 数据源 ID，即来源表所属的数据源 ID

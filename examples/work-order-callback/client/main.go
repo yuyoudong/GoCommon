@@ -38,11 +38,22 @@ func main() {
 		Description:    "DESCRIPTION",
 		Detail: &pb.WorkOrderApprovedEvent_DataAggregation{
 			DataAggregation: &pb.DataAggregationDetail{
-				DataViewID:         "DATA VIEW ID",
-				DatasourceID:       "DATASOURCE ID",
-				TargetDatasourceID: "TARGET DATASOURCE ID",
-				CollectionMethod:   "COLLECTION METHOD",
-				SyncFrequency:      "SYNC FREQUENCY",
+				Resources: []*pb.DataAggregationResource{
+					{
+						DataViewID:         "DATA VIEW ID 0000",
+						DatasourceID:       "DATASOURCE ID 0000",
+						TargetDatasourceID: "TARGET DATASOURCE ID 0000",
+						CollectionMethod:   "COLLECTION METHOD 0000",
+						SyncFrequency:      "SYNC FREQUENCY 0000",
+					},
+					{
+						DataViewID:         "DATA VIEW ID 1111",
+						DatasourceID:       "DATASOURCE ID 1111",
+						TargetDatasourceID: "TARGET DATASOURCE ID 1111",
+						CollectionMethod:   "COLLECTION METHOD 1111",
+						SyncFrequency:      "SYNC FREQUENCY 1111",
+					},
+				},
 			},
 		},
 	}

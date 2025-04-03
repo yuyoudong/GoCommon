@@ -6,8 +6,6 @@ import (
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
-//go:generate protoc --go_out=. --go_opt=paths=source_relative work_order.proto
-
 // 工单
 type WorkOrder struct {
 	// ID
