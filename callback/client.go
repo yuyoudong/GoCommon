@@ -1,9 +1,9 @@
-package grpc
+package callback
 
 import (
 	"google.golang.org/grpc"
 
-	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/grpc/task_center/v1"
+	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/task_center/v1"
 )
 
 type Client struct {
