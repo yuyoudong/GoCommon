@@ -10,6 +10,11 @@ type Client struct {
 	conn grpc.ClientConnInterface
 }
 
+// New 创建回调客户端
+func New(conn grpc.ClientConnInterface) *Client {
+	return &Client{conn: conn}
+}
+
 // TaskCenterV1 implements Interface.
 func (c *Client) TaskCenterV1() task_center_v1.Interface {
 	return task_center_v1.New(c.conn)
