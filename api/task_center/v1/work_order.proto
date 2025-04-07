@@ -16,6 +16,8 @@ service WorkOrderCallbackService {
 message WorkOrderApprovedEvent {
     // 工单 ID
     string id = 1;
+    // 工单名称
+    string name = 2;
     // 工单类型
     //
     //  | Value             | Description |
@@ -25,23 +27,23 @@ message WorkOrderApprovedEvent {
     //  | DataFusion        | 数据融合    |
     //  | DataQuality       | 数据质量    |
     //  | DataQualityAudit  | 数据稽核    |
-    string type = 2;
+    string type = 3;
     // 工单责任人 ID
-    string responsibleUID  = 3;
+    string responsibleUID  = 4;
     // 工单描述
-    string description = 4;
+    string description = 5;
     // 工单内容，各种类型s类型的工单有不同的内容
     oneof detail {
         // 数据归集
-        DataAggregationDetail dataAggregation = 5;
+        DataAggregationDetail dataAggregation = 6;
         // 数据理解
-        DataComprehensionDetail dataComprehension = 6;
+        DataComprehensionDetail dataComprehension = 7;
         // 数据融合
-        DataFusionDetail dataFusion = 7;
+        DataFusionDetail dataFusion = 8;
         // 数据质量
-        DataQualityDetail dataQuality = 8;
+        DataQualityDetail dataQuality = 9;
         // 数据质量稽核
-        DataQualityAuditDetail dataQualityAudit = 9;
+        DataQualityAuditDetail dataQualityAudit = 10;
     }
 }
 
