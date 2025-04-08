@@ -108,7 +108,7 @@ message FusionField  {
     string field_relationship =14;
     optional string catalog_id =15;
     optional string info_item_id =16;
-    optional string index =17;
+    optional int32 index =17;
 }
 
 // 工单内容：数据质量
