@@ -10,6 +10,8 @@ import (
 type WorkOrderTask struct {
 	// ID，格式 UUID v7
 	ID string `json:"id,omitempty"`
+	// 第三方平台的 ID
+	ThirdPartyID string `json:"third_party_id,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.Time `json:"created_at,omitempty"`
 	// 更新时间
