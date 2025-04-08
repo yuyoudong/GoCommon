@@ -57,6 +57,8 @@ type WorkOrderTaskDetailAggregationInventoryDetail struct {
 	TargetID string `json:"target_id,omitempty"`
 	// 目标表名称，如果可以根据目标表 ID 查询名称，创建、更新任务时可以不需要这个字段
 	TargetName string `json:"target_name,omitempty"`
+	// 归集数量，代表这个任务中归集的数据的数量
+	Count int `json:"count,omitempty"`
 }
 
 // 数据理解工单的任务详情
