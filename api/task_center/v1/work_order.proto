@@ -117,6 +117,18 @@ message FusionField  {
 message DataQualityDetail {}
 
 // 工单内容：数据质量稽核
-//
-// TODO: 待定义
-message DataQualityAuditDetail {}
+message DataQualityAuditDetail {
+    // 规则信息列表
+    repeated DataQualityRuleResource resources = 1;
+}
+
+// 工单内容：数据质量稽核 - 规则资源
+message DataQualityRuleResource {
+    string form_view_id =1;
+    string field_id =2;
+    string rule_id =3;
+    string rule_name =4;
+    string dimension =5;
+    string rule_config =6;
+    string rule_description =7;
+}

@@ -76,7 +76,16 @@ type WorkOrderTaskDetailFusionDetail struct {
 type WorkOrderTaskDetailQualityDetail struct{}
 
 // 数据质量稽查工单的任务详情
-type WorkOrderTaskDetailQualityAuditDetail struct{}
+type WorkOrderTaskDetailQualityAuditDetail struct {
+	// 数据源 ID
+	DatasourceID string `json:"datasource_id,omitempty"`
+	// 数据源名称
+	DatasourceName string `json:"datasource_name,omitempty"`
+	// 数据表名称
+	DataTable string `json:"data_table,omitempty"`
+	// 检测方案
+	DetectionScheme string `json:"detection_scheme,omitempty"`
+}
 
 // WorkOrderTaskStatus 代表工单任务状态
 type WorkOrderTaskStatus string
