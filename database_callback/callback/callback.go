@@ -167,6 +167,7 @@ func (d *DatabaseCallback) handle(record *Record) {
 		//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
 		//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
 		d.WaitTx(record)
+		time.Sleep(TxWaitInternal)
 		d.transporter.Handle(record)
 		d.gc <- i
 	}()
@@ -208,7 +209,6 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 			lock.Unlock()
 
 			if hasFinished {
-				time.Sleep(TxWaitInternal)
 				d.ReleaseGroup(r.ID)
 				return true
 			}
