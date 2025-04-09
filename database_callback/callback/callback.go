@@ -25,6 +25,7 @@ const (
 	MaxSubGoRoutineSize        = 10
 	MaxCommitWaitCheckInterval = 15 * time.Second
 	CommitCheckInterval        = 5 * time.Millisecond
+	TxWaitInternal             = 1 * time.Second //事务提交等待时间，出现过事务已经提交，但是结果还是查不到的现象
 )
 
 type DatabaseCallback struct {
@@ -207,6 +208,7 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 			lock.Unlock()
 
 			if hasFinished {
+				time.Sleep(TxWaitInternal)
 				d.ReleaseGroup(r.ID)
 				return true
 			}
