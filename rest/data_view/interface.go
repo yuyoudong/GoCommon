@@ -31,6 +31,7 @@ type FormViewExplore interface {
 	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 }
 type InternalFormView interface {
 	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)

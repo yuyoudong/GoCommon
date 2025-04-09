@@ -57,3 +57,23 @@ type ExploreFieldDetail struct {
 	Details  []*RuleResult `json:"details"`   // 规则结果明细（仅返回部分需要呈现的字段规则输出结果）
 	DimensionScores
 }
+
+type GetRuleListReq struct {
+	FormViewId string `json:"form_view_id" form:"form_view_id" binding:"omitempty,uuid" example:"13b8a80b-1914-4896-99d8-51559dba26c4"`                                     // 视图id
+	RuleLevel  string `json:"rule_level" form:"rule_level" binding:"omitempty,oneof=metadata field row view"`                                                               // 规则级别，元数据级 字段级 行级 视图级
+	Dimension  string `json:"dimension" form:"dimension" binding:"omitempty,oneof=completeness standardization uniqueness accuracy consistency timeliness data_statistics"` // 维度，完整性 规范性 唯一性 准确性 一致性 及时性 数据统计
+	FieldId    string `json:"field_id" form:"field_id" binding:"omitempty,uuid" example:"962b749f-32e6-41d1-bd79-33ce839a8598"`                                             // 字段id
+	Keyword    string `json:"keyword" form:"keyword" binding:"KeywordTrimSpace,omitempty,min=1,max=128"`                                                                    // 关键字查询
+	Enable     *bool  `json:"enable" form:"enable" binding:"omitempty"`                                                                                                     // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
+}
+
+type GetRuleResp struct {
+	RuleId          string  `json:"rule_id"`          // 规则id
+	RuleName        string  `json:"rule_name"`        // 规则名称
+	RuleDescription string  `json:"rule_description"` // 规则描述
+	RuleLevel       string  `json:"rule_level"`       // 规则级别，元数据级 字段级 行级 视图级
+	Dimension       string  `json:"dimension"`        // 维度，完整性 规范性 唯一性 准确性 一致性 及时性
+	RuleConfig      *string `json:"rule_config"`      // 规则配置
+	Enable          bool    `json:"enable"`           // 是否启用
+	TemplateId      string  `json:"template_id"`      // 模板id
+}
