@@ -24,7 +24,7 @@ type InfoSystemSearchFilter struct {
 	Keyword string `json:"keyword,omitempty"`
 	// 部门 ID，过滤属于指定部门及其子部门的信息系统。未指定代表不过滤。空字符串
 	// 代表过滤未属于任何部门的信息系统。
-	DepartmentID string `json:"department_id,omitempty"`
+	DepartmentID *string `json:"department_id,omitempty"`
 }
 
 // InfoSystemSearchResult 代表搜索信息系统的响应
