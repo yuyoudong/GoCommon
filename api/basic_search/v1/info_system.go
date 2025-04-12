@@ -1,6 +1,9 @@
 package v1
 
 import (
+	"net/url"
+	"strconv"
+
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -28,6 +31,18 @@ type InfoSystemSearchOptions struct {
 	// 能使用先前查询结果中的 continue 值，并且服务器可能会拒绝其无法识别的
 	// continue 值。
 	Continue string `json:"continue,omitempty"`
+}
+
+// TODO: 单元测试
+func (opts *InfoSystemSearchOptions) MarshalQuery() (url.Values, error) {
+	q := make(url.Values)
+	if opts.Limit != 0 {
+		q.Set("limit", strconv.Itoa(opts.Limit))
+	}
+	if opts.Continue != "" {
+		q.Set("continue", opts.Continue)
+	}
+	return q, nil
 }
 
 // InfoSystemSearchResult 代表搜索信息系统的结果
