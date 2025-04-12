@@ -29,7 +29,10 @@ type InfoSystemSearchFilter struct {
 
 // InfoSystemSearchResult 代表搜索信息系统的响应
 type InfoSystemSearchResult struct {
-	Entries []InfoSystem `json:"entries"`
+	// 匹配到的信息系统的总数
+	Total Total `json:"total,omitempty"`
+	// 匹配道德信息系统的列表
+	Entries []InfoSystem `json:"entries,omitempty"`
 	// 如果客户端设置了返回数量的限制，则可能设置 continue 值，这表示服务端有更
 	// 多可用的数据。该值不透明，可用于向服务器发送另一个请求，以检索下一组可用
 	// 数据。
