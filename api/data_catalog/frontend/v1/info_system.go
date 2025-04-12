@@ -51,3 +51,12 @@ type InfoSystem struct {
 	// 所属部门的完整路径，未指定、空字符传代表不属于任何部门。
 	DepartmentPath string `json:"department_path,omitempty"`
 }
+
+// InfoSystemWithHighlight 代表包含高亮标签的信息系统
+type InfoSystemWithHighlight struct {
+	InfoSystem
+	// 带有高亮标签的名称
+	NameHighlight string `json:"name_highlight,omitempty"`
+	// 带有高亮标签的描述
+	DescriptionHighlight string `json:"description_highlight,omitempty"`
+}
