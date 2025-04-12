@@ -43,6 +43,7 @@ const (
 
 	ContextNotHaveToken    = publicPreCoder + "ContextNotHaveToken"
 	ContextNotHaveUserInfo = publicPreCoder + "ContextNotHaveUserInfo"
+	CallAfSailorError      = publicPreCoder + "CallAfSailorError"
 )
 
 var publicErrorMap = ErrorCode{
@@ -134,6 +135,10 @@ var publicErrorMap = ErrorCode{
 		Description: "上下文中没有用户信息",
 		Cause:       "",
 		Solution:    "请重试",
+	},
+	CallAfSailorError: {
+		Description: "请求认知助手服务失败",
+		Solution:    "请检查配置及服务",
 	},
 }
 
