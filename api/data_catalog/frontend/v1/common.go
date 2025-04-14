@@ -14,5 +14,5 @@ const (
 	// 精确计数
 	TotalEqual TotalRelation = "eq"
 	// 下限估算值
-	TotalGreaterThen TotalRelation = "gte"
+	TotalGreaterThanOrEqual TotalRelation = "gte"
 )
