@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -21,7 +22,7 @@ func TestInfoSystemSearchFilter_UnmarshalJSON(t *testing.T) {
 		{
 			name: "zero length",
 			data: []byte(`{"department_ids":[]}`),
-			want: InfoSystemSearchQuery{DepartmentIDs: []string{}},
+			want: InfoSystemSearchQuery{DepartmentIDs: uuid.UUIDs{}},
 		},
 	}
 	for _, tt := range tests {

@@ -4,6 +4,8 @@ import (
 	"net/url"
 	"strconv"
 
+	"github.com/google/uuid"
+
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -18,7 +20,7 @@ type InfoSystemSearchQuery struct {
 	Keyword string `json:"keyword,omitempty"`
 	// 所属部门 ID，过滤属于指定部门。未指定代表不过滤。空列表代表过滤未属于任何
 	// 部门的信息系统。
-	DepartmentIDs []string `json:"department_ids,omitempty"`
+	DepartmentIDs uuid.UUIDs `json:"department_ids,omitempty"`
 }
 
 // InfoSystemSearchOptions 代表搜索信息系统的选项
@@ -79,7 +81,7 @@ type InfoSystemSearchResult struct {
 // InfoSystem 代表信息系统在 OpenSearch 中的 Document
 type InfoSystem struct {
 	// ID
-	ID string `json:"id,omitempty"`
+	ID uuid.UUID `json:"id,omitempty"`
 	// 更新时间
 	UpdatedAt meta_v1.Time `json:"updated_at,omitempty"`
 	// 名称
@@ -87,7 +89,7 @@ type InfoSystem struct {
 	// 描述
 	Description string `json:"description,omitempty"`
 	// 所属部门的 ID，未指定、空字符串代表不属于任何部门。
-	DepartmentID string `json:"department_id,omitempty"`
+	DepartmentID uuid.UUID `json:"department_id,omitempty"`
 }
 
 // InfoSystemWithHighlight 代表包含高亮标签的信息系统
