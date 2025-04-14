@@ -45,6 +45,25 @@ func (opts *InfoSystemSearchOptions) MarshalQuery() (url.Values, error) {
 	return q, nil
 }
 
+// TODO: 单元测试
+func (opts *InfoSystemSearchOptions) UnmarshalQuery(data url.Values) (err error) {
+	for k, values := range data {
+		for _, v := range values {
+			switch k {
+			case "limit":
+				if opts.Limit, err = strconv.Atoi(v); err != nil {
+					return
+				}
+			case "continue":
+				opts.Continue = v
+			default:
+				continue
+			}
+		}
+	}
+	return
+}
+
 // InfoSystemSearchResult 代表搜索信息系统的结果
 type InfoSystemSearchResult struct {
 	// 匹配到的信息系统的总数
