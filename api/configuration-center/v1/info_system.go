@@ -14,6 +14,8 @@ type InfoSystem struct {
 	CreatedBy uuid.UUID `json:"created_by,omitempty"`
 	// 更新者 ID
 	UpdatedBy uuid.UUID `json:"updated_by,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
 	// 描述
 	Description string `json:"description,omitempty"`
 	// 所属部门 ID，空值代表信息系统未属于任何部门
