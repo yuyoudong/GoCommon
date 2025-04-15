@@ -18,8 +18,10 @@ type InfoSystemSearch struct {
 type InfoSystemSearchQuery struct {
 	// 关键字，非空时根据信息系统的名称、描述过滤
 	Keyword string `json:"keyword,omitempty"`
-	// 所属部门 ID，过滤属于指定部门。未指定代表不过滤。空列表代表过滤未属于任何
-	// 部门的信息系统。
+	// 所属部门 ID，过滤属于指定部门。
+	//
+	//  1. 未指定代表不过滤。
+	//  2. [00000000-0000-0000-0000-000000000000] 代表过滤未属于任何部门的信息系统。
 	DepartmentIDs uuid.UUIDs `json:"department_ids,omitempty"`
 }
 
