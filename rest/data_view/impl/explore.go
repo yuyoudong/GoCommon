@@ -106,3 +106,24 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 	}
 	return exploreResult, nil
 }
+
+func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleListReq) ([]*driven.GetRuleResp, error) {
+	urlStr := d.baseURL + "/api/data-view/v1/explore-config/rule"
+	args := struct {
+		FormViewId string `query:"form_view_id"` // 视图id
+		RuleLevel  string `query:"rule_level"`   // 规则级别，元数据级 字段级 行级 视图级
+		Dimension  string `query:"dimension"`    // 维度，完整性 规范性 唯一性 准确性 一致性 及时性 数据统计
+		FieldId    string `query:"field_id"`     // 字段id
+		Keyword    string `query:"keyword"`      // 关键字查询
+		Enable     *bool  `query:"enable"`       // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
+	}{
+		FormViewId: req.FormViewId,
+		RuleLevel:  req.RuleLevel,
+		Dimension:  req.Dimension,
+		FieldId:    req.FieldId,
+		Keyword:    req.Keyword,
+		Enable:     req.Enable,
+	}
+	resp, err := base.GET[[]*driven.GetRuleResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}

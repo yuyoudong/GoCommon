@@ -48,7 +48,7 @@ const (
 	// 数据理解
 	WorkOrderDataComprehension WorkOrderType = "data_comprehension"
 	// 数据归集
-	WorkOrderDataAggregation WorkOrderType = "data_comprehension"
+	WorkOrderDataAggregation WorkOrderType = "data_aggregation"
 	// 数据质量
 	WorkOrderDataQuality WorkOrderType = "data_quality"
 )

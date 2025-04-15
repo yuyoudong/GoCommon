@@ -7,11 +7,11 @@ import (
 )
 
 // WorkOrderTask 代表工单任务
-//
-// TODO: 跳转到华傲的任务详情、异常信息展示、异常信息处理的方式在与华傲对接后再确定
 type WorkOrderTask struct {
 	// ID，格式 UUID v7
 	ID string `json:"id,omitempty"`
+	// 第三方平台的 ID
+	ThirdPartyID string `json:"third_party_id,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.Time `json:"created_at,omitempty"`
 	// 更新时间
@@ -20,47 +20,73 @@ type WorkOrderTask struct {
 	Name string `json:"name,omitempty"`
 	// 所属工单 ID，格式 UUID v7
 	WorkOrderID string `json:"work_order_id,omitempty"`
-	// 所属部门，最大长度 512。华傲的部门。
-	//
-	// 适用工单类型：
-	//  1. 数据归集
-	Department string `json:"department,omitempty"`
-	// 执行次数，最大值 4,294,967,295（2^32-1）
-	//
-	// 适用工单类型：
-	//  1. 数据归集
-	ExecutionCount int `json:"execution_count,omitempty"`
-	// 采集数量，最大值 4,294,967,295（2^32-1）
-	//
-	// 适用工单类型：
-	//  1. 数据归集
-	CollectionQuantity int `json:"collection_quantity,omitempty"`
-	// 数据源ID
-	//
-	// 适用工单类型：
-	//  1. 数据融合
-	DatasourceID string `json:"datasource_id,omitempty"`
-	// 数据源， 数据源的名称，最大长度 128
-	//
-	// 适用工单类型：
-	//  1. 数据标准
-	//  2、数据融合加工
-	Datasource string `json:"datasource,omitempty" form:"max=128"`
-	// 标准化数据表，标准化的数据表名称，最大长度 128
-	//
-	// 适用工单类型：
-	//  1. 数据标准
-	//  2、数据融合加工
-	DataTable string `json:"data_table,omitempty" form:"max=128"`
-	// 引用规则，业务标准表的名称，最大长度 128
-	//
-	// 适用工单类型：
-	//  1. 数据标准
-	BusinessStandardTable string `json:"business_standard_table,omitempty" form:"max=128"`
-	// 状态
+	// 工单任务状态
 	Status WorkOrderTaskStatus `json:"status,omitempty"`
-	// 处于当前状态的原因，最大长度 512
-	Reason string `json:"reason,omitempty" binding:"max=512"`
+	// 任务处于当前状态的原因，比如失败原因
+	Reason string `json:"reason,omitempty"`
+	// 任务失败处理 URL
+	Link string `json:"link,omitempty"`
+
+	// 根据工单类型对应不同任务详情
+	WorkOrderTaskTypedDetail
+}
+
+// WorkOrderTaskTypedDetail 代表各种类型工单的任务详情
+//
+// 有且只有一个字段有值
+type WorkOrderTaskTypedDetail struct {
+	// 数据归集工单的任务详情
+	DataAggregationInventory *WorkOrderTaskDetailAggregationInventoryDetail `json:"data_aggregation_inventory,omitempty"`
+	// 数据理解工单的任务详情
+	DataComprehension *WorkOrderTaskDetailComprehensionDetail `json:"data_comprehension,omitempty"`
+	// 数据融合工单的任务详情
+	DataFusion *WorkOrderTaskDetailFusionDetail `json:"data_fusion,omitempty"`
+	// 数据质量工单的任务详情
+	DataQuality *WorkOrderTaskDetailQualityDetail `json:"data_quality,omitempty"`
+	// 数据质量稽查工单的任务详情
+	DataQualityAudit *WorkOrderTaskDetailQualityAuditDetail `json:"data_quality_audit,omitempty"`
+}
+
+// 数据归集工单的任务详情
+type WorkOrderTaskDetailAggregationInventoryDetail struct {
+	// 部门 ID
+	DepartmentID string `json:"department_id,omitempty"`
+	// 部门路径，如果可以根据部门 iD 查询路径，创建、更新任务时可以不需要这个字段
+	DepartmentPath string `json:"department_path,omitempty"`
+	// 目标表 ID
+	TargetID string `json:"target_id,omitempty"`
+	// 目标表名称，如果可以根据目标表 ID 查询名称，创建、更新任务时可以不需要这个字段
+	TargetName string `json:"target_name,omitempty"`
+	// 归集数量，代表这个任务中归集的数据的数量
+	Count int `json:"count,omitempty"`
+}
+
+// 数据理解工单的任务详情
+type WorkOrderTaskDetailComprehensionDetail struct{}
+
+// 数据融合工单的任务详情
+type WorkOrderTaskDetailFusionDetail struct {
+	// 数据源 ID
+	DatasourceID string `json:"datasource_id,omitempty"`
+	// 数据源名称
+	DatasourceName string `json:"datasource_name,omitempty"`
+	// 数据表名称
+	DataTable string `json:"data_table,omitempty"`
+}
+
+// 数据质量工单的任务详情
+type WorkOrderTaskDetailQualityDetail struct{}
+
+// 数据质量稽查工单的任务详情
+type WorkOrderTaskDetailQualityAuditDetail struct {
+	// 数据源 ID
+	DatasourceID string `json:"datasource_id,omitempty"`
+	// 数据源名称
+	DatasourceName string `json:"datasource_name,omitempty"`
+	// 数据表名称
+	DataTable string `json:"data_table,omitempty"`
+	// 检测方案
+	DetectionScheme string `json:"detection_scheme,omitempty"`
 }
 
 // WorkOrderTaskStatus 代表工单任务状态

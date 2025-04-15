@@ -1,0 +1,25 @@
+package callback
+
+import (
+	"google.golang.org/grpc"
+
+	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/task_center/v1"
+)
+
+type Client struct {
+	conn grpc.ClientConnInterface
+}
+
+// New 创建回调客户端
+func New(conn grpc.ClientConnInterface) *Client {
+	return &Client{conn: conn}
+}
+
+// TaskCenterV1 implements Interface.
+func (c *Client) TaskCenterV1() task_center_v1.Interface {
+	return task_center_v1.New(c.conn)
+}
+
+// WorkOrder implements Interface.
+
+var _ Interface = &Client{}
