@@ -8,9 +8,11 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strconv"
 	"testing"
 	"time"
 
+	"github.com/samber/lo"
 	"github.com/stretchr/testify/require"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
@@ -85,7 +87,7 @@ func TestAuthServiceInternalV1Client_ListIndicatorDimensionalRules(t *testing.T)
 	// testdata
 	var (
 		baseURL     = test.ShouldGetenv(t, "TEST_BASE_URL")
-		indicatorID = test.ShouldGetenv(t, "TEST_INDICATOR_ID")
+		indicatorID = lo.Must(strconv.Atoi(test.ShouldGetenv(t, "TEST_INDICATOR_ID")))
 	)
 
 	base, _ := url.Parse(baseURL)
