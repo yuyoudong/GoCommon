@@ -12,6 +12,12 @@ const ( // 消费消息类型
 )
 
 const (
+	AUDIT_RESULT_PASS   = "pass"
+	AUDIT_RESULT_REJECT = "reject"
+	AUDIT_RESULT_UNDONE = "undone"
+)
+
+const (
 	AUDIT_PROCESS_TOPIC = "workflow.audit.msg" // 审核进度消息TOPIC（SUB）
 
 	TOPIC_PUB_NSQ_AUDIT_APPLY  = "workflow.audit.apply"  // 发起审核TOPIC（PUB）
