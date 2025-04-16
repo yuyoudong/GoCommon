@@ -206,3 +206,10 @@ const (
 	MQ_TYPE_NSQ   = "nsq"
 	MQ_TYPE_KAFKA = "kafka"
 )
+
+func GetAuditMsg(curComment, auditMsg *string) *string {
+	if len(*auditMsg) > 0 {
+		return curComment
+	}
+	return auditMsg
+}
