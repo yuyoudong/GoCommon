@@ -12,6 +12,10 @@ type Time struct {
 	time.Time
 }
 
+func Now() *Time {
+	return &Time{Time: time.Now()}
+}
+
 func (t Time) MarshalJSON() ([]byte, error) {
 	if t.IsZero() {
 		return []byte{}, nil
