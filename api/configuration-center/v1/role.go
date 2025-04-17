@@ -14,6 +14,14 @@ type Role struct {
 	Type RoleType `json:"type,omitempty"`
 	// 描述，最大长度 255
 	Description string `json:"description,omitempty"`
+	// 图标
+	//
+	// Deprecated: 兼容旧版本 API
+	Icon string `json:"icon,omitempty"`
+	// 是否是系统默认的角色，1 代表是，0 代表不是
+	//
+	// Deprecated: 兼容旧版本 API
+	System int `json:"System,omitempty"`
 }
 
 // RoleType 代表角色类型
