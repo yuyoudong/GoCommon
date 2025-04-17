@@ -1,6 +1,8 @@
 package v1
 
 import (
+	"github.com/google/uuid"
+
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -18,4 +20,19 @@ type RoleGroupSpec struct {
 	Name string `json:"name,omitempty"`
 	// 描述，最大长度 255
 	Description string `json:"description,omitempty"`
+}
+
+// RoleGroupRoleBinding 定义角色组、角色绑定关系
+type RoleGroupRoleBinding struct {
+	// 角色组 ID
+	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
+	// 角色 ID
+	RoleID uuid.UUID `json:"role_id,omitempty"`
+}
+
+// RoleRoleGroupBindingProcessing 代表对角色组、角色绑定关系的处理
+type RoleRoleGroupBindingProcessing struct {
+	RoleGroupRoleBinding
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
 }

@@ -65,18 +65,3 @@ type RolePermissionBindingProcessing struct {
 	// 期望状态
 	State meta_v1.ProcessingState `json:"state,omitempty"`
 }
-
-// RoleRoleGroupBinding 定义角色、角色组绑定关系
-type RoleRoleGroupBinding struct {
-	// 角色 ID
-	RoleID uuid.UUID `json:"role_id,omitempty"`
-	// 角色组 ID
-	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
-}
-
-// RoleRoleGroupBindingProcessing 代表对角色、角色组绑定关系的处理
-type RoleRoleGroupBindingProcessing struct {
-	RoleRoleGroupBinding
-	// 期望状态
-	State meta_v1.ProcessingState `json:"state,omitempty"`
-}
