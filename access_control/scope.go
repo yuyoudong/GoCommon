@@ -160,7 +160,7 @@ const (
 	// 共享申请 - 数据资源实施
 	ShareApplyImplementScope Scope = -104
 	// 数据处理 - 租户申请管理
-	TenantApplyManagement Scope = -105
+	TenantApplyManagementScope Scope = -105
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -308,7 +308,7 @@ type ScopeTransfer struct {
 	ShareApplyImplementScope int32 `type:"-104" json:"share_apply_implement"`
 
 	// 数据处理 - 租户申请管理
-	TenantApplyManagement int32 `type:"-105" json:"tenant_apply_management"`
+	TenantApplyManagementScope int32 `type:"-105" json:"tenant_apply_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
