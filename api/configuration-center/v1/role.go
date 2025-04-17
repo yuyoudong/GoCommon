@@ -1,6 +1,10 @@
 package v1
 
-import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+import (
+	"github.com/google/uuid"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+)
 
 // Role 代表角色
 //
@@ -16,11 +20,15 @@ type Role struct {
 type RoleSpec struct {
 	// 名称，最大长度 128
 	Name string `json:"name,omitempty"`
-	// 类型：内置角色、自定义角色
+	// 类型：内置角色、自定义角色、角色组
 	Type RoleType `json:"type,omitempty"`
 	// 描述，最大长度 255
 	Description string `json:"description,omitempty"`
-	// 范围
+	// 颜色
+	//
+	// TODO: 补充定义，如何定义一个颜色，ID or RGB
+	Color string `json:"color,omitempty"`
+	// 权限范围，默认为当前部门
 	Scope Scope `json:"scope,omitempty"`
 	// 图标
 	//
@@ -47,10 +55,32 @@ const (
 	RoleTypeGroup RoleType = "Group"
 )
 
-// 范围
-type Scope string
+// UserRoleBinding 代表用户、角色绑定关系
+type UserRoleBinding struct {
+	// 用户 ID
+	UserID uuid.UUID `json:"user_id,omitempty"`
+	// 角色 ID
+	RoleID uuid.UUID `json:"role_id,omitempty"`
+}
 
-const (
-	ScopeAll               Scope = "All"
-	ScopeCurrentDepartment Scope = "CurrentDepartment"
-)
+// UserRoleBindingProcessing 代表对用户、角色绑定关系的处理
+type UserRoleBindingProcessing struct {
+	UserRoleBinding `json:"user_role_binding,omitempty"`
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// UserPermissionBinding 代表用户、权限绑定关系
+type UserPermissionBinding struct {
+	// 用户 ID
+	UserID uuid.UUID `json:"user_id,omitempty"`
+	// 权限 ID
+	PermissionID uuid.UUID `json:"permission_id,omitempty"`
+}
+
+// UserPermissionBindingProcessing 代表对用户、角色绑定关系的处理
+type UserPermissionBindingProcessing struct {
+	UserPermissionBinding `json:"user_role_binding,omitempty"`
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}

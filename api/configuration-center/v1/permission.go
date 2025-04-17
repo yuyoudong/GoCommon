@@ -25,3 +25,11 @@ const (
 	// 权限分类：服务类
 	PermissionCategoryService PermissionCategory = "Service"
 )
+
+// 权限范围
+type Scope string
+
+const (
+	ScopeAll               Scope = "All"
+	ScopeCurrentDepartment Scope = "CurrentDepartment"
+)
