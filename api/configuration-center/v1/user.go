@@ -56,6 +56,9 @@ const (
 	UserStatusDeleted
 )
 
+// UserList 代表用户列表
+type UserList meta_v1.List[User]
+
 // UserRoleBinding 代表用户、角色绑定关系
 type UserRoleBinding struct {
 	// 用户 ID

@@ -10,12 +10,12 @@ import (
 type MetadataWithOperator struct {
 	meta_v1.Metadata
 	// 创建人
-	CreatedBy ReferenceWithName
+	CreatedBy ReferenceWithName `json:"created_by,omitempty"`
 	// 更新人
-	UpdatedBy ReferenceWithName
+	UpdatedBy ReferenceWithName `json:"updated_by,omitempty"`
 	// 删除人。当用户请求优雅删除时，服务器会设置这个字段，并不是由用户直接设
 	// 置。
-	DeletedBy *ReferenceWithName
+	DeletedBy *ReferenceWithName `json:"deleted_by,omitempty"`
 }
 
 type ReferenceWithName struct {

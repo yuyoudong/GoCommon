@@ -22,6 +22,9 @@ type RoleGroupSpec struct {
 	Description string `json:"description,omitempty"`
 }
 
+// RoleGroupList 代表角色组列表
+type RoleGroupList meta_v1.List[RoleGroup]
+
 // RoleGroupRoleBinding 定义角色组、角色绑定关系
 type RoleGroupRoleBinding struct {
 	// 角色组 ID

@@ -19,10 +19,10 @@ type Metadata struct {
 type MetadataWithOperator struct {
 	Metadata
 	// 创建人 ID
-	CreatedBy uuid.UUID
+	CreatedBy uuid.UUID `json:"created_by,omitempty"`
 	// 更新人 ID
-	UpdatedBy uuid.UUID
+	UpdatedBy uuid.UUID `json:"updated_by,omitempty"`
 	// 删除人 ID。当用户请求优雅删除时，服务器会设置这个字段，并不是由用户直接设
 	// 置。
-	DeletedBy *uuid.UUID
+	DeletedBy *uuid.UUID `json:"deleted_by,omitempty"`
 }

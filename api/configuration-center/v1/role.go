@@ -51,6 +51,9 @@ const (
 	RoleTypeCustom RoleType = "Custom"
 )
 
+// RoleList 代表角色列表
+type RoleList meta_v1.List[Role]
+
 // RolePermissionBinding 定义角色、角色组绑定关系
 type RolePermissionBinding struct {
 	// 角色 ID
