@@ -9,7 +9,7 @@ import (
 // RoleGroup 代表角色组
 type RoleGroup struct {
 	// 元数据
-	meta_v1.Metadata
+	meta_v1.MetadataWithOperator
 	// 定义
 	RoleGroupSpec
 }
