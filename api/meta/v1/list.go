@@ -34,7 +34,7 @@ func (opts *ListOptions) MarshalQuery() (url.Values, error) {
 		q.Set("offset", strconv.Itoa(opts.Offset))
 	}
 	if opts.Limit != 0 {
-		q.Set("offset", strconv.Itoa(opts.Limit))
+		q.Set("limit", strconv.Itoa(opts.Limit))
 	}
 	if opts.Sort != "" {
 		q.Set("sort", opts.Sort)
