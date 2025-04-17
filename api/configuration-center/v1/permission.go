@@ -6,6 +6,12 @@ import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 type Permission struct {
 	// 元数据
 	meta_v1.Metadata
+	// 定义
+	PermissionSpec
+}
+
+// PermissionSpec 定义一个权限
+type PermissionSpec struct {
 	// 名称，最大长度 128
 	Name string `json:"name,omitempty"`
 	// 分类

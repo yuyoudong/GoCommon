@@ -1,6 +1,10 @@
 package v1
 
-import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+import (
+	"github.com/google/uuid"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+)
 
 // User 代表用户
 type User struct {
@@ -51,3 +55,48 @@ const (
 	// 用户状态：删除
 	UserStatusDeleted
 )
+
+// UserRoleBinding 代表用户、角色绑定关系
+type UserRoleBinding struct {
+	// 用户 ID
+	UserID uuid.UUID `json:"user_id,omitempty"`
+	// 角色 ID
+	RoleID uuid.UUID `json:"role_id,omitempty"`
+}
+
+// UserRoleBindingProcessing 代表对用户、角色绑定关系的处理
+type UserRoleBindingProcessing struct {
+	UserRoleBinding
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// UserPermissionBinding 代表用户、权限绑定关系
+type UserPermissionBinding struct {
+	// 用户 ID
+	UserID uuid.UUID `json:"user_id,omitempty"`
+	// 权限 ID
+	PermissionID uuid.UUID `json:"permission_id,omitempty"`
+}
+
+// UserPermissionBindingProcessing 代表对用户、角色绑定关系的处理
+type UserPermissionBindingProcessing struct {
+	UserPermissionBinding
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// UserRoleGroupBinding 代表用户、角色组绑定关系
+type UserRoleGroupBinding struct {
+	// 用户 ID
+	UserID uuid.UUID `json:"user_id,omitempty"`
+	// 角色组 ID
+	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
+}
+
+// UserRoleGroupBindingProcessing 代表对用户、角色组绑定关系的处理
+type UserRoleGroupBindingProcessing struct {
+	UserRoleGroupBinding
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}

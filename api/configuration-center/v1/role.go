@@ -20,7 +20,7 @@ type Role struct {
 type RoleSpec struct {
 	// 名称，最大长度 128
 	Name string `json:"name,omitempty"`
-	// 类型：内置角色、自定义角色、角色组
+	// 类型：内置角色、自定义角色
 	Type RoleType `json:"type,omitempty"`
 	// 描述，最大长度 255
 	Description string `json:"description,omitempty"`
@@ -49,38 +49,34 @@ const (
 	RoleTypeInternal RoleType = "Internal"
 	// RoleTypeCustom 代表自定义角色
 	RoleTypeCustom RoleType = "Custom"
-	// RoleTypeGroup 代表角色组
-	//
-	// TODO: 补充说明
-	RoleTypeGroup RoleType = "Group"
 )
 
-// UserRoleBinding 代表用户、角色绑定关系
-type UserRoleBinding struct {
-	// 用户 ID
-	UserID uuid.UUID `json:"user_id,omitempty"`
+// RolePermissionBinding 定义角色、角色组绑定关系
+type RolePermissionBinding struct {
 	// 角色 ID
 	RoleID uuid.UUID `json:"role_id,omitempty"`
-}
-
-// UserRoleBindingProcessing 代表对用户、角色绑定关系的处理
-type UserRoleBindingProcessing struct {
-	UserRoleBinding `json:"user_role_binding,omitempty"`
-	// 期望状态
-	State meta_v1.ProcessingState `json:"state,omitempty"`
-}
-
-// UserPermissionBinding 代表用户、权限绑定关系
-type UserPermissionBinding struct {
-	// 用户 ID
-	UserID uuid.UUID `json:"user_id,omitempty"`
 	// 权限 ID
 	PermissionID uuid.UUID `json:"permission_id,omitempty"`
 }
 
-// UserPermissionBindingProcessing 代表对用户、角色绑定关系的处理
-type UserPermissionBindingProcessing struct {
-	UserPermissionBinding `json:"user_role_binding,omitempty"`
+// RolePermissionBindingProcessing 代表对角色、角色组绑定关系的处理
+type RolePermissionBindingProcessing struct {
+	RolePermissionBinding
+	// 期望状态
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// RoleRoleGroupBinding 定义角色、角色组绑定关系
+type RoleRoleGroupBinding struct {
+	// 角色 ID
+	RoleID uuid.UUID `json:"role_id,omitempty"`
+	// 角色组 ID
+	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
+}
+
+// RoleRoleGroupBindingProcessing 代表对角色、角色组绑定关系的处理
+type RoleRoleGroupBindingProcessing struct {
+	RoleRoleGroupBinding
 	// 期望状态
 	State meta_v1.ProcessingState `json:"state,omitempty"`
 }
