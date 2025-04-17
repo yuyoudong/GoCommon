@@ -8,12 +8,20 @@ import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 type Role struct {
 	// 元数据
 	meta_v1.MetadataWithOperator
+	// 角色的定义
+	RoleSpec
+}
+
+// RoleSpec 代表一个角色的定义
+type RoleSpec struct {
 	// 名称，最大长度 128
 	Name string `json:"name,omitempty"`
-	// 类型
+	// 类型：内置角色、自定义角色
 	Type RoleType `json:"type,omitempty"`
 	// 描述，最大长度 255
 	Description string `json:"description,omitempty"`
+	// 范围
+	Scope Scope `json:"scope,omitempty"`
 	// 图标
 	//
 	// Deprecated: 兼容旧版本 API
@@ -33,4 +41,16 @@ const (
 	RoleTypeInternal RoleType = "Internal"
 	// RoleTypeCustom 代表自定义角色
 	RoleTypeCustom RoleType = "Custom"
+	// RoleTypeGroup 代表角色组
+	//
+	// TODO: 补充说明
+	RoleTypeGroup RoleType = "Group"
+)
+
+// 范围
+type Scope string
+
+const (
+	ScopeAll               Scope = "All"
+	ScopeCurrentDepartment Scope = "CurrentDepartment"
 )
