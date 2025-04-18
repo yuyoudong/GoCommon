@@ -1,8 +1,6 @@
 package v1
 
 import (
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -61,11 +59,11 @@ type UserList meta_v1.List[User]
 
 type UserRoleOrRoleGroupBinding struct {
 	// 用户 ID
-	UserID uuid.UUID `json:"user_id,omitempty"`
+	UserID string `json:"user_id,omitempty"`
 	// 角色 ID，与角色组 ID 冲突
-	RoleID uuid.UUID `json:"role_id,omitempty"`
+	RoleID string `json:"role_id,omitempty"`
 	// 角色组 ID，与角色 ID 冲突
-	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
+	RoleGroupID string `json:"role_group_id,omitempty"`
 }
 
 // UserRoleOrRoleGroupBindingProcessing 代表对用户角色、用户角色组绑定关系的处理
@@ -78,11 +76,11 @@ type UserRoleOrRoleGroupBindingProcessing struct {
 // UserRoleOrRoleGroupBindingBatchProcessing 代表对用户角色、用户角色组绑定关系的批处理
 type UserRoleOrRoleGroupBindingBatchProcessing struct {
 	// 用户 ID 列表，非空时作为默认值
-	Users uuid.UUIDs `json:"users,omitempty"`
+	UserIDs []string `json:"user_ids,omitempty"`
 	// 角色 ID 列表，非空时作为默认值
-	Roles uuid.UUIDs `json:"roles,omitempty"`
+	RoleIDs []string `json:"role_ids,omitempty"`
 	// 角色组 ID 列表，非空时作为默认值
-	RoleGroups uuid.UUIDs `json:"role_groups,omitempty"`
+	RoleGroupIDs []string `json:"role_group_ids,omitempty"`
 	// 期望绑定关系是否存在，非空时作为默认值
 	State meta_v1.ProcessingState `json:"state,omitempty"`
 	// 用户角色、用户角色组绑定关系列表

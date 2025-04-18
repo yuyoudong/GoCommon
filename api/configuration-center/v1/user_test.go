@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -16,12 +15,12 @@ import (
 func TestUserRoleOrRoleGroupBindingBatchProcessing_UnmarshalJSON(t *testing.T) {
 	// testdata
 	var (
-		UserID0      = uuid.MustParse("11111111-0000-0000-0000-000000000000")
-		UserID1      = uuid.MustParse("11111111-0000-0000-1111-000000000000")
-		RoleID0      = uuid.MustParse("11111111-0000-1111-0000-000000000000")
-		RoleID1      = uuid.MustParse("11111111-0000-1111-1111-000000000000")
-		RoleGroupID0 = uuid.MustParse("11111111-0000-2222-0000-000000000000")
-		RoleGroupID1 = uuid.MustParse("11111111-0000-2222-1111-000000000000")
+		UserID0      = "11111111-0000-0000-0000-000000000000"
+		UserID1      = "11111111-0000-0000-1111-000000000000"
+		RoleID0      = "11111111-0000-1111-0000-000000000000"
+		RoleID1      = "11111111-0000-1111-1111-000000000000"
+		RoleGroupID0 = "11111111-0000-2222-0000-000000000000"
+		RoleGroupID1 = "11111111-0000-2222-1111-000000000000"
 	)
 	tests := []struct {
 		name string
@@ -30,10 +29,10 @@ func TestUserRoleOrRoleGroupBindingBatchProcessing_UnmarshalJSON(t *testing.T) {
 		{
 			name: "default",
 			want: &UserRoleOrRoleGroupBindingBatchProcessing{
-				Users:      uuid.UUIDs{UserID0, UserID1},
-				Roles:      uuid.UUIDs{RoleID0, RoleID1},
-				RoleGroups: uuid.UUIDs{RoleGroupID0, RoleGroupID1},
-				State:      meta_v1.ProcessingStatePresent,
+				UserIDs:      []string{UserID0, UserID1},
+				RoleIDs:      []string{RoleID0, RoleID1},
+				RoleGroupIDs: []string{RoleGroupID0, RoleGroupID1},
+				State:        meta_v1.ProcessingStatePresent,
 			},
 		},
 		{
