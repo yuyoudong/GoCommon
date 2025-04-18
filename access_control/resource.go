@@ -152,6 +152,9 @@ const (
 	ShareApplyAnalysis Resource = 87
 	// 共享申请-数据资源实施
 	ShareApplyImplement Resource = 88
+
+	// 数据处理 - 租户申请管理
+	TenantApplyManagement Resource = 89
 )
 
 func (i Resource) ToInt32() int32 {
