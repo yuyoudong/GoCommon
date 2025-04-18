@@ -1,8 +1,6 @@
 package v1
 
 import (
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -53,18 +51,3 @@ const (
 
 // RoleList 代表角色列表
 type RoleList meta_v1.List[Role]
-
-// RolePermissionBinding 定义角色、角色组绑定关系
-type RolePermissionBinding struct {
-	// 角色 ID
-	RoleID uuid.UUID `json:"role_id,omitempty"`
-	// 权限 ID
-	PermissionID uuid.UUID `json:"permission_id,omitempty"`
-}
-
-// RolePermissionBindingProcessing 代表对角色、角色组绑定关系的处理
-type RolePermissionBindingProcessing struct {
-	RolePermissionBinding
-	// 期望状态
-	State meta_v1.ProcessingState `json:"state,omitempty"`
-}

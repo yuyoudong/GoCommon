@@ -59,47 +59,32 @@ const (
 // UserList 代表用户列表
 type UserList meta_v1.List[User]
 
-// UserRoleBinding 代表用户、角色绑定关系
-type UserRoleBinding struct {
+type UserRoleOrRoleGroupBinding struct {
 	// 用户 ID
 	UserID uuid.UUID `json:"user_id,omitempty"`
-	// 角色 ID
+	// 角色 ID，与角色组 ID 冲突
 	RoleID uuid.UUID `json:"role_id,omitempty"`
-}
-
-// UserRoleBindingProcessing 代表对用户、角色绑定关系的处理
-type UserRoleBindingProcessing struct {
-	UserRoleBinding
-	// 期望状态
-	State meta_v1.ProcessingState `json:"state,omitempty"`
-}
-
-// UserPermissionBinding 代表用户、权限绑定关系
-type UserPermissionBinding struct {
-	// 用户 ID
-	UserID uuid.UUID `json:"user_id,omitempty"`
-	// 权限 ID
-	PermissionID uuid.UUID `json:"permission_id,omitempty"`
-}
-
-// UserPermissionBindingProcessing 代表对用户、角色绑定关系的处理
-type UserPermissionBindingProcessing struct {
-	UserPermissionBinding
-	// 期望状态
-	State meta_v1.ProcessingState `json:"state,omitempty"`
-}
-
-// UserRoleGroupBinding 代表用户、角色组绑定关系
-type UserRoleGroupBinding struct {
-	// 用户 ID
-	UserID uuid.UUID `json:"user_id,omitempty"`
-	// 角色组 ID
+	// 角色组 ID，与角色 ID 冲突
 	RoleGroupID uuid.UUID `json:"role_group_id,omitempty"`
 }
 
-// UserRoleGroupBindingProcessing 代表对用户、角色组绑定关系的处理
-type UserRoleGroupBindingProcessing struct {
-	UserRoleGroupBinding
+// UserRoleOrRoleGroupBindingProcessing 代表对用户角色、用户角色组绑定关系的处理
+type UserRoleOrRoleGroupBindingProcessing struct {
+	UserRoleOrRoleGroupBinding
 	// 期望状态
 	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// UserRoleOrRoleGroupBindingBatchProcessing 代表对用户角色、用户角色组绑定关系的批处理
+type UserRoleOrRoleGroupBindingBatchProcessing struct {
+	// 用户 ID 列表，非空时作为默认值
+	Users uuid.UUIDs `json:"users,omitempty"`
+	// 角色 ID 列表，非空时作为默认值
+	Roles uuid.UUIDs `json:"roles,omitempty"`
+	// 角色组 ID 列表，非空时作为默认值
+	RoleGroups uuid.UUIDs `json:"role_groups,omitempty"`
+	// 期望绑定关系是否存在，非空时作为默认值
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+	// 用户角色、用户角色组绑定关系列表
+	Bindings []UserRoleOrRoleGroupBindingProcessing `json:"bindings,omitempty"`
 }

@@ -1,6 +1,10 @@
 package v1
 
-import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+import (
+	"github.com/google/uuid"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+)
 
 // Permission 代表权限
 type Permission struct {
@@ -36,9 +40,19 @@ const (
 type Scope string
 
 const (
-	ScopeAll               Scope = "All"
+	// 权限范围：全部
+	ScopeAll Scope = "All"
+	// 权限范围：当前部门
 	ScopeCurrentDepartment Scope = "CurrentDepartment"
 )
 
 // PermissionList 代表权限列表
 type PermissionList meta_v1.List[Permission]
+
+// ScopeAndPermissions 代表权限范围和权限列表
+type ScopeAndPermissions struct {
+	// 权限范围
+	Scope Scope `json:"scope,omitempty"`
+	// 权限 ID 列表
+	Permissions uuid.UUIDs `json:"permissions,omitempty"`
+}

@@ -33,9 +33,21 @@ type RoleGroupRoleBinding struct {
 	RoleID uuid.UUID `json:"role_id,omitempty"`
 }
 
-// RoleRoleGroupBindingProcessing 代表对角色组、角色绑定关系的处理
-type RoleRoleGroupBindingProcessing struct {
+// RoleGroupRoleBindingProcessing 代表对角色组、角色绑定关系的处理
+type RoleGroupRoleBindingProcessing struct {
 	RoleGroupRoleBinding
 	// 期望状态
 	State meta_v1.ProcessingState `json:"state,omitempty"`
+}
+
+// RoleGroupRoleBindingBatchProcessing 代表对角色组、角色绑定关系的批处理
+type RoleGroupRoleBindingBatchProcessing struct {
+	// 角色组 ID 列表，非空时作为默认值
+	RoleGroups uuid.UUIDs `json:"role_groups,omitempty"`
+	// 角色 ID 列表，非空时作为默认值
+	Roles uuid.UUIDs `json:"roles,omitempty"`
+	// 期望绑定关系是否存在，非空时作为默认值
+	State meta_v1.ProcessingState `json:"state,omitempty"`
+	// 角色组、角色绑定关系列表
+	Bindings []RoleGroupRoleBindingProcessing `json:"bindings,omitempty"`
 }
