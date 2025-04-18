@@ -18,8 +18,8 @@ type User struct {
 	Roles []configuration_center_v1.Role `json:"roles,omitempty"`
 	// 关联的角色组
 	RoleGroups []configuration_center_v1.RoleGroup `json:"role_groups,omitempty"`
-	// 关联的权限
-	Permissions []configuration_center_v1.Permission `json:"permissions,omitempty"`
+	// 计算得到的权限，与用户权限、用户角色、用户角色组绑定有关
+	Permissions []configuration_center_v1.ScopedPermission `json:"permissions,omitempty"`
 }
 
 // UserList 代表角色列表，及其关联的资源

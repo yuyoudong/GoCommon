@@ -56,3 +56,11 @@ type ScopeAndPermissions struct {
 	// 权限 ID 列表
 	Permissions uuid.UUIDs `json:"permissions,omitempty"`
 }
+
+// ScopedPermission 代表指定影响范围的权限
+type ScopedPermission struct {
+	// 范围
+	Scope Scope `json:"scope,omitempty"`
+	// 权限
+	Permission
+}
