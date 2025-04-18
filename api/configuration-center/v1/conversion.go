@@ -22,6 +22,16 @@ func Convert_V1_RoleListOptions_To_url_Values(in *RoleListOptions, out *url.Valu
 	return nil
 }
 
+func Convert_V1_RoleGroupListOptions_To_url_Values(in *RoleGroupListOptions, out *url.Values) error {
+	if err := meta_v1.Convert_v1_ListOptions_To_url_Values(&in.ListOptions, out); err != nil {
+		return err
+	}
+	if in.Keyword != "" {
+		out.Add("keyword", in.Keyword)
+	}
+	return nil
+}
+
 func Convert_V1_UserListOptions_To_url_Values(in *UserListOptions, out *url.Values) error {
 	if err := meta_v1.Convert_v1_ListOptions_To_url_Values(&in.ListOptions, out); err != nil {
 		return err
@@ -59,6 +69,20 @@ func Convert_url_Values_To_V1_RoleListOptions(in *url.Values, out *RoleListOptio
 		}
 	} else {
 		out.RoleGroupID = ""
+	}
+	return nil
+}
+
+func Convert_url_Values_To_V1_RoleGroupListOptions(in *url.Values, out *RoleGroupListOptions) error {
+	if err := meta_v1.Convert_url_Values_To_v1_ListOptions(in, &out.ListOptions); err != nil {
+		return err
+	}
+	if values, ok := (*in)["keyword"]; ok && len(values) > 0 {
+		if err := meta_v1.Convert_Slice_string_To_string(&values, &out.Keyword); err != nil {
+			return err
+		}
+	} else {
+		out.Keyword = ""
 	}
 	return nil
 }

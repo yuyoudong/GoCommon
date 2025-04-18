@@ -23,6 +23,13 @@ type RoleGroupSpec struct {
 // RoleGroupList 代表角色组列表
 type RoleGroupList meta_v1.List[RoleGroup]
 
+// RoleGroupListOptions 代表获取角色组列表接口的 query 参数
+type RoleGroupListOptions struct {
+	meta_v1.ListOptions
+	// 关键字
+	Keyword string `json:"keyword,omitempty"`
+}
+
 // RoleGroupRoleBinding 定义角色组、角色绑定关系
 type RoleGroupRoleBinding struct {
 	// 角色组 ID

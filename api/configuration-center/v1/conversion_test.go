@@ -54,6 +54,46 @@ func TestConvert_v1_RoleListOptions_To_url_Values(t *testing.T) {
 	}
 }
 
+func TestConvert_v1_RoleGroupListOptions_To_url_Values(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *RoleGroupListOptions
+		want *url.Values
+	}{
+		{
+			name: "empty",
+			in:   &RoleGroupListOptions{},
+			want: &url.Values{},
+		},
+		{
+			name: "all",
+			in: &RoleGroupListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword: "KEYWORD",
+			},
+			want: &url.Values{
+				"offset":    []string{"2"},
+				"limit":     []string{"1024"},
+				"sort":      []string{"created_at"},
+				"direction": []string{"desc"},
+				"keyword":   []string{"KEYWORD"},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &url.Values{}
+			require.NoError(t, Convert_V1_RoleGroupListOptions_To_url_Values(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
 func TestConvert_v1_UserListOptions_To_url_Values(t *testing.T) {
 	tests := []struct {
 		name string
@@ -139,6 +179,47 @@ func TestConvert_url_Values_To_v1_RoleListOptions(t *testing.T) {
 		})
 	}
 }
+
+func TestConvert_url_Values_To_v1_RoleGroupListOptions(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *url.Values
+		want *RoleGroupListOptions
+	}{
+		{
+			name: "empty",
+			in:   &url.Values{},
+			want: &RoleGroupListOptions{},
+		},
+		{
+			name: "all",
+			in: &url.Values{
+				"offset":    []string{"2"},
+				"limit":     []string{"1024"},
+				"sort":      []string{"created_at"},
+				"direction": []string{"desc"},
+				"keyword":   []string{"KEYWORD"},
+			},
+			want: &RoleGroupListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword: "KEYWORD",
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &RoleGroupListOptions{}
+			assert.NoError(t, Convert_url_Values_To_V1_RoleGroupListOptions(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
 func TestConvert_url_Values_To_v1_UserListOptions(t *testing.T) {
 	tests := []struct {
 		name string
