@@ -1,8 +1,6 @@
 package frontend
 
 import (
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
@@ -19,6 +17,8 @@ type MetadataWithOperator struct {
 }
 
 type ReferenceWithName struct {
-	ID   uuid.UUID `json:"id,omitempty"`
-	Name string    `json:"name,omitempty"`
+	// ID
+	ID string `json:"id,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
 }
