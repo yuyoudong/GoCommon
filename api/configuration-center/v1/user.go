@@ -57,6 +57,15 @@ const (
 // UserList 代表用户列表
 type UserList meta_v1.List[User]
 
+// UserListOptions 代表获取用户列表接口的 query 参数
+type UserListOptions struct {
+	meta_v1.ListOptions
+	// 关键字
+	Keyword string `json:"keyword,omitempty"`
+	// 所属部门 ID
+	DepartmentID string `json:"department_id,omitempty"`
+}
+
 type UserRoleOrRoleGroupBinding struct {
 	// 用户 ID
 	UserID string `json:"user_id,omitempty"`

@@ -1,0 +1,95 @@
+package v1
+
+import (
+	"net/url"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+)
+
+func TestConvert_v1_UserListOptions_To_url_Values(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *UserListOptions
+		want *url.Values
+	}{
+		{
+			name: "empty",
+			in:   &UserListOptions{},
+			want: &url.Values{},
+		},
+		{
+			name: "all",
+			in: &UserListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword:      "KEYWORD",
+				DepartmentID: "DEPARTMENT_ID",
+			},
+			want: &url.Values{
+				"offset":        []string{"2"},
+				"limit":         []string{"1024"},
+				"sort":          []string{"created_at"},
+				"direction":     []string{"desc"},
+				"keyword":       []string{"KEYWORD"},
+				"department_id": []string{"DEPARTMENT_ID"},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &url.Values{}
+			require.NoError(t, Convert_V1_UserListOptions_To_url_Values(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
+func TestConvert_url_Values_To_v1_UserListOptions(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *url.Values
+		want *UserListOptions
+	}{
+		{
+			name: "empty",
+			in:   &url.Values{},
+			want: &UserListOptions{},
+		},
+		{
+			name: "all",
+			in: &url.Values{
+				"offset":        []string{"2"},
+				"limit":         []string{"1024"},
+				"sort":          []string{"created_at"},
+				"direction":     []string{"desc"},
+				"keyword":       []string{"KEYWORD"},
+				"department_id": []string{"DEPARTMENT_ID"},
+			},
+			want: &UserListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword:      "KEYWORD",
+				DepartmentID: "DEPARTMENT_ID",
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &UserListOptions{}
+			assert.NoError(t, Convert_url_Values_To_V1_UserListOptions(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
