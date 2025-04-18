@@ -51,3 +51,14 @@ const (
 
 // RoleList 代表角色列表
 type RoleList meta_v1.List[Role]
+
+// RoleListOptions 代表获取角色列表接口的 query 参数
+type RoleListOptions struct {
+	meta_v1.ListOptions
+	// 关键字
+	Keyword string `json:"keyword,omitempty"`
+	// 类型
+	Type RoleType `json:"type,omitempty"`
+	// 角色组
+	RoleGroupID string `json:"role_group_id,omitempty"`
+}

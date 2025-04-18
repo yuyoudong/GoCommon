@@ -45,19 +45,11 @@ func Convert_url_Values_To_v1_ListOptions(in *url.Values, out *ListOptions) erro
 		out.Sort = ""
 	}
 	if values, ok := (*in)["direction"]; ok && len(values) > 0 {
-		if err := Convert_Slice_string_To_v1_Direction(&values, &out.Direction); err != nil {
+		if err := Convert_Slice_string_To_generic_string(&values, &out.Direction); err != nil {
 			return err
 		}
 	} else {
 		out.Direction = ""
-	}
-	return nil
-}
-
-// Convert_Slice_string_To_v1_Direction allows converting a URL query parameter to Direction
-func Convert_Slice_string_To_v1_Direction(in *[]string, out *Direction) error {
-	if len(*in) > 0 {
-		*out = Direction((*in)[0])
 	}
 	return nil
 }
@@ -68,6 +60,15 @@ func Convert_Slice_string_To_string(in *[]string, out *string) error {
 		return nil
 	}
 	*out = (*in)[0]
+	return nil
+}
+
+func Convert_Slice_string_To_generic_string[T ~string](in *[]string, out *T) error {
+	if len(*in) == 0 {
+		*out = ""
+		return nil
+	}
+	*out = T((*in)[0])
 	return nil
 }
 

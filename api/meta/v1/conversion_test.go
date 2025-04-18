@@ -80,27 +80,6 @@ func TestConvert_url_Values_To_v1_ListOptions(t *testing.T) {
 	}
 }
 
-func TestConvert_Slice_string_To_v1_Direction(t *testing.T) {
-	type args struct {
-		in  *[]string
-		out *Direction
-	}
-	tests := []struct {
-		name    string
-		args    args
-		wantErr bool
-	}{
-		// TODO: Add test cases.
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if err := Convert_Slice_string_To_v1_Direction(tt.args.in, tt.args.out); (err != nil) != tt.wantErr {
-				t.Errorf("Convert_Slice_string_To_v1_Direction() error = %v, wantErr %v", err, tt.wantErr)
-			}
-		})
-	}
-}
-
 func TestConvert_Slice_string_To_string(t *testing.T) {
 	type args struct {
 		in  *[]string

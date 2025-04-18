@@ -10,6 +10,50 @@ import (
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
+func TestConvert_v1_RoleListOptions_To_url_Values(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *RoleListOptions
+		want *url.Values
+	}{
+		{
+			name: "empty",
+			in:   &RoleListOptions{},
+			want: &url.Values{},
+		},
+		{
+			name: "all",
+			in: &RoleListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword:     "KEYWORD",
+				Type:        RoleTypeCustom,
+				RoleGroupID: "ROLE_GROUP_ID",
+			},
+			want: &url.Values{
+				"offset":        []string{"2"},
+				"limit":         []string{"1024"},
+				"sort":          []string{"created_at"},
+				"direction":     []string{"desc"},
+				"keyword":       []string{"KEYWORD"},
+				"type":          []string{"Custom"},
+				"role_group_id": []string{"ROLE_GROUP_ID"},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &url.Values{}
+			require.NoError(t, Convert_V1_RoleListOptions_To_url_Values(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
 func TestConvert_v1_UserListOptions_To_url_Values(t *testing.T) {
 	tests := []struct {
 		name string
@@ -52,6 +96,49 @@ func TestConvert_v1_UserListOptions_To_url_Values(t *testing.T) {
 	}
 }
 
+func TestConvert_url_Values_To_v1_RoleListOptions(t *testing.T) {
+	tests := []struct {
+		name string
+		in   *url.Values
+		want *RoleListOptions
+	}{
+		{
+			name: "empty",
+			in:   &url.Values{},
+			want: &RoleListOptions{},
+		},
+		{
+			name: "all",
+			in: &url.Values{
+				"offset":        []string{"2"},
+				"limit":         []string{"1024"},
+				"sort":          []string{"created_at"},
+				"direction":     []string{"desc"},
+				"keyword":       []string{"KEYWORD"},
+				"type":          []string{"Custom"},
+				"role_group_id": []string{"ROLE_GROUP_ID"},
+			},
+			want: &RoleListOptions{
+				ListOptions: meta_v1.ListOptions{
+					Offset:    2,
+					Limit:     1024,
+					Sort:      "created_at",
+					Direction: meta_v1.Descending,
+				},
+				Keyword:     "KEYWORD",
+				Type:        RoleTypeCustom,
+				RoleGroupID: "ROLE_GROUP_ID",
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := &RoleListOptions{}
+			assert.NoError(t, Convert_url_Values_To_V1_RoleListOptions(tt.in, got))
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
 func TestConvert_url_Values_To_v1_UserListOptions(t *testing.T) {
 	tests := []struct {
 		name string
