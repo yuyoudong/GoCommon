@@ -28,3 +28,13 @@ const (
 	// 部门
 	PermissionResourceDepartment PermissionResourceScope = "Department"
 )
+
+// 预定义的权限资源 ID
+const (
+	// 仅用于测试：组织架构
+	PermissionResourceID_组织架构 = "01964c1d-fd4c-7711-b413-e7da5035ccdf"
+	// 仅用于测试：角色
+	PermissionResourceID_角色 = "01964c1d-fd4c-7717-a293-eede163b5b43"
+	// 仅用于测试：角色组
+	PermissionResourceID_角色组 = "01964c1d-fd4c-771b-a39d-a4b75a6b9417"
+)
