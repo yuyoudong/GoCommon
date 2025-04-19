@@ -2,8 +2,6 @@ package v1
 
 import (
 	"time"
-
-	"github.com/google/uuid"
 )
 
 // IndicatorAuthorizingRequest 定义指标授权申请
@@ -29,8 +27,6 @@ type IndicatorAuthorizingRequestWithReferences struct {
 // 辑视图、行列规则，执行哪些动作的授权。
 type IndicatorAuthorizingRequestSpec struct {
 	// 指标的 ID
-	//
-	// TODO: Use uuid.UUID stead of string
 	ID string `json:"id,omitempty"`
 	// 指标维度规则
 	Rule *IndicatorDimensionalRuleAuthorizingRequestSpec `json:"rule,omitempty"`
@@ -45,7 +41,7 @@ type IndicatorAuthorizingRequestSpec struct {
 // 指标维度规则授权申请
 type IndicatorDimensionalRuleAuthorizingRequestSpec struct {
 	// 指标维度规则 ID，申请被批准后将授权这个指标维度规则。与 Template 互斥
-	ID uuid.UUID `json:"id,omitempty"`
+	ID string `json:"id,omitempty"`
 	// 指标维度规则模板，申请被批准后将按照这个模板创建维度规则并授权。与 ID 互
 	// 斥。
 	Template *IndicatorDimensionalRuleSpec `json:"template,omitempty"`
