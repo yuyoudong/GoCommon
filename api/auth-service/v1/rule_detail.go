@@ -1,7 +1,5 @@
 package v1
 
-import "github.com/google/uuid"
-
 type Rule struct {
 	// 名称
 	Name string `json:"name,omitempty"`
@@ -14,7 +12,7 @@ type Rule struct {
 // 列、字段
 type Field struct {
 	// 字段 ID
-	ID uuid.UUID `json:"id,omitempty"`
+	ID string `json:"id,omitempty"`
 	// 中文名称、业务名称
 	Name string `json:"name,omitempty"`
 	// 英文名称、技术名称
