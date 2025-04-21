@@ -62,3 +62,12 @@ type RoleListOptions struct {
 	// 角色组
 	RoleGroupID string `json:"role_group_id,omitempty"`
 }
+
+// RoleNameCheck 检查角色名称是否可以使用
+type RoleNameCheck struct {
+	// 检查指定角色是否可以使用这个名称
+	// 未指定，检查新建角色是否可以使用指定名称
+	Id string `json:"id,omitempty"`
+	// 名称
+	Name string `json:"name,omitempty"`
+}
