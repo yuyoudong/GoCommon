@@ -146,12 +146,16 @@ type HierarchyTag struct {
 // region ConfigurationCenterDriven
 
 type GetLabelByIdRes struct {
-	ID          string `json:"id"`           // 标签id
-	Name        string `json:"name"`         // 标签名称
-	SortWeight  int    `json:"sort_weight"`  //排序值
-	Description string `json:"description"`  // 标签描述
-	LabelIcon   string `json:"icon"`         //  标签颜色
-	LabelPath   string `json:"name_display"` //  标签路径
+	ID                  string  `json:"id"`                    // 标签id
+	Name                string  `json:"name"`                  // 标签名称
+	SortWeight          int     `json:"sort_weight"`           //排序值
+	Description         string  `json:"description"`           // 标签描述
+	LabelIcon           string  `json:"icon"`                  //  标签颜色
+	LabelPath           string  `json:"name_display"`          //  标签路径
+	SensitiveAttri      *string `json:"sensitive_attri"`       // 敏感属性预设
+	SecretAttri         *string `json:"secret_attri"`          // 涉密属性预设
+	ShareCondition      *string `json:"share_condition"`       // 共享条件：不共享，有条件共享，无条件共享
+	DataProtectionQuery bool    `json:"data_protection_query"` // 数据保护查询开关, true开启
 }
 
 type GetLabelByIdsRes struct {
