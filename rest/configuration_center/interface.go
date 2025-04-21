@@ -51,6 +51,7 @@ type UserAndRoleService interface {
 	HasRoles(ctx context.Context, roles ...string) (bool, error)
 	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
 	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
+	GetUserInfo(ctx context.Context, userID string) (*UserRespItem, error)
 }
 
 type LabelService interface {
