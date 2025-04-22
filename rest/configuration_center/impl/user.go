@@ -177,6 +177,6 @@ func messageFromMsgAndArgs(msgAndArgs ...any) string {
 }
 
 func (c *ConfigurationCenterDriven) GetUserInfo(ctx context.Context, userID string) (*configuration_center.UserRespItem, error) {
-	urlStr := path.Join(c.baseURL, "/api/internal/configuration-center/v1/user", userID)
+	urlStr := fmt.Sprintf("%v%v/%v", c.baseURL, "/api/internal/configuration-center/v1/user", userID)
 	return base.GET[*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
 }
