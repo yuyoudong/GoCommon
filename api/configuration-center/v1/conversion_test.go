@@ -33,6 +33,7 @@ func TestConvert_v1_RoleListOptions_To_url_Values(t *testing.T) {
 				Keyword:     "KEYWORD",
 				Type:        RoleTypeCustom,
 				RoleGroupID: "ROLE_GROUP_ID",
+				UserIDs:     []string{"USER_ID_0", "USER_ID_1"},
 			},
 			want: &url.Values{
 				"offset":        []string{"2"},
@@ -42,6 +43,7 @@ func TestConvert_v1_RoleListOptions_To_url_Values(t *testing.T) {
 				"keyword":       []string{"KEYWORD"},
 				"type":          []string{"Custom"},
 				"role_group_id": []string{"ROLE_GROUP_ID"},
+				"user_ids":      []string{"USER_ID_0,USER_ID_1"},
 			},
 		},
 	}
@@ -75,6 +77,7 @@ func TestConvert_v1_RoleGroupListOptions_To_url_Values(t *testing.T) {
 					Direction: meta_v1.Descending,
 				},
 				Keyword: "KEYWORD",
+				UserIDs: []string{"USER_ID_0", "USER_ID_1"},
 			},
 			want: &url.Values{
 				"offset":    []string{"2"},
@@ -82,6 +85,7 @@ func TestConvert_v1_RoleGroupListOptions_To_url_Values(t *testing.T) {
 				"sort":      []string{"created_at"},
 				"direction": []string{"desc"},
 				"keyword":   []string{"KEYWORD"},
+				"user_ids":  []string{"USER_ID_0,USER_ID_1"},
 			},
 		},
 	}
@@ -157,6 +161,7 @@ func TestConvert_url_Values_To_v1_RoleListOptions(t *testing.T) {
 				"keyword":       []string{"KEYWORD"},
 				"type":          []string{"Custom"},
 				"role_group_id": []string{"ROLE_GROUP_ID"},
+				"user_ids":      []string{"USER_ID_0,USER_ID_1"},
 			},
 			want: &RoleListOptions{
 				ListOptions: meta_v1.ListOptions{
@@ -168,6 +173,7 @@ func TestConvert_url_Values_To_v1_RoleListOptions(t *testing.T) {
 				Keyword:     "KEYWORD",
 				Type:        RoleTypeCustom,
 				RoleGroupID: "ROLE_GROUP_ID",
+				UserIDs:     []string{"USER_ID_0", "USER_ID_1"},
 			},
 		},
 	}
@@ -199,6 +205,7 @@ func TestConvert_url_Values_To_v1_RoleGroupListOptions(t *testing.T) {
 				"sort":      []string{"created_at"},
 				"direction": []string{"desc"},
 				"keyword":   []string{"KEYWORD"},
+				"user_ids":  []string{"USER_ID_0,USER_ID_1"},
 			},
 			want: &RoleGroupListOptions{
 				ListOptions: meta_v1.ListOptions{
@@ -208,6 +215,7 @@ func TestConvert_url_Values_To_v1_RoleGroupListOptions(t *testing.T) {
 					Direction: meta_v1.Descending,
 				},
 				Keyword: "KEYWORD",
+				UserIDs: []string{"USER_ID_0", "USER_ID_1"},
 			},
 		},
 	}

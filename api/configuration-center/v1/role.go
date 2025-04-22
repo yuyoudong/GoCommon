@@ -61,6 +61,8 @@ type RoleListOptions struct {
 	Type RoleType `json:"type,omitempty"`
 	// 角色组
 	RoleGroupID string `json:"role_group_id,omitempty"`
+	// 用户 ID 列表，非空时过滤指定用户关联的角色
+	UserIDs []string `json:"user_ids,omitempty"`
 }
 
 // RoleNameCheck 检查角色名称是否可以使用

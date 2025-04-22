@@ -2,6 +2,7 @@ package v1
 
 import (
 	"net/url"
+	"strings"
 
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
@@ -19,6 +20,9 @@ func Convert_V1_RoleListOptions_To_url_Values(in *RoleListOptions, out *url.Valu
 	if in.RoleGroupID != "" {
 		out.Add("role_group_id", in.RoleGroupID)
 	}
+	if len(in.UserIDs) != 0 {
+		out.Add("user_ids", strings.Join(in.UserIDs, ","))
+	}
 	return nil
 }
 
@@ -28,6 +32,9 @@ func Convert_V1_RoleGroupListOptions_To_url_Values(in *RoleGroupListOptions, out
 	}
 	if in.Keyword != "" {
 		out.Add("keyword", in.Keyword)
+	}
+	if len(in.UserIDs) != 0 {
+		out.Add("user_ids", strings.Join(in.UserIDs, ","))
 	}
 	return nil
 }
@@ -70,6 +77,9 @@ func Convert_url_Values_To_V1_RoleListOptions(in *url.Values, out *RoleListOptio
 	} else {
 		out.RoleGroupID = ""
 	}
+	for _, v := range (*in)["user_ids"] {
+		out.UserIDs = append(out.UserIDs, strings.Split(v, ",")...)
+	}
 	return nil
 }
 
@@ -83,6 +93,9 @@ func Convert_url_Values_To_V1_RoleGroupListOptions(in *url.Values, out *RoleGrou
 		}
 	} else {
 		out.Keyword = ""
+	}
+	for _, v := range (*in)["user_ids"] {
+		out.UserIDs = append(out.UserIDs, strings.Split(v, ",")...)
 	}
 	return nil
 }
