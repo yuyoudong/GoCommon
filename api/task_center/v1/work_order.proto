@@ -45,6 +45,8 @@ message WorkOrderApprovedEvent {
         // 数据质量稽核
         DataQualityAuditDetail dataQualityAudit = 10;
     }
+    // 租户 ID
+    string tenantID = 11;
 }
 
 // 工单内容：数据归集
