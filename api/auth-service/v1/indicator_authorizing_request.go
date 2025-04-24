@@ -36,6 +36,8 @@ type IndicatorAuthorizingRequestSpec struct {
 	RequesterID string `json:"requester_id,omitempty"`
 	// 发起授权申请的原因
 	Reason string `json:"reason,omitempty"`
+	// 过期时间
+	ExpiredAt *time.Time `json:"expired_at,omitempty"`
 }
 
 // 指标维度规则授权申请
