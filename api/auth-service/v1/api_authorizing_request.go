@@ -1,7 +1,5 @@
 package v1
 
-import "time"
-
 // APIAuthorizingRequest 定义接口授权申请
 type APIAuthorizingRequest struct {
 	// 接口授权申请的 ID，由服务端设置，不可修改
@@ -31,8 +29,6 @@ type APIAuthorizingRequestSpec struct {
 	RequesterID string `json:"requester_id,omitempty"`
 	// 申请理由，申请授权必须有理由
 	Reason string `json:"reason,omitempty"`
-	// 过期时间
-	ExpiredAt *time.Time `json:"expired_at,omitempty"`
 }
 
 // APIAuthorizingRequestStatus 描述了接口授权申请当前的状态，处于当前
