@@ -3,10 +3,13 @@ package validation
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/ptr"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/validation/field"
 )
 
@@ -187,6 +190,62 @@ func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 			},
 		},
 		{
+			name: "invalid policies expired_at",
+			args: args{
+				spec: &v1.IndicatorAuthorizingRequestSpec{
+					ID: indicatorID,
+					Policies: []v1.SubjectPolicy{
+						{
+							Subject: v1.Subject{
+								Type: v1.SubjectUser,
+								ID:   userID0,
+							},
+							Actions: []v1.Action{
+								v1.ActionRead,
+							},
+						},
+						{
+							Subject: v1.Subject{
+								Type: v1.SubjectUser,
+								ID:   userID1,
+							},
+							Actions: []v1.Action{
+								v1.ActionRead,
+							},
+							ExpiredAt: ptr.To(meta_v1.Date(1453, 05, 29, 00, 00, 00, 0, time.UTC)),
+						},
+						{
+							Subject: v1.Subject{
+								Type: v1.SubjectUser,
+								ID:   userID2,
+							},
+							Actions: []v1.Action{
+								v1.ActionRead,
+							},
+							ExpiredAt: ptr.To(meta_v1.Date(1544, 04, 25, 00, 00, 00, 0, time.UTC)),
+						},
+					},
+					RequesterID: userID0,
+					Reason:      "REASON",
+				},
+				fldPath: fldPathTest,
+			},
+			want: field.ErrorList{
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "test.policies[1].expired_at",
+					BadValue: ptr.To(meta_v1.Date(1453, 05, 29, 00, 00, 00, 0, time.UTC)),
+					Detail:   "different from the first",
+				},
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "test.policies[2].expired_at",
+					BadValue: ptr.To(meta_v1.Date(1544, 04, 25, 00, 00, 00, 0, time.UTC)),
+					Detail:   "different from the first",
+				},
+			},
+		},
+		{
 			name: "invalid",
 			args: args{
 				spec: &v1.IndicatorAuthorizingRequestSpec{
@@ -194,6 +253,16 @@ func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 						{
 							Subject: v1.Subject{
 								Type: v1.SubjectRole,
+								ID:   userID0,
+							},
+							Actions: []v1.Action{
+								v1.ActionRead,
+							},
+							ExpiredAt: ptr.To(meta_v1.Date(1453, 05, 29, 00, 00, 00, 0, time.UTC)),
+						},
+						{
+							Subject: v1.Subject{
+								Type: v1.SubjectUser,
 								ID:   userID0,
 							},
 							Actions: []v1.Action{
@@ -221,6 +290,12 @@ func Test_validateIndicatorAuthorizingRequestSpecCreate(t *testing.T) {
 					Field:    "test.policies[0].subject_type",
 					BadValue: v1.SubjectRole,
 					Detail:   "不支持授权资源 indicator 给访问者 role",
+				},
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "test.policies[1].expired_at",
+					BadValue: (*meta_v1.Time)(nil),
+					Detail:   "different from the first",
 				},
 				{
 					Type:     field.ErrorTypeRequired,
