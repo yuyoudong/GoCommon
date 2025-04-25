@@ -309,6 +309,9 @@ type ScopeTransfer struct {
 
 	// 数据处理 - 租户申请管理
 	TenantApplyManagementScope int32 `type:"-105" json:"tenant_apply_management"`
+
+	//数据集
+	DataSetManagementScope int32 `type:"-106" json:"data_set_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
