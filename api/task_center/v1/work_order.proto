@@ -45,6 +45,8 @@ message WorkOrderApprovedEvent {
         // 数据质量稽核
         DataQualityAuditDetail dataQualityAudit = 10;
     }
+    // 租户 ID
+    string tenantID = 11;
 }
 
 // 工单内容：数据归集
@@ -124,8 +126,8 @@ message DataQualityAuditDetail {
 
 // 工单内容：数据质量稽核 - 规则资源
 message DataQualityRuleResource {
-    string form_view_id =1;
-    string field_id =2;
+    string form_view_name =1;
+    string field_name =2;
     string rule_id =3;
     string rule_name =4;
     string dimension =5;

@@ -17,6 +17,7 @@ type DataSourcesPrecision struct {
 	DataSourceID uint64 `json:"data_source_id"` // 数据源雪花id
 	ID           string `json:"id"`             // 数据源业务id
 	InfoSystemID string `json:"info_system_id"` // 信息系统id
+	DepartmentID string `json:"department_id"`  // 归属部门ID
 	Name         string `json:"name"`           // 数据源名称
 	CatalogName  string `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32  `json:"type"`           // 数据库类型
@@ -36,6 +37,7 @@ type DataSources struct {
 	DataSourceID uint64    `json:"data_source_id"` // 数据源雪花id
 	ID           string    `json:"id"`             // 数据源业务id
 	InfoSystemID string    `json:"info_system_id"` // 信息系统id
+	DepartmentID string    `json:"department_id"`  // 归属部门ID  可能没给值
 	Name         string    `json:"name"`           // 数据源名称
 	CatalogName  string    `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32     `json:"type"`           // 数据库类型

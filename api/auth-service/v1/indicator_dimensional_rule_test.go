@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -24,13 +23,13 @@ func TestIndicatorDimensionalRuleSpec_MarshalJSON(t *testing.T) {
 			Name: "NAME",
 			Fields: []Field{
 				{
-					ID:       uuid.MustParse("00000000-0000-0000-0000-111111111111"),
+					ID:       "00000000-0000-0000-0000-111111111111",
 					Name:     "名称 0000",
 					NameEn:   "NAME EN 0000",
 					DataType: "DATA TYPE 0000",
 				},
 				{
-					ID:       uuid.MustParse("00000000-0000-0000-1111-111111111111"),
+					ID:       "00000000-0000-0000-1111-111111111111",
 					Name:     "名称 1111",
 					NameEn:   "NAME EN 1111",
 					DataType: "DATA TYPE 1111",
@@ -51,13 +50,13 @@ func TestIndicatorDimensionalRuleSpec_UnmarshalJSON(t *testing.T) {
 			Name: "NAME",
 			Fields: []Field{
 				{
-					ID:       uuid.MustParse("00000000-0000-0000-0000-111111111111"),
+					ID:       "00000000-0000-0000-0000-111111111111",
 					Name:     "名称 0000",
 					NameEn:   "NAME EN 0000",
 					DataType: "DATA TYPE 0000",
 				},
 				{
-					ID:       uuid.MustParse("00000000-0000-0000-1111-111111111111"),
+					ID:       "00000000-0000-0000-1111-111111111111",
 					Name:     "名称 1111",
 					NameEn:   "NAME EN 1111",
 					DataType: "DATA TYPE 1111",

@@ -17,11 +17,11 @@ import (
 	pb "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/examples/work-order-callback"
 )
 
-//go:generate protoc --go_out=. --go_opt=paths=source_relative --go_opt=module=main --go-grpc_out=. --go-grpc_opt=paths=source_relative --go-grpc_opt=module=main work_order.proto
-
 var (
-	// 监听的 socket 文件
-	socket string = "/tmp/work-order-callback.sock"
+	// 监听的网络
+	network string = "tcp"
+	// 监听的地址
+	address string = "127.0.0.1:8080"
 )
 
 // mock 错误，server 按顺序返回这些 error
@@ -48,7 +48,8 @@ func (s *server) OnApproved(ctx context.Context, event *pb.WorkOrderApprovedEven
 }
 
 func main() {
-	flag.StringVar(&socket, "socket", socket, "监听的 socket 文件")
+	flag.StringVar(&network, "network", network, "监听的网络, tcp tcp4 tcp6 unix")
+	flag.StringVar(&address, "address", address, "监听的地址")
 	flag.Parse()
 
 	// 创建 grpc 服务端
@@ -68,8 +69,8 @@ func main() {
 	pb.RegisterWorkOrderCallbackServiceServer(s, &server{})
 
 	// 监听 socket 文件
-	log.Println("listen socket", socket)
-	l, err := net.Listen("unix", socket)
+	log.Println("listen socket", network, address)
+	l, err := net.Listen(network, address)
 	if err != nil {
 		log.Fatal(err)
 	}

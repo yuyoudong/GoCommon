@@ -10,6 +10,7 @@ type Driven interface {
 	GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error)
 	GetWorkOrderList(ctx context.Context, req *GetWorkOrderListReq) (*GetWorkOrderListResp, error)
 	GetProjectModels(ctx context.Context, id string) (*ProjectModelInfo, error)
+	SandboxDriven
 }
 
 // region GetTaskDetailById
