@@ -2,10 +2,13 @@ package validation
 
 import (
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/ptr"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/sets"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/validation/field"
 )
@@ -159,6 +162,48 @@ func Test_validateAPIAuthorizingRequestSpecCreate(t *testing.T) {
 				fldPath: field.NewPath("empty_reason"),
 			},
 			want: field.ErrorList{field.Required(field.NewPath("empty_reason").Child("reason"), "")},
+		},
+		{
+			name: "different expired_at",
+			args: args{
+				spec: &v1.APIAuthorizingRequestSpec{
+					ID: apiID,
+					Policies: []v1.SubjectPolicy{
+						{
+							Subject:   subjectAPP0,
+							Actions:   []v1.Action{v1.ActionRead},
+							ExpiredAt: ptr.To(meta_v1.Date(2025, 04, 25, 00, 00, 00, 0, time.UTC)),
+						},
+						{
+							Subject:   subjectAPP1,
+							Actions:   []v1.Action{v1.ActionRead},
+							ExpiredAt: ptr.To(meta_v1.Date(1453, 05, 29, 00, 00, 00, 0, time.UTC)),
+						},
+						{
+							Subject:   subjectAPP2,
+							Actions:   []v1.Action{v1.ActionRead},
+							ExpiredAt: ptr.To(meta_v1.Date(1544, 04, 25, 00, 00, 00, 0, time.UTC)),
+						},
+					},
+					RequesterID: requesterID,
+					Reason:      reason,
+				},
+				fldPath: field.NewPath("different_expired_at"),
+			},
+			want: field.ErrorList{
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "different_expired_at.policies[1].expired_at",
+					BadValue: ptr.To(meta_v1.Date(1453, 05, 29, 00, 00, 00, 0, time.UTC)),
+					Detail:   "different from the first",
+				},
+				{
+					Type:     field.ErrorTypeInvalid,
+					Field:    "different_expired_at.policies[2].expired_at",
+					BadValue: ptr.To(meta_v1.Date(1544, 04, 25, 00, 00, 00, 0, time.UTC)),
+					Detail:   "different from the first",
+				},
+			},
 		},
 	}
 	for _, tt := range tests {
