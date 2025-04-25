@@ -44,7 +44,7 @@ type WorkOrderTaskTypedDetail struct {
 	// 数据质量工单的任务详情
 	DataQuality *WorkOrderTaskDetailQualityDetail `json:"data_quality,omitempty"`
 	// 数据质量稽查工单的任务详情
-	DataQualityAudit *WorkOrderTaskDetailQualityAuditDetail `json:"data_quality_audit,omitempty"`
+	DataQualityAudit []*WorkOrderTaskDetailQualityAuditDetail `json:"data_quality_audit,omitempty"`
 }
 
 // 数据归集工单的任务详情
