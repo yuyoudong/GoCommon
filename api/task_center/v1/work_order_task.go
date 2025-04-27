@@ -87,6 +87,12 @@ type WorkOrderTaskDetailQualityAuditDetail struct {
 	DataTable string `json:"data_table,omitempty"`
 	// 检测方案
 	DetectionScheme string `json:"detection_scheme,omitempty"`
+	// 工单任务状态
+	Status WorkOrderTaskStatus `json:"status,omitempty"`
+	// 任务处于当前状态的原因，比如失败原因
+	Reason string `json:"reason,omitempty"`
+	// 任务失败处理 URL
+	Link string `json:"link,omitempty"`
 }
 
 // WorkOrderTaskStatus 代表工单任务状态
