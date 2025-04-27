@@ -79,6 +79,10 @@ type WorkOrderTaskDetailQualityDetail struct{}
 
 // 数据质量稽查工单的任务详情
 type WorkOrderTaskDetailQualityAuditDetail struct {
+	// ID，格式 UUID v7
+	ID string `json:"id,omitempty"`
+	// 所属工单 ID，格式 UUID v7
+	WorkOrderID string `json:"work_order_id,omitempty"`
 	// 数据源 ID
 	DatasourceID string `json:"datasource_id,omitempty"`
 	// 数据源名称
