@@ -176,6 +176,10 @@ type FrontEndProcessorRequest struct {
 	Department FrontEndProcessorDepartment `json:"department,omitempty"`
 	// 联系人
 	Contact FrontEndProcessorContact `json:"contact,omitempty"`
+	// 部署信息
+	Deployment FrontEndProcessorDeployment `json:"deployment,omitempty"`
+	// 前置机信息
+	Processor FrontEndProcessorInfo `json:"processor,omitempty"`
 	// 申报意见
 	Comment string `json:"comment,omitempty"`
 	// 是否为草稿
@@ -200,6 +204,45 @@ type FrontEndProcessorContact struct {
 	Mobile string `json:"mobile,omitempty"`
 	// 邮件
 	Mail string `json:"mail,omitempty"`
+	//技术联系人
+	AdministratorName string `json:"administrator_name,omitempty"`
+	// 技术联系人手机
+	AdministratorPhone string `json:"administrator_phone,omitempty"`
+	// 技术联系人邮箱
+	AdministratorMail string `json:"administrator_mail,omitempty"`
+	// 技术联系人传真
+	AdministratorFax string `json:"administrator_fax,omitempty"`
+}
+
+// 部署信息
+type FrontEndProcessorDeployment struct {
+	// 部署区域
+	DeployArea meta.Time `json:"deploy_area,omitempty"`
+	// 运行业务系统
+	RunBusinessSystem string `json:"run_business_system,omitempty"`
+	// 业务系统保护级别
+	BusinessSystemLevel string `json:"business_system_level,omitempty"`
+}
+
+// 前置机信息
+type FrontEndProcessorInfo struct {
+	//操作系统类型/版本
+	OS string `json:"os,omitempty"`
+	// 技术资源规格
+	Spec string `json:"spec,omitempty"`
+	//业务磁盘空间
+	BusinessDiskSpace string `json:"business_disk_space,omitempty"`
+	//前置库数量
+	LibraryCount string `json:"library_number,omitempty"`
+	//前置库列表，可以添加多条，前置库类型与说明字段
+	LibraryList []FrontEndProcessorLibrary `json:"library_list,omitempty"`
+}
+
+type FrontEndProcessorLibrary struct {
+	//前置库类型
+	LibraryType string `json:"library_type,omitempty"`
+	//前置库说明
+	LibraryExplain string `json:"library_explain,omitempty"`
 }
 
 // 前置机节点信息
