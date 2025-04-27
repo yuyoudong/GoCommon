@@ -217,7 +217,7 @@ type FrontEndProcessorContact struct {
 // 部署信息
 type FrontEndProcessorDeployment struct {
 	// 部署区域
-	DeployArea meta.Time `json:"deploy_area,omitempty"`
+	DeployArea string `json:"deploy_area,omitempty"`
 	// 运行业务系统
 	RunBusinessSystem string `json:"run_business_system,omitempty"`
 	// 业务系统保护级别
@@ -262,6 +262,10 @@ type FrontEndProcessorNodeAdministrator struct {
 	Name string `json:"name,omitempty"`
 	// 电话
 	Phone string `json:"phone,omitempty"`
+	// 邮箱
+	Mail string `json:"mail,omitempty"`
+	// 传真
+	Fax string `json:"fax,omitempty"`
 }
 
 // 前置机状态
