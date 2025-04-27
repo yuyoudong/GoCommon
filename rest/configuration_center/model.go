@@ -69,9 +69,10 @@ type DataSourcePage struct {
 //region GetDepartmentList
 
 type QueryPageReqParam struct {
-	Offset int    `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                           // 页码
-	Limit  int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
-	ID     string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
+	Offset       int    `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                           // 页码
+	Limit        int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
+	ID           string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
+	IDsSubDepart string `json:"ids_sub_depart" form:"ids_sub_depart" `                                                // 多个对象id的子部门
 }
 
 type QueryPageReapParam struct {
