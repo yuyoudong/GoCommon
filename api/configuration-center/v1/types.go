@@ -219,9 +219,9 @@ type FrontEndProcessorDeployment struct {
 	// 部署区域
 	DeployArea string `json:"deployment_area,omitempty"`
 	// 运行业务系统
-	RunBusinessSystem string `json:"run_business_system,omitempty"`
+	RunBusinessSystem string `json:"deployment_system,omitempty"`
 	// 业务系统保护级别
-	BusinessSystemLevel string `json:"business_system_level,omitempty"`
+	BusinessSystemLevel string `json:"protection_level,omitempty"`
 }
 
 // 前置机信息
