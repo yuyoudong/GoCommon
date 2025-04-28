@@ -1,5 +1,7 @@
 package v1
 
+import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+
 // Policy 定义一条权限策略
 type Policy struct {
 	// 访问者
@@ -10,6 +12,8 @@ type Policy struct {
 	Action Action `json:"action,omitempty"`
 	// 效果
 	PolicyEffect PolicyEffect `json:"policy_effect,omitempty"`
+	// 过期时间
+	ExpiredAt *meta_v1.Time `json:"expired_at,omitempty"`
 }
 
 // PolicyListOptions 定义获取 Policy 列表的参数
