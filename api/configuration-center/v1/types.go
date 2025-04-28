@@ -217,7 +217,7 @@ type FrontEndProcessorContact struct {
 // 部署信息
 type FrontEndProcessorDeployment struct {
 	// 部署区域
-	DeployArea string `json:"deploy_area,omitempty"`
+	DeployArea string `json:"deployment_area,omitempty"`
 	// 运行业务系统
 	RunBusinessSystem string `json:"run_business_system,omitempty"`
 	// 业务系统保护级别
