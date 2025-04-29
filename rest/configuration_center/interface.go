@@ -73,6 +73,7 @@ type DepartmentService interface {
 	// 删除部门关联文件
 	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
 	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
+	GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[DepartmentObject], error)
 }
 
 type GlobalConfig interface {
