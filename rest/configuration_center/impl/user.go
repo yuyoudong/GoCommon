@@ -181,12 +181,12 @@ func (c *ConfigurationCenterDriven) GetUserInfo(ctx context.Context, userID stri
 	return base.GET[*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
 }
 
-func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[*configuration_center.UserRespItem], error) {
-	urlStr := fmt.Sprintf("%v%v/%v", c.baseURL, "/api/internal/configuration-center/v1/users", userID)
+func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[configuration_center.UserRespItem], error) {
+	urlStr := c.baseURL + "/api/internal/configuration-center/v1/users"
 	args := struct {
 		UserID []string `query:"user_id"`
 	}{
 		UserID: userID,
 	}
-	return base.GET[*base.PageResult[*configuration_center.UserRespItem]](ctx, c.client, urlStr, args)
+	return base.GET[*base.PageResult[configuration_center.UserRespItem]](ctx, c.client, urlStr, args)
 }
