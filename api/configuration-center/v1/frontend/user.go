@@ -13,7 +13,7 @@ type User struct {
 	// 定义
 	configuration_center_v1.UserSpec
 	// 所属部门路径
-	ParentDeps []string `json:"parent_deps,omitempty"`
+	ParentDeps []DepartmentInfo `json:"parent_deps,omitempty"`
 	// 关联的角色
 	Roles []configuration_center_v1.Role `json:"roles,omitempty"`
 	// 关联的角色组
@@ -24,3 +24,10 @@ type User struct {
 
 // UserList 代表角色列表，及其关联的资源
 type UserList meta_v1.List[User]
+
+type DepartmentInfo struct {
+	// 路径ID
+	PathID string `json:"path_id"`
+	// 路径
+	Path string `json:"path"`
+}
