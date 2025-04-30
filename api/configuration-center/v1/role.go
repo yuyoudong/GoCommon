@@ -56,13 +56,13 @@ type RoleList meta_v1.List[Role]
 type RoleListOptions struct {
 	meta_v1.ListOptions
 	// 关键字
-	Keyword string `json:"keyword,omitempty"`
+	Keyword string `json:"keyword,omitempty" form:"keyword"`
 	// 类型
-	Type RoleType `json:"type,omitempty"`
+	Type RoleType `json:"type,omitempty" form:"type"`
 	// 角色组
-	RoleGroupID string `json:"role_group_id,omitempty"`
+	RoleGroupID string `json:"role_group_id,omitempty" form:"role_group_id"`
 	// 用户 ID 列表，非空时过滤指定用户关联的角色
-	UserIDs []string `json:"user_ids,omitempty"`
+	UserIDs []string `json:"user_ids,omitempty" form:"user_ids"`
 }
 
 // RoleNameCheck 检查角色名称是否可以使用

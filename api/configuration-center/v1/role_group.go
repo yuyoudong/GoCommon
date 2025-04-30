@@ -27,9 +27,9 @@ type RoleGroupList meta_v1.List[RoleGroup]
 type RoleGroupListOptions struct {
 	meta_v1.ListOptions
 	// 关键字
-	Keyword string `json:"keyword,omitempty"`
+	Keyword string `json:"keyword,omitempty" form:"keyword"`
 	// 用户 ID 列表，非空时过滤指定用户关联的角色组
-	UserIDs []string `json:"user_ids,omitempty"`
+	UserIDs []string `json:"user_ids,omitempty" form:"user_ids"`
 }
 
 // RoleGroupRoleBinding 定义角色组、角色绑定关系

@@ -61,9 +61,9 @@ type UserList meta_v1.List[User]
 type UserListOptions struct {
 	meta_v1.ListOptions
 	// 关键字
-	Keyword string `json:"keyword,omitempty"`
+	Keyword string `json:"keyword,omitempty" form:"keyword"`
 	// 所属部门 ID
-	DepartmentID string `json:"department_id,omitempty"`
+	DepartmentID string `json:"department_id,omitempty" form:"department_id"`
 }
 
 type UserRoleOrRoleGroupBinding struct {
