@@ -69,7 +69,7 @@ type RoleListOptions struct {
 type RoleNameCheck struct {
 	// 检查指定角色是否可以使用这个名称
 	// 未指定，检查新建角色是否可以使用指定名称
-	Id string `json:"id,omitempty"`
+	Id string `json:"id,omitempty" form:"id"`
 	// 名称
-	Name string `json:"name,omitempty"`
+	Name string `json:"name,omitempty" form:"name"`
 }
