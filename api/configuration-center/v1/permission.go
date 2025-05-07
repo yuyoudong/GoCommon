@@ -20,6 +20,8 @@ type PermissionSpec struct {
 	Name string `json:"name,omitempty"`
 	// 分类，最大长度 128
 	Category PermissionCategory `json:"category,omitempty"`
+	// 描述，最大长度 300
+	Description string `json:"description,omitempty"`
 }
 
 // PermissionCategory 代表权限分类
