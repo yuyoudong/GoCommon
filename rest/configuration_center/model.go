@@ -17,6 +17,7 @@ type DataSourcesPrecision struct {
 	DataSourceID uint64 `json:"data_source_id"` // 数据源雪花id
 	ID           string `json:"id"`             // 数据源业务id
 	InfoSystemID string `json:"info_system_id"` // 信息系统id
+	DepartmentID string `json:"department_id"`  // 归属部门ID
 	Name         string `json:"name"`           // 数据源名称
 	CatalogName  string `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32  `json:"type"`           // 数据库类型
@@ -36,6 +37,7 @@ type DataSources struct {
 	DataSourceID uint64    `json:"data_source_id"` // 数据源雪花id
 	ID           string    `json:"id"`             // 数据源业务id
 	InfoSystemID string    `json:"info_system_id"` // 信息系统id
+	DepartmentID string    `json:"department_id"`  // 归属部门ID  可能没给值
 	Name         string    `json:"name"`           // 数据源名称
 	CatalogName  string    `json:"catalog_name"`   // 数据源catalog名称
 	Type         int32     `json:"type"`           // 数据库类型
@@ -67,9 +69,10 @@ type DataSourcePage struct {
 //region GetDepartmentList
 
 type QueryPageReqParam struct {
-	Offset int    `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                           // 页码
-	Limit  int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
-	ID     string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
+	Offset       int    `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                           // 页码
+	Limit        int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
+	ID           string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
+	IDsSubDepart string `json:"ids_sub_depart" form:"ids_sub_depart" `                                                // 多个对象id的子部门
 }
 
 type QueryPageReapParam struct {
@@ -146,12 +149,16 @@ type HierarchyTag struct {
 // region ConfigurationCenterDriven
 
 type GetLabelByIdRes struct {
-	ID          string `json:"id"`           // 标签id
-	Name        string `json:"name"`         // 标签名称
-	SortWeight  int    `json:"sort_weight"`  //排序值
-	Description string `json:"description"`  // 标签描述
-	LabelIcon   string `json:"icon"`         //  标签颜色
-	LabelPath   string `json:"name_display"` //  标签路径
+	ID                  string  `json:"id"`                    // 标签id
+	Name                string  `json:"name"`                  // 标签名称
+	SortWeight          int     `json:"sort_weight"`           //排序值
+	Description         string  `json:"description"`           // 标签描述
+	LabelIcon           string  `json:"icon"`                  //  标签颜色
+	LabelPath           string  `json:"name_display"`          //  标签路径
+	SensitiveAttri      *string `json:"sensitive_attri"`       // 敏感属性预设
+	SecretAttri         *string `json:"secret_attri"`          // 涉密属性预设
+	ShareCondition      *string `json:"share_condition"`       // 共享条件：不共享，有条件共享，无条件共享
+	DataProtectionQuery bool    `json:"data_protection_query"` // 数据保护查询开关, true开启
 }
 
 type GetLabelByIdsRes struct {

@@ -144,3 +144,16 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByUserID(ctx context.Context, 
 	}
 	return dept, nil
 }
+
+// GetChildDepartments  查询某个部门的所有子部门信息
+func (c *ConfigurationCenterDriven) GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[configuration_center.DepartmentObject], error) {
+	url := c.baseURL + "/api/configuration-center/v1/objects/internal"
+	args := struct {
+		ID    string `query:"id"`
+		ISAll bool   `query:"is_all"`
+	}{
+		ID:    orgCode,
+		ISAll: true,
+	}
+	return base.GET[*base.PageResult[configuration_center.DepartmentObject]](ctx, c.client, url, args)
+}

@@ -155,6 +155,9 @@ const (
 
 	// 数据处理 - 租户申请管理
 	TenantApplyManagement Resource = 89
+
+	// 数据处理 - 数据集管理
+	DataSetManagement Resource = 90
 )
 
 func (i Resource) ToInt32() int32 {

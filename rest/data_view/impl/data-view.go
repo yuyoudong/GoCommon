@@ -2,7 +2,6 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,6 +10,8 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
@@ -189,6 +190,54 @@ func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven
 
 func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewField"
+
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+
+	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
+
+	resp, err := d.httpClient.Do(request.WithContext(ctx))
+	if err != nil {
+		log.Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+	}
+	var res *driven.GetFieldsRes
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		if err != nil {
+			log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+			return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+		}
+		res.ID = id
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			res := new(errorcode.ErrorCodeFullInfo)
+			if err = jsoniter.Unmarshal(body, res); err != nil {
+				log.Error(errorMsg+"400 error jsoniter.Unmarshal", zap.Error(err))
+				return nil, errorcode.Detail(errorcode.GetDataViewFieldError, err.Error())
+			}
+			log.Error(errorMsg+"400 error", zap.String("code", res.Code), zap.String("description", res.Description))
+			return nil, errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
+		} else {
+			log.Error(errorMsg+"http status error", zap.String("status", resp.Status))
+			return nil, errorcode.Desc(errorcode.GetDataViewFieldError, errors.New("http status error: "+resp.Status))
+		}
+	}
+}
+
+func (d *DrivenImpl) GetDataViewFieldByInternal(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
+	errorMsg := "dataViewDriven GetDataViewFieldByInternal"
 
 	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
 

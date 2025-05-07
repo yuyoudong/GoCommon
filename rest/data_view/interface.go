@@ -15,6 +15,7 @@ type Driven interface {
 	BatchQueryViewFieldInfo(ctx context.Context, ids ...string) ([]*GetViewFieldsResp, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
+	GetDataViewFieldByInternal(ctx context.Context, id string) (*GetFieldsRes, error)
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息

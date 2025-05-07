@@ -44,7 +44,7 @@ type WorkOrderTaskTypedDetail struct {
 	// 数据质量工单的任务详情
 	DataQuality *WorkOrderTaskDetailQualityDetail `json:"data_quality,omitempty"`
 	// 数据质量稽查工单的任务详情
-	DataQualityAudit *WorkOrderTaskDetailQualityAuditDetail `json:"data_quality_audit,omitempty"`
+	DataQualityAudit []*WorkOrderTaskDetailQualityAuditDetail `json:"data_quality_audit,omitempty"`
 }
 
 // 数据归集工单的任务详情
@@ -79,6 +79,10 @@ type WorkOrderTaskDetailQualityDetail struct{}
 
 // 数据质量稽查工单的任务详情
 type WorkOrderTaskDetailQualityAuditDetail struct {
+	// ID，格式 UUID v7
+	ID string `json:"id,omitempty"`
+	// 所属工单 ID，格式 UUID v7
+	WorkOrderID string `json:"work_order_id,omitempty"`
 	// 数据源 ID
 	DatasourceID string `json:"datasource_id,omitempty"`
 	// 数据源名称
@@ -87,6 +91,12 @@ type WorkOrderTaskDetailQualityAuditDetail struct {
 	DataTable string `json:"data_table,omitempty"`
 	// 检测方案
 	DetectionScheme string `json:"detection_scheme,omitempty"`
+	// 工单任务状态
+	Status WorkOrderTaskStatus `json:"status,omitempty"`
+	// 任务处于当前状态的原因，比如失败原因
+	Reason string `json:"reason,omitempty"`
+	// 任务失败处理 URL
+	Link string `json:"link,omitempty"`
 }
 
 // WorkOrderTaskStatus 代表工单任务状态

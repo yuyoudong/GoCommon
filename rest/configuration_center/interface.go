@@ -2,6 +2,7 @@ package configuration_center
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 )
@@ -52,6 +53,7 @@ type UserAndRoleService interface {
 	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
 	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
 	GetUserInfo(ctx context.Context, userID string) (*UserRespItem, error)
+	GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[UserRespItem], error)
 }
 
 type LabelService interface {
@@ -71,6 +73,7 @@ type DepartmentService interface {
 	// 删除部门关联文件
 	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
 	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
+	GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[DepartmentObject], error)
 }
 
 type GlobalConfig interface {
