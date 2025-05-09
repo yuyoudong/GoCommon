@@ -36,7 +36,7 @@ type WorkOrderTask struct {
 // 有且只有一个字段有值
 type WorkOrderTaskTypedDetail struct {
 	// 数据归集工单的任务详情
-	DataAggregationInventory *WorkOrderTaskDetailAggregationInventoryDetail `json:"data_aggregation_inventory,omitempty"`
+	DataAggregation *WorkOrderTaskDetailAggregationDetail `json:"data_aggregation,omitempty"`
 	// 数据理解工单的任务详情
 	DataComprehension *WorkOrderTaskDetailComprehensionDetail `json:"data_comprehension,omitempty"`
 	// 数据融合工单的任务详情
@@ -48,7 +48,7 @@ type WorkOrderTaskTypedDetail struct {
 }
 
 // 数据归集工单的任务详情
-type WorkOrderTaskDetailAggregationInventoryDetail struct {
+type WorkOrderTaskDetailAggregationDetail struct {
 	// 部门 ID
 	DepartmentID string `json:"department_id,omitempty"`
 	// 部门路径，如果可以根据部门 iD 查询路径，创建、更新任务时可以不需要这个字段
