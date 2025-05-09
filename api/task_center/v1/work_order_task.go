@@ -51,12 +51,8 @@ type WorkOrderTaskTypedDetail struct {
 type WorkOrderTaskDetailAggregationDetail struct {
 	// 部门 ID
 	DepartmentID string `json:"department_id,omitempty"`
-	// 部门路径，如果可以根据部门 iD 查询路径，创建、更新任务时可以不需要这个字段
-	DepartmentPath string `json:"department_path,omitempty"`
-	// 目标表 ID
-	TargetID string `json:"target_id,omitempty"`
-	// 目标表名称，如果可以根据目标表 ID 查询名称，创建、更新任务时可以不需要这个字段
-	TargetName string `json:"target_name,omitempty"`
+	// 目标表名称
+	TargetTableName string `json:"target_table_name,omitempty"`
 	// 归集数量，代表这个任务中归集的数据的数量
 	Count int `json:"count,omitempty"`
 }
