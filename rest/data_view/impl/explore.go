@@ -5,6 +5,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
 	"encoding/json"
+	"github.com/araddon/dateparse"
 	"github.com/jinzhu/copier"
 	"time"
 )
@@ -81,7 +82,7 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 	if ruleConfig.UpdatePeriod == nil {
 		return exploreResult, nil
 	}
-	updateTime, err := time.Parse(base.ExploreBusinessUpdateTimeFormat, lastUpdateTimeInfo.BusinessUpdateTime)
+	updateTime, err := dateparse.ParseLocal(lastUpdateTimeInfo.BusinessUpdateTime)
 	if err != nil {
 		return exploreResult, nil
 	}
