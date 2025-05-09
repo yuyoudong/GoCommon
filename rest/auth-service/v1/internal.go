@@ -96,6 +96,9 @@ func (c *AuthServiceInternalV1Client) ListPolicies(ctx context.Context, opts *v1
 	for _, s := range opts.Subjects {
 		query.Add("subject", fmt.Sprintf("%s:%s", s.Type, s.ID))
 	}
+	for _, o := range opts.Objects {
+		query.Add("object", fmt.Sprintf("%s:%s", o.Type, o.ID))
+	}
 	base.RawQuery = query.Encode()
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
