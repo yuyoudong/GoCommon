@@ -1,6 +1,7 @@
 package impl
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -164,4 +165,35 @@ func (d *DrivenImpl) InternalGetServiceDetail(ctx context.Context, id string) (*
 		return res, err
 	}
 	return res, nil
+}
+
+// InternalBatchPublishAndOnline 批量发布、上线接口服务
+func (d *DrivenImpl) InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) (err error) {
+	body, err := json.Marshal(&batch)
+	if err != nil {
+		return
+	}
+
+	url := d.baseURL + "/api/data-application-service/internal/v1/batch/services/publish-and-online"
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		return
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return
+	}
+	defer resp.Body.Close()
+
+	got, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		err = base.StatusCodeNotOK("data_application_service.InternalBatchPublishAndOnline", resp.StatusCode, got)
+	}
+	return
 }
