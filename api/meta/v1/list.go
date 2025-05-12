@@ -18,9 +18,32 @@ type ListOptions struct {
 	// 每页显示的数量
 	Limit int `json:"limit,omitempty" form:"limit"`
 	// 排序所用字段
+	//
+	// Deprecated: 各种资源分别定义排序参数
 	Sort string `json:"sort,omitempty" form:"sort"`
 	// 排序的方向
+	//
+	// Deprecated: 各种资源分别定义排序参数
 	Direction Direction `json:"direction,omitempty" form:"direction"`
+}
+
+func (opts *ListOptions) MarshalQuery() (url.Values, error) {
+	q := make(url.Values)
+
+	if opts.Offset != 0 {
+		q.Set("offset", strconv.Itoa(opts.Offset))
+	}
+	if opts.Limit != 0 {
+		q.Set("limit", strconv.Itoa(opts.Limit))
+	}
+	if opts.Sort != "" {
+		q.Set("sort", opts.Sort)
+	}
+	if opts.Direction != "" {
+		q.Set("direction", string(opts.Direction))
+	}
+
+	return q, nil
 }
 
 func (opts *ListOptions) UnmarshalQuery(data url.Values) (err error) {

@@ -349,14 +349,14 @@ func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*c
 }
 
 // GetDepartmentList 获取部门列表，
-func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, reqParam configuration_center.QueryPageReqParam) (res *configuration_center.QueryPageReapParam, err error) {
+func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, req configuration_center.QueryPageReqParam) (res *configuration_center.QueryPageReapParam, err error) {
 	errorMsg := "DrivenConfigurationCenter GetDepartmentList "
 
 	token, err := util.GetToken(ctx)
 	if err != nil {
 		return nil, err
 	}
-	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d", c.baseURL, reqParam.ID, reqParam.Offset, reqParam.Limit), nil)
+	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d&ids_sub_depart=%s", c.baseURL, req.ID, req.Offset, req.Limit, req.IDsSubDepart), nil)
 	request.Header.Set("Authorization", token)
 
 	resp, err := c.client.Do(request.WithContext(ctx))

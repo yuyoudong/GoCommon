@@ -40,8 +40,9 @@ type GetShareApplyResp struct {
 }
 
 type UserShareApplyResourceReq struct {
-	Type   int    `json:"type"` // 1 目录 2 接口服务 0 全部
-	UserId string `json:"user_id"`
+	Type          int    `json:"type"` // 1 目录 2 接口服务 0 全部
+	UserId        string `json:"user_id"`
+	DataCatalogId string `form:"data_catalog_id" binding:"omitempty"`
 }
 
 type UserShareApplyResourceResp struct {

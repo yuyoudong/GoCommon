@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -173,4 +174,19 @@ func messageFromMsgAndArgs(msgAndArgs ...any) string {
 		return fmt.Sprintf("%+v", msgAndArgs)
 	}
 	return fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...)
+}
+
+func (c *ConfigurationCenterDriven) GetUserInfo(ctx context.Context, userID string) (*configuration_center.UserRespItem, error) {
+	urlStr := fmt.Sprintf("%v%v/%v", c.baseURL, "/api/internal/configuration-center/v1/user", userID)
+	return base.GET[*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
+}
+
+func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[configuration_center.UserRespItem], error) {
+	urlStr := c.baseURL + "/api/internal/configuration-center/v1/users"
+	args := struct {
+		UserID []string `query:"user_id"`
+	}{
+		UserID: userID,
+	}
+	return base.GET[*base.PageResult[configuration_center.UserRespItem]](ctx, c.client, urlStr, args)
 }

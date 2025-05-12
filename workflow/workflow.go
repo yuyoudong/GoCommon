@@ -70,6 +70,14 @@ func (w *workFlow) Stop() {
 	time.Sleep(1 * time.Second)
 }
 
+type Handler[T common.ValidMsg] func(ctx context.Context, auditType string, msg *T) error
+
+func HandlerFunc[T common.ValidMsg](auditType string, handler Handler[T]) common.Handler[T] {
+	return func(ctx context.Context, msg *T) error {
+		return handler(ctx, auditType, msg)
+	}
+}
+
 func (w *workFlow) RegistConusmeHandlers(
 	auditType string,
 	hAuditProcess common.Handler[common.AuditProcessMsg],

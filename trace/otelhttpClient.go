@@ -20,6 +20,6 @@ func NewOtelHttpClient() *http.Client {
 				ExpectContinueTimeout: 1 * time.Second,
 			},
 		),
-		Timeout: 10 * time.Second, // TODO in env
+		Timeout: 180 * time.Second, // TODO in env
 	}
 }

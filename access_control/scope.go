@@ -154,6 +154,13 @@ const (
 
 	// 业务认知分析平台 - 数据查询
 	CognitionAnalysisDataQueryScope Scope = -102
+
+	// 共享申请 - 分析完善
+	ShareApplyAnalysisScope Scope = -103
+	// 共享申请 - 数据资源实施
+	ShareApplyImplementScope Scope = -104
+	// 数据处理 - 租户申请管理
+	TenantApplyManagementScope Scope = -105
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -294,6 +301,17 @@ type ScopeTransfer struct {
 
 	// 业务认知分析平台 - 数据查询
 	CognitionAnalysisDataQueryScope int32 `type:"-102" json:"cognition_analysis_data_query"`
+
+	// 共享申请 - 分析完善
+	ShareApplyAnalysisScope int32 `type:"-103" json:"share_apply_analysis"`
+	// 共享申请 - 数据资源实施
+	ShareApplyImplementScope int32 `type:"-104" json:"share_apply_implement"`
+
+	// 数据处理 - 租户申请管理
+	TenantApplyManagementScope int32 `type:"-105" json:"tenant_apply_management"`
+
+	//数据集
+	DataSetManagementScope int32 `type:"-106" json:"data_set_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————

@@ -15,6 +15,7 @@ type Driven interface {
 	BatchQueryViewFieldInfo(ctx context.Context, ids ...string) ([]*GetViewFieldsResp, error)
 	GetDataViewDetails(ctx context.Context, id string) (*GetFormViewDetailsRes, error)
 	GetDataViewField(ctx context.Context, id string) (*GetFieldsRes, error)
+	GetDataViewFieldByInternal(ctx context.Context, id string) (*GetFieldsRes, error)
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
@@ -31,6 +32,7 @@ type FormViewExplore interface {
 	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 }
 type InternalFormView interface {
 	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
@@ -303,6 +305,7 @@ type ViewInfo struct {
 	Department            string `json:"department"`               // 所属部门
 	DepartmentPath        string `json:"department_path"`          // 所属部门路径
 	IsAuditRuleConfigured bool   `json:"is_audit_rule_configured"` // 是否已配置稽核规则
+	Status                string `json:"status"`                   // 逻辑视图状态\扫描结果
 }
 
 //endregion
@@ -318,6 +321,7 @@ type DataPreviewReq struct {
 	Offset      *int      `json:"offset" form:"offset,default=1" binding:"omitempty,min=1" default:"1"`                                    // 页码，默认1
 	Limit       *int      `json:"limit" form:"limit,default=10" binding:"omitempty,min=1,max=1000" default:"10"`                           // 每页大小，默认10
 	Configs     string    `json:"configs" form:"configs" binding:"omitempty" default:""`
+	IfCount     int       `json:"if_count" form:"if_count" binding:"omitempty" default:"0"`
 }
 
 type Member struct {

@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"net/http"
@@ -41,6 +42,9 @@ func (d *DrivenImpl) StandardConsistency(ctx context.Context, tables []*driven.S
 	if err != nil {
 		return nil, err
 	}
+	if resp.Code != http.StatusOK {
+		return nil, errorcode.Desc(errorcode.CallAfSailorError)
+	}
 	return resp.Data.Rec, nil
 }
 
@@ -54,6 +58,9 @@ func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*dri
 	resp, err := base.POST[driven.SailorCommonResp[driven.SailorCommonRecBody[[]*driven.IndicatorConsistencyRespRec]]](ctx, d.httpClient, url, args)
 	if err != nil {
 		return nil, err
+	}
+	if resp.Code != http.StatusOK {
+		return nil, errorcode.Desc(errorcode.CallAfSailorError)
 	}
 	return resp.Data.Rec, nil
 }
