@@ -65,16 +65,12 @@ func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*dri
 	return resp.Data.Rec, nil
 }
 
-func (d *DrivenImpl) QueryBusinessSubjectRec(ctx context.Context, businessSubject []*driven.SailorBusinessSubjectRecReq) ([][]*driven.SailorBusinessSubjectFieldsRecResp, error) {
+func (d *DrivenImpl) QueryBusinessSubjectRec(ctx context.Context, req *driven.SailorSubjectRecReq) (*driven.SailorSubjectRecResp, error) {
 	path := "/api/af-sailor/v1/internal/recommend/field/subject"
 	url := d.baseURL + path
-	//处理参数
-	args := &driven.CommonConsistencyReq{
-		Query: businessSubject,
-	}
-	resp, err := base.POST[driven.SailorCommonResp[driven.SailorBusinessSubjectRecResp[[]*driven.SailorBusinessSubjectFieldsRecResp]]](ctx, d.httpClient, url, args)
+	resp, err := base.POST[driven.SailorCommonResp[[]*driven.SailorBusinessSubjectRecResp]](ctx, d.httpClient, url, req)
 	if err != nil {
 		return nil, err
 	}
-	return resp.Data.Rec, nil
+	return &driven.SailorSubjectRecResp{SailorBusinessSubjectRecResp: resp.Data}, nil
 }

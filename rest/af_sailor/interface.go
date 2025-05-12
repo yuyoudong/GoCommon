@@ -9,7 +9,7 @@ type Driven interface {
 	QueryRecLabelList(ctx context.Context, req *QueryRecommendLabelReq) (*SailorResp, error) // 获取标签推荐列表
 	StandardConsistency(ctx context.Context, tables []*StandardConsistencyTableInfo) ([][]*StandardConsistencyRespRec, error)
 	IndicatorConsistency(ctx context.Context, indicators []*IndicatorConsistency) ([][]*IndicatorConsistencyRespRec, error)
-	QueryBusinessSubjectRec(ctx context.Context, businessSubject []*SailorBusinessSubjectRecReq) ([][]*SailorBusinessSubjectFieldsRecResp, error)
+	QueryBusinessSubjectRec(ctx context.Context, req *SailorSubjectRecReq) (*SailorSubjectRecResp, error)
 }
 
 type QueryRecommendLabelReq struct {
@@ -58,7 +58,7 @@ type SailorDataListResp struct {
 //一致性诊断
 
 type CommonConsistencyReq struct {
-	Query any `json:"query"`
+	Query any `json:"query"  binding:"required"`
 }
 
 type SailorCommonResp[T any] struct {
@@ -130,12 +130,16 @@ type IndicatorConsistencyRespRec struct {
 }
 
 // 业务对象识别
+
+type SailorSubjectRecReq struct {
+	Query SailorBusinessSubjectRecReq `json:"query"  binding:"required,gte=0,dive"` //业务对象识别请求参数
+}
 type SailorBusinessSubjectRecReq struct {
-	TableId                    string                        `json:"table_id"  binding:"omitempty" `   // 业务表ID
-	TableName                  string                        `json:"table_name"  binding:"omitempty"`  //业务表名称
-	TableDesc                  string                        `json:"field_desc"  binding:"omitempty"`  //业务表描述
-	SailorTableFieldsRecReq    []*SailorTableFieldsRecReq    `json:"fields" binding:"required,dive"`   //字段列表
-	SailorSubjectsFieldsRecReq []*SailorSubjectsFieldsRecReq `json:"subjects" binding:"required,dive"` //逻辑实体属性列表
+	TableId                    string                        `json:"table_id"  binding:"omitempty" `         // 业务表ID
+	TableName                  string                        `json:"table_name"  binding:"omitempty"`        //业务表名称
+	TableDesc                  string                        `json:"field_desc"  binding:"omitempty"`        //业务表描述
+	SailorTableFieldsRecReq    []*SailorTableFieldsRecReq    `json:"fields" binding:"required,gte=0,dive"`   //字段列表
+	SailorSubjectsFieldsRecReq []*SailorSubjectsFieldsRecReq `json:"subjects" binding:"required,gte=0,dive"` //逻辑实体属性列表
 }
 
 type SailorTableFieldsRecReq struct {
@@ -160,7 +164,11 @@ type SailorBusinessSubjectFieldsRecResp struct {
 	RecReason   string `json:"reason" binding:"omitempty" example:"大模型生成的推荐理由"`    //大模型生成的推荐理由，当前版本都是空
 }
 
-type SailorBusinessSubjectRecResp[T any] struct {
-	TableName string `json:"table_name"  binding:"required" example:"业务表名称"` //业务标准表名称
-	Rec       []T    `json:"rec"`                                            //字段与逻辑实体属性的对齐列表
+type SailorBusinessSubjectRecResp struct {
+	TableName string                                `json:"table_name"  binding:"required" example:"业务表名称"` //业务标准表名称
+	Rec       []*SailorBusinessSubjectFieldsRecResp `json:"rec"`                                            //字段与逻辑实体属性的对齐列表
+}
+
+type SailorSubjectRecResp struct {
+	SailorBusinessSubjectRecResp []*SailorBusinessSubjectRecResp `json:"items"` //字段与逻辑实体属性的对齐列表
 }
