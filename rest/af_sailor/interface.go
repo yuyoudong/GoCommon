@@ -127,3 +127,39 @@ type IndicatorConsistencyRespRec struct {
 	BusinessDomainID   string            `json:"business_domain_id"`
 	BusinessDomainName string            `json:"business_domain_name"`
 }
+
+// 业务对象识别
+type SailorBusinessSubjectRecReq struct {
+	TableId                    string                        `json:"table_id"  binding:"omitempty" `   // 业务表ID
+	TableName                  string                        `json:"table_name"  binding:"omitempty"`  //业务表名称
+	TableDesc                  string                        `json:"field_desc"  binding:"omitempty"`  //业务表描述
+	SailorTableFieldsRecReq    []*SailorTableFieldsRecReq    `json:"fields" binding:"required,dive"`   //字段列表
+	SailorSubjectsFieldsRecReq []*SailorSubjectsFieldsRecReq `json:"subjects" binding:"required,dive"` //逻辑实体属性列表
+}
+
+type SailorTableFieldsRecReq struct {
+	FieldId    string `json:"field_id" binding:"required" example:"1"`        // 字段ID
+	FieldName  string `json:"field_name" binding:"required" example:"字段名称"`   //字段名称
+	FieldDesc  string `json:"field_desc"  binding:"omitempty" example:"字段描述"` //字段描述
+	StandardId string `json:"standard_id"  binding:"omitempty" example:"1"`   //标准ID
+}
+
+type SailorSubjectsFieldsRecReq struct {
+	SubjectId   string `json:"subject_id" binding:"required" example:"1"`      // 属性ID
+	SubjectName string `json:"subject_name" binding:"required" example:"属性名称"` //属性名称
+	SubjectPath string `json:"path"  binding:"omitempty" example:"主题域层级信息"`    //主题域层级信息
+}
+
+type SailorBusinessSubjectFieldsRecResp struct {
+	FieldId     string `json:"field_id" binding:"required" example:"1"`            // 字段ID
+	FieldName   string `json:"field_name" binding:"required" example:"字段名称"`       //字段名称
+	SubjectId   string `json:"subject_id" binding:"required" example:"1"`          //逻辑实体属性ID
+	SubjectName string `json:"subject_name" binding:"required" example:"逻辑实体属性名称"` //逻辑实体属性名称
+	RecScore    string `json:"score" binding:"omitempty" example:"80"`             //召回+排序阶段返回的检索得分
+	RecReason   string `json:"reason" binding:"omitempty" example:"大模型生成的推荐理由"`    //大模型生成的推荐理由，当前版本都是空
+}
+
+type SailorBusinessSubjectRecResp[T any] struct {
+	TableName string `json:"table_name"  binding:"required" example:"业务表名称"` //业务标准表名称
+	Rec       []T    `json:"rec"`                                            //字段与逻辑实体属性的对齐列表
+}
