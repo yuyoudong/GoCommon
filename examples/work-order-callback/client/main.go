@@ -40,18 +40,26 @@ func main() {
 			DataAggregation: &pb.DataAggregationDetail{
 				Resources: []*pb.DataAggregationResource{
 					{
-						DataViewID:         "DATA VIEW ID 0000",
-						DatasourceID:       "DATASOURCE ID 0000",
-						TargetDatasourceID: "TARGET DATASOURCE ID 0000",
-						CollectionMethod:   "COLLECTION METHOD 0000",
-						SyncFrequency:      "SYNC FREQUENCY 0000",
+						Source: &pb.DataAggregationTableReference{
+							DatasourceID: "SOURCE DATASOURCE ID 0000",
+							TableName:    "SOURCE TABLE NAME 0000",
+						},
+						Target: &pb.DataAggregationTableReference{
+							DatasourceID: "TARGET DATASOURCE ID 0000",
+						},
+						CollectionMethod: "COLLECTION METHOD 0000",
+						SyncFrequency:    "SYNC FREQUENCY 0000",
 					},
 					{
-						DataViewID:         "DATA VIEW ID 1111",
-						DatasourceID:       "DATASOURCE ID 1111",
-						TargetDatasourceID: "TARGET DATASOURCE ID 1111",
-						CollectionMethod:   "COLLECTION METHOD 1111",
-						SyncFrequency:      "SYNC FREQUENCY 1111",
+						Source: &pb.DataAggregationTableReference{
+							DatasourceID: "SOURCE DATASOURCE ID 1111",
+							TableName:    "SOURCE TABLE NAME 1111",
+						},
+						Target: &pb.DataAggregationTableReference{
+							DatasourceID: "TARGET DATASOURCE ID 1111",
+						},
+						CollectionMethod: "COLLECTION METHOD 1111",
+						SyncFrequency:    "SYNC FREQUENCY 1111",
 					},
 				},
 			},
