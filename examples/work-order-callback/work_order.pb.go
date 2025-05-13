@@ -358,7 +358,7 @@ type DataAggregationTableReference struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// 所属数据源的 ID
+	// 所属数据源的 ID，第三方的数据源 ID 而非 AISHU 的数据源 ID
 	DatasourceID string `protobuf:"bytes,1,opt,name=datasourceID,proto3" json:"datasourceID,omitempty"`
 	// 表名称
 	TableName string `protobuf:"bytes,2,opt,name=tableName,proto3" json:"tableName,omitempty"`
