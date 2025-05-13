@@ -19,7 +19,6 @@ func TestDataAggregationInventory_MarshalJSON(t *testing.T) {
 			{
 				DataViewID:         "82781cac-a345-499b-8e95-d9beceee3a45",
 				CollectionMethod:   DataAggregationResourceCollectionFull,
-				CollectedAt:        meta_v1.Now(),
 				SyncFrequency:      DataAggregationResourceSyncFrequencyPerDay,
 				TargetDatasourceID: "2483ed28-f4ba-4026-8049-c20ec8a895f3",
 			},
@@ -39,7 +38,7 @@ func TestDataAggregationInventoryListOptions_UnmarshalQuery(t *testing.T) {
 	}{
 		{
 			name:  "example",
-			query: "limit=1453&offset=1644&sort=name&direction=desc&keyword=hello&fields=code,name&statuses=Auditing,Completed,Draft&department_ids=id_0,id_1",
+			query: "limit=1453&offset=1644&sort=name&direction=desc&keyword=hello&fields=code,name&status=Auditing,Completed,Draft&department_ids=id_0,id_1",
 			want: &DataAggregationInventoryListOptions{
 				ListOptions: meta_v1.ListOptions{
 					Offset:    1644,

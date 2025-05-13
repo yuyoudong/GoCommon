@@ -75,8 +75,6 @@ type DataAggregationResource struct {
 	DataViewID string `json:"data_view_id,omitempty"`
 	// 采集方式
 	CollectionMethod DataAggregationResourceCollectionMethod `json:"collection_method,omitempty"`
-	// 采集时间
-	CollectedAt meta_v1.Time `json:"collected_at,omitempty"`
 	// 同步频率
 	SyncFrequency DataAggregationResourceSyncFrequency `json:"sync_frequency,omitempty"`
 	// 关联业务表 ID
@@ -234,8 +232,6 @@ type AggregatedDataAggregationResource struct {
 	DepartmentPath string `json:"department_path,omitempty"`
 	// 采集方式
 	CollectionMethod DataAggregationResourceCollectionMethod `json:"collection_method,omitempty"`
-	// 采集时间
-	CollectedAt meta_v1.Time `json:"collected_at,omitempty"`
 	// 同步频率
 	SyncFrequency DataAggregationResourceSyncFrequency `json:"sync_frequency,omitempty"`
 	// 关联业务表 ID
