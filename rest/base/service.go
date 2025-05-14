@@ -73,7 +73,8 @@ type ServiceConfig struct {
 	DataSyncHost         string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
 	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8280"`
 	// basic-search
-	BasicSearchHost string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
+	BasicSearchHost   string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
+	SceneAnalysisHost string `env:"SCENE_ANALYSIS_HOST" host:"scene-analysis:8193"`
 }
 
 func fixSchema(s string) string {
