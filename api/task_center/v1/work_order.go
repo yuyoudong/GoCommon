@@ -35,6 +35,8 @@ type WorkOrder struct {
 	// 来源 id 列表。如果同时指定 SourceId 和 SourceIDs, 要求 SourceID 与
 	// SourceIDs 的第一项相同
 	SourceIDs []string `json:"source_ids,omitempty"`
+	// 所属项目的运营流程节点 ID，仅当工单来源类型是项目时有值。
+	NodeID string `json:"node_id,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.TimestampUnixMilli `json:"created_at,omitempty"`
 	// 归集信息。借用归集列表借的结构，有机会再重构
@@ -90,4 +92,14 @@ const (
 	WorkOrderPlan WorkOrderSourceType = "plan"
 	// 业务表
 	WorkOrderBusinessForm WorkOrderSourceType = "business_form"
+	// 数据分析
+	WorkOrderDataAnalysis WorkOrderSourceType = "data_analysis"
+	// 逻辑视图
+	WorkOrderFormView WorkOrderSourceType = "form_view"
+	// 归集工单
+	WorkOrderAggregationWorkOrder WorkOrderSourceType = "aggregation_work_order"
+	// 供需申请
+	WorkOrderSupplyAndDemand WorkOrderSourceType = "supply_and_demand"
+	// 项目
+	WorkOrderProject WorkOrderSourceType = "project"
 )
