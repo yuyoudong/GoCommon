@@ -52,3 +52,18 @@ func (d DrivenImpl) QueryDataTable(ctx context.Context, datasourceID string, tab
 	}
 	return base.Call[[]*driven.DataTableFieldInfo](ctx, d.httpClient, http.MethodGet, url, args)
 }
+
+func (d DrivenImpl) QueryFormPathInfo(ctx context.Context, formID string) (*driven.FormPathInfoResp, error) {
+	url := d.baseURL + "/api/internal/business-grooming/v1/business-model/form/source"
+	args := struct {
+		FormId string `query:"form_id"`
+	}{
+		FormId: formID,
+	}
+	//处理参数
+	resp, err := base.Call[driven.FormPathInfoResp](ctx, d.httpClient, http.MethodGet, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}

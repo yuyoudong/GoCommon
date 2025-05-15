@@ -4,9 +4,10 @@ go 1.18
 
 require (
 	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2
-	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20241127031008-29877c2805f3
+	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20250422083028-02bce47d9a70
 	devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/exporter v0.0.0-20230810142120-0347b9c65c14
 	github.com/IBM/sarama v1.42.1
+	github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
 	github.com/avast/retry-go v3.0.0+incompatible
 	github.com/gin-gonic/gin v1.9.1
 	github.com/google/uuid v1.6.0

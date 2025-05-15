@@ -27,6 +27,7 @@ type Processing interface {
 	CreateSyncTask(ctx context.Context, req *CollectingModelCreateReq) (*base.IDNameResp, error)
 	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
 	CheckTableName(ctx context.Context, datasourceID, tableName string) (bool, error)
+	QueryFormPathInfo(ctx context.Context, formID string) (*FormPathInfoResp, error)
 }
 
 type CollectingModelCreateReq struct {

@@ -24,6 +24,8 @@ import (
 type AuthServiceV1Interface interface {
 	// 策略验证
 	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]authServiceV1.EnforceResponse, error)
+	// 获取指定的指标维度规则
+	GetIndicatorDimensionalRule(ctx context.Context, id string) (*authServiceV1.IndicatorDimensionalRule, error)
 	// 获取访问者拥有的资源
 	ListSubjectObjects(ctx context.Context, opts *authServiceV1.SubjectObjectsListOptions) (*metaV1.List[authServiceV1.ObjectWithPermissions], error)
 }
@@ -123,6 +125,72 @@ func (c *AuthServiceV1Client) Enforce(ctx context.Context, requests []authServic
 
 	log.Debug("unmarshal http response body")
 	if err = json.Unmarshal(body, &responses); err != nil {
+		span.RecordError(err)
+		return
+	}
+
+	return
+}
+
+// 获取指定的指标维度规则
+func (c *AuthServiceV1Client) GetIndicatorDimensionalRule(ctx context.Context, id string) (result *authServiceV1.IndicatorDimensionalRule, err error) {
+	log := log.WithContext(ctx)
+
+	ctx, span := trace.StartInternalSpan(ctx)
+	defer span.End()
+
+	// endpoint
+	base := *c.base
+	base.Path = path.Join(base.Path, "indicator-dimensional-rules", id)
+
+	log.Debug("create http request")
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
+	if err != nil {
+		span.RecordError(err)
+		return
+	}
+
+	setHeaderAuthorization(ctx, req)
+
+	log.Debug(
+		"http request",
+		zap.String("method", req.Method),
+		zap.Stringer("url", req.URL),
+		zap.Any("header", req.Header),
+	)
+
+	log.Debug("send http request")
+	resp, err := c.client.Do(req)
+	if err != nil {
+		span.RecordError(err)
+		return
+	}
+	defer resp.Body.Close()
+
+	log.Debug("read http response body")
+	var body []byte
+	if body, err = io.ReadAll(resp.Body); err != nil {
+		span.RecordError(err)
+		body = []byte(fmt.Sprintf("read http response body fail: %v", err))
+	}
+
+	log.Debug(
+		"http response",
+		zap.String("method", resp.Request.Method),
+		zap.Stringer("url", resp.Request.URL),
+		zap.String("status", resp.Status),
+		zap.Any("header", resp.Header),
+		zap.ByteString("body", body),
+	)
+
+	if resp.StatusCode != http.StatusOK {
+		err = fmt.Errorf("server side error, status: %s, body: %s", resp.Status, body)
+		span.RecordError(err)
+		return
+	}
+
+	log.Debug("unmarshal http response body")
+	if err = json.Unmarshal(body, &result); err != nil {
 		span.RecordError(err)
 		return
 	}

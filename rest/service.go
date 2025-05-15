@@ -1,27 +1,51 @@
 package rest
 
 import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor"
+	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
+	basic_bigdata_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
+	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
+	configuration_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service"
+	data_application_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_application_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog"
+	data_catalog_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog/impl"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_subject"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_subject/data_subject_impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view"
+	data_view_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_view/impl"
+	demand_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/demand_management/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra"
+	hydra_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/hydra/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management"
+	indicator_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label"
+	label_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage"
+	metadata_manage_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/metadata_manage/impl"
+	points_management_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/points_management/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis"
+	scene_analysis_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization"
+	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
+	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
+	task_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
+	virtual_engine_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow"
+	workflow_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow/impl"
+	"github.com/google/wire"
 )
 
 type Service struct {
 	BusinessGrooming       business_grooming.Driven
+	TaskCenter             task_center.Driven
 	ConfigurationCenter    configuration_center.Driven
 	DataApplicationService data_application_service.Driven
 	DataCatalog            data_catalog.Driven
-	DataSubject            data_catalog.Driven
+	DataSubject            data_subject.Driven
 	DataView               data_view.Driven
 	IndicatorManagement    indicator_management.Driven
 	MetadataManagement     metadata_manage.Driven
@@ -31,4 +55,31 @@ type Service struct {
 	VirtualEngine          virtual_engine.Driven
 	Hydra                  hydra.Hydra
 	BasicBigDataService    label.Driven
+	Sail                   af_sailor.Driven
 }
+
+// Set 所有rest服务的注入集合
+var Set = wire.NewSet(
+	wire.NewSet(wire.Struct(new(Service), "*")),
+	business_grooming_impl.NewDriven,
+	task_center_impl.NewDriven,
+	configuration_center_impl.NewConfigurationCenterDrivenByService,
+	data_application_service_impl.NewDrivenImpl,
+	data_catalog_impl.NewDrivenImpl,
+	data_subject_impl.NewDataViewDriven,
+	data_view_impl.NewDataViewDriven,
+	indicator_management_impl.NewDrivenImpl,
+	metadata_manage_impl.NewDrivenImpl,
+	scene_analysis_impl.NewSceneAnalysisDrivenByServiceName,
+	standardization_impl.NewDriven,
+	workflow_impl.NewWorkflowDriven,
+	workflow_impl.NewDocAuditDriven,
+	virtual_engine_impl.NewDrivenImpl,
+	hydra_impl.NewHydraByService,
+	basic_bigdata_service_impl.NewDriven,
+	sailor_impl.NewSailorDriven,
+
+	label_impl.NewBigDataDriven,
+	points_management_impl.NewPointsEventPubRepoImpl,
+	demand_management_impl.NewDemandManagementDriven,
+)

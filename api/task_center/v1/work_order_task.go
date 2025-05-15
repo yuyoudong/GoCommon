@@ -36,7 +36,7 @@ type WorkOrderTask struct {
 // 有且只有一个字段有值
 type WorkOrderTaskTypedDetail struct {
 	// 数据归集工单的任务详情
-	DataAggregationInventory *WorkOrderTaskDetailAggregationInventoryDetail `json:"data_aggregation_inventory,omitempty"`
+	DataAggregation []WorkOrderTaskDetailAggregationDetail `json:"data_aggregation,omitempty"`
 	// 数据理解工单的任务详情
 	DataComprehension *WorkOrderTaskDetailComprehensionDetail `json:"data_comprehension,omitempty"`
 	// 数据融合工单的任务详情
@@ -48,17 +48,23 @@ type WorkOrderTaskTypedDetail struct {
 }
 
 // 数据归集工单的任务详情
-type WorkOrderTaskDetailAggregationInventoryDetail struct {
+type WorkOrderTaskDetailAggregationDetail struct {
 	// 部门 ID
 	DepartmentID string `json:"department_id,omitempty"`
-	// 部门路径，如果可以根据部门 iD 查询路径，创建、更新任务时可以不需要这个字段
-	DepartmentPath string `json:"department_path,omitempty"`
-	// 目标表 ID
-	TargetID string `json:"target_id,omitempty"`
-	// 目标表名称，如果可以根据目标表 ID 查询名称，创建、更新任务时可以不需要这个字段
-	TargetName string `json:"target_name,omitempty"`
+	// 源表
+	Source WorkOrderTaskDetailAggregationTableReference `json:"source,omitempty"`
+	// 目标表
+	Target WorkOrderTaskDetailAggregationTableReference `json:"target,omitempty"`
 	// 归集数量，代表这个任务中归集的数据的数量
 	Count int `json:"count,omitempty"`
+}
+
+// 数据归集工单任务中对数据表的引用
+type WorkOrderTaskDetailAggregationTableReference struct {
+	// 数据源 ID。第三方数据源的 ID，而不是 AnyFabric 数据源的 ID。
+	DatasourceID string `json:"datasource_id,omitempty"`
+	// 表名称
+	TableName string `json:"table_name,omitempty"`
 }
 
 // 数据理解工单的任务详情
