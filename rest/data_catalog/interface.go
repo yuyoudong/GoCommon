@@ -65,16 +65,16 @@ type GetDataCatalogDetailResp struct {
 	DataRelatedMatters string          `json:"data_related_matters"  binding:"required"`                   // 数据所属事项
 	DataRange          int32           `json:"data_range" binding:"omitempty,oneof=1 2 3"`                 // 数据范围：字典DM_DATA_SJFW，01全市 02市直 03区县
 	UpdateCycle        int32           `json:"update_cycle" binding:"omitempty,min=1,max=9"`               // 更新频率 参考数据字典：GXZQ，1不定时 2实时 3每日 4每周 5每月 6每季度 7每半年 8每年 9其他
-	DataClassify       int32           `json:"data_classify" binding:"required"`                           // 数据分级
+	DataClassify       string          `json:"data_classify" binding:"required"`                           // 数据分级
 	Description        string          `json:"description" binding:"omitempty,VerifyDescription,max=1000"` // 数据资源目录描述
-	SharedOpenInfo                                                                                         //共享开放信息
-	MoreInfo                                                                                               //更多信息
-	PublishStatus      string          `json:"publish_status"`                                             // 发布状态
-	PublishAt          int64           `json:"publish_at"`                                                 // 发布时间
-	OnlineStatus       string          `json:"online_status"`                                              // 上线状态
-	OnlineTime         int64           `json:"online_time"`                                                // 上线时间
-	CreatedAt          int64           `json:"created_at"`                                                 // 创建时间
-	UpdatedAt          int64           `json:"updated_at"`                                                 // 编辑时间
+	SharedOpenInfo                     //共享开放信息
+	MoreInfo                           //更多信息
+	PublishStatus      string          `json:"publish_status"` // 发布状态
+	PublishAt          int64           `json:"publish_at"`     // 发布时间
+	OnlineStatus       string          `json:"online_status"`  // 上线状态
+	OnlineTime         int64           `json:"online_time"`    // 上线时间
+	CreatedAt          int64           `json:"created_at"`     // 创建时间
+	UpdatedAt          int64           `json:"updated_at"`     // 编辑时间
 }
 type ReportInfo struct {
 	DataDomain            int32  `json:"data_domain" binding:"omitempty,min=1,max=27"`                                              // 数据所属领域
@@ -200,10 +200,10 @@ type MountResource struct {
 	ResourceID   string `json:"resource_id"`   // 挂接资源ID
 	//上报属性
 	SchedulingInfo         // 调度信息
-	RequestFormat  string  `json:"request_format"` // 服务请求报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
+	RequestFormat  string  `json:"request_format"`  // 服务请求报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
 	ResponseFormat string  `json:"response_format"` // 服务响应报文格式application/json application/xml application/x-www-form-urlencoded multipart/form-data text/plain;charset-uft-8 others
-	RequestBody    []*Body `json:"request_body"` // 请求体
-	ResponseBody   []*Body `json:"response_body"` // 响应体
+	RequestBody    []*Body `json:"request_body"`    // 请求体
+	ResponseBody   []*Body `json:"response_body"`   // 响应体
 }
 
 type SchedulingInfo struct {

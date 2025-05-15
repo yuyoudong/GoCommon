@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -19,6 +20,13 @@ import (
 type SceneAnalysisDriven struct {
 	baseURL string
 	client  *http.Client
+}
+
+func NewSceneAnalysisDrivenByServiceName(client *http.Client) scene_analysis.SceneAnalysisDriven {
+	return &SceneAnalysisDriven{
+		client:  client,
+		baseURL: base.Service.SceneAnalysisHost,
+	}
 }
 
 func NewSceneAnalysisDriven(client *http.Client, sceneAnalysisUrl string) scene_analysis.SceneAnalysisDriven {
