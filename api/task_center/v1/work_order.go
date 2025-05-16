@@ -37,6 +37,8 @@ type WorkOrder struct {
 	SourceIDs []string `json:"source_ids,omitempty"`
 	// 所属项目的运营流程节点 ID，仅当工单来源类型是项目时有值。
 	NodeID string `json:"node_id,omitempty"`
+	// 所属项目的运营流程阶段 ID，仅当工单来源类型是项目时有值。
+	StageID string `json:"stage_id,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.TimestampUnixMilli `json:"created_at,omitempty"`
 	// 归集信息。借用归集列表借的结构，有机会再重构
