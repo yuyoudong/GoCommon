@@ -55,8 +55,6 @@ type WorkOrderTaskDetailAggregation struct {
 type DepartmentReference struct {
 	// 部门 ID
 	ID string `json:"id,omitempty"`
-	// 部门名称
-	Name string `json:"name,omitempty"`
 	// 部门路径
 	Path string `json:"path,omitempty"`
 }
