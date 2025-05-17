@@ -55,6 +55,12 @@ const (
 	WorkOrderDataAggregation WorkOrderType = "data_aggregation"
 	// 数据质量
 	WorkOrderDataQuality WorkOrderType = "data_quality"
+	// 数据质量检测
+	WorkOrderDataQualityAudit WorkOrderType = "data_quality_audit"
+	// 数据标准化
+	WorkOrderDataStandardization WorkOrderType = "data_standardization"
+	// 数据融合
+	WorkOrderDataFusion WorkOrderType = "data_fusion"
 )
 
 // 工单状态
