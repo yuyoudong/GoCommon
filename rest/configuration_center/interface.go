@@ -94,4 +94,7 @@ type DataDict interface {
 	//values.Check(type2,values2...) 判断下values2里面的值是否都是type2的值
 	GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*GetDictItemTypeResp, error)
 	BatchCheckNotExistTypeKey(ctx context.Context, req CheckDictTypeKeyReq) (*[]string, error)
+
+	//GetDictItemPage 查询字典项分页
+	GetDictItemPage(ctx context.Context, req GetDictItemPageReq) (*GetDictItemPageRes, error)
 }
