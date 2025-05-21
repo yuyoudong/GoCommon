@@ -16,7 +16,7 @@ type Driven interface {
 	ApplicationService   //应用服务
 	GlobalConfig         //全局通用配置
 	DataDict             //字典校验方法
-	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
+	GetInfoSystemsPrecision(ctx context.Context, ids []string, names []string) ([]*GetInfoSystemByIdsRes, error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
