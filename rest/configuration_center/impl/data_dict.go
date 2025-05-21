@@ -37,7 +37,7 @@ func (c *ConfigurationCenterDriven) BatchCheckNotExistTypeKey(ctx context.Contex
 func (c *ConfigurationCenterDriven) GetDictItemPage(ctx context.Context, req driven.GetDictItemPageReq) (*driven.GetDictItemPageRes, error) {
 	errorMsg := "ConfigurationCenterDriven GetDictItemPage "
 	url := c.baseURL + "/api/configuration-center/v1/dict/dict-item-page"
-	url = fmt.Sprintf("%s?id=%s&limit=%d&name=%s&offset=%d", url, req.DictId, req.Limit, req.Name, req.Offset)
+	url = fmt.Sprintf("%s?dict_id=%s&limit=%d&name=%s&offset=%d", url, req.DictId, req.Limit, req.Name, req.Offset)
 	res := &driven.GetDictItemPageRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithToken(ctx, c.client, errorMsg, http.MethodGet, url, nil, res)
