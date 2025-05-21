@@ -47,3 +47,18 @@ func (d *DrivenImpl) BatchUpdateStatus(ctx context.Context, req *driven.BatchUpd
 	}
 	return resp, err
 }
+
+func (d *DrivenImpl) SandboxPushCount(ctx context.Context, ids []string) (map[string]int, error) {
+	url := d.baseURL + "/api/internal/data-catalog/v1/data-push/sandbox"
+	//处理参数
+	args := struct {
+		AuthedSandboxID []string `query:"authed_sandbox_id"`
+	}{
+		AuthedSandboxID: ids,
+	}
+	resp, err := base.GET[map[string]int](ctx, d.httpClient, url, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}

@@ -1,17 +1,15 @@
 package v1
 
 import (
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 // 工单
 type WorkOrder struct {
 	// ID
-	ID uuid.UUID `json:"id,omitempty"`
+	ID string `json:"id,omitempty"`
 	// 工单 ID，与 ID 相同
-	WorkOrderID uuid.UUID `json:"work_order_id,omitempty"`
+	WorkOrderID string `json:"work_order_id,omitempty"`
 	// 名称
 	Name string `json:"name,omitempty"`
 	// 工单类型：数据理解、数据归集
@@ -19,13 +17,13 @@ type WorkOrder struct {
 	// 工单状态
 	Status WorkOrderStatus `json:"status,omitempty"`
 	// 责任人
-	ResponsibleUID uuid.UUID `json:"responsible_uid,omitempty"`
+	ResponsibleUID string `json:"responsible_uid,omitempty"`
 	// 优先级
 	Priority WorkOrderPriority `json:"priority,omitempty"`
 	// 截止日期，空代表工单无截止日期
 	FinishedAt *meta_v1.Time `json:"finished_at,omitempty"`
 	// 关联数据资源目录
-	CatalogIDs []uuid.UUID `json:"catalog_ids,omitempty"`
+	CatalogIDs []string `json:"catalog_ids,omitempty"`
 	// 工单说明
 	Description string `json:"description,omitempty"`
 	// 备注
@@ -33,10 +31,10 @@ type WorkOrder struct {
 	// 来源类型
 	SourceType WorkOrderSourceType `json:"source_type,omitempty"`
 	// 来源id
-	SourceID uuid.UUID `json:"source_id,omitempty"`
+	SourceID string `json:"source_id,omitempty"`
 	// 来源 id 列表。如果同时指定 SourceId 和 SourceIDs, 要求 SourceID 与
 	// SourceIDs 的第一项相同
-	SourceIDs []uuid.UUID `json:"source_ids,omitempty"`
+	SourceIDs []string `json:"source_ids,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.TimestampUnixMilli `json:"created_at,omitempty"`
 }
