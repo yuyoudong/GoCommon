@@ -40,12 +40,12 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.Desc(errorcode.AuthenticationFailure))
 			return
 		}
-
+		//
 		// 保存 Bearer token 用于身份认证
 		interception.SetGinContextWithBearerToken(c, token)
-
+		//
 		if info.VisitorID == info.ClientID || info.VisitorTyp == hydra.App {
-
+			//
 			// 根据名称判断是不是虚拟化引擎的内部账号，如果是，后面不检查权限
 			client_name, err := m.hydra.GetClientNameById(newCtx, info.VisitorID)
 			if err != nil {
@@ -61,37 +61,37 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 				return
 			}
 
-			var id, name string
+			//var id, name string
 			// 查看是否是AF应用中创建的账号
-			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
-			if err != nil {
-				log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
-				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
-				return
-			}
-			id = appinfo.ID
-			name = appinfo.Name
+			//appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
+			//if err != nil {
+			//	log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
+			//	ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
+			//	return
+			//}
+			//id = appinfo.ID
+			//name = appinfo.Name
 
 			// 如果应用没有查到就是proton部署控制台建的账号
-			if appinfo.ID == "" {
-				userInfo, err := m.userMgm.GetAppInfo(c, info.VisitorID)
-				if err != nil {
-					log.WithContext(c.Request.Context()).Error("TokenInterception userMgm GetAppInfo", zap.Error(err))
-					ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
-					return
-				}
-				id = userInfo.ID
-				name = userInfo.Name
-			}
+			//if appinfo.ID == "" {
+			//	userInfo, err := m.userMgm.GetAppInfo(c, info.VisitorID)
+			//	if err != nil {
+			//		log.WithContext(c.Request.Context()).Error("TokenInterception userMgm GetAppInfo", zap.Error(err))
+			//		ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
+			//		return
+			//	}
+			//	id = userInfo.ID
+			//	name = userInfo.Name
+			//}
 
-			userInfo := &middleware.User{ID: id, Name: name, UserType: interception.TokenTypeClient}
+			//userInfo := &middleware.User{ID: id, Name: name, UserType: interception.TokenTypeClient}
 			// 保存访问者到 Context 用于鉴权
-			subject := &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID}
-			interception.SetGinContextWithAuthServiceSubject(c, subject)
-			c.Request = c.Request.WithContext(interception.NewContextWithAuthServiceSubject(c.Request.Context(), subject))
-			c.Set(interception.InfoName, userInfo)
+			//subject := &v1.Subject{Type: v1.SubjectAPP, ID: userInfo.ID}
+			//interception.SetGinContextWithAuthServiceSubject(c, subject)
+			//c.Request = c.Request.WithContext(interception.NewContextWithAuthServiceSubject(c.Request.Context(), subject))
+			//c.Set(interception.InfoName, userInfo)
 			c.Set(interception.Token, tokenID)
-			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
+			//c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
 			c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
 			c.Set(interception.TokenType, interception.TokenTypeClient)
 			c.Next()
