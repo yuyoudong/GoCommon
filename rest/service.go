@@ -3,6 +3,8 @@ package rest
 import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor"
 	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service"
+	af_sailor_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service/impl"
 	basic_bigdata_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
 	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
@@ -56,6 +58,7 @@ type Service struct {
 	Hydra                  hydra.Hydra
 	BasicBigDataService    label.Driven
 	Sail                   af_sailor.Driven
+	SailService            af_sailor_service.Driven
 }
 
 // Set 所有rest服务的注入集合
@@ -78,6 +81,7 @@ var Set = wire.NewSet(
 	hydra_impl.NewHydraByService,
 	basic_bigdata_service_impl.NewDriven,
 	sailor_impl.NewSailorDriven,
+	af_sailor_service_impl.NewSailorDriven,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,
