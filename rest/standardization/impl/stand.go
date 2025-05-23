@@ -180,3 +180,27 @@ func (s *StandardizationDriven) GetStandardFiles(ctx context.Context, ids ...str
 	return
 
 }
+
+func (s *StandardizationDriven) GetStandardList(ctx context.Context, req driven.GetListReq) (*driven.GetStandardListRes, error) {
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
+
+	log.Infof("StandardizationDriven GetStandardList url:%s \n", urlStr)
+	res := &driven.GetStandardListRes{}
+	err := base.CallWithToken(ctx, s.httpClient, "StandardizationDriven GetStandardList", http.MethodGet, urlStr, nil, res)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
+func (s *StandardizationDriven) GetCodeTableList(ctx context.Context, req driven.GetListReq) (*driven.GetCodeTableListRes, error) {
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
+
+	log.Infof("StandardizationDriven GetCodeTableList url:%s \n", urlStr)
+	res := &driven.GetCodeTableListRes{}
+	err := base.CallWithToken(ctx, s.httpClient, "StandardizationDriven GetCodeTableList", http.MethodGet, urlStr, nil, res)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}

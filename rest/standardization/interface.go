@@ -12,6 +12,9 @@ type Driven interface {
 	DeleteStandFile(ctx context.Context, standFileID string) error
 	GetStandardFiles(ctx context.Context, ids ...string) (data map[string]RuleResp, err error)
 	GetStandardRule(ctx context.Context, ids []string) (data map[string]RuleResp, err error) //编码规则ids批量获取编码规则信息
+
+	GetStandardList(ctx context.Context, req GetListReq) (*GetStandardListRes, error)
+	GetCodeTableList(ctx context.Context, req GetListReq) (*GetCodeTableListRes, error)
 }
 
 const (
@@ -73,4 +76,57 @@ type RuleResp struct {
 	Name    string `json:"name"`
 	State   string `json:"state"`
 	Deleted bool   `json:"deleted"`
+}
+type GetListReq struct {
+	CatalogID string `json:"catalog_id"`
+	Keyword   string `json:"keyword"`
+}
+type GetStandardListRes struct {
+	Code        string     `json:"code"`
+	Description string     `json:"description"`
+	TotalCount  int        `json:"total_count"`
+	Solution    string     `json:"solution"`
+	Data        []Standard `json:"data"`
+}
+type Standard struct {
+	ID            string `json:"id"`             // 唯一标识、雪花算法
+	Code          string `json:"code"`           // 关联标识、雪花算法
+	ChName        string `json:"ch_name"`        // 中文名称
+	EnName        string `json:"en_name"`        // 英文名称
+	CatalogID     string `json:"catalog_id"`     // 目录关联标识，默认目录ID为11
+	OrgType       int    `json:"org_type"`       // 组织类型
+	State         string `json:"state"`          // 启用停用状态：enable-启用，disable-停用；枚举值：DISABLE, ENABLE, Unknown
+	Version       int    `json:"version"`        // 版本号
+	DisableReason string `json:"disable_reason"` // 停用理由
+	Deleted       bool   `json:"deleted"`        // 是否删除标记：0-未删除，其他值-已删除
+	UsedFlag      bool   `json:"used_flag"`      // 使用标记：是否被使用
+	CreateTime    string `json:"create_time"`    // 创建时间，格式：yyyy-MM-dd HH:mm:ss
+	CreateUser    string `json:"create_user"`    // 创建用户（ID）
+	UpdateTime    string `json:"update_time"`    // 修改时间，格式：yyyy-MM-dd HH:mm:ss
+	UpdateUser    string `json:"update_user"`    // 修改用户（ID）
+}
+type GetCodeTableListRes struct {
+	Code        string     `json:"code"`
+	Description string     `json:"description"`
+	TotalCount  int        `json:"total_count"` // 返回总条数
+	Solution    string     `json:"solution"`    // 解决策略
+	Data        []DataItem `json:"data"`        // 数据对象
+}
+
+type DataItem struct {
+	ID            string `json:"id"`             // 唯一标识（雪花算法）
+	Code          string `json:"code"`           // 关联标识（雪花算法）
+	ChName        string `json:"ch_name"`        // 中文名称
+	EnName        string `json:"en_name"`        // 英文名称
+	CatalogID     string `json:"catalog_id"`     // 目录ID
+	OrgType       int    `json:"org_type"`       // 组织类型
+	State         string `json:"state"`          // 状态（enable/disable）
+	Version       int    `json:"version"`        // 版本号
+	DisableReason string `json:"disable_reason"` // 停用理由
+	Deleted       bool   `json:"deleted"`        // 是否已删除
+	UsedFlag      bool   `json:"used_flag"`      // 是否被使用
+	CreateTime    string `json:"create_time"`    // 创建时间
+	CreateUser    string `json:"create_user"`    // 创建用户
+	UpdateTime    string `json:"update_time"`    // 更新时间
+	UpdateUser    string `json:"update_user"`    // 更新用户
 }
