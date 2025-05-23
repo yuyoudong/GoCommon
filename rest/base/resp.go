@@ -10,6 +10,10 @@ const (
 	SUCCESS_TAG  = "success"
 )
 
+type IntIDResp struct {
+	ID int `json:"id" binding:"required,uuid" example:"3ccd8d5a76b711edb78d00505697bd0b"` // 资源对象ID
+}
+
 type IDNameResp struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`

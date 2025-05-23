@@ -32,8 +32,6 @@ cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RX
 cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2 h1:k129t18WdcYQB4v1eWQAVuQ89lgfgjLyGID8PIHvv5Q=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2/go.mod h1:jDAkgOgNwpDQ5FSH1jadOMK7YZ6HL7Z5d8BW4zBgHOY=
-devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20241127031008-29877c2805f3 h1:6ufx1jd5PSI44V1SkOjzhR0+8KtbEkPpaDYGx35I+7Q=
-devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20241127031008-29877c2805f3/go.mod h1:FAUnUc0uOYlUXfu1TTlCYMQi2zSPPAH9thd0DTrPaw0=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20250422083028-02bce47d9a70 h1:BPPPsFGe2tPDHZ8VxVLH6YHIwbbjW0MevkpIp913fp8=
 devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame v1.2.8-0.20250422083028-02bce47d9a70/go.mod h1:7vH0uJ6RaDiRwhbgTZZfYKKdhMOQ2VAjY9JrjblOFog=
 devops.aishu.cn/AISHUDevOps/ONE-Architecture/_git/TelemetrySDK-Go.git/event v0.0.0-20230810030407-2921aceed7d9 h1:soAr+jyRFuwnWch5NzDsC/zv/1rElGK3mGlI0No2Bbo=

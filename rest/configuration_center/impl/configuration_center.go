@@ -164,16 +164,26 @@ func (c *ConfigurationCenterDriven) HasRoles(ctx context.Context, roles ...strin
 	return false, err
 }
 
-// GetInfoSystemsPrecision 批量查询
-func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
+// GetInfoSystemsPrecision 批量查询 ids 和 names 二选一，另外一个可传nil
+func (c *ConfigurationCenterDriven) GetInfoSystemsPrecision(ctx context.Context, ids []string, names []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
 	errorMsg := "DrivenConfigurationCenter GetInfoSystemsPrecision "
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/info-system/precision", c.baseURL)
-	params := make([]string, 0, len(ids))
-	for _, id := range ids {
-		params = append(params, "ids="+id)
-	}
-	if len(params) > 0 {
-		urlStr = urlStr + "?" + strings.Join(params, "&")
+	if len(ids) > 0 {
+		params := make([]string, 0, len(ids))
+		for _, id := range ids {
+			params = append(params, "ids="+id)
+		}
+		if len(params) > 0 {
+			urlStr = urlStr + "?" + strings.Join(params, "&")
+		}
+	} else {
+		params := make([]string, 0, len(names))
+		for _, name := range names {
+			params = append(params, "names="+name)
+		}
+		if len(params) > 0 {
+			urlStr = urlStr + "?" + strings.Join(params, "&")
+		}
 	}
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)

@@ -32,6 +32,7 @@ type DataPush interface {
 	UpdateDataPush(ctx context.Context, req *UpdateReq) (string, error)
 	BatchUpdateStatus(ctx context.Context, req *BatchUpdateStatusReq) ([]uint64, error)
 	History(ctx context.Context, req *TaskExecuteHistoryReq) (*base.PageResult[TaskLogInfo], error)
+	SandboxPushCount(ctx context.Context, ids []string) (map[string]int, error)
 }
 
 type QueryCatalogIDReq struct {
