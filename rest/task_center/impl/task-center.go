@@ -2,14 +2,16 @@ package impl
 
 import (
 	"context"
+	"fmt"
+	"net/http"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"fmt"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
-	"net/http"
 )
 
 type DrivenImpl struct {
@@ -63,6 +65,13 @@ func (d *DrivenImpl) GetProjectModels(ctx context.Context, id string) (data *dri
 		return nil, err
 	}
 	return data, nil
+}
+
+func (d *DrivenImpl) WorkOrders() driven.WorkOrderInterface {
+	return &workOrders{
+		baseURL:    d.baseURL + "/api/task-center/v1/work-order",
+		httpClient: d.httpClient,
+	}
 }
 
 func (d *DrivenImpl) GetCatalogTaskStatus(ctx context.Context, req *driven.CatalogTaskStatusReq) (data *driven.CatalogTaskStatusResp, err error) {

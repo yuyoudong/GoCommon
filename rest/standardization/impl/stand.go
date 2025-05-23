@@ -2,15 +2,16 @@ package impl
 
 import (
 	"context"
+	"fmt"
+	"net/http"
+	"strings"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
-	"net/http"
-	"strings"
 )
 
 type StandardizationDriven struct {
@@ -143,6 +144,36 @@ func (s *StandardizationDriven) GetStandardRule(ctx context.Context, ids []strin
 	}
 	data = make(map[string]driven.RuleResp)
 	// standardDetail to map[string]standardizationbackend.RuleResp
+	for _, preRule := range standardDetail.Data {
+		data[preRule.ID] = preRule
+	}
+	return
+
+}
+
+func (s *StandardizationDriven) GetStandardFiles(ctx context.Context, ids ...string) (data map[string]driven.RuleResp, err error) {
+	errorMsg := "DrivenStandardizationRepo GetStandardFiles "
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/std-file/queryByIds", s.baseURL)
+	bodyReq := map[string][]string{
+		"ids": ids,
+	}
+	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
+	}
+	if statusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK(errorMsg, statusCode, body)
+	}
+
+	var standardDetail driven.StandardRuleResp
+	err = jsoniter.Unmarshal(body, &standardDetail)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return data, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
+	}
+	data = make(map[string]driven.RuleResp)
 	for _, preRule := range standardDetail.Data {
 		data[preRule.ID] = preRule
 	}

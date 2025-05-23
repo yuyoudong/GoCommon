@@ -57,19 +57,17 @@ message DataAggregationDetail {
 
 // 工单内容：数据归集 - 归集资源
 message DataAggregationResource {
-    // 逻辑视图 ID，即来源表 ID
-    string dataViewID = 1;
-    // 数据源 ID，即来源表所属的数据源 ID
-    string datasourceID = 2;
-    // 目标数据源 ID
-    string targetDatasourceID = 3;
+    // 源表
+    DataAggregationTableReference source = 1;
+    // 目标表
+    DataAggregationTableReference target = 2;
     // 采集方式
     //
     //  | Value     | Description |
     //  | :-------- | :---------- |
     //  | Full      | 全量        |
     //  | Increment | 增量        |
-    string collectionMethod  = 4;
+    string collectionMethod  = 3;
     // 同步频率
     //
     //  | Value     | Description |
@@ -80,7 +78,15 @@ message DataAggregationResource {
     //  | PerWeek   | 每周        |
     //  | PerMonth  | 每月        |
     //  | PerYear   | 每年        |
-    string syncFrequency = 5;
+    string syncFrequency = 4;
+}
+
+// 数据归集工单：数据表的引用
+message DataAggregationTableReference {
+    // 所属数据源的 ID，第三方的数据源 ID 而非 AISHU 的数据源 ID
+    string datasourceID = 1;
+    // 表名称
+    string tableName = 2;
 }
 
 // 工单内容：数据理解

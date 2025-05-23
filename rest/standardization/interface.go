@@ -10,6 +10,7 @@ type Driven interface {
 	GetStandardDict(ctx context.Context, ids []string) (data map[string]DictResp, err error) //码表ids批量获取码表信息
 	// 删除标准文件
 	DeleteStandFile(ctx context.Context, standFileID string) error
+	GetStandardFiles(ctx context.Context, ids ...string) (data map[string]RuleResp, err error)
 	GetStandardRule(ctx context.Context, ids []string) (data map[string]RuleResp, err error) //编码规则ids批量获取编码规则信息
 }
 

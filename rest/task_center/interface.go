@@ -2,6 +2,7 @@ package task_center
 
 import (
 	"context"
+
 	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/task_center/v1"
 )
 
@@ -13,6 +14,7 @@ type Driven interface {
 	GetCatalogTaskStatus(ctx context.Context, req *CatalogTaskStatusReq) (*CatalogTaskStatusResp, error)
 	GetCatalogTask(ctx context.Context, req *CatalogTaskReq) (*CatalogTaskResp, error)
 	SandboxDriven
+	WorkOrderGetter
 }
 
 // region GetTaskDetailById

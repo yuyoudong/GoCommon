@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"log"
 	"net"
@@ -27,8 +28,8 @@ var (
 // mock 错误，server 按顺序返回这些 error
 var mockErrs = []error{
 	nil,
-	status.Error(codes.InvalidArgument, "参数错误"),
-	status.Error(codes.Internal, "第三方内部错误"),
+	status.Error(codes.InvalidArgument, "FAKE 参数错误"),
+	status.Error(codes.Internal, "FAKE 第三方内部错误"),
 }
 
 type server struct {
@@ -39,8 +40,13 @@ type server struct {
 }
 
 func (s *server) OnApproved(ctx context.Context, event *pb.WorkOrderApprovedEvent) (result *emptypb.Empty, err error) {
-	log.Println("OnApproved:", event)
-	log.Printf("work order id: %s, type: %s, responsible uid: %s, description: %s", event.Id, event.Type, event.ResponsibleUID, event.Description)
+	log.Printf("OnApproved.Summary, work order id: %s, type: %s, responsible uid: %s, description: %s", event.Id, event.Type, event.ResponsibleUID, event.Description)
+
+	eventJSON, err := json.Marshal(event)
+	if err != nil {
+		return
+	}
+	log.Printf("OnApproved.All: %s", eventJSON)
 
 	err = mockErrs[s.index%(len(mockErrs))]
 	s.index++

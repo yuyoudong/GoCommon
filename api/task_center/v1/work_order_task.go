@@ -125,6 +125,12 @@ type WorkOrderTaskList meta_v1.List[WorkOrderTask]
 type WorkOrderTaskListOptions struct {
 	meta_v1.ListOptions
 
+	// 关键字，非空时对工单任务名称做模糊匹配
+	Keyword string `json:"keyword,omitempty"`
+	// 状态，非空时过滤过滤指定状态的工单任务
+	Status WorkOrderTaskStatus `json:"status,omitempty"`
+	// 工单类型，非空时过滤属于指定类型工单的工单任务
+	WorkOrderType WorkOrderType `json:"work_order_type,omitempty"`
 	// 工单 ID。非空时，返回属于这个工单的任务。
 	WorkOrderID string `json:"work_order_id,omitempty" form:"work_order_id"`
 }

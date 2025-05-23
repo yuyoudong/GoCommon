@@ -3,18 +3,24 @@ package base
 import (
 	"bytes"
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
 	"io"
 	"net/http"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func CallWithToken(ctx context.Context, client *http.Client, errorMsg string, method string, urlStr string, postReq any, res any) (err error) {
 	auth, err := interception.AuthFromContextCompatible(ctx)
 	if err != nil {
-		return
+		t, err := interception.BearerTokenFromContextCompatible(ctx)
+		if err != nil {
+			return err
+		}
+		auth = "Bearer " + t
 	}
 	return call(ctx, client, errorMsg, method, urlStr, postReq, res, auth)
 }
