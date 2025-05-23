@@ -3,6 +3,7 @@ package callback
 import (
 	"google.golang.org/grpc"
 
+	data_catalog_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_catalog/v1"
 	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/task_center/v1"
 )
 
@@ -18,6 +19,11 @@ func New(conn grpc.ClientConnInterface) *Client {
 // TaskCenterV1 implements Interface.
 func (c *Client) TaskCenterV1() task_center_v1.Interface {
 	return task_center_v1.New(c.conn)
+}
+
+// DataCatalogV1 implements Interface.
+func (c *Client) DataCatalogV1() data_catalog_v1.Interface {
+	return data_catalog_v1.New(c.conn)
 }
 
 // WorkOrder implements Interface.
