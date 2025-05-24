@@ -1,5 +1,7 @@
 package configuration_center
 
+import "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/models"
+
 //region GetDictItemType
 
 type GetDictItemTypeReq struct {
@@ -48,6 +50,37 @@ type GetDictItemPageReq struct {
 type GetDictItemPageRes struct {
 	DictItemResp []*DictItemRespUnit `json:"entries" binding:"required"`
 	TotalCount   int64               `json:"total_count" binding:"required,ge=0" example:"3"`
+}
+
+//endregion
+
+//region GetGradeLabel
+
+type GetGradeLabelReq struct {
+	Keyword     string `json:"keyword" form:"keyword" binding:"TrimSpace,omitempty,min=1,max=128"` // 关键字查询，字符无限制
+	IsShowLabel bool   `json:"is_show_label" form:"is_show_label,default=true" default:"true"`     // 是否展示标签
+}
+
+type GetGradeLabelRes struct {
+	DictItemResp []*DictItemRespUnit `json:"entries" binding:"required"`
+	TotalCount   int64               `json:"total_count" binding:"required,ge=0" example:"3"`
+}
+type GradeLabel struct {
+	ID                  string         `json:"id" binding:"required" example:"1"`                                      // 对象ID
+	Name                string         `json:"name" binding:"required,min=1,max=128" example:"catalog_class_name"`     // 目录类别名称
+	ParentID            models.ModelID `json:"parent_id,omitempty" binding:"required,VerifyModelID" example:"0"`       // 目录类别父节点ID
+	Description         string         `json:"description"`                                                            // 描述
+	SortWeight          uint64         `json:"sort_weight"`                                                            // 排序权重
+	NodeType            int            `json:"node_type"`                                                              // 节点类型
+	Icon                string         `json:"icon"`                                                                   // 目录类别描述
+	SensitiveAttri      *string        `json:"sensitive_attri"`                                                        // 敏感属性预设
+	SecretAttri         *string        `json:"secret_attri"`                                                           // 涉密属性预设
+	ShareCondition      *string        `json:"share_condition"`                                                        // 共享条件：不共享，有条件共享，无条件共享
+	DataProtectionQuery bool           `json:"data_protection_query"`                                                  // 数据保护查询开关
+	CreatedAt           int64          `json:"created_at" binding:"required,gt=0"`                                     // 创建时间，时间戳
+	UpdatedAt           int64          `json:"updated_at" binding:"required,gt=0"`                                     // 最终修改时间，时间戳
+	RawName             string         `json:"raw_name" binding:"required,min=1,max=128" example:"catalog_class_name"` // 目录类别原始的名称
+	Children            []*GradeLabel  `json:"children,omitempty" binding:"omitempty"`                                 // 当前TreeNode的子Node列表
 }
 
 //endregion
