@@ -47,10 +47,9 @@ func (c *ConfigurationCenterDriven) GetDictItemPage(ctx context.Context, req dri
 	return res, nil
 }
 
-func (c *ConfigurationCenterDriven) GetGradeLabel(ctx context.Context, req driven.GetGradeLabelReq) (*driven.GetGradeLabelRes, error) {
-	errorMsg := "ConfigurationCenterDriven GetDictItemPage "
+func (c *ConfigurationCenterDriven) GetGradeLabel(ctx context.Context, req *driven.GetGradeLabelReq) (*driven.GetGradeLabelRes, error) {
+	errorMsg := "ConfigurationCenterDriven GetGradeLabel "
 	url := c.baseURL + "/api/configuration-center/v1/grade-label"
-	url = fmt.Sprintf("%s?keyword=%s&is_show_label=%s", url, req.Keyword, req.IsShowLabel)
 	res := &driven.GetGradeLabelRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithToken(ctx, c.client, errorMsg, http.MethodGet, url, nil, res)
