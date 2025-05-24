@@ -67,3 +67,9 @@ func (d DrivenImpl) QueryFormPathInfo(ctx context.Context, formID string) (*driv
 	}
 	return &resp, err
 }
+
+func (d DrivenImpl) GetNodeChild(ctx context.Context, nodeID string) ([]*driven.BusinessNodeObject, error) {
+	url := d.baseURL + "/api/internal/business-grooming/v1/domain/nodes/children?node_id=" + nodeID
+	resp, err := base.Call[[]*driven.BusinessNodeObject](ctx, d.httpClient, http.MethodGet, url, nil)
+	return resp, err
+}

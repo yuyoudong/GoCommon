@@ -32,6 +32,7 @@ type DataSourcesPrecision struct {
 	CreatedAt    int64  `json:"created_at"`     // 创建时间
 	UpdatedByUID string `json:"updated_by_uid"` // 更新人id
 	UpdatedAt    int64  `json:"updated_at"`     // 更新时间
+	HuaAoId      string `json:"hua_ao_id"`      // 华傲数据源id
 }
 type DataSources struct {
 	DataSourceID uint64    `json:"data_source_id"` // 数据源雪花id
