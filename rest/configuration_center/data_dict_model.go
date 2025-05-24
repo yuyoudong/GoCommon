@@ -62,8 +62,8 @@ type GetGradeLabelReq struct {
 }
 
 type GetGradeLabelRes struct {
-	DictItemResp []*GradeLabel `json:"entries" binding:"required"`
-	TotalCount   int64         `json:"total_count" binding:"required,ge=0" example:"3"`
+	GradeLabel []*GradeLabel `json:"entries" binding:"required"`
+	TotalCount int64         `json:"total_count" binding:"required,ge=0" example:"3"`
 }
 type GradeLabel struct {
 	ID                  string         `json:"id" binding:"required" example:"1"`                                      // 对象ID
