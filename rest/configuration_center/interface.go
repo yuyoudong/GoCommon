@@ -96,6 +96,6 @@ type DataDict interface {
 	BatchCheckNotExistTypeKey(ctx context.Context, req CheckDictTypeKeyReq) (*[]string, error)
 
 	//GetDictItemPage 查询字典项分页
-	GetDictItemPage(ctx context.Context, req GetDictItemPageReq) (*GetDictItemPageRes, error)
-	GetGradeLabel(ctx context.Context, req GetGradeLabelReq) (*GetGradeLabelRes, error) //查询数据分级
+	GetDictItemPage(ctx context.Context, req *GetDictItemPageReq) (*GetDictItemPageRes, error)
+	GetGradeLabel(ctx context.Context, req *GetGradeLabelReq) (*GetGradeLabelRes, error) //查询数据分级
 }
