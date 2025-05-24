@@ -14,6 +14,7 @@ type Driven interface {
 
 type BusinessDomain interface {
 	GetBusinessNodesBrief(ctx context.Context, ids []string) (details []*BusinessNode, err error)
+	GetNodeChild(ctx context.Context, nodeID string) ([]*BusinessNodeObject, error)
 }
 
 type BusinessForm interface {
@@ -91,6 +92,12 @@ type BusinessFormDetail struct {
 	DepartmentName     string            `json:"department_name"`             //所属部门名称
 	DepartmentPath     string            `json:"department_path"`             //所属部门路径
 	RelatedInfoSystems []base.IDNameResp `json:"related_info_systems"`        //关联信息系统列表
+	BusinessDomainID   string            `json:"business_domain_id"`          //业务流程ID
+	BusinessDomainName string            `json:"business_domain_name"`        //业务流程名称
+	DomainID           string            `json:"domain_id"`                   //业务域ID
+	DomainName         string            `json:"domain_name"`                 //业务域名称
+	DomainGroupID      string            `json:"domain_group_id"`             //业务域分组ID
+	DomainGroupName    string            `json:"domain_group_name"`           //业务域分组名称
 	UpdateAt           int64             `json:"update_at"`                   //更新时间
 	UpdateBy           string            `json:"update_by"`                   //更新者
 	UpdateByName       string            `json:"update_by_name"`
@@ -108,4 +115,9 @@ type BusinessNode struct {
 	Name        string `json:"name"`        // 业务节点名称
 	Description string `json:"description"` // 业务节点描述
 	Type        string `json:"type"`        // 业务节点类型
+}
+
+type BusinessNodeObject struct {
+	ID   string `json:"id"`   //业务节点ID
+	Name string `json:"name"` // 业务节点名称
 }
