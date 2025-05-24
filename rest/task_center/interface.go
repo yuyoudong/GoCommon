@@ -11,6 +11,8 @@ type Driven interface {
 	GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error)
 	GetWorkOrderList(ctx context.Context, req *GetWorkOrderListReq) (*GetWorkOrderListResp, error)
 	GetProjectModels(ctx context.Context, id string) (*ProjectModelInfo, error)
+	GetCatalogTaskStatus(ctx context.Context, req *CatalogTaskStatusReq) (*CatalogTaskStatusResp, error)
+	GetCatalogTask(ctx context.Context, req *CatalogTaskReq) (*CatalogTaskResp, error)
 	SandboxDriven
 	WorkOrderGetter
 }
@@ -103,6 +105,85 @@ type ProjectModelInfo struct {
 	Status           string   `json:"status"`
 	BusinessDomainID []string `json:"business_domain_id"` //任务关联的业务流程ID
 	DataDomainID     []string `json:"data_domain_id"`     //任务关联的业务流程ID
+}
+
+//endregion
+
+//region GetCatalogTaskStatus
+
+type CatalogTaskStatusReq struct {
+	FormId    string `json:"form_id" form:"form_id"  binding:"omitempty,verifyUuidNotRequired"` // 表id
+	FormName  string `json:"form_name" form:"form_name"  binding:"omitempty"`                   // 名称
+	CatalogId string `json:"catalog_id" form:"catalog_id"  binding:"omitempty"`                 // 目录id
+}
+
+type CatalogTaskStatusResp struct {
+	DataAggregationStatus   string `json:"data_aggregation_status"`   // 归集状态
+	DataProcessingStatus    string `json:"data_processing_status"`    // 加工状态
+	DataComprehensionStatus string `json:"data_comprehension_status"` // 理解状态
+}
+
+//endregion
+
+//region GetCatalogTask
+
+type CatalogTaskReq struct {
+	FormId    string `json:"form_id" form:"form_id"  binding:"omitempty,verifyUuidNotRequired"` // 表id
+	FormName  string `json:"form_name" form:"form_name"  binding:"omitempty"`                   // 名称
+	CatalogId string `json:"catalog_id" form:"catalog_id"  binding:"omitempty"`                 // 目录id
+}
+
+type CatalogTaskResp struct {
+	DataAggregation   *DataAggregation   `json:"data_aggregation"`   // 归集
+	Processing        *Processing        `json:"processing"`         // 加工
+	DataComprehension *DataComprehension `json:"data_comprehension"` // 理解
+}
+
+type DataAggregation struct {
+	TotalCount                int64         `json:"total_count"`                  // 总任务数
+	RunningCount              int64         `json:"running_count"`                // 进行中任务数
+	CompletedCount            int64         `json:"completed_count"`              // 已完成任务数
+	FailedCount               int64         `json:"failed_count"`                 // 异常任务数
+	DataAggregationSourceInfo []*SourceInfo `json:"data_aggregation_source_info"` // 归集任务来源表信息
+}
+
+type Processing struct {
+	TotalCount          int64                `json:"total_count"`          // 总任务数
+	DataStandardization *DataStandardization `json:"data_standardization"` // 标准检测任务
+	DataQualityAudit    *DataQualityAudit    `json:"data_quality_audit"`   // 质量检测任务
+	DataFusion          *DataFusion          `json:"data_fusion"`          // 数据融合任务
+}
+
+type DataStandardization struct {
+	DataStandardizationStatus string `json:"data_standardization_status"` // 标准检测任务状态
+	ReportUpdatedAt           int64  `json:"report_updated_at"`           // 标准检测报告更新时间
+}
+
+type DataQualityAudit struct {
+	DataQualityAuditStatus string `json:"data_quality_audit_status"` // 质量检测任务状态
+	ReportUpdatedAt        int64  `json:"report_updated_at"`         // 数据质量报告更新时间
+}
+
+type DataFusion struct {
+	DataFusionStatus     string                  `json:"data_fusion_status"`      // 数据融合任务状态
+	DataFusionSourceForm []*DataFusionSourceForm `json:"data_fusion_source_form"` // 融合任务来源表信息
+}
+
+type DataFusionSourceForm struct {
+	*SourceInfo
+	DataAggregationSourceInfo []*SourceInfo `json:"data_aggregation_source_info"` // 归集任务来源表信息
+}
+type SourceInfo struct {
+	SourceFormID   string `json:"source_form_id"`   // 源表ID
+	SourceFormName string `json:"source_form_name"` // 源表名称
+	SourceType     string `json:"source_type"`      // 数据源来源
+}
+
+type DataComprehension struct {
+	TotalCount                    int64  `json:"total_count"`                      // 数据理解任务数
+	DataComprehensionStatus       string `json:"data_comprehension_status"`        // 数据理解任务状态
+	DataComprehensionReportStatus string `json:"data_comprehension_report_status"` // 数据理解报告状态
+	ReportUpdatedAt               int64  `json:"report_updated_at"`                // 数据理解报告更新时间
 }
 
 //endregion

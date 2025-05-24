@@ -161,6 +161,14 @@ const (
 	ShareApplyImplementScope Scope = -104
 	// 数据处理 - 租户申请管理
 	TenantApplyManagementScope Scope = -105
+	// 工作专区
+	PlatformZoneScope Scope = -106
+	// 工作专区管理
+	PlatformZoneManagementScope Scope = -107
+	// 平台服务
+	PlatformServiceScope Scope = -108
+	// 平台服务管理
+	PlatformServiceManagementScope Scope = -109
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -312,6 +320,15 @@ type ScopeTransfer struct {
 
 	//数据集
 	DataSetManagementScope int32 `type:"-106" json:"data_set_management"`
+
+	// 工作专区
+	PlatformZoneScope int32 `type:"-106" json:"platform_zone"`
+	// 工作专区管理
+	PlatformZoneManagementScope int32 `type:"-107" json:"platform_zone_management"`
+	// 平台服务
+	PlatformServiceScope int32 `type:"-108" json:"platform_service"`
+	// 平台服务管理
+	PlatformServiceManagementScope int32 `type:"-109" json:"platform_service_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————

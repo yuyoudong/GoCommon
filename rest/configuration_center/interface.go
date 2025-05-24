@@ -16,7 +16,7 @@ type Driven interface {
 	ApplicationService   //应用服务
 	GlobalConfig         //全局通用配置
 	DataDict             //字典校验方法
-	GetInfoSystemsPrecision(ctx context.Context, ids []string) ([]*GetInfoSystemByIdsRes, error)
+	GetInfoSystemsPrecision(ctx context.Context, ids []string, names []string) ([]*GetInfoSystemByIdsRes, error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
@@ -94,4 +94,7 @@ type DataDict interface {
 	//values.Check(type2,values2...) 判断下values2里面的值是否都是type2的值
 	GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*GetDictItemTypeResp, error)
 	BatchCheckNotExistTypeKey(ctx context.Context, req CheckDictTypeKeyReq) (*[]string, error)
+
+	//GetDictItemPage 查询字典项分页
+	GetDictItemPage(ctx context.Context, req GetDictItemPageReq) (*GetDictItemPageRes, error)
 }

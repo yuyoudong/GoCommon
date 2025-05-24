@@ -42,7 +42,7 @@ func (f CommonInfoFetcher) GetDepartmentInfo(ctx context.Context, id string) (*D
 }
 
 func (f CommonInfoFetcher) GetInfoSystem(ctx context.Context, id string) (*InfoSystemInfo, error) {
-	infoSystems, err := f.cc.GetInfoSystemsPrecision(ctx, []string{id})
+	infoSystems, err := f.cc.GetInfoSystemsPrecision(ctx, []string{id}, nil)
 	if err != nil {
 		log.Errorf("query infosystem info %v error %v", id, err.Error())
 		return nil, err

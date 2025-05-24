@@ -73,3 +73,33 @@ func (d *DrivenImpl) WorkOrders() driven.WorkOrderInterface {
 		httpClient: d.httpClient,
 	}
 }
+
+func (d *DrivenImpl) GetCatalogTaskStatus(ctx context.Context, req *driven.CatalogTaskStatusReq) (data *driven.CatalogTaskStatusResp, err error) {
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task-status", d.baseURL)
+	args := driven.CatalogTaskStatusReq{
+		FormId:    req.FormId,
+		FormName:  req.FormName,
+		CatalogId: req.CatalogId,
+	}
+	log.Infof("task_center Driven GetCatalogTaskStatus url:%s \n", urlStr)
+	data, err = base.GET[*driven.CatalogTaskStatusResp](ctx, d.httpClient, urlStr, args)
+	if err != nil {
+		return nil, err
+	}
+	return data, nil
+}
+
+func (d *DrivenImpl) GetCatalogTask(ctx context.Context, req *driven.CatalogTaskReq) (data *driven.CatalogTaskResp, err error) {
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task", d.baseURL)
+	args := driven.CatalogTaskStatusReq{
+		FormId:    req.FormId,
+		FormName:  req.FormName,
+		CatalogId: req.CatalogId,
+	}
+	log.Infof("task_center Driven GetCatalogTask url:%s \n", urlStr)
+	data, err = base.GET[*driven.CatalogTaskResp](ctx, d.httpClient, urlStr, args)
+	if err != nil {
+		return nil, err
+	}
+	return data, nil
+}
