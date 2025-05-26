@@ -171,8 +171,10 @@ type DataFusion struct {
 
 type DataFusionSourceForm struct {
 	*SourceInfo
+	DataAggregationStatus     string        `json:"data_aggregation_status"`      // 数据归集任务状态
 	DataAggregationSourceInfo []*SourceInfo `json:"data_aggregation_source_info"` // 归集任务来源表信息
 }
+
 type SourceInfo struct {
 	SourceFormID   string `json:"source_form_id"`   // 源表ID
 	SourceFormName string `json:"source_form_name"` // 源表名称
