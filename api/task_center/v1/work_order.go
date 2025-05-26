@@ -41,6 +41,8 @@ type WorkOrder struct {
 	StageID string `json:"stage_id,omitempty"`
 	// 创建时间
 	CreatedAt meta_v1.TimestampUnixMilli `json:"created_at,omitempty"`
+	// 归集工单关联的归集清单 ID
+	DataAggregationInventoryID string `json:"data_aggregation_inventory_id,omitempty"`
 	// 归集信息。借用归集列表借的结构，有机会再重构
 	DataAggregationInventory *DataAggregationInventory `json:"data_aggregation_inventory,omitempty"`
 }
