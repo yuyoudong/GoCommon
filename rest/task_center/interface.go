@@ -59,9 +59,10 @@ type GetTaskDetailByIdRes struct {
 // region GetWorkOrderList
 
 type GetWorkOrderListReq struct {
-	Type       string   `json:"type" form:"type" binding:"omitempty,oneof=data_comprehension data_aggregation data_standardization data_fusion"` // 工单类型: 数据理解data_comprehension 数据归集data_aggregation 数据标准化data_standardization 数据融合data_fusion
-	SourceType string   `json:"source_type" form:"source_type" binding:"omitempty,oneof=standalone plan business_form data_analysis"`            // 来源类型: 无standalone 计划plan 业务表business_form 数据分析data_analysis
-	SourceIds  []string `json:"source_ids" form:"source_ids" binding:"omitempty"`                                                                // 来源id列表
+	Type         string   `json:"type" form:"type" binding:"omitempty,oneof=data_comprehension data_aggregation data_standardization data_fusion"` // 工单类型: 数据理解data_comprehension 数据归集data_aggregation 数据标准化data_standardization 数据融合data_fusion
+	SourceType   string   `json:"source_type" form:"source_type" binding:"omitempty,oneof=standalone plan business_form data_analysis"`            // 来源类型: 无standalone 计划plan 业务表business_form 数据分析data_analysis
+	SourceIds    []string `json:"source_ids" form:"source_ids" binding:"omitempty"`                                                                // 来源id列表
+	WorkOrderIds []string `json:"work_order_ids" form:"work_order_ids" binding:"omitempty"`                                                        // 工单id列表
 }
 
 type GetWorkOrderListResp struct {
