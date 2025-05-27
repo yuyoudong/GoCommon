@@ -295,6 +295,8 @@ type ComprehensionDetail struct {
 	CatalogInfo             *CatalogInfo        `json:"catalog_info"`             //数据编目相关信息
 	Note                    string              `json:"note"`                     //数据理解提示语
 	Status                  int8                `json:"status"`                   //编目状态
+	AuditAdvice             string              `json:"audit_advice"`             //审核意见，仅驳回时有用
+	UpdatedAt               int64               `json:"updated_at"`               // 更新时间
 	ComprehensionDimensions []*DimensionConfig  `json:"comprehension_dimensions"` //数据理解详情
 	ColumnComments          []ColumnComment     `json:"column_comments"`          //字段注释理解
 	Choices                 map[string][]Choice `json:"choices"`
