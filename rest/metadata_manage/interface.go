@@ -159,7 +159,7 @@ type TableEntityReq struct {
 	DatabaseName string `json:"database_name" binding:"omitempty,max=36" example:"dwd"`                   //数据库名(英文)
 	SchemaName   string `json:"schema_name"  binding:"omitempty,max=36" example:"public"`                 //schema名(英文)根据数据库类型传递,如：postgre有schema
 	TableName    string `json:"table_name"  binding:"required,max=36" example:"t_user"`                   //数据表名(英文)
-	Comment      string `json:"comment" binding:"omitempty,max=128" example:"用户表"`                        //数据表描述
+	Comment      string `json:"comment" binding:"omitempty,max=1000" example:"用户表"`                       //数据表描述
 	CreatedAt    string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //创建时间（原表创建时间），为空时自动填充接入时间
 	UpdatedAt    string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //更新时间（原表更新时间），为空时自动填充接入时间
 }
@@ -180,8 +180,8 @@ type ColumnEntityReq struct {
 	TableName    string `json:"table_name"  binding:"required,max=36" example:"t_user"`                   //数据表名(英文)
 	PrimaryKey   int    `json:"primary_key"  binding:"omitempty,max=1,oneof=0 1" default:"0" example:"1"` //是否主键,1是0否
 	ColumnName   string `json:"column_name"  binding:"required,max=36" example:"f_name"`                  //字段名(英文)
-	DataType     string `json:"data_type"  binding:"required,max=20" example:"varchar(10)"`               //字段类型varchar(10)、int(10)等
-	Comment      string `json:"comment"  binding:"omitempty,max=128" example:"名称"`                        //字段描述
+	DataType     string `json:"data_type"  binding:"required,max=36" example:"varchar(10)"`               //字段类型varchar(10)、int(10)等
+	Comment      string `json:"comment"  binding:"omitempty,max=1000" example:"名称"`                       //字段描述
 	CreatedAt    string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //创建时间（原表创建时间），为空时自动填充接入时间
 	UpdatedAt    string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"` //更新时间（原表更新时间），为空时自动填充接入时间
 }
@@ -194,7 +194,7 @@ type TaskTableEntityReq struct {
 	DatabaseName      string `json:"database_name" binding:"omitempty,max=36" example:"dwd"`                      //目标数据库名(英文)
 	SchemaName        string `json:"schema_name"  binding:"omitempty,max=36" example:"public"`                    //schema名(英文)根据数据库类型传递,如：postgre有schema
 	TableName         string `json:"table_name"  binding:"required,max=36" example:"t_user"`                      //目标数据表名(英文)
-	Comment           string `json:"comment" binding:"omitempty,max=128" example:"用户表"`                           //目标数据表描述
+	Comment           string `json:"comment" binding:"omitempty,max=1000" example:"用户表"`                          //目标数据表描述
 	CreatedAt         string `json:"created_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`    //创建时间（原表创建时间），为空时自动填充接入时间
 	UpdatedAt         string `json:"updated_at"  binding:"omitempty,max=25" example:"2024-05-29 13:15:12.149"`    //更新时间（原表更新时间），为空时自动填充接入时间
 	TaskExecutionInfo string `json:"task_execution_info"  binding:"required,max=128" example:"dwd_insert_user加工"` //表加工任务的相关名称
