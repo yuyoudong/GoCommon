@@ -105,7 +105,8 @@ type DepartmentInternal struct {
 	Type             int32  `gorm:"column:type" json:"type"`                // 类型
 	Expand           bool   `json:"expand"`                                 // 是否能展开
 	ObjectAttributes `json:"attributes"`
-	DeletedAt        int32 `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
+	DeletedAt        int32  `gorm:"column:deleted_at;not null;softDelete:milli" json:"deleted_at"` // 删除时间(逻辑删除)
+	ThirdDeptId      string `json:"third_dept_id"`                                                 //第三方部门ID
 }
 
 type ObjectAttributes struct {
