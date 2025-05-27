@@ -3,6 +3,7 @@ package data_catalog
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/models"
 )
 
 type Driven interface {
@@ -25,6 +26,7 @@ type Catalog interface {
 	GetColumnMapByIds(ctx context.Context, req *GetColumnListByIdsReq) (map[uint64]*ColumnNameInfo, error)
 
 	GetCatalogColumnByViewID(ctx context.Context, id string) ([]*ColumnInfo, error)
+	GetComprehensionDetail(ctx context.Context, catalogId string, queryReq *ReqQueryParams) (*ComprehensionDetail, error)
 }
 
 type DataPush interface {
@@ -276,6 +278,98 @@ type ColumnNameInfo struct {
 	ID            uint64 `json:"id" binding:"required" example:"1"`
 	BusinessName  string `json:"business_name" binding:"required,min=1,max=255" example:"业务名称"`  // 信息项业务名称
 	TechnicalName string `json:"technical_name" binding:"required,min=1,max=255" example:"技术名称"` // 信息项技术名称
+}
+
+//endregion
+
+//region GetComprehensionDetail
+
+type ReqQueryParams struct {
+	TemplateID string `json:"template_id" form:"template_id" binding:"omitempty,uuid" example:"88f78432-ee4e-43df-804c-4ccc4ff17f15"` // 数据理解模板id
+	//TaskId     string `json:"task_id"  form:"task_id" binding:"omitempty,uuid"`                                                       //任务ID
+}
+
+type ComprehensionDetail struct {
+	CatalogID               models.ModelID      `json:"catalog_id"`               //编目ID
+	CatalogCode             string              `json:"catalog_code"`             //编目code
+	CatalogInfo             *CatalogInfo        `json:"catalog_info"`             //数据编目相关信息
+	Note                    string              `json:"note"`                     //数据理解提示语
+	Status                  int8                `json:"status"`                   //编目状态
+	ComprehensionDimensions []*DimensionConfig  `json:"comprehension_dimensions"` //数据理解详情
+	ColumnComments          []ColumnComment     `json:"column_comments"`          //字段注释理解
+	Choices                 map[string][]Choice `json:"choices"`
+	Icons                   map[string]string   `json:"icons"` // icon
+}
+
+type CatalogInfo struct {
+	ID              models.ModelID `json:"id"`              //编目ID
+	DepartmentInfos []*SummaryInfo `json:"department_path"` //部门处室
+	Name            string         `json:"name"`            //目录中文名称
+	NameEn          string         `json:"name_en"`         //目录英文名称
+	BusinessDuties  []string       `json:"business_duties"` //业务职责
+	BaseWorks       []string       `json:"base_works"`      //开展工作
+	UpdateCycle     int32          `json:"update_cycle"`    //更新周期
+	TableName       string         `json:"table_name"`      //挂载的表名
+	TableId         string         `json:"table_id"`        //挂载资源id
+	TableDesc       string         `json:"table_desc"`      //表含义
+	UpdatedAt       int64          `json:"updated_at"`      //理解更新人
+	UpdaterUID      string         `json:"updater_uid"`     //理解更新时间
+	UpdaterName     string         `json:"updater_name"`    //更新用户名称
+}
+
+type SummaryInfo struct {
+	ID     string `json:"id" `     // 对象ID
+	Name   string `json:"name"`    // 对象名称
+	Type   string `json:"type"`    // 对象类型
+	Path   string `json:"path"`    // 对象路径
+	PathID string `json:"path_id"` // 对象ID路径
+}
+
+type DimensionConfig struct {
+	CatalogId models.ModelID     `json:"-"`                     //目录ID
+	Id        string             `json:"id" binding:"required"` //配置的ID
+	Name      string             `json:"name"`                  //数据理解名称
+	Category  string             `json:"category"`              //所属分类, business:业务信息;value:价值信息
+	Error     string             `json:"error,omitempty"`       //维度错误,详情接口的返回错误
+	Children  []*DimensionConfig `json:"children,omitempty"`    //子维度,，叶子节点没有Children配置
+	Detail    *DimensionDetail   `json:"detail,omitempty"`      //具体的配置, 非叶子节点没有该配置
+}
+
+type DimensionDetail struct {
+	CatalogId         models.ModelID `json:"-"`                        //目录ID
+	DimensionConfigId string         `json:"-"`                        //理解配置ID
+	DimensionName     string         `json:"-"`                        //维度名称
+	Required          bool           `json:"required"`                 //是否必填
+	IsMulti           bool           `json:"is_multi"`                 //是否有多个值
+	MaxMulti          int            `json:"max_multi"`                //最高支持几个值
+	ItemLength        int            `json:"item_length"`              //单个理解的最大长度
+	Content           any            `json:"content,omitempty"`        //理解的内容
+	AIContent         any            `json:"ai_content,omitempty"`     //AI理解的内容
+	ContentType       int            `json:"content_type"`             //理解内容的类型
+	ContentErrors     ContentError   `json:"content_errors,omitempty"` //包含的错误
+	Note              string         `json:"note"`                     //悬浮提示
+	Error             string         `json:"error,omitempty"`          //理解维度报错
+
+	ListErr string `json:"-"` //列表错误
+}
+
+type ContentError map[string]string
+
+// ColumnComment  信息项详情
+type ColumnComment struct {
+	ID         models.ModelID `json:"id" example:"1"`             //字段ID
+	ColumnName string         `json:"column_name" example:"name"` //字段名称
+	NameCN     string         `json:"name_cn" example:"字段中文名称"`   //字段中文名称
+	DataFormat int32          `json:"data_format" example:"1"`    //字段类型
+	Comment    string         `json:"comment"`                    //字段注释理解
+	AIComment  string         `json:"ai_comment"`                 //AI生成的理解
+	Error      string         `json:"error,omitempty"`            //检查生成的错误
+	Sync       bool           `json:"sync" example:"false"`       //是否同步到数据资产中心的字段理解
+}
+
+type Choice struct {
+	Id   int    `json:"id"`
+	Name string `json:"name"`
 }
 
 //endregion

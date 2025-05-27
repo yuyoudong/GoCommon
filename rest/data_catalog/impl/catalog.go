@@ -114,3 +114,16 @@ func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([
 	}
 	return resp, nil
 }
+
+func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId string, queryReq *driven.ReqQueryParams) (*driven.ComprehensionDetail, error) {
+	path := d.baseURL + "/api/data-catalog/v1/data-catalog/resource/" + catalogId
+	args := &driven.ReqQueryParams{
+		TemplateID: queryReq.TemplateID,
+	}
+
+	resp, err := base.GET[driven.ComprehensionDetail](ctx, d.httpClient, path, args)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
