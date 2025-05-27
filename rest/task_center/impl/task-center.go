@@ -75,9 +75,9 @@ func (d *DrivenImpl) WorkOrders() driven.WorkOrderInterface {
 }
 
 func (d *DrivenImpl) GetCatalogTaskStatus(ctx context.Context, formId, formName, catalogId string) (data *driven.CatalogTaskStatusResp, err error) {
-	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task-status?form_id=%s&form_name=%s&catalog_id= %s", d.baseURL, formId, formName, catalogId)
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task-status?form_id=%s&form_name=%s&catalog_id=%s", d.baseURL, formId, formName, catalogId)
 	log.Infof("task_center Driven GetCatalogTaskStatus url:%s \n", urlStr)
-	data, err = base.GET[*driven.CatalogTaskStatusResp](ctx, d.httpClient, urlStr, nil)
+	data, err = base.GET[*driven.CatalogTaskStatusResp](ctx, d.httpClient, urlStr, struct{}{})
 	if err != nil {
 		return nil, err
 	}
@@ -85,9 +85,9 @@ func (d *DrivenImpl) GetCatalogTaskStatus(ctx context.Context, formId, formName,
 }
 
 func (d *DrivenImpl) GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (data *driven.CatalogTaskResp, err error) {
-	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task?form_id=%s&form_name=%s&catalog_id= %s", d.baseURL, formId, formName, catalogId)
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task?form_id=%s&form_name=%s&catalog_id=%s", d.baseURL, formId, formName, catalogId)
 	log.Infof("task_center Driven GetCatalogTask url:%s \n", urlStr)
-	data, err = base.GET[*driven.CatalogTaskResp](ctx, d.httpClient, urlStr, nil)
+	data, err = base.GET[*driven.CatalogTaskResp](ctx, d.httpClient, urlStr, struct{}{})
 	if err != nil {
 		return nil, err
 	}
