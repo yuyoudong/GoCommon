@@ -184,7 +184,8 @@ type SourceInfo struct {
 type DataComprehension struct {
 	TotalCount                    int64  `json:"total_count"`                      // 数据理解任务数
 	DataComprehensionStatus       string `json:"data_comprehension_status"`        // 数据理解任务状态
-	DataComprehensionReportStatus string `json:"data_comprehension_report_status"` // 数据理解报告状态
+	DataComprehensionReportStatus int8   `json:"data_comprehension_report_status"` // 数据理解报告状态
+	AuditAdvice                   string `json:"audit_advice"`                     //审核意见，仅驳回时有用
 	ReportUpdatedAt               int64  `json:"report_updated_at"`                // 数据理解报告更新时间
 }
 
