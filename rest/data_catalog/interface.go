@@ -26,7 +26,7 @@ type Catalog interface {
 	GetColumnMapByIds(ctx context.Context, req *GetColumnListByIdsReq) (map[uint64]*ColumnNameInfo, error)
 
 	GetCatalogColumnByViewID(ctx context.Context, id string) ([]*ColumnInfo, error)
-	GetComprehensionDetail(ctx context.Context, catalogId string, queryReq *ReqQueryParams) (*ComprehensionDetail, error)
+	GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*ComprehensionDetail, error)
 }
 
 type DataPush interface {
@@ -283,11 +283,6 @@ type ColumnNameInfo struct {
 //endregion
 
 //region GetComprehensionDetail
-
-type ReqQueryParams struct {
-	TemplateID string `json:"template_id" form:"template_id" binding:"omitempty,uuid" example:"88f78432-ee4e-43df-804c-4ccc4ff17f15"` // 数据理解模板id
-	//TaskId     string `json:"task_id"  form:"task_id" binding:"omitempty,uuid"`                                                       //任务ID
-}
 
 type ComprehensionDetail struct {
 	CatalogID               models.ModelID      `json:"catalog_id"`               //编目ID

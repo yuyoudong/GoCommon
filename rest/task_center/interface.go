@@ -11,8 +11,8 @@ type Driven interface {
 	GetStandardFormAggregationInfo(ctx context.Context, formID []string) ([]*task_center_v1.BusinessFormDataTableItem, error)
 	GetWorkOrderList(ctx context.Context, req *GetWorkOrderListReq) (*GetWorkOrderListResp, error)
 	GetProjectModels(ctx context.Context, id string) (*ProjectModelInfo, error)
-	GetCatalogTaskStatus(ctx context.Context, req *CatalogTaskStatusReq) (*CatalogTaskStatusResp, error)
-	GetCatalogTask(ctx context.Context, req *CatalogTaskReq) (*CatalogTaskResp, error)
+	GetCatalogTaskStatus(ctx context.Context, formId, formName, catalogId string) (*CatalogTaskStatusResp, error)
+	GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (*CatalogTaskResp, error)
 	SandboxDriven
 	WorkOrderGetter
 }
@@ -112,12 +112,6 @@ type ProjectModelInfo struct {
 
 //region GetCatalogTaskStatus
 
-type CatalogTaskStatusReq struct {
-	FormId    string `json:"form_id" form:"form_id"  binding:"omitempty,verifyUuidNotRequired"` // 表id
-	FormName  string `json:"form_name" form:"form_name"  binding:"omitempty"`                   // 名称
-	CatalogId string `json:"catalog_id" form:"catalog_id"  binding:"omitempty"`                 // 目录id
-}
-
 type CatalogTaskStatusResp struct {
 	DataAggregationStatus   string `json:"data_aggregation_status"`   // 归集状态
 	DataProcessingStatus    string `json:"data_processing_status"`    // 加工状态
@@ -127,12 +121,6 @@ type CatalogTaskStatusResp struct {
 //endregion
 
 //region GetCatalogTask
-
-type CatalogTaskReq struct {
-	FormId    string `json:"form_id" form:"form_id"  binding:"omitempty,verifyUuidNotRequired"` // 表id
-	FormName  string `json:"form_name" form:"form_name"  binding:"omitempty"`                   // 名称
-	CatalogId string `json:"catalog_id" form:"catalog_id"  binding:"omitempty"`                 // 目录id
-}
 
 type CatalogTaskResp struct {
 	DataAggregation   *DataAggregation   `json:"data_aggregation"`   // 归集
