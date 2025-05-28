@@ -18,15 +18,12 @@ type ListOptions struct {
 	// 每页显示的数量
 	Limit int `json:"limit,omitempty" form:"limit"`
 	// 排序所用字段
-	//
-	// Deprecated: 各种资源分别定义排序参数
 	Sort string `json:"sort,omitempty" form:"sort"`
 	// 排序的方向
-	//
-	// Deprecated: 各种资源分别定义排序参数
 	Direction Direction `json:"direction,omitempty" form:"direction"`
 }
 
+// Deprecated: Use Convert_V1_ListOptions_To_url_Values instead.
 func (opts *ListOptions) MarshalQuery() (url.Values, error) {
 	q := make(url.Values)
 
@@ -46,6 +43,7 @@ func (opts *ListOptions) MarshalQuery() (url.Values, error) {
 	return q, nil
 }
 
+// Deprecated: Use Convert_url_Values_To_V1_ListOptions instead.
 func (opts *ListOptions) UnmarshalQuery(data url.Values) (err error) {
 	for k, values := range data {
 		for _, v := range values {

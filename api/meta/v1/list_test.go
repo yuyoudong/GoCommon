@@ -47,7 +47,7 @@ func TestListOptions_MarshalQuery(t *testing.T) {
 		{
 			name: "all",
 			opts: &ListOptions{Offset: 2, Limit: 1024, Sort: "created_at", Direction: Descending},
-			want: "direction=desc2&limit=1024&offset=&sort=created_at",
+			want: "direction=desc&limit=1024&offset=2&sort=created_at",
 		},
 	}
 	for _, tt := range tests {
