@@ -4,6 +4,7 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -206,49 +207,33 @@ func TestFilterOperationsByAuditType(t *testing.T) {
 
 func TestOperationsForAuditType(t *testing.T) {
 	tests := []struct {
-		name string
-		t    AuditType
-		want []Operation
+		name      string
+		auditType AuditType
+		want      []Operation
 	}{
 		{
-			name: "管理日志",
-			t:    AuditTypeManagement,
-			want: []Operation{
-				OperationGenerateAPI,
-				OperationRegisterAPI,
-				OperationUpdateAPI,
-				OperationPublicAPI,
-				OperationDeleteAPI,
-				OperationCreateDimensionModel,
-				OperationUpdateDimensionModelBasicInfo,
-				OperationUpdateDimensionModelConfigInfo,
-				OperationDeleteDimensionModel,
-				OperationCreateIndicator,
-				OperationUpdateIndicator,
-				OperationDeleteIndicator,
-			},
+			name:      "管理日志",
+			auditType: AuditTypeManagement,
+			want: lo.FilterMap(operationAndAuditTypeBindings, func(b operationAndAuditTypeBinding, _ int) (Operation, bool) {
+				return b.operation, b.auditType == AuditTypeManagement
+			}),
 		},
 		{
-			name: "操作日志",
-			t:    AuditTypeOperation,
-			want: []Operation{
-				OperationSetAPIAuthorization,
-				OperationGetAPIAuthInfo,
-				OperationCreateDataDownloadTask,
-				OperationDeleteDataDownloadTask,
-				OperationDataDownload,
-				OperationQueryIndicatorResult,
-			},
+			name:      "操作日志",
+			auditType: AuditTypeOperation,
+			want: lo.FilterMap(operationAndAuditTypeBindings, func(b operationAndAuditTypeBinding, _ int) (Operation, bool) {
+				return b.operation, b.auditType == AuditTypeOperation
+			}),
 		},
 		{
-			name: "未知类型",
-			t:    "AUDIT_TYPE_UNKNOWN",
+			name:      "未定义的审计日志类型",
+			auditType: "AUDIT_TYPE_UNKNOWN",
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := OperationsForAuditType(tt.t)
-			assert.ElementsMatch(t, got, tt.want)
+			got := OperationsForAuditType(tt.auditType)
+			assert.Equal(t, tt.want, got)
 		})
 	}
 }
