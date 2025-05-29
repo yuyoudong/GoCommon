@@ -94,6 +94,8 @@ type TaskInfo struct {
 	TaskId       string `json:"task_id"`        // 任务id
 	TaskName     string `json:"task_name"`      // 任务名称
 	DataSourceId string `json:"data_source_id"` // 数据源id，融合工单任务使用
+	// 数据表名称，融合工单使用
+	DataTable string `json:"data_table,omitempty"`
 }
 
 //endregion

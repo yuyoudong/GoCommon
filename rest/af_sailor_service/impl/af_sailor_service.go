@@ -28,7 +28,7 @@ func (d DrivenImpl) UpdateGraph(ctx context.Context, detail *driven.ModelDetail)
 
 func (d DrivenImpl) DeleteGraph(ctx context.Context, graphID int) (*base.IntIDResp, error) {
 	urlStr := d.baseURL + fmt.Sprintf("/api/internal/af-sailor-service/v1/knowledge-build/model/graph/%v", graphID)
-	resp, err := base.GET[base.IntIDResp](ctx, d.httpClient, urlStr, nil)
+	resp, err := base.DELETE[base.IntIDResp](ctx, d.httpClient, urlStr, nil)
 	return &resp, err
 }
 
