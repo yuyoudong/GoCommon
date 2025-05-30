@@ -135,6 +135,7 @@ type DataAggregation struct {
 	RunningCount              int64         `json:"running_count"`                // 进行中任务数
 	CompletedCount            int64         `json:"completed_count"`              // 已完成任务数
 	FailedCount               int64         `json:"failed_count"`                 // 异常任务数
+	DataAggregationStatus     string        `json:"data_aggregation_status"`      // 归集任务状态
 	DataAggregationSourceInfo []*SourceInfo `json:"data_aggregation_source_info"` // 归集任务来源表信息
 }
 
