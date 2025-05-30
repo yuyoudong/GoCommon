@@ -12,24 +12,24 @@ type Driven interface {
 }
 
 type ModelDetail struct {
-	ID              string         `json:"id"`                  // 主键ID，uuid
-	BusinessName    string         `json:"business_name"`       // 模型名称，业务名称
-	TechnicalName   string         `json:"technical_name"`      // 模型技术名称
-	CatalogID       string         `json:"catalog_id"`          // 目录的主键ID
-	CatalogName     string         `json:"catalog_name"`        //目录的名称
-	DataViewID      string         `json:"data_view_id"`        // 目录带的元数据视图ID
-	DataViewName    string         `json:"data_view_name"`      // 视图名称
-	GraphID         int            `json:"graph_id"`            //当前模型在图谱ID，整数
-	SubjectID       string         `json:"subject_id"`          // 业务对象ID
-	SubjectName     string         `json:"subject_name"`        // 业务对象名称
-	Description     string         `json:"description"`         // 描述
-	CreatedAt       int64          `json:"created_at"`          // 创建时间
-	UpdatedAt       int64          `json:"updated_at"`          // 更新时间
-	HasGraph        bool           `json:"has_graph"`           // 是否构建过图谱
-	DisplayFieldKey string         `json:"display_field_key"`   // 显示字段的key
-	MetaModelSlice  []*ModelDetail `json:"meta_model_slice"`    // 元模型的信息
-	Fields          []*TModelField `json:"fields,omitempty"`    // 元模型字段
-	Relations       []*Relation    `json:"relations,omitempty"` // 复合模型的关系
+	ID              string         `json:"id"`                // 主键ID，uuid
+	BusinessName    string         `json:"business_name"`     // 模型名称，业务名称
+	TechnicalName   string         `json:"technical_name"`    // 模型技术名称
+	CatalogID       string         `json:"catalog_id"`        // 目录的主键ID
+	CatalogName     string         `json:"catalog_name"`      //目录的名称
+	DataViewID      string         `json:"data_view_id"`      // 目录带的元数据视图ID
+	DataViewName    string         `json:"data_view_name"`    // 视图名称
+	GraphID         int            `json:"graph_id"`          //当前模型在图谱ID，整数
+	SubjectID       string         `json:"subject_id"`        // 业务对象ID
+	SubjectName     string         `json:"subject_name"`      // 业务对象名称
+	Description     string         `json:"description"`       // 描述
+	CreatedAt       int64          `json:"created_at"`        // 创建时间
+	UpdatedAt       int64          `json:"updated_at"`        // 更新时间
+	HasGraph        bool           `json:"has_graph"`         // 是否构建过图谱
+	DisplayFieldKey string         `json:"display_field_key"` // 显示字段的key
+	MetaModelSlice  []*ModelDetail `json:"meta_model_slice"`  // 元模型的信息
+	Fields          []*TModelField `json:"fields"`            // 元模型字段
+	Relations       []*Relation    `json:"relations"`         // 复合模型的关系
 }
 
 type Relation struct {
@@ -54,8 +54,8 @@ type RelationLink struct {
 	EndModelName       string `json:"end_model_name"`                          // 终点模型名称
 	EndModelTechName   string `json:"end_model_tech_name"`                     // 终点模型技术名称
 	EndFieldID         string `json:"end_field_id"  binding:"required,uuid"`   // 终点字段ID
-	EndFieldIName      string `json:"end_field_name"`                          // 终点字段名称
-	EndFieldITechName  string `json:"end_field_tech_name"`                     // 终点字段名称
+	EndFieldName       string `json:"end_field_name"`                          // 终点字段名称
+	EndFieldTechName   string `json:"end_field_tech_name"`                     // 终点字段名称
 }
 
 // TModelField 元模型字段表
