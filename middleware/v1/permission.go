@@ -31,18 +31,20 @@ func (m *Middleware) PermissionControl(roleIDs []string, exclude bool) gin.Handl
 				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
 				return
 			} // [/]
-			// [检查用户是否拥有符合权限要求的角色身份]
-			userRoleIDs, err := m.configurationCenterDriven.GetRoleIDs(ctx, userID)
-			if err != nil {
-				ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
-				return
-			}
-			for _, id := range userRoleIDs {
-				if util.Contains(roleIDs, id) == !exclude {
-					return
-				}
-			}
-			ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure)) // [/]
+
+			// TODO 20250603去掉信息资源编目接口（内部+外部），单独的一套验证角色权限
+			//[检查用户是否拥有符合权限要求的角色身份]
+			//userRoleIDs, err := m.configurationCenterDriven.GetRoleIDs(ctx, userID)
+			//if err != nil {
+			//	ginx.AbortResponseWithCode(c, http.StatusBadRequest, err)
+			//	return
+			//}
+			//for _, id := range userRoleIDs {
+			//	if util.Contains(roleIDs, id) == !exclude {
+			//		return
+			//	}
+			//}
+			//ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure)) // [/]
 			return
 		})
 	}
