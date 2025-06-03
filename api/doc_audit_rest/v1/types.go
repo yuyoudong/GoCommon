@@ -40,8 +40,10 @@ const (
 type AuditStatus string
 
 const (
-	// 审核中
+	// 未审核
 	Pending AuditStatus = "pending"
+	// 审核中
+	Auditing AuditStatus = "Auditing"
 	// 已拒绝
 	Reject AuditStatus = "reject"
 	// 已通过

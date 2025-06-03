@@ -84,12 +84,13 @@ func (d *DrivenImpl) GetCatalogTaskStatus(ctx context.Context, formId, formName,
 	return data, nil
 }
 
-func (d *DrivenImpl) GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (data *driven.CatalogTaskResp, err error) {
-	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/catalog-task?form_id=%s&form_name=%s&catalog_id=%s", d.baseURL, formId, formName, catalogId)
+func (d *DrivenImpl) GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (*driven.CatalogTaskResp, error) {
+	urlStr := fmt.Sprintf("%s/api/task-center/v1/catalog-task?form_id=%s&form_name=%s&catalog_id=%s", d.baseURL, formId, formName, catalogId)
 	log.Infof("task_center Driven GetCatalogTask url:%s \n", urlStr)
-	data, err = base.GET[*driven.CatalogTaskResp](ctx, d.httpClient, urlStr, struct{}{})
+	res := &driven.CatalogTaskResp{}
+	err := base.CallWithToken(ctx, d.httpClient, "task_center Driven GetCatalogTask", http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
 	}
-	return data, nil
+	return res, nil
 }

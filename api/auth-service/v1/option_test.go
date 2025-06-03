@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/common"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
@@ -50,7 +50,7 @@ func TestOption(t *testing.T) {
 				},
 			},
 		},
-	}, &common.TelemetryConf{})
+	}, &telemetry.Config{})
 
 	log.Debug("hello, debug")
 	log.Info("hello, info")

@@ -143,6 +143,45 @@ type FrontEndProcessor struct {
 	Status FrontEndProcessorStatus `json:"status,omitempty"`
 }
 
+// 前置机
+type FrontEndProcessorDetail struct {
+
+	// 元数据
+	FrontEndProcessorMetadataResponse
+	// 申请
+	Request FrontEndProcessorRequest `json:"request,omitempty"`
+	// 部署信息
+	Deployment FrontEndProcessorDeployment `json:"deployment,omitempty"`
+	// 前置机信息
+	Processor []FrontEndProcessorInfo `json:"processor,omitempty"`
+	// 申报意见
+	Comment string `json:"comment,omitempty"`
+	// 状态
+	Status AggregatedFrontEndProcessorStatus `json:"status,omitempty"`
+}
+
+type FrontEndProcessorMetadataResponse struct {
+	ID string `json:"id,omitempty"`
+	// 订单 ID
+	OrderID string `json:"order_id,omitempty"`
+	// 姓名
+	Name string `json:"name,omitempty"`
+	// 电话
+	Phone string `json:"phone,omitempty"`
+	// 手机
+	Mobile string `json:"mobile,omitempty"`
+	// 邮件
+	Mail string `json:"mail,omitempty"`
+	//技术联系人
+	AdministratorName string `json:"administrator_name,omitempty"`
+	// 技术联系人手机
+	AdministratorPhone string `json:"administrator_phone,omitempty"`
+	// 技术联系人邮箱
+	AdministratorMail string `json:"administrator_mail,omitempty"`
+	// 技术联系人传真
+	AdministratorFax string `json:"administrator_fax,omitempty"`
+}
+
 // 前置机元数据
 type FrontEndProcessorMetadata struct {
 	ID string `json:"id,omitempty"`
@@ -179,11 +218,13 @@ type FrontEndProcessorRequest struct {
 	// 部署信息
 	Deployment FrontEndProcessorDeployment `json:"deployment,omitempty"`
 	// 前置机信息
-	Processor FrontEndProcessorInfo `json:"processor,omitempty"`
+	Processor []FrontEndProcessorInfo `json:"processor,omitempty"`
 	// 申报意见
 	Comment string `json:"comment,omitempty"`
 	// 是否为草稿
 	IsDraft bool `json:"is_draft,omitempty"`
+	// 申请类型
+	ApplyType string `json:"apply_type,omitempty"`
 }
 
 // 前置机所属部门
@@ -226,23 +267,202 @@ type FrontEndProcessorDeployment struct {
 
 // 前置机信息
 type FrontEndProcessorInfo struct {
+	// 前置机id
+	ID string `json:"front_end_item_id,omitempty"`
+	//关联前置机表front_end_id
+	FrontEndID string `json:"front_end_id,omitempty"`
 	//操作系统类型/版本
 	OS string `json:"os,omitempty"`
 	// 技术资源规格
 	Spec string `json:"spec,omitempty"`
+	// IP
+	IP string `json:"node_ip,omitempty"`
+	// 端口
+	Port string `json:"node_port,omitempty"`
+	// 节点名称
+	Name string `json:"node_name,omitempty"`
+	// 技术负责人名称
+	AdministratorName string `json:"administrator_name,omitempty"`
+	//技术负责人电话
+	AdministratorPhone string `json:"administrator_phone,omitempty"`
 	//业务磁盘空间
 	BusinessDiskSpace string `json:"business_disk_space,omitempty"`
 	//前置库数量
 	LibraryCount string `json:"library_number,omitempty"`
+	//更新日期
+	UpdateTime string `json:"update_time,omitempty"`
 	//前置库列表，可以添加多条，前置库类型与说明字段
-	LibraryList []FrontEndProcessorLibrary `json:"library_list,omitempty"`
+	LibraryList []FrontEndLibrary `json:"library_list,omitempty"`
+}
+
+// FrontEndProcessorAllocationRequest 前置机分配请求
+type FrontEndProcessorAllocationRequest struct {
+	// 前置机分配信息
+	Allocation []FrontEndProcessorAllocation `json:"allocation,omitempty"`
+}
+
+// FrontEndProcessorAllocation 前置机分配信息
+type FrontEndProcessorAllocation struct {
+	// 分配者 ID
+	ID string `json:"front_end_item_id,omitempty"`
+	//关联前置机表front_end_id
+	FrontEndID string `json:"front_end_id,omitempty"`
+	// 更新时间
+	UpdatedAt string `json:"updated_at,omitempty"`
+	// node信息
+	//Node *FrontEndProcessorNode `json:"node,omitempty"`
+	IP string `gorm:"column:node_ip" json:"ip,omitempty"`
+	// 端口
+	Port string `gorm:"column:node_port" json:"port,omitempty"`
+	// 节点名称
+	Name string `gorm:"column:node_name" json:"name,omitempty"`
+	//技术负责人
+	AdministratorName string `json:"administrator_name,omitempty"`
+	//技术负责人手机
+	AdministratorPhone string `json:"administrator_phone,omitempty"`
+	//前置库列表
+	LibraryList []FrontEndAllocationLibrary `json:"library_list,omitempty" gorm:"-"`
+	// 前置机状态
+	Status string `json:"status,omitempty"`
+}
+
+type FrontEndProcessorItemList struct {
+	Items []*FrontEndProcessorItem `json:"items,omitempty"`
+	Total int                      `json:"total,omitempty"`
+}
+
+type FrontEndProcessorItem struct {
+	// 分配者 ID
+	ID string `json:"front_end_item_id,omitempty"`
+	//关联前置机表front_end_id
+	FrontEndID string `json:"front_end_id,omitempty"`
+	// 更新时间
+	UpdatedAt string `json:"updated_at,omitempty"`
+	// node信息
+	IP string `gorm:"column:node_ip" json:"ip"`
+	// 端口
+	Port string `gorm:"column:node_port" json:"port"`
+	// 节点名称
+	Name string `gorm:"column:node_name" json:"name"`
+	//技术负责人
+	AdministratorName string `json:"administrator_name"`
+	//技术负责人手机
+	AdministratorPhone string `json:"administrator_phone"`
+	// 前置机状态
+	Status string `json:"status" `
+	// 前置库数量
+	LibraryCount string `gorm:"column:library_number" json:"library_number"`
+	// 所属单位
+	Address string `gorm:"column:department_address" json:"department_address"`
+	// 部门编号
+	DepartmentID string `json:"department_id"`
+	// 操作系统类型
+	OS string `gorm:"column:operator_system" json:"operator_system"`
+	// 技术资源规格
+	Spec string `gorm:"column:computer_resource" json:"computer_resource"`
+	// 业务磁盘空间
+	BusinessDiskSpace string `gorm:"column:disk_space" json:"disk_space"`
+}
+
+type FrontEndProcessorItemListOptions struct {
+	//meta.ListOptions
+	// 节点 IP，非空时模糊匹配
+	NodeIP string `json:"node_ip"  form:"node_ip"  binding:"omitempty"`
+	// 状态
+	Status string `json:"status"  form:"status"  binding:"omitempty"`
+	// 节点名称
+	NodeName string `json:"node_name"  form:"node_name"  binding:"omitempty"`
+	// 前置库数量
+	LibraryCount string `json:"library_number"  form:"library_number"  binding:"omitempty"`
+	// 技术负责人
+	AdministratorName string `json:"administrator_name"  form:"administrator_name"  binding:"omitempty"`
+	//技术负责人电话
+	AdministratorPhone string `json:"administrator_phone"  form:"administrator_phone"  binding:"omitempty"`
+	// 部门编号
+	DepartmentID string `json:"department_id"  form:"department_id"  binding:"omitempty"`
+	// 单位名称
+	DepartmentName string `json:"department_address"  form:"department_address"  binding:"omitempty"`
+	// limit
+	Limit int `json:"limit,omitempty"`
+	// offset
+	Offset int `json:"offset,omitempty"`
+	// 排序字段
+	Sort string `json:"sort,omitempty"`
+	// 排序方向
+	Direction SortDirection `json:"direction,omitempty"`
+}
+
+func (FrontEndProcessorAllocation) TableName() string {
+	return "front_end_item"
 }
 
 type FrontEndProcessorLibrary struct {
+	//表id
+	ID string `json:"id,omitempty"`
+	//前置库id
+	FrontEndID string `json:"front_end_id,omitempty"`
 	//前置库类型
 	LibraryType string `json:"library_type,omitempty"`
 	//前置库说明
 	LibraryExplain string `json:"library_explain,omitempty"`
+	//更新时间
+	UpdateTime string `json:"update_time,omitempty"`
+}
+
+type FrontEndAllocationLibrary struct {
+	//表id
+	ID string `json:"library_id,omitempty"`
+	//前置库id
+	FrontEndID string `json:"front_end_id,omitempty"`
+	//前置库类型
+	LibraryType string `gorm:"column:type" json:"library_type,omitempty"`
+	//前置库版本
+	LibraryVersion string `gorm:"column:version" json:"library_version,omitempty"`
+	//前置库用户名
+	Username string `json:"username,omitempty"`
+	//前置库密码
+	Password string `json:"password,omitempty"`
+	//前置库对接业务
+	BusinessName string `json:"business_name,omitempty"`
+	//前置库时间
+	UpdateTime string `json:"update_time,omitempty"`
+	//更新时间
+	UpdatedAt string `json:"updated_at,omitempty"`
+	//创建日期
+	CreatedAt string `json:"created_at,omitempty"`
+	//前置库关联前置机表front_end_item_id
+	FrontEndItemID string `json:"front_end_item_id,omitempty"`
+}
+
+func (FrontEndAllocationLibrary) TableName() string {
+	return "front_end_library"
+}
+
+type FrontEndAllocation struct {
+	//表id
+	ID string `json:"front_end_item_id,omitempty"`
+	//前置库id
+	FrontEndID string `json:"front_end_id,omitempty"`
+	//前置库类型
+	LibraryType string `json:"library_type,omitempty"`
+	//前置库版本
+	LibraryVersion string `json:"library_version,omitempty"`
+	//前置库用户名
+	Username string `json:"username,omitempty"`
+	//前置库密码
+	Password string `json:"password,omitempty"`
+	//前置库对接业务
+	BusinessName string `json:"business_name,omitempty"`
+	//前置库时间
+	UpdateTime string `json:"update_time,omitempty"`
+	//更新时间
+	UpdatedAt string `json:"updated_at,omitempty"`
+	//创建日期
+	CreatedAt string `json:"created_at,omitempty"`
+}
+
+func (FrontEndAllocation) TableName() string {
+	return "front_end_library"
 }
 
 // 前置机节点信息
@@ -254,6 +474,49 @@ type FrontEndProcessorNode struct {
 	Name string `json:"name,omitempty"`
 	// 技术负责人
 	Administrator FrontEndProcessorNodeAdministrator `json:"administrator,omitempty"`
+}
+
+type FrontEnd struct {
+	ID                 string            `json:"front_end_item_id" gorm:"primaryKey"`
+	FrontEndID         string            `json:"front_end_id"`
+	OperatorSystem     string            `json:"operator_system"`
+	ComputerResource   string            `json:"computer_resource"`
+	DiskSpace          string            `json:"disk_space"`
+	IP                 string            `json:"node_ip" gorm:"column:node_ip"`
+	Port               string            `json:"node_port" gorm:"column:node_port"`
+	Node               string            `json:"node_name,omitempty" gorm:"column:node_name"`
+	AdministratorName  string            `json:"administrator_name,omitempty" gorm:"column:administrator_name"`
+	AdministratorPhone string            `json:"administrator_phone,omitempty" gorm:"column:administrator_phone"`
+	LibraryNumber      string            `json:"library_number"`
+	LibraryList        []FrontEndLibrary `json:"library_list"`
+	UpdatedAt          string            `json:"updated_at,omitempty"`
+	CreatedAt          string            `json:"created_at,omitempty"`
+	Status             string            `json:"status,omitempty"`
+}
+
+// TableName 方法指定表名
+func (FrontEnd) TableName() string {
+	return "front_end_item"
+}
+
+type FrontEndLibrary struct {
+	ID             string `json:"library_id" gorm:"column:id;primary_key"`
+	FrontEndID     string `json:"front_end_id" gorm:"column:front_end_id"`
+	Type           string `json:"library_type" gorm:"column:type"`
+	Name           string `json:"name" gorm:"column:name"`
+	Username       string `json:"username" gorm:"column:username"`
+	Password       string `json:"password" gorm:"column:password"`
+	BusinessName   string `json:"business_name" gorm:"column:business_name"`
+	Comment        string `json:"comment" gorm:"column:comment"`
+	UpdatedAt      string `json:"updated_at" json:"updated_at,omitempty"`
+	CreatedAt      string `json:"created_at" json:"created_at,omitempty"`
+	FrontEndItemID string `json:"front_end_item_id" gorm:"column:front_end_item_id"`
+	Version        string `json:"library_version" gorm:"column:version"`
+}
+
+// tableName 方法指定表名
+func (FrontEndLibrary) TableName() string {
+	return "front_end_library"
 }
 
 // 前置机节点的技术负责人
@@ -289,8 +552,10 @@ const (
 	FrontEndProcessorAllocating FrontEndProcessorPhase = "Allocating"
 	// 已分配，已经分配前置机，等待用户签收。
 	FrontEndProcessorAllocated FrontEndProcessorPhase = "Allocated"
+	//分配驳回，用户 FrontEndProcessor 申请被驳回。
+	FrontEndProcessorRejected FrontEndProcessorPhase = "Rejected"
 	// 使用中，用户已经签收前置机，前置机在使用中。
-	FrontEndProcessorInUse FrontEndProcessorPhase = "InUse"
+	FrontEndProcessorInCompleted FrontEndProcessorPhase = "InCompleted"
 	// 已回收，前置机已经被回收。
 	FrontEndProcessorReclaimed FrontEndProcessorPhase = "Reclaimed"
 )
@@ -305,6 +570,10 @@ type AggregatedFrontEndProcessor struct {
 	Node *FrontEndProcessorNode `json:"node,omitempty"`
 	// 状态
 	Status AggregatedFrontEndProcessorStatus `json:"status,omitempty"`
+	// 部署信息
+	Deployment FrontEndProcessorDeployment `json:"deployment,omitempty"`
+	// 前置机信息
+	Info []FrontEndProcessorInfo `json:"info,omitempty"`
 }
 
 // 聚合的前置机元数据，与 FrontEndProcessorMetadata 相比包括所引用用户的姓名
@@ -327,10 +596,16 @@ type AggregatedFrontEndProcessorRequest struct {
 	Department AggregatedFrontEndProcessorDepartment `json:"department,omitempty"`
 	// 联系人
 	Contact FrontEndProcessorContact `json:"contact,omitempty"`
+	// 部署信息
+	Deployment FrontEndProcessorDeployment `json:"deployment,omitempty"`
+	// 前置机信息
+	Info []FrontEndProcessorInfo `json:"processor,omitempty"`
 	// 申报意见
 	Comment string `json:"comment,omitempty"`
 	// 是否为草稿
 	IsDraft bool `json:"is_draft,omitempty"`
+	// 申请类型
+	ApplyType string `json:"apply_type,omitempty"`
 }
 
 // 聚合的前置机所属部门，与 FrontEndProcessorDepartment 相比包括部门及其上级部门的路径
@@ -384,6 +659,8 @@ type FrontEndProcessorListOptions struct {
 	RequestTimestampStart meta.Time `json:"request_timestamp_start,omitempty"`
 	// 申请时间，终止值，非空时返回不晚于此时申请的前置机
 	RequestTimestampEnd meta.Time `json:"request_timestamp_end,omitempty"`
+	//申请类型
+	ApplyType string `json:"apply_type,omitempty"`
 }
 
 // 概览
@@ -419,4 +696,10 @@ type FrontEndProcessorsOverviewGetOptions struct {
 	Start meta.Time `json:"start,omitempty" form:"start"`
 	// 结束时间
 	End meta.Time `json:"end,omitempty" form:"end"`
+}
+
+// 签收驳回
+type FrontEndProcessorReject struct {
+	// 驳回意见
+	Comment string `json:"comment,omitempty"`
 }

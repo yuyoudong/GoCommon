@@ -165,7 +165,14 @@ func getKeyStringValue(fieldType reflect.StructField, fieldValue reflect.Value, 
 }
 
 func getKeyJsonValue(fieldType reflect.StructField, fieldValue reflect.Value, tag string) (string, reflect.Value) {
-	key := fieldType.Tag.Get(tag)
+	t := fieldType.Tag.Get(tag)
+	if t == "-" {
+		return "", reflect.Value{}
+	}
+	key, opts := parseTag(t)
+	if opts.Contains("omitempty") && isEmptyValue(fieldValue) {
+		return "", reflect.Value{}
+	}
 	return key, fieldValue
 }
 
@@ -173,4 +180,47 @@ func getKeyJsonValue(fieldType reflect.StructField, fieldValue reflect.Value, ta
 func IsExported(field reflect.StructField) bool {
 	// 如果字段属于当前包（PkgPath为空），并且首字母大写，则字段是可导出的
 	return field.PkgPath == "" && unicode.IsUpper(rune(field.Name[0]))
+}
+
+// tagOptions is the string following a comma in a struct field's "json"
+// tag, or the empty string. It does not include the leading comma.
+type tagOptions string
+
+// parseTag splits a struct field's json tag into its name and
+// comma-separated options.
+func parseTag(tag string) (string, tagOptions) {
+	tag, opt, _ := strings.Cut(tag, ",")
+	return tag, tagOptions(opt)
+}
+
+// Contains reports whether a comma-separated list of options
+// contains a particular substr flag. substr must be surrounded by a
+// string boundary or commas.
+func (o tagOptions) Contains(optionName string) bool {
+	if len(o) == 0 {
+		return false
+	}
+	s := string(o)
+	for s != "" {
+		var name string
+		name, s, _ = strings.Cut(s, ",")
+		if name == optionName {
+			return true
+		}
+	}
+	return false
+}
+
+func isEmptyValue(v reflect.Value) bool {
+	switch v.Kind() {
+	case reflect.Array, reflect.Map, reflect.Slice, reflect.String:
+		return v.Len() == 0
+	case reflect.Bool,
+		reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr,
+		reflect.Float32, reflect.Float64,
+		reflect.Interface, reflect.Pointer:
+		return v.IsZero()
+	}
+	return false
 }
