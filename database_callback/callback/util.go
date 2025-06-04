@@ -264,10 +264,5 @@ func CheckTxFinished(connPool gorm.ConnPool) bool {
 	rawSQL := `CREATE TEMPORARY TABLE IF NOT EXISTS  temp_table_for_tx_status_check (id INT PRIMARY key)ENGINE=InnoDB;`
 	//如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
 	_, err := tx.Exec(rawSQL)
-	if err != nil {
-		fmt.Printf("CheckTxFinished Done %v", err.Error())
-	} else {
-		fmt.Printf("CheckTxFinished Going")
-	}
 	return errors.Is(err, sql.ErrTxDone)
 }
