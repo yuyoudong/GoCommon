@@ -25,7 +25,7 @@ const (
 	MaxSubGoRoutineSize        = 10
 	MaxCommitWaitCheckInterval = 15 * time.Second
 	CommitCheckInterval        = 5 * time.Millisecond
-	TxWaitInternal             = 1 * time.Second //事务提交等待时间，出现过事务已经提交，但是结果还是查不到的现象
+	TxWaitInternal             = 5 * time.Second //事务提交等待时间，出现过事务已经提交，但是结果还是查不到的现象
 )
 
 type DatabaseCallback struct {
@@ -166,7 +166,7 @@ func (d *DatabaseCallback) handle(record *Record) {
 	go func() {
 		//如果事务失败了，那就不发送了,  TODO 无法识别事务回滚失败或者成功
 		//暂时不处理事务事务成功或者失败的回滚，失败也发，接收端使用ID查询真实数据
-		d.WaitTx(record)
+		//d.WaitTx(record)
 		time.Sleep(TxWaitInternal)
 		d.transporter.Handle(record)
 		d.gc <- i
