@@ -117,7 +117,7 @@ func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([
 
 func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*driven.ComprehensionDetail, error) {
 	errorMsg := "CatalogDrivenImpl GetComprehensionDetail "
-	path := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension" + catalogId
+	path := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/" + catalogId
 	if templateID != "" {
 		path = path + "?template_id=" + templateID
 	}
