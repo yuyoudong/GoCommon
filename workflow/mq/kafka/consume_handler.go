@@ -39,6 +39,9 @@ func (c *consumerHandler[T]) ConsumeClaim(session sarama.ConsumerGroupSession, c
 				}
 
 				handler, exists := c.hMap[key]
+				log.Infof("---------------------------------》recv msg from topic: %s, key: %s", message.Topic, key)
+				//打印&msg的值
+				log.Infof("----------------------------------》msg: %+v", msg)
 				if exists {
 					if err = handler(session.Context(), &msg); err != nil {
 						log.Warnf("handle msg failed: %s, reserve it", err.Error())
