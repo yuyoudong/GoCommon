@@ -196,17 +196,17 @@ type FrontEndProcessorMetadata struct {
 	// 签收者 ID
 	RecipientID string `json:"recipient_id,omitempty"`
 	// 创建时间
-	CreationTimestamp meta.Time `json:"creation_timestamp,omitempty"`
+	CreationTimestamp string `json:"creation_timestamp,omitempty"`
 	// 更新时间
-	UpdateTimestamp meta.Time `json:"update_timestamp,omitempty"`
+	UpdateTimestamp string `json:"update_timestamp,omitempty"`
 	// 申请时间
-	RequestTimestamp meta.Time `json:"request_timestamp,omitempty"`
+	RequestTimestamp string `json:"request_timestamp,omitempty"`
 	// 分配时间
-	AllocationTimestamp meta.Time `json:"allocation_timestamp,omitempty"`
+	AllocationTimestamp string `json:"allocation_timestamp,omitempty"`
 	// 签收时间
-	ReceiptTimestamp meta.Time `json:"receipt_timestamp,omitempty"`
+	ReceiptTimestamp string `json:"receipt_timestamp,omitempty"`
 	// 回收时间
-	ReclaimTimestamp meta.Time `json:"reclaim_timestamp,omitempty"`
+	ReclaimTimestamp string `json:"reclaim_timestamp,omitempty"`
 }
 
 // 前置机申请
