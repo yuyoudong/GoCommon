@@ -359,11 +359,11 @@ type FrontEndProcessorItem struct {
 	// 部门编号
 	DepartmentID string `json:"department_id"`
 	// 操作系统类型
-	OS string `gorm:"column:operator_system" json:"operator_system"`
+	OS string `gorm:"column:operator_system" json:"os"`
 	// 技术资源规格
-	Spec string `gorm:"column:computer_resource" json:"computer_resource"`
+	Spec string `gorm:"column:computer_resource" json:"spec"`
 	// 业务磁盘空间
-	BusinessDiskSpace string `gorm:"column:disk_space" json:"disk_space"`
+	BusinessDiskSpace string `gorm:"column:disk_space" json:"business_disk_space"`
 	// 分配时间
 	AllocationTimestamp string `gorm:"column:allocation_timestamp"  json:"allocation_timestamp"`
 	// 签收时间
