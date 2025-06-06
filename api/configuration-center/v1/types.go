@@ -354,6 +354,8 @@ type FrontEndProcessorItem struct {
 	LibraryCount string `gorm:"column:library_number" json:"library_number"`
 	// 前置库类型
 	LibraryType string `gorm:"column:type" json:"library_type"`
+	// 前置库时间
+	BusinessTime string `gorm:"column:update_time" json:"business_time"`
 	// 所属单位
 	Address string `gorm:"column:department_address" json:"department_address"`
 	// 部门编号
