@@ -32,3 +32,8 @@ type GetUserListReq struct {
 	Direction                string `query:"direction"`                   // 排序方向，可选值：asc desc，默认desc
 	Sort                     string `query:"sort"`                        // 排序类型，可选值：name updated_at，默认name
 }
+
+type GetDatasourcesOptions struct {
+	// 华傲数据源 ID
+	HuaAoID string `json:"hua_ao_id,omitempty" query:"hua_ao_id"`
+}

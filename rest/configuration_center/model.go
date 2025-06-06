@@ -65,6 +65,8 @@ type DataSourcePage struct {
 	Schema       string `json:"schema"`         // 数据库模式
 	UpdatedByUID string `json:"updated_by_uid"` // 修改人
 	UpdatedAt    int64  `json:"updated_at"`     // 修改时间
+	// 华傲数据源 ID
+	HuaAoID string `json:"hua_ao_id,omitempty"`
 }
 
 //region GetDepartmentList

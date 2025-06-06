@@ -20,6 +20,8 @@ const (
 	GetThirdPartyAddr = configurationCenterPreCoder + "GetThirdPartyAddr"
 	// 获取应用失败
 	GetApplicationFailure = configurationCenterPreCoder + "GetApplicationFailure"
+	// 指定的华傲数据源 ID 未找到
+	DatasourceHuaAoIDNotFound = configurationCenterPreCoder + "DatasourceHuaAoIDNotFound"
 )
 
 var configurationCenterErrorMap = ErrorCode{
@@ -33,6 +35,9 @@ var configurationCenterErrorMap = ErrorCode{
 	},
 	GetApplicationFailure: {
 		Description: "获取应用失败",
+	},
+	DatasourceHuaAoIDNotFound: {
+		Description: "华傲数据源 ID 未找到 ",
 	},
 }
 
