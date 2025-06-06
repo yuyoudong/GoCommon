@@ -327,8 +327,8 @@ type FrontEndProcessorAllocation struct {
 }
 
 type FrontEndProcessorItemList struct {
-	Items []*FrontEndProcessorItem `json:"items,omitempty"`
-	Total int                      `json:"total,omitempty"`
+	Items []*FrontEndProcessorItem `json:"items"`
+	Total int                      `json:"total"`
 }
 
 type FrontEndProcessorItem struct {
