@@ -2,6 +2,7 @@ package configuration_center
 
 import (
 	"context"
+
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
@@ -40,6 +41,7 @@ type AccessControlService interface {
 type DataSourceService interface {
 	GetDataSourcePrecision(ctx context.Context, ids []string) ([]*DataSourcesPrecision, error)
 	GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*DataSourcePage, error)
+	GetDatasourcesByHuaAoID(ctx context.Context, huaAoID string) (*DataSourcePage, error)
 	GetAllDataSources(ctx context.Context) ([]*DataSources, error)
 }
 

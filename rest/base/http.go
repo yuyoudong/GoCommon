@@ -2,12 +2,15 @@ package base
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	jsoniter "github.com/json-iterator/go"
-	"go.uber.org/zap"
 	"io"
 	"log"
 	"net/http"
+
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	tlog "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func POST[R any](ctx context.Context, client *http.Client, url string, args any) (R, error) {
@@ -44,7 +47,14 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 		log.Printf(err.Error()+"io.ReadAll", zap.Error(err))
 		return respData, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
-	log.Printf("call %s:%s response %s\n", method, url, string(body))
+	tlog.WithContext(ctx).Debug(
+		"http response",
+		zap.String("status", resp.Status),
+		zap.String("method", req.Method),
+		zap.Stringer("url", req.URL),
+		zap.ByteString("body", body),
+	)
+
 	//几种错误处理
 	if resp.StatusCode != http.StatusOK {
 		return respData, errorcode.Detail(errorcode.RequestFailedError, string(body))
