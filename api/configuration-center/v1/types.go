@@ -527,6 +527,7 @@ type FrontEndLibrary struct {
 	CreatedAt      string `json:"created_at" json:"created_at,omitempty"`
 	FrontEndItemID string `json:"front_end_item_id" gorm:"column:front_end_item_id"`
 	Version        string `json:"library_version" gorm:"column:version"`
+	BusinessTime   string `json:"business_time." gorm:"column:update_time"`
 }
 
 // tableName 方法指定表名
