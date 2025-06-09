@@ -56,7 +56,7 @@ type UserAndRoleService interface {
 	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
 	GetUserInfo(ctx context.Context, userID string) (*UserRespItem, error)
 	GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[UserRespItem], error)
-	GetCheckUserPermissionInfo(ctx context.Context, permissionId, uid string) (bool, error)
+	GetCheckUserPermission(ctx context.Context, permissionId, uid string) (bool, error)
 }
 
 type LabelService interface {
