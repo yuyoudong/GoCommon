@@ -381,7 +381,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, req c
 	if err != nil {
 		return nil, err
 	}
-	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d&ids_sub_depart=%s", c.baseURL, req.ID, req.Offset, req.Limit, req.IDsSubDepart), nil)
+	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d&ids=%s", c.baseURL, req.ID, req.Offset, req.Limit, req.IDsSubDepart), nil)
 	request.Header.Set("Authorization", token)
 
 	resp, err := c.client.Do(request.WithContext(ctx))
