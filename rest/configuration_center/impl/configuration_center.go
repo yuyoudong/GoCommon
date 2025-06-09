@@ -773,12 +773,12 @@ func (c *ConfigurationCenterDriven) PutGlobalConfig(ctx context.Context, key, va
 	return nil
 }
 
-func (c *ConfigurationCenterDriven) GetCheckUserPermissionInfo(ctx context.Context, permissionId, uid string) (bool, error) {
+func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, permissionId, uid string) (bool, error) {
 	var err error
 	ctx, span := af_trace.StartInternalSpan(ctx)
 	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
 
-	errorMsg := "DrivenConfigurationCenter GetCheckUserPermissionInfo "
+	errorMsg := "DrivenConfigurationCenter GetCheckUserPermission "
 
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/permission/check/%s/%s", c.baseURL, permissionId, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
