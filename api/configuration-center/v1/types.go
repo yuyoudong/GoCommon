@@ -527,7 +527,7 @@ type FrontEndLibrary struct {
 	CreatedAt      string `json:"created_at" json:"created_at,omitempty"`
 	FrontEndItemID string `json:"front_end_item_id" gorm:"column:front_end_item_id"`
 	Version        string `json:"library_version" gorm:"column:version"`
-	BusinessTime   string `json:"business_time." gorm:"column:update_time"`
+	BusinessTime   string `json:"business_time" gorm:"column:update_time"`
 }
 
 // tableName 方法指定表名
@@ -718,4 +718,13 @@ type FrontEndProcessorsOverviewGetOptions struct {
 type FrontEndProcessorReject struct {
 	// 驳回意见
 	Comment string `json:"comment,omitempty"`
+}
+
+// AuditList
+type AuditListGetReq struct {
+	Target    string `form:"target" binding:"required,oneof=tasks historys"`                                      // 审核列表类型 tasks 待审核 historys 已审核
+	Offset    int    `json:"offset" form:"offset,default=1" binding:"min=1"`                                      // 页码, 默认1
+	Limit     int    `json:"limit" form:"limit,default=10" binding:"min=1,max=2000"`                              // 每页大小, 默认1
+	Direction string `json:"direction" form:"direction,default=desc" binding:"oneof=asc desc" default:"desc"`     // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
+	Sort      string `json:"sort" form:"sort,default=apply_time" binding:"oneof=apply_time" default:"apply_time"` // 排序类型，枚举：apply_at：按申请时间排序
 }
