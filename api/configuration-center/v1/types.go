@@ -727,7 +727,7 @@ type AuditListGetReq struct {
 	Limit     int    `json:"limit" form:"limit,default=10" binding:"min=1,max=2000"`                              // 每页大小, 默认1
 	Direction string `json:"direction" form:"direction,default=desc" binding:"oneof=asc desc" default:"desc"`     // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
 	Sort      string `json:"sort" form:"sort,default=apply_time" binding:"oneof=apply_time" default:"apply_time"` // 排序类型，枚举：apply_at：按申请时间排序
-	keyword   string `json:"keyword" form:"keyword"`
+	Keyword   string `json:"keyword" form:"keyword"`
 }
 
 type FrontEndData struct {
