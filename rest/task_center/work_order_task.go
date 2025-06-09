@@ -1,0 +1,17 @@
+package task_center
+
+import (
+	"context"
+
+	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/task_center/v1"
+)
+
+//go:generate mockgen -destination=mock/work_order_task.go -package=mock -typed -write_generate_directive -source work_order_task.go
+
+type WorkOrderTaskGetter interface {
+	WorkOrderTasks() WorkOrderTaskInterface
+}
+
+type WorkOrderTaskInterface interface {
+	Get(ctx context.Context, id string) (result *task_center_v1.WorkOrderTask, err error)
+}
