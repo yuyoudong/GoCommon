@@ -14,6 +14,7 @@ import (
 	reflect "reflect"
 
 	access_control "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
+	base "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	configuration_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	gomock "go.uber.org/mock/gomock"
 )
@@ -24,6 +25,7 @@ import (
 type MockDriven struct {
 	ctrl     *gomock.Controller
 	recorder *MockDrivenMockRecorder
+	isgomock struct{}
 }
 
 // MockDrivenMockRecorder is the mock recorder for MockDriven.
@@ -44,18 +46,18 @@ func (m *MockDriven) EXPECT() *MockDrivenMockRecorder {
 }
 
 // BatchCheckNotExistTypeKey mocks base method.
-func (m *MockDriven) BatchCheckNotExistTypeKey(arg0 context.Context, arg1 configuration_center.CheckDictTypeKeyReq) (*[]string, error) {
+func (m *MockDriven) BatchCheckNotExistTypeKey(ctx context.Context, req configuration_center.CheckDictTypeKeyReq) (*[]string, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "BatchCheckNotExistTypeKey", arg0, arg1)
+	ret := m.ctrl.Call(m, "BatchCheckNotExistTypeKey", ctx, req)
 	ret0, _ := ret[0].(*[]string)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // BatchCheckNotExistTypeKey indicates an expected call of BatchCheckNotExistTypeKey.
-func (mr *MockDrivenMockRecorder) BatchCheckNotExistTypeKey(arg0, arg1 any) *MockDrivenBatchCheckNotExistTypeKeyCall {
+func (mr *MockDrivenMockRecorder) BatchCheckNotExistTypeKey(ctx, req any) *MockDrivenBatchCheckNotExistTypeKeyCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCheckNotExistTypeKey", reflect.TypeOf((*MockDriven)(nil).BatchCheckNotExistTypeKey), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCheckNotExistTypeKey", reflect.TypeOf((*MockDriven)(nil).BatchCheckNotExistTypeKey), ctx, req)
 	return &MockDrivenBatchCheckNotExistTypeKeyCall{Call: call}
 }
 
@@ -82,18 +84,56 @@ func (c *MockDrivenBatchCheckNotExistTypeKeyCall) DoAndReturn(f func(context.Con
 	return c
 }
 
-// DeleteProcessBindByAuditType mocks base method.
-func (m *MockDriven) DeleteProcessBindByAuditType(arg0 context.Context, arg1 *configuration_center.DeleteProcessBindByAuditTypeReq) error {
+// DeleteFile mocks base method.
+func (m *MockDriven) DeleteFile(ctx context.Context, deptID, ossID, fileName string) error {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DeleteProcessBindByAuditType", arg0, arg1)
+	ret := m.ctrl.Call(m, "DeleteFile", ctx, deptID, ossID, fileName)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteFile indicates an expected call of DeleteFile.
+func (mr *MockDrivenMockRecorder) DeleteFile(ctx, deptID, ossID, fileName any) *MockDrivenDeleteFileCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteFile", reflect.TypeOf((*MockDriven)(nil).DeleteFile), ctx, deptID, ossID, fileName)
+	return &MockDrivenDeleteFileCall{Call: call}
+}
+
+// MockDrivenDeleteFileCall wrap *gomock.Call
+type MockDrivenDeleteFileCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenDeleteFileCall) Return(err error) *MockDrivenDeleteFileCall {
+	c.Call = c.Call.Return(err)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenDeleteFileCall) Do(f func(context.Context, string, string, string) error) *MockDrivenDeleteFileCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenDeleteFileCall) DoAndReturn(f func(context.Context, string, string, string) error) *MockDrivenDeleteFileCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// DeleteProcessBindByAuditType mocks base method.
+func (m *MockDriven) DeleteProcessBindByAuditType(ctx context.Context, auditType *configuration_center.DeleteProcessBindByAuditTypeReq) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteProcessBindByAuditType", ctx, auditType)
 	ret0, _ := ret[0].(error)
 	return ret0
 }
 
 // DeleteProcessBindByAuditType indicates an expected call of DeleteProcessBindByAuditType.
-func (mr *MockDrivenMockRecorder) DeleteProcessBindByAuditType(arg0, arg1 any) *MockDrivenDeleteProcessBindByAuditTypeCall {
+func (mr *MockDrivenMockRecorder) DeleteProcessBindByAuditType(ctx, auditType any) *MockDrivenDeleteProcessBindByAuditTypeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteProcessBindByAuditType", reflect.TypeOf((*MockDriven)(nil).DeleteProcessBindByAuditType), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteProcessBindByAuditType", reflect.TypeOf((*MockDriven)(nil).DeleteProcessBindByAuditType), ctx, auditType)
 	return &MockDrivenDeleteProcessBindByAuditTypeCall{Call: call}
 }
 
@@ -103,8 +143,8 @@ type MockDrivenDeleteProcessBindByAuditTypeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenDeleteProcessBindByAuditTypeCall) Return(arg0 error) *MockDrivenDeleteProcessBindByAuditTypeCall {
-	c.Call = c.Call.Return(arg0)
+func (c *MockDrivenDeleteProcessBindByAuditTypeCall) Return(err error) *MockDrivenDeleteProcessBindByAuditTypeCall {
+	c.Call = c.Call.Return(err)
 	return c
 }
 
@@ -121,18 +161,18 @@ func (c *MockDrivenDeleteProcessBindByAuditTypeCall) DoAndReturn(f func(context.
 }
 
 // Generate mocks base method.
-func (m *MockDriven) Generate(arg0 context.Context, arg1 string, arg2 int) (*configuration_center.CodeList, error) {
+func (m *MockDriven) Generate(ctx context.Context, id string, count int) (*configuration_center.CodeList, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Generate", arg0, arg1, arg2)
+	ret := m.ctrl.Call(m, "Generate", ctx, id, count)
 	ret0, _ := ret[0].(*configuration_center.CodeList)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // Generate indicates an expected call of Generate.
-func (mr *MockDrivenMockRecorder) Generate(arg0, arg1, arg2 any) *MockDrivenGenerateCall {
+func (mr *MockDrivenMockRecorder) Generate(ctx, id, count any) *MockDrivenGenerateCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Generate", reflect.TypeOf((*MockDriven)(nil).Generate), arg0, arg1, arg2)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Generate", reflect.TypeOf((*MockDriven)(nil).Generate), ctx, id, count)
 	return &MockDrivenGenerateCall{Call: call}
 }
 
@@ -160,18 +200,18 @@ func (c *MockDrivenGenerateCall) DoAndReturn(f func(context.Context, string, int
 }
 
 // GetAllDataSources mocks base method.
-func (m *MockDriven) GetAllDataSources(arg0 context.Context) ([]*configuration_center.DataSources, error) {
+func (m *MockDriven) GetAllDataSources(ctx context.Context) ([]*configuration_center.DataSources, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAllDataSources", arg0)
+	ret := m.ctrl.Call(m, "GetAllDataSources", ctx)
 	ret0, _ := ret[0].([]*configuration_center.DataSources)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetAllDataSources indicates an expected call of GetAllDataSources.
-func (mr *MockDrivenMockRecorder) GetAllDataSources(arg0 any) *MockDrivenGetAllDataSourcesCall {
+func (mr *MockDrivenMockRecorder) GetAllDataSources(ctx any) *MockDrivenGetAllDataSourcesCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllDataSources", reflect.TypeOf((*MockDriven)(nil).GetAllDataSources), arg0)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllDataSources", reflect.TypeOf((*MockDriven)(nil).GetAllDataSources), ctx)
 	return &MockDrivenGetAllDataSourcesCall{Call: call}
 }
 
@@ -199,18 +239,18 @@ func (c *MockDrivenGetAllDataSourcesCall) DoAndReturn(f func(context.Context) ([
 }
 
 // GetApplication mocks base method.
-func (m *MockDriven) GetApplication(arg0 context.Context, arg1 string) (*configuration_center.Apps, error) {
+func (m *MockDriven) GetApplication(ctx context.Context, id string) (*configuration_center.Apps, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetApplication", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetApplication", ctx, id)
 	ret0, _ := ret[0].(*configuration_center.Apps)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetApplication indicates an expected call of GetApplication.
-func (mr *MockDrivenMockRecorder) GetApplication(arg0, arg1 any) *MockDrivenGetApplicationCall {
+func (mr *MockDrivenMockRecorder) GetApplication(ctx, id any) *MockDrivenGetApplicationCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetApplication", reflect.TypeOf((*MockDriven)(nil).GetApplication), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetApplication", reflect.TypeOf((*MockDriven)(nil).GetApplication), ctx, id)
 	return &MockDrivenGetApplicationCall{Call: call}
 }
 
@@ -238,18 +278,18 @@ func (c *MockDrivenGetApplicationCall) DoAndReturn(f func(context.Context, strin
 }
 
 // GetAppsByAccountId mocks base method.
-func (m *MockDriven) GetAppsByAccountId(arg0 context.Context, arg1 string) (*configuration_center.Apps, error) {
+func (m *MockDriven) GetAppsByAccountId(ctx context.Context, id string) (*configuration_center.Apps, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAppsByAccountId", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetAppsByAccountId", ctx, id)
 	ret0, _ := ret[0].(*configuration_center.Apps)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetAppsByAccountId indicates an expected call of GetAppsByAccountId.
-func (mr *MockDrivenMockRecorder) GetAppsByAccountId(arg0, arg1 any) *MockDrivenGetAppsByAccountIdCall {
+func (mr *MockDrivenMockRecorder) GetAppsByAccountId(ctx, id any) *MockDrivenGetAppsByAccountIdCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAppsByAccountId", reflect.TypeOf((*MockDriven)(nil).GetAppsByAccountId), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAppsByAccountId", reflect.TypeOf((*MockDriven)(nil).GetAppsByAccountId), ctx, id)
 	return &MockDrivenGetAppsByAccountIdCall{Call: call}
 }
 
@@ -276,19 +316,58 @@ func (c *MockDrivenGetAppsByAccountIdCall) DoAndReturn(f func(context.Context, s
 	return c
 }
 
-// GetDataSourcePrecision mocks base method.
-func (m *MockDriven) GetDataSourcePrecision(arg0 context.Context, arg1 []string) ([]*configuration_center.DataSourcesPrecision, error) {
+// GetChildDepartments mocks base method.
+func (m *MockDriven) GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[configuration_center.DepartmentObject], error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDataSourcePrecision", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetChildDepartments", ctx, orgCode)
+	ret0, _ := ret[0].(*base.PageResult[configuration_center.DepartmentObject])
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetChildDepartments indicates an expected call of GetChildDepartments.
+func (mr *MockDrivenMockRecorder) GetChildDepartments(ctx, orgCode any) *MockDrivenGetChildDepartmentsCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetChildDepartments", reflect.TypeOf((*MockDriven)(nil).GetChildDepartments), ctx, orgCode)
+	return &MockDrivenGetChildDepartmentsCall{Call: call}
+}
+
+// MockDrivenGetChildDepartmentsCall wrap *gomock.Call
+type MockDrivenGetChildDepartmentsCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetChildDepartmentsCall) Return(arg0 *base.PageResult[configuration_center.DepartmentObject], arg1 error) *MockDrivenGetChildDepartmentsCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetChildDepartmentsCall) Do(f func(context.Context, string) (*base.PageResult[configuration_center.DepartmentObject], error)) *MockDrivenGetChildDepartmentsCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetChildDepartmentsCall) DoAndReturn(f func(context.Context, string) (*base.PageResult[configuration_center.DepartmentObject], error)) *MockDrivenGetChildDepartmentsCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDataSourcePrecision mocks base method.
+func (m *MockDriven) GetDataSourcePrecision(ctx context.Context, ids []string) ([]*configuration_center.DataSourcesPrecision, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDataSourcePrecision", ctx, ids)
 	ret0, _ := ret[0].([]*configuration_center.DataSourcesPrecision)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDataSourcePrecision indicates an expected call of GetDataSourcePrecision.
-func (mr *MockDrivenMockRecorder) GetDataSourcePrecision(arg0, arg1 any) *MockDrivenGetDataSourcePrecisionCall {
+func (mr *MockDrivenMockRecorder) GetDataSourcePrecision(ctx, ids any) *MockDrivenGetDataSourcePrecisionCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDataSourcePrecision", reflect.TypeOf((*MockDriven)(nil).GetDataSourcePrecision), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDataSourcePrecision", reflect.TypeOf((*MockDriven)(nil).GetDataSourcePrecision), ctx, ids)
 	return &MockDrivenGetDataSourcePrecisionCall{Call: call}
 }
 
@@ -316,18 +395,18 @@ func (c *MockDrivenGetDataSourcePrecisionCall) DoAndReturn(f func(context.Contex
 }
 
 // GetDataSourcesByType mocks base method.
-func (m *MockDriven) GetDataSourcesByType(arg0 context.Context, arg1 string) ([]*configuration_center.DataSourcePage, error) {
+func (m *MockDriven) GetDataSourcesByType(ctx context.Context, dataBaseType string) ([]*configuration_center.DataSourcePage, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDataSourcesByType", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDataSourcesByType", ctx, dataBaseType)
 	ret0, _ := ret[0].([]*configuration_center.DataSourcePage)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDataSourcesByType indicates an expected call of GetDataSourcesByType.
-func (mr *MockDrivenMockRecorder) GetDataSourcesByType(arg0, arg1 any) *MockDrivenGetDataSourcesByTypeCall {
+func (mr *MockDrivenMockRecorder) GetDataSourcesByType(ctx, dataBaseType any) *MockDrivenGetDataSourcesByTypeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDataSourcesByType", reflect.TypeOf((*MockDriven)(nil).GetDataSourcesByType), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDataSourcesByType", reflect.TypeOf((*MockDriven)(nil).GetDataSourcesByType), ctx, dataBaseType)
 	return &MockDrivenGetDataSourcesByTypeCall{Call: call}
 }
 
@@ -354,19 +433,58 @@ func (c *MockDrivenGetDataSourcesByTypeCall) DoAndReturn(f func(context.Context,
 	return c
 }
 
-// GetDepartmentByPath mocks base method.
-func (m *MockDriven) GetDepartmentByPath(arg0 context.Context, arg1 *configuration_center.GetDepartmentByPathReq) (*configuration_center.GetDepartmentByPathRes, error) {
+// GetDatasourcesByHuaAoID mocks base method.
+func (m *MockDriven) GetDatasourcesByHuaAoID(ctx context.Context, huaAoID string) (*configuration_center.DataSourcePage, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDepartmentByPath", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDatasourcesByHuaAoID", ctx, huaAoID)
+	ret0, _ := ret[0].(*configuration_center.DataSourcePage)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDatasourcesByHuaAoID indicates an expected call of GetDatasourcesByHuaAoID.
+func (mr *MockDrivenMockRecorder) GetDatasourcesByHuaAoID(ctx, huaAoID any) *MockDrivenGetDatasourcesByHuaAoIDCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDatasourcesByHuaAoID", reflect.TypeOf((*MockDriven)(nil).GetDatasourcesByHuaAoID), ctx, huaAoID)
+	return &MockDrivenGetDatasourcesByHuaAoIDCall{Call: call}
+}
+
+// MockDrivenGetDatasourcesByHuaAoIDCall wrap *gomock.Call
+type MockDrivenGetDatasourcesByHuaAoIDCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDatasourcesByHuaAoIDCall) Return(arg0 *configuration_center.DataSourcePage, arg1 error) *MockDrivenGetDatasourcesByHuaAoIDCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDatasourcesByHuaAoIDCall) Do(f func(context.Context, string) (*configuration_center.DataSourcePage, error)) *MockDrivenGetDatasourcesByHuaAoIDCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDatasourcesByHuaAoIDCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DataSourcePage, error)) *MockDrivenGetDatasourcesByHuaAoIDCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDepartmentByPath mocks base method.
+func (m *MockDriven) GetDepartmentByPath(ctx context.Context, paths *configuration_center.GetDepartmentByPathReq) (*configuration_center.GetDepartmentByPathRes, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDepartmentByPath", ctx, paths)
 	ret0, _ := ret[0].(*configuration_center.GetDepartmentByPathRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDepartmentByPath indicates an expected call of GetDepartmentByPath.
-func (mr *MockDrivenMockRecorder) GetDepartmentByPath(arg0, arg1 any) *MockDrivenGetDepartmentByPathCall {
+func (mr *MockDrivenMockRecorder) GetDepartmentByPath(ctx, paths any) *MockDrivenGetDepartmentByPathCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentByPath", reflect.TypeOf((*MockDriven)(nil).GetDepartmentByPath), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentByPath", reflect.TypeOf((*MockDriven)(nil).GetDepartmentByPath), ctx, paths)
 	return &MockDrivenGetDepartmentByPathCall{Call: call}
 }
 
@@ -376,8 +494,8 @@ type MockDrivenGetDepartmentByPathCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetDepartmentByPathCall) Return(arg0 *configuration_center.GetDepartmentByPathRes, arg1 error) *MockDrivenGetDepartmentByPathCall {
-	c.Call = c.Call.Return(arg0, arg1)
+func (c *MockDrivenGetDepartmentByPathCall) Return(res *configuration_center.GetDepartmentByPathRes, err error) *MockDrivenGetDepartmentByPathCall {
+	c.Call = c.Call.Return(res, err)
 	return c
 }
 
@@ -394,18 +512,18 @@ func (c *MockDrivenGetDepartmentByPathCall) DoAndReturn(f func(context.Context, 
 }
 
 // GetDepartmentList mocks base method.
-func (m *MockDriven) GetDepartmentList(arg0 context.Context, arg1 configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error) {
+func (m *MockDriven) GetDepartmentList(ctx context.Context, reqParam configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDepartmentList", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDepartmentList", ctx, reqParam)
 	ret0, _ := ret[0].(*configuration_center.QueryPageReapParam)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDepartmentList indicates an expected call of GetDepartmentList.
-func (mr *MockDrivenMockRecorder) GetDepartmentList(arg0, arg1 any) *MockDrivenGetDepartmentListCall {
+func (mr *MockDrivenMockRecorder) GetDepartmentList(ctx, reqParam any) *MockDrivenGetDepartmentListCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentList", reflect.TypeOf((*MockDriven)(nil).GetDepartmentList), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentList", reflect.TypeOf((*MockDriven)(nil).GetDepartmentList), ctx, reqParam)
 	return &MockDrivenGetDepartmentListCall{Call: call}
 }
 
@@ -415,8 +533,8 @@ type MockDrivenGetDepartmentListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetDepartmentListCall) Return(arg0 *configuration_center.QueryPageReapParam, arg1 error) *MockDrivenGetDepartmentListCall {
-	c.Call = c.Call.Return(arg0, arg1)
+func (c *MockDrivenGetDepartmentListCall) Return(res *configuration_center.QueryPageReapParam, err error) *MockDrivenGetDepartmentListCall {
+	c.Call = c.Call.Return(res, err)
 	return c
 }
 
@@ -433,18 +551,18 @@ func (c *MockDrivenGetDepartmentListCall) DoAndReturn(f func(context.Context, co
 }
 
 // GetDepartmentPrecision mocks base method.
-func (m *MockDriven) GetDepartmentPrecision(arg0 context.Context, arg1 []string) (*configuration_center.GetDepartmentPrecisionRes, error) {
+func (m *MockDriven) GetDepartmentPrecision(ctx context.Context, ids []string) (*configuration_center.GetDepartmentPrecisionRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDepartmentPrecision", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDepartmentPrecision", ctx, ids)
 	ret0, _ := ret[0].(*configuration_center.GetDepartmentPrecisionRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDepartmentPrecision indicates an expected call of GetDepartmentPrecision.
-func (mr *MockDrivenMockRecorder) GetDepartmentPrecision(arg0, arg1 any) *MockDrivenGetDepartmentPrecisionCall {
+func (mr *MockDrivenMockRecorder) GetDepartmentPrecision(ctx, ids any) *MockDrivenGetDepartmentPrecisionCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentPrecision", reflect.TypeOf((*MockDriven)(nil).GetDepartmentPrecision), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentPrecision", reflect.TypeOf((*MockDriven)(nil).GetDepartmentPrecision), ctx, ids)
 	return &MockDrivenGetDepartmentPrecisionCall{Call: call}
 }
 
@@ -454,8 +572,8 @@ type MockDrivenGetDepartmentPrecisionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetDepartmentPrecisionCall) Return(arg0 *configuration_center.GetDepartmentPrecisionRes, arg1 error) *MockDrivenGetDepartmentPrecisionCall {
-	c.Call = c.Call.Return(arg0, arg1)
+func (c *MockDrivenGetDepartmentPrecisionCall) Return(res *configuration_center.GetDepartmentPrecisionRes, err error) *MockDrivenGetDepartmentPrecisionCall {
+	c.Call = c.Call.Return(res, err)
 	return c
 }
 
@@ -472,18 +590,18 @@ func (c *MockDrivenGetDepartmentPrecisionCall) DoAndReturn(f func(context.Contex
 }
 
 // GetDepartments mocks base method.
-func (m *MockDriven) GetDepartments(arg0 context.Context, arg1 []string) ([]*configuration_center.DepartmentObject, error) {
+func (m *MockDriven) GetDepartments(ctx context.Context, orgCodes []string) ([]*configuration_center.DepartmentObject, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDepartments", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDepartments", ctx, orgCodes)
 	ret0, _ := ret[0].([]*configuration_center.DepartmentObject)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDepartments indicates an expected call of GetDepartments.
-func (mr *MockDrivenMockRecorder) GetDepartments(arg0, arg1 any) *MockDrivenGetDepartmentsCall {
+func (mr *MockDrivenMockRecorder) GetDepartments(ctx, orgCodes any) *MockDrivenGetDepartmentsCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartments", reflect.TypeOf((*MockDriven)(nil).GetDepartments), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartments", reflect.TypeOf((*MockDriven)(nil).GetDepartments), ctx, orgCodes)
 	return &MockDrivenGetDepartmentsCall{Call: call}
 }
 
@@ -511,18 +629,18 @@ func (c *MockDrivenGetDepartmentsCall) DoAndReturn(f func(context.Context, []str
 }
 
 // GetDepartmentsByCode mocks base method.
-func (m *MockDriven) GetDepartmentsByCode(arg0 context.Context, arg1 string) (*configuration_center.DepartmentObject, error) {
+func (m *MockDriven) GetDepartmentsByCode(ctx context.Context, orgCode string) (*configuration_center.DepartmentObject, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDepartmentsByCode", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetDepartmentsByCode", ctx, orgCode)
 	ret0, _ := ret[0].(*configuration_center.DepartmentObject)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetDepartmentsByCode indicates an expected call of GetDepartmentsByCode.
-func (mr *MockDrivenMockRecorder) GetDepartmentsByCode(arg0, arg1 any) *MockDrivenGetDepartmentsByCodeCall {
+func (mr *MockDrivenMockRecorder) GetDepartmentsByCode(ctx, orgCode any) *MockDrivenGetDepartmentsByCodeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentsByCode", reflect.TypeOf((*MockDriven)(nil).GetDepartmentsByCode), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentsByCode", reflect.TypeOf((*MockDriven)(nil).GetDepartmentsByCode), ctx, orgCode)
 	return &MockDrivenGetDepartmentsByCodeCall{Call: call}
 }
 
@@ -549,11 +667,128 @@ func (c *MockDrivenGetDepartmentsByCodeCall) DoAndReturn(f func(context.Context,
 	return c
 }
 
-// GetDictItemType mocks base method.
-func (m *MockDriven) GetDictItemType(arg0 context.Context, arg1 string, arg2 ...string) (*configuration_center.GetDictItemTypeResp, error) {
+// GetDepartmentsByCodeInternal mocks base method.
+func (m *MockDriven) GetDepartmentsByCodeInternal(ctx context.Context, orgCode string) (*configuration_center.DepartmentObject, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{arg0, arg1}
-	for _, a := range arg2 {
+	ret := m.ctrl.Call(m, "GetDepartmentsByCodeInternal", ctx, orgCode)
+	ret0, _ := ret[0].(*configuration_center.DepartmentObject)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDepartmentsByCodeInternal indicates an expected call of GetDepartmentsByCodeInternal.
+func (mr *MockDrivenMockRecorder) GetDepartmentsByCodeInternal(ctx, orgCode any) *MockDrivenGetDepartmentsByCodeInternalCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentsByCodeInternal", reflect.TypeOf((*MockDriven)(nil).GetDepartmentsByCodeInternal), ctx, orgCode)
+	return &MockDrivenGetDepartmentsByCodeInternalCall{Call: call}
+}
+
+// MockDrivenGetDepartmentsByCodeInternalCall wrap *gomock.Call
+type MockDrivenGetDepartmentsByCodeInternalCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDepartmentsByCodeInternalCall) Return(arg0 *configuration_center.DepartmentObject, arg1 error) *MockDrivenGetDepartmentsByCodeInternalCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDepartmentsByCodeInternalCall) Do(f func(context.Context, string) (*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByCodeInternalCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDepartmentsByCodeInternalCall) DoAndReturn(f func(context.Context, string) (*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByCodeInternalCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDepartmentsByUserID mocks base method.
+func (m *MockDriven) GetDepartmentsByUserID(ctx context.Context, userID string) ([]*configuration_center.DepartmentObject, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDepartmentsByUserID", ctx, userID)
+	ret0, _ := ret[0].([]*configuration_center.DepartmentObject)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDepartmentsByUserID indicates an expected call of GetDepartmentsByUserID.
+func (mr *MockDrivenMockRecorder) GetDepartmentsByUserID(ctx, userID any) *MockDrivenGetDepartmentsByUserIDCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentsByUserID", reflect.TypeOf((*MockDriven)(nil).GetDepartmentsByUserID), ctx, userID)
+	return &MockDrivenGetDepartmentsByUserIDCall{Call: call}
+}
+
+// MockDrivenGetDepartmentsByUserIDCall wrap *gomock.Call
+type MockDrivenGetDepartmentsByUserIDCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDepartmentsByUserIDCall) Return(arg0 []*configuration_center.DepartmentObject, arg1 error) *MockDrivenGetDepartmentsByUserIDCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDepartmentsByUserIDCall) Do(f func(context.Context, string) ([]*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByUserIDCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDepartmentsByUserIDCall) DoAndReturn(f func(context.Context, string) ([]*configuration_center.DepartmentObject, error)) *MockDrivenGetDepartmentsByUserIDCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDictItemPage mocks base method.
+func (m *MockDriven) GetDictItemPage(ctx context.Context, req *configuration_center.GetDictItemPageReq) (*configuration_center.GetDictItemPageRes, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDictItemPage", ctx, req)
+	ret0, _ := ret[0].(*configuration_center.GetDictItemPageRes)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDictItemPage indicates an expected call of GetDictItemPage.
+func (mr *MockDrivenMockRecorder) GetDictItemPage(ctx, req any) *MockDrivenGetDictItemPageCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDictItemPage", reflect.TypeOf((*MockDriven)(nil).GetDictItemPage), ctx, req)
+	return &MockDrivenGetDictItemPageCall{Call: call}
+}
+
+// MockDrivenGetDictItemPageCall wrap *gomock.Call
+type MockDrivenGetDictItemPageCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDictItemPageCall) Return(arg0 *configuration_center.GetDictItemPageRes, arg1 error) *MockDrivenGetDictItemPageCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDictItemPageCall) Do(f func(context.Context, *configuration_center.GetDictItemPageReq) (*configuration_center.GetDictItemPageRes, error)) *MockDrivenGetDictItemPageCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDictItemPageCall) DoAndReturn(f func(context.Context, *configuration_center.GetDictItemPageReq) (*configuration_center.GetDictItemPageRes, error)) *MockDrivenGetDictItemPageCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDictItemType mocks base method.
+func (m *MockDriven) GetDictItemType(ctx context.Context, queryType string, dictType ...string) (*configuration_center.GetDictItemTypeResp, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, queryType}
+	for _, a := range dictType {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetDictItemType", varargs...)
@@ -563,9 +798,9 @@ func (m *MockDriven) GetDictItemType(arg0 context.Context, arg1 string, arg2 ...
 }
 
 // GetDictItemType indicates an expected call of GetDictItemType.
-func (mr *MockDrivenMockRecorder) GetDictItemType(arg0, arg1 any, arg2 ...any) *MockDrivenGetDictItemTypeCall {
+func (mr *MockDrivenMockRecorder) GetDictItemType(ctx, queryType any, dictType ...any) *MockDrivenGetDictItemTypeCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{arg0, arg1}, arg2...)
+	varargs := append([]any{ctx, queryType}, dictType...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDictItemType", reflect.TypeOf((*MockDriven)(nil).GetDictItemType), varargs...)
 	return &MockDrivenGetDictItemTypeCall{Call: call}
 }
@@ -594,18 +829,18 @@ func (c *MockDrivenGetDictItemTypeCall) DoAndReturn(f func(context.Context, stri
 }
 
 // GetGlobalConfig mocks base method.
-func (m *MockDriven) GetGlobalConfig(arg0 context.Context, arg1 string) (string, error) {
+func (m *MockDriven) GetGlobalConfig(ctx context.Context, key string) (string, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetGlobalConfig", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetGlobalConfig", ctx, key)
 	ret0, _ := ret[0].(string)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetGlobalConfig indicates an expected call of GetGlobalConfig.
-func (mr *MockDrivenMockRecorder) GetGlobalConfig(arg0, arg1 any) *MockDrivenGetGlobalConfigCall {
+func (mr *MockDrivenMockRecorder) GetGlobalConfig(ctx, key any) *MockDrivenGetGlobalConfigCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalConfig", reflect.TypeOf((*MockDriven)(nil).GetGlobalConfig), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalConfig", reflect.TypeOf((*MockDriven)(nil).GetGlobalConfig), ctx, key)
 	return &MockDrivenGetGlobalConfigCall{Call: call}
 }
 
@@ -633,18 +868,18 @@ func (c *MockDrivenGetGlobalConfigCall) DoAndReturn(f func(context.Context, stri
 }
 
 // GetGlobalSwitch mocks base method.
-func (m *MockDriven) GetGlobalSwitch(arg0 context.Context, arg1 string) (bool, error) {
+func (m *MockDriven) GetGlobalSwitch(ctx context.Context, key string) (bool, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetGlobalSwitch", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetGlobalSwitch", ctx, key)
 	ret0, _ := ret[0].(bool)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetGlobalSwitch indicates an expected call of GetGlobalSwitch.
-func (mr *MockDrivenMockRecorder) GetGlobalSwitch(arg0, arg1 any) *MockDrivenGetGlobalSwitchCall {
+func (mr *MockDrivenMockRecorder) GetGlobalSwitch(ctx, key any) *MockDrivenGetGlobalSwitchCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalSwitch", reflect.TypeOf((*MockDriven)(nil).GetGlobalSwitch), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGlobalSwitch", reflect.TypeOf((*MockDriven)(nil).GetGlobalSwitch), ctx, key)
 	return &MockDrivenGetGlobalSwitchCall{Call: call}
 }
 
@@ -671,19 +906,58 @@ func (c *MockDrivenGetGlobalSwitchCall) DoAndReturn(f func(context.Context, stri
 	return c
 }
 
-// GetInfoSystemsPrecision mocks base method.
-func (m *MockDriven) GetInfoSystemsPrecision(arg0 context.Context, arg1 []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
+// GetGradeLabel mocks base method.
+func (m *MockDriven) GetGradeLabel(ctx context.Context, req *configuration_center.GetGradeLabelReq) (*configuration_center.GetGradeLabelRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetInfoSystemsPrecision", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetGradeLabel", ctx, req)
+	ret0, _ := ret[0].(*configuration_center.GetGradeLabelRes)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetGradeLabel indicates an expected call of GetGradeLabel.
+func (mr *MockDrivenMockRecorder) GetGradeLabel(ctx, req any) *MockDrivenGetGradeLabelCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGradeLabel", reflect.TypeOf((*MockDriven)(nil).GetGradeLabel), ctx, req)
+	return &MockDrivenGetGradeLabelCall{Call: call}
+}
+
+// MockDrivenGetGradeLabelCall wrap *gomock.Call
+type MockDrivenGetGradeLabelCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetGradeLabelCall) Return(arg0 *configuration_center.GetGradeLabelRes, arg1 error) *MockDrivenGetGradeLabelCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetGradeLabelCall) Do(f func(context.Context, *configuration_center.GetGradeLabelReq) (*configuration_center.GetGradeLabelRes, error)) *MockDrivenGetGradeLabelCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetGradeLabelCall) DoAndReturn(f func(context.Context, *configuration_center.GetGradeLabelReq) (*configuration_center.GetGradeLabelRes, error)) *MockDrivenGetGradeLabelCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetInfoSystemsPrecision mocks base method.
+func (m *MockDriven) GetInfoSystemsPrecision(ctx context.Context, ids, names []string) ([]*configuration_center.GetInfoSystemByIdsRes, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetInfoSystemsPrecision", ctx, ids, names)
 	ret0, _ := ret[0].([]*configuration_center.GetInfoSystemByIdsRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetInfoSystemsPrecision indicates an expected call of GetInfoSystemsPrecision.
-func (mr *MockDrivenMockRecorder) GetInfoSystemsPrecision(arg0, arg1 any) *MockDrivenGetInfoSystemsPrecisionCall {
+func (mr *MockDrivenMockRecorder) GetInfoSystemsPrecision(ctx, ids, names any) *MockDrivenGetInfoSystemsPrecisionCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInfoSystemsPrecision", reflect.TypeOf((*MockDriven)(nil).GetInfoSystemsPrecision), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInfoSystemsPrecision", reflect.TypeOf((*MockDriven)(nil).GetInfoSystemsPrecision), ctx, ids, names)
 	return &MockDrivenGetInfoSystemsPrecisionCall{Call: call}
 }
 
@@ -699,30 +973,30 @@ func (c *MockDrivenGetInfoSystemsPrecisionCall) Return(arg0 []*configuration_cen
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDrivenGetInfoSystemsPrecisionCall) Do(f func(context.Context, []string) ([]*configuration_center.GetInfoSystemByIdsRes, error)) *MockDrivenGetInfoSystemsPrecisionCall {
+func (c *MockDrivenGetInfoSystemsPrecisionCall) Do(f func(context.Context, []string, []string) ([]*configuration_center.GetInfoSystemByIdsRes, error)) *MockDrivenGetInfoSystemsPrecisionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDrivenGetInfoSystemsPrecisionCall) DoAndReturn(f func(context.Context, []string) ([]*configuration_center.GetInfoSystemByIdsRes, error)) *MockDrivenGetInfoSystemsPrecisionCall {
+func (c *MockDrivenGetInfoSystemsPrecisionCall) DoAndReturn(f func(context.Context, []string, []string) ([]*configuration_center.GetInfoSystemByIdsRes, error)) *MockDrivenGetInfoSystemsPrecisionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetLabelById mocks base method.
-func (m *MockDriven) GetLabelById(arg0 context.Context, arg1 string) (*configuration_center.GetLabelByIdRes, error) {
+func (m *MockDriven) GetLabelById(ctx context.Context, id string) (*configuration_center.GetLabelByIdRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetLabelById", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetLabelById", ctx, id)
 	ret0, _ := ret[0].(*configuration_center.GetLabelByIdRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetLabelById indicates an expected call of GetLabelById.
-func (mr *MockDrivenMockRecorder) GetLabelById(arg0, arg1 any) *MockDrivenGetLabelByIdCall {
+func (mr *MockDrivenMockRecorder) GetLabelById(ctx, id any) *MockDrivenGetLabelByIdCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelById", reflect.TypeOf((*MockDriven)(nil).GetLabelById), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelById", reflect.TypeOf((*MockDriven)(nil).GetLabelById), ctx, id)
 	return &MockDrivenGetLabelByIdCall{Call: call}
 }
 
@@ -750,18 +1024,18 @@ func (c *MockDrivenGetLabelByIdCall) DoAndReturn(f func(context.Context, string)
 }
 
 // GetLabelByIds mocks base method.
-func (m *MockDriven) GetLabelByIds(arg0 context.Context, arg1 string) (*configuration_center.GetLabelByIdsRes, error) {
+func (m *MockDriven) GetLabelByIds(ctx context.Context, ids string) (*configuration_center.GetLabelByIdsRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetLabelByIds", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetLabelByIds", ctx, ids)
 	ret0, _ := ret[0].(*configuration_center.GetLabelByIdsRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetLabelByIds indicates an expected call of GetLabelByIds.
-func (mr *MockDrivenMockRecorder) GetLabelByIds(arg0, arg1 any) *MockDrivenGetLabelByIdsCall {
+func (mr *MockDrivenMockRecorder) GetLabelByIds(ctx, ids any) *MockDrivenGetLabelByIdsCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelByIds", reflect.TypeOf((*MockDriven)(nil).GetLabelByIds), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelByIds", reflect.TypeOf((*MockDriven)(nil).GetLabelByIds), ctx, ids)
 	return &MockDrivenGetLabelByIdsCall{Call: call}
 }
 
@@ -789,18 +1063,18 @@ func (c *MockDrivenGetLabelByIdsCall) DoAndReturn(f func(context.Context, string
 }
 
 // GetLabelByName mocks base method.
-func (m *MockDriven) GetLabelByName(arg0 context.Context, arg1 string) (*configuration_center.GetLabelByIdRes, error) {
+func (m *MockDriven) GetLabelByName(ctx context.Context, name string) (*configuration_center.GetLabelByIdRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetLabelByName", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetLabelByName", ctx, name)
 	ret0, _ := ret[0].(*configuration_center.GetLabelByIdRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetLabelByName indicates an expected call of GetLabelByName.
-func (mr *MockDrivenMockRecorder) GetLabelByName(arg0, arg1 any) *MockDrivenGetLabelByNameCall {
+func (mr *MockDrivenMockRecorder) GetLabelByName(ctx, name any) *MockDrivenGetLabelByNameCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelByName", reflect.TypeOf((*MockDriven)(nil).GetLabelByName), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLabelByName", reflect.TypeOf((*MockDriven)(nil).GetLabelByName), ctx, name)
 	return &MockDrivenGetLabelByNameCall{Call: call}
 }
 
@@ -828,18 +1102,18 @@ func (c *MockDrivenGetLabelByNameCall) DoAndReturn(f func(context.Context, strin
 }
 
 // GetProcessBindByAuditType mocks base method.
-func (m *MockDriven) GetProcessBindByAuditType(arg0 context.Context, arg1 *configuration_center.GetProcessBindByAuditTypeReq) (*configuration_center.GetProcessBindByAuditTypeRes, error) {
+func (m *MockDriven) GetProcessBindByAuditType(ctx context.Context, auditType *configuration_center.GetProcessBindByAuditTypeReq) (*configuration_center.GetProcessBindByAuditTypeRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetProcessBindByAuditType", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetProcessBindByAuditType", ctx, auditType)
 	ret0, _ := ret[0].(*configuration_center.GetProcessBindByAuditTypeRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetProcessBindByAuditType indicates an expected call of GetProcessBindByAuditType.
-func (mr *MockDrivenMockRecorder) GetProcessBindByAuditType(arg0, arg1 any) *MockDrivenGetProcessBindByAuditTypeCall {
+func (mr *MockDrivenMockRecorder) GetProcessBindByAuditType(ctx, auditType any) *MockDrivenGetProcessBindByAuditTypeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetProcessBindByAuditType", reflect.TypeOf((*MockDriven)(nil).GetProcessBindByAuditType), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetProcessBindByAuditType", reflect.TypeOf((*MockDriven)(nil).GetProcessBindByAuditType), ctx, auditType)
 	return &MockDrivenGetProcessBindByAuditTypeCall{Call: call}
 }
 
@@ -849,8 +1123,8 @@ type MockDrivenGetProcessBindByAuditTypeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDrivenGetProcessBindByAuditTypeCall) Return(arg0 *configuration_center.GetProcessBindByAuditTypeRes, arg1 error) *MockDrivenGetProcessBindByAuditTypeCall {
-	c.Call = c.Call.Return(arg0, arg1)
+func (c *MockDrivenGetProcessBindByAuditTypeCall) Return(res *configuration_center.GetProcessBindByAuditTypeRes, err error) *MockDrivenGetProcessBindByAuditTypeCall {
+	c.Call = c.Call.Return(res, err)
 	return c
 }
 
@@ -867,18 +1141,18 @@ func (c *MockDrivenGetProcessBindByAuditTypeCall) DoAndReturn(f func(context.Con
 }
 
 // GetRoleIDs mocks base method.
-func (m *MockDriven) GetRoleIDs(arg0 context.Context, arg1 string) ([]string, error) {
+func (m *MockDriven) GetRoleIDs(ctx context.Context, userID string) ([]string, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRoleIDs", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetRoleIDs", ctx, userID)
 	ret0, _ := ret[0].([]string)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetRoleIDs indicates an expected call of GetRoleIDs.
-func (mr *MockDrivenMockRecorder) GetRoleIDs(arg0, arg1 any) *MockDrivenGetRoleIDsCall {
+func (mr *MockDrivenMockRecorder) GetRoleIDs(ctx, userID any) *MockDrivenGetRoleIDsCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRoleIDs", reflect.TypeOf((*MockDriven)(nil).GetRoleIDs), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRoleIDs", reflect.TypeOf((*MockDriven)(nil).GetRoleIDs), ctx, userID)
 	return &MockDrivenGetRoleIDsCall{Call: call}
 }
 
@@ -906,18 +1180,18 @@ func (c *MockDrivenGetRoleIDsCall) DoAndReturn(f func(context.Context, string) (
 }
 
 // GetRolesInfo mocks base method.
-func (m *MockDriven) GetRolesInfo(arg0 context.Context, arg1, arg2 string) (bool, error) {
+func (m *MockDriven) GetRolesInfo(ctx context.Context, rid, uid string) (bool, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRolesInfo", arg0, arg1, arg2)
+	ret := m.ctrl.Call(m, "GetRolesInfo", ctx, rid, uid)
 	ret0, _ := ret[0].(bool)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetRolesInfo indicates an expected call of GetRolesInfo.
-func (mr *MockDrivenMockRecorder) GetRolesInfo(arg0, arg1, arg2 any) *MockDrivenGetRolesInfoCall {
+func (mr *MockDrivenMockRecorder) GetRolesInfo(ctx, rid, uid any) *MockDrivenGetRolesInfoCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRolesInfo", reflect.TypeOf((*MockDriven)(nil).GetRolesInfo), arg0, arg1, arg2)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRolesInfo", reflect.TypeOf((*MockDriven)(nil).GetRolesInfo), ctx, rid, uid)
 	return &MockDrivenGetRolesInfoCall{Call: call}
 }
 
@@ -945,18 +1219,18 @@ func (c *MockDrivenGetRolesInfoCall) DoAndReturn(f func(context.Context, string,
 }
 
 // GetThirdPartyAddr mocks base method.
-func (m *MockDriven) GetThirdPartyAddr(arg0 context.Context, arg1 string) ([]*configuration_center.GetThirdPartyAddressRes, error) {
+func (m *MockDriven) GetThirdPartyAddr(ctx context.Context, name string) ([]*configuration_center.GetThirdPartyAddressRes, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetThirdPartyAddr", arg0, arg1)
+	ret := m.ctrl.Call(m, "GetThirdPartyAddr", ctx, name)
 	ret0, _ := ret[0].([]*configuration_center.GetThirdPartyAddressRes)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetThirdPartyAddr indicates an expected call of GetThirdPartyAddr.
-func (mr *MockDrivenMockRecorder) GetThirdPartyAddr(arg0, arg1 any) *MockDrivenGetThirdPartyAddrCall {
+func (mr *MockDrivenMockRecorder) GetThirdPartyAddr(ctx, name any) *MockDrivenGetThirdPartyAddrCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetThirdPartyAddr", reflect.TypeOf((*MockDriven)(nil).GetThirdPartyAddr), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetThirdPartyAddr", reflect.TypeOf((*MockDriven)(nil).GetThirdPartyAddr), ctx, name)
 	return &MockDrivenGetThirdPartyAddrCall{Call: call}
 }
 
@@ -984,18 +1258,18 @@ func (c *MockDrivenGetThirdPartyAddrCall) DoAndReturn(f func(context.Context, st
 }
 
 // GetUser mocks base method.
-func (m *MockDriven) GetUser(arg0 context.Context, arg1 string, arg2 configuration_center.GetUserOptions) (*configuration_center.User, error) {
+func (m *MockDriven) GetUser(ctx context.Context, id string, opts configuration_center.GetUserOptions) (*configuration_center.User, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetUser", arg0, arg1, arg2)
+	ret := m.ctrl.Call(m, "GetUser", ctx, id, opts)
 	ret0, _ := ret[0].(*configuration_center.User)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetUser indicates an expected call of GetUser.
-func (mr *MockDrivenMockRecorder) GetUser(arg0, arg1, arg2 any) *MockDrivenGetUserCall {
+func (mr *MockDrivenMockRecorder) GetUser(ctx, id, opts any) *MockDrivenGetUserCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUser", reflect.TypeOf((*MockDriven)(nil).GetUser), arg0, arg1, arg2)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUser", reflect.TypeOf((*MockDriven)(nil).GetUser), ctx, id, opts)
 	return &MockDrivenGetUserCall{Call: call}
 }
 
@@ -1022,19 +1296,141 @@ func (c *MockDrivenGetUserCall) DoAndReturn(f func(context.Context, string, conf
 	return c
 }
 
-// GetUsingType mocks base method.
-func (m *MockDriven) GetUsingType(arg0 context.Context) (int, error) {
+// GetUserInfo mocks base method.
+func (m *MockDriven) GetUserInfo(ctx context.Context, userID string) (*configuration_center.UserRespItem, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetUsingType", arg0)
+	ret := m.ctrl.Call(m, "GetUserInfo", ctx, userID)
+	ret0, _ := ret[0].(*configuration_center.UserRespItem)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserInfo indicates an expected call of GetUserInfo.
+func (mr *MockDrivenMockRecorder) GetUserInfo(ctx, userID any) *MockDrivenGetUserInfoCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserInfo", reflect.TypeOf((*MockDriven)(nil).GetUserInfo), ctx, userID)
+	return &MockDrivenGetUserInfoCall{Call: call}
+}
+
+// MockDrivenGetUserInfoCall wrap *gomock.Call
+type MockDrivenGetUserInfoCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetUserInfoCall) Return(arg0 *configuration_center.UserRespItem, arg1 error) *MockDrivenGetUserInfoCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetUserInfoCall) Do(f func(context.Context, string) (*configuration_center.UserRespItem, error)) *MockDrivenGetUserInfoCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetUserInfoCall) DoAndReturn(f func(context.Context, string) (*configuration_center.UserRespItem, error)) *MockDrivenGetUserInfoCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetUserInfoSlice mocks base method.
+func (m *MockDriven) GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[configuration_center.UserRespItem], error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx}
+	for _, a := range userID {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserInfoSlice", varargs...)
+	ret0, _ := ret[0].(*base.PageResult[configuration_center.UserRespItem])
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserInfoSlice indicates an expected call of GetUserInfoSlice.
+func (mr *MockDrivenMockRecorder) GetUserInfoSlice(ctx any, userID ...any) *MockDrivenGetUserInfoSliceCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx}, userID...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserInfoSlice", reflect.TypeOf((*MockDriven)(nil).GetUserInfoSlice), varargs...)
+	return &MockDrivenGetUserInfoSliceCall{Call: call}
+}
+
+// MockDrivenGetUserInfoSliceCall wrap *gomock.Call
+type MockDrivenGetUserInfoSliceCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetUserInfoSliceCall) Return(arg0 *base.PageResult[configuration_center.UserRespItem], arg1 error) *MockDrivenGetUserInfoSliceCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetUserInfoSliceCall) Do(f func(context.Context, ...string) (*base.PageResult[configuration_center.UserRespItem], error)) *MockDrivenGetUserInfoSliceCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetUserInfoSliceCall) DoAndReturn(f func(context.Context, ...string) (*base.PageResult[configuration_center.UserRespItem], error)) *MockDrivenGetUserInfoSliceCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetUsers mocks base method.
+func (m *MockDriven) GetUsers(ctx context.Context, ids []string) ([]*configuration_center.User, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUsers", ctx, ids)
+	ret0, _ := ret[0].([]*configuration_center.User)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUsers indicates an expected call of GetUsers.
+func (mr *MockDrivenMockRecorder) GetUsers(ctx, ids any) *MockDrivenGetUsersCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUsers", reflect.TypeOf((*MockDriven)(nil).GetUsers), ctx, ids)
+	return &MockDrivenGetUsersCall{Call: call}
+}
+
+// MockDrivenGetUsersCall wrap *gomock.Call
+type MockDrivenGetUsersCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetUsersCall) Return(arg0 []*configuration_center.User, arg1 error) *MockDrivenGetUsersCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetUsersCall) Do(f func(context.Context, []string) ([]*configuration_center.User, error)) *MockDrivenGetUsersCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetUsersCall) DoAndReturn(f func(context.Context, []string) ([]*configuration_center.User, error)) *MockDrivenGetUsersCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetUsingType mocks base method.
+func (m *MockDriven) GetUsingType(ctx context.Context) (int, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUsingType", ctx)
 	ret0, _ := ret[0].(int)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // GetUsingType indicates an expected call of GetUsingType.
-func (mr *MockDrivenMockRecorder) GetUsingType(arg0 any) *MockDrivenGetUsingTypeCall {
+func (mr *MockDrivenMockRecorder) GetUsingType(ctx any) *MockDrivenGetUsingTypeCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUsingType", reflect.TypeOf((*MockDriven)(nil).GetUsingType), arg0)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUsingType", reflect.TypeOf((*MockDriven)(nil).GetUsingType), ctx)
 	return &MockDrivenGetUsingTypeCall{Call: call}
 }
 
@@ -1062,18 +1458,18 @@ func (c *MockDrivenGetUsingTypeCall) DoAndReturn(f func(context.Context) (int, e
 }
 
 // HasAccessPermission mocks base method.
-func (m *MockDriven) HasAccessPermission(arg0 context.Context, arg1 string, arg2 access_control.AccessType, arg3 access_control.Resource) (bool, error) {
+func (m *MockDriven) HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "HasAccessPermission", arg0, arg1, arg2, arg3)
+	ret := m.ctrl.Call(m, "HasAccessPermission", ctx, uid, accessType, resource)
 	ret0, _ := ret[0].(bool)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // HasAccessPermission indicates an expected call of HasAccessPermission.
-func (mr *MockDrivenMockRecorder) HasAccessPermission(arg0, arg1, arg2, arg3 any) *MockDrivenHasAccessPermissionCall {
+func (mr *MockDrivenMockRecorder) HasAccessPermission(ctx, uid, accessType, resource any) *MockDrivenHasAccessPermissionCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAccessPermission", reflect.TypeOf((*MockDriven)(nil).HasAccessPermission), arg0, arg1, arg2, arg3)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAccessPermission", reflect.TypeOf((*MockDriven)(nil).HasAccessPermission), ctx, uid, accessType, resource)
 	return &MockDrivenHasAccessPermissionCall{Call: call}
 }
 
@@ -1101,18 +1497,18 @@ func (c *MockDrivenHasAccessPermissionCall) DoAndReturn(f func(context.Context, 
 }
 
 // HasAccessPermissionApps mocks base method.
-func (m *MockDriven) HasAccessPermissionApps(arg0 context.Context) (*configuration_center.AppList, error) {
+func (m *MockDriven) HasAccessPermissionApps(ctx context.Context) (*configuration_center.AppList, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "HasAccessPermissionApps", arg0)
+	ret := m.ctrl.Call(m, "HasAccessPermissionApps", ctx)
 	ret0, _ := ret[0].(*configuration_center.AppList)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // HasAccessPermissionApps indicates an expected call of HasAccessPermissionApps.
-func (mr *MockDrivenMockRecorder) HasAccessPermissionApps(arg0 any) *MockDrivenHasAccessPermissionAppsCall {
+func (mr *MockDrivenMockRecorder) HasAccessPermissionApps(ctx any) *MockDrivenHasAccessPermissionAppsCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAccessPermissionApps", reflect.TypeOf((*MockDriven)(nil).HasAccessPermissionApps), arg0)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAccessPermissionApps", reflect.TypeOf((*MockDriven)(nil).HasAccessPermissionApps), ctx)
 	return &MockDrivenHasAccessPermissionAppsCall{Call: call}
 }
 
@@ -1140,18 +1536,18 @@ func (c *MockDrivenHasAccessPermissionAppsCall) DoAndReturn(f func(context.Conte
 }
 
 // HasAppsAccessPermission mocks base method.
-func (m *MockDriven) HasAppsAccessPermission(arg0 context.Context, arg1, arg2 string) (bool, error) {
+func (m *MockDriven) HasAppsAccessPermission(ctx context.Context, uid, resource string) (bool, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "HasAppsAccessPermission", arg0, arg1, arg2)
+	ret := m.ctrl.Call(m, "HasAppsAccessPermission", ctx, uid, resource)
 	ret0, _ := ret[0].(bool)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // HasAppsAccessPermission indicates an expected call of HasAppsAccessPermission.
-func (mr *MockDrivenMockRecorder) HasAppsAccessPermission(arg0, arg1, arg2 any) *MockDrivenHasAppsAccessPermissionCall {
+func (mr *MockDrivenMockRecorder) HasAppsAccessPermission(ctx, uid, resource any) *MockDrivenHasAppsAccessPermissionCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAppsAccessPermission", reflect.TypeOf((*MockDriven)(nil).HasAppsAccessPermission), arg0, arg1, arg2)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasAppsAccessPermission", reflect.TypeOf((*MockDriven)(nil).HasAppsAccessPermission), ctx, uid, resource)
 	return &MockDrivenHasAppsAccessPermissionCall{Call: call}
 }
 
@@ -1179,10 +1575,10 @@ func (c *MockDrivenHasAppsAccessPermissionCall) DoAndReturn(f func(context.Conte
 }
 
 // HasRoles mocks base method.
-func (m *MockDriven) HasRoles(arg0 context.Context, arg1 ...string) (bool, error) {
+func (m *MockDriven) HasRoles(ctx context.Context, roles ...string) (bool, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{arg0}
-	for _, a := range arg1 {
+	varargs := []any{ctx}
+	for _, a := range roles {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "HasRoles", varargs...)
@@ -1192,9 +1588,9 @@ func (m *MockDriven) HasRoles(arg0 context.Context, arg1 ...string) (bool, error
 }
 
 // HasRoles indicates an expected call of HasRoles.
-func (mr *MockDrivenMockRecorder) HasRoles(arg0 any, arg1 ...any) *MockDrivenHasRolesCall {
+func (mr *MockDrivenMockRecorder) HasRoles(ctx any, roles ...any) *MockDrivenHasRolesCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{arg0}, arg1...)
+	varargs := append([]any{ctx}, roles...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasRoles", reflect.TypeOf((*MockDriven)(nil).HasRoles), varargs...)
 	return &MockDrivenHasRolesCall{Call: call}
 }
@@ -1223,18 +1619,18 @@ func (c *MockDrivenHasRolesCall) DoAndReturn(f func(context.Context, ...string) 
 }
 
 // ListApplicationsByDeveloperID mocks base method.
-func (m *MockDriven) ListApplicationsByDeveloperID(arg0 context.Context, arg1 string) ([]configuration_center.Application, error) {
+func (m *MockDriven) ListApplicationsByDeveloperID(ctx context.Context, id string) ([]configuration_center.Application, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ListApplicationsByDeveloperID", arg0, arg1)
+	ret := m.ctrl.Call(m, "ListApplicationsByDeveloperID", ctx, id)
 	ret0, _ := ret[0].([]configuration_center.Application)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // ListApplicationsByDeveloperID indicates an expected call of ListApplicationsByDeveloperID.
-func (mr *MockDrivenMockRecorder) ListApplicationsByDeveloperID(arg0, arg1 any) *MockDrivenListApplicationsByDeveloperIDCall {
+func (mr *MockDrivenMockRecorder) ListApplicationsByDeveloperID(ctx, id any) *MockDrivenListApplicationsByDeveloperIDCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListApplicationsByDeveloperID", reflect.TypeOf((*MockDriven)(nil).ListApplicationsByDeveloperID), arg0, arg1)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListApplicationsByDeveloperID", reflect.TypeOf((*MockDriven)(nil).ListApplicationsByDeveloperID), ctx, id)
 	return &MockDrivenListApplicationsByDeveloperIDCall{Call: call}
 }
 
@@ -1262,17 +1658,17 @@ func (c *MockDrivenListApplicationsByDeveloperIDCall) DoAndReturn(f func(context
 }
 
 // PutGlobalConfig mocks base method.
-func (m *MockDriven) PutGlobalConfig(arg0 context.Context, arg1, arg2 string) error {
+func (m *MockDriven) PutGlobalConfig(ctx context.Context, key, value string) error {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "PutGlobalConfig", arg0, arg1, arg2)
+	ret := m.ctrl.Call(m, "PutGlobalConfig", ctx, key, value)
 	ret0, _ := ret[0].(error)
 	return ret0
 }
 
 // PutGlobalConfig indicates an expected call of PutGlobalConfig.
-func (mr *MockDrivenMockRecorder) PutGlobalConfig(arg0, arg1, arg2 any) *MockDrivenPutGlobalConfigCall {
+func (mr *MockDrivenMockRecorder) PutGlobalConfig(ctx, key, value any) *MockDrivenPutGlobalConfigCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PutGlobalConfig", reflect.TypeOf((*MockDriven)(nil).PutGlobalConfig), arg0, arg1, arg2)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PutGlobalConfig", reflect.TypeOf((*MockDriven)(nil).PutGlobalConfig), ctx, key, value)
 	return &MockDrivenPutGlobalConfigCall{Call: call}
 }
 
@@ -1300,10 +1696,10 @@ func (c *MockDrivenPutGlobalConfigCall) DoAndReturn(f func(context.Context, stri
 }
 
 // QueryDataGrade mocks base method.
-func (m *MockDriven) QueryDataGrade(arg0 context.Context, arg1 ...string) (map[string]*configuration_center.HierarchyTag, error) {
+func (m *MockDriven) QueryDataGrade(ctx context.Context, id ...string) (map[string]*configuration_center.HierarchyTag, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{arg0}
-	for _, a := range arg1 {
+	varargs := []any{ctx}
+	for _, a := range id {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "QueryDataGrade", varargs...)
@@ -1313,9 +1709,9 @@ func (m *MockDriven) QueryDataGrade(arg0 context.Context, arg1 ...string) (map[s
 }
 
 // QueryDataGrade indicates an expected call of QueryDataGrade.
-func (mr *MockDrivenMockRecorder) QueryDataGrade(arg0 any, arg1 ...any) *MockDrivenQueryDataGradeCall {
+func (mr *MockDrivenMockRecorder) QueryDataGrade(ctx any, id ...any) *MockDrivenQueryDataGradeCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{arg0}, arg1...)
+	varargs := append([]any{ctx}, id...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryDataGrade", reflect.TypeOf((*MockDriven)(nil).QueryDataGrade), varargs...)
 	return &MockDrivenQueryDataGradeCall{Call: call}
 }
@@ -1344,18 +1740,18 @@ func (c *MockDrivenQueryDataGradeCall) DoAndReturn(f func(context.Context, ...st
 }
 
 // UsersRoles mocks base method.
-func (m *MockDriven) UsersRoles(arg0 context.Context) ([]configuration_center.Role, error) {
+func (m *MockDriven) UsersRoles(ctx context.Context) ([]configuration_center.Role, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UsersRoles", arg0)
+	ret := m.ctrl.Call(m, "UsersRoles", ctx)
 	ret0, _ := ret[0].([]configuration_center.Role)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // UsersRoles indicates an expected call of UsersRoles.
-func (mr *MockDrivenMockRecorder) UsersRoles(arg0 any) *MockDrivenUsersRolesCall {
+func (mr *MockDrivenMockRecorder) UsersRoles(ctx any) *MockDrivenUsersRolesCall {
 	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UsersRoles", reflect.TypeOf((*MockDriven)(nil).UsersRoles), arg0)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UsersRoles", reflect.TypeOf((*MockDriven)(nil).UsersRoles), ctx)
 	return &MockDrivenUsersRolesCall{Call: call}
 }
 

@@ -43,7 +43,7 @@ const (
 	// 未审核
 	Pending AuditStatus = "pending"
 	// 审核中
-	Auditing AuditStatus = "Auditing"
+	Auditing AuditStatus = "auditing"
 	// 已拒绝
 	Reject AuditStatus = "reject"
 	// 已通过

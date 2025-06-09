@@ -317,6 +317,21 @@ func (c *ConfigurationCenterDriven) GetDataSourcesByType(ctx context.Context, da
 	}
 }
 
+// GetDatasourcesByHuaAoID 根据华傲数据源 ID 查询数据源
+func (c *ConfigurationCenterDriven) GetDatasourcesByHuaAoID(ctx context.Context, huaAoID string) (*configuration_center.DataSourcePage, error) {
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/datasource", c.baseURL)
+	result, err := base.GET[base.PageResult[configuration_center.DataSourcePage]](ctx, c.client, urlStr, configuration_center.GetDatasourcesOptions{HuaAoID: huaAoID})
+	if err != nil {
+		return nil, err
+	}
+	for _, e := range result.Entries {
+		if e.HuaAoID == huaAoID {
+			return e, nil
+		}
+	}
+	return nil, errorcode.Detail(errorcode.DatasourceHuaAoIDNotFound, map[string]string{"hua_ao_id": huaAoID})
+}
+
 // GetAllDataSources 查询所有数据源
 func (c *ConfigurationCenterDriven) GetAllDataSources(ctx context.Context) ([]*configuration_center.DataSources, error) {
 	errorMsg := "DrivenConfigurationCenter GetAllDataSources "
@@ -366,7 +381,7 @@ func (c *ConfigurationCenterDriven) GetDepartmentList(ctx context.Context, req c
 	if err != nil {
 		return nil, err
 	}
-	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d&ids_sub_depart=%s", c.baseURL, req.ID, req.Offset, req.Limit, req.IDsSubDepart), nil)
+	request, _ := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/api/configuration-center/v1/objects?id=%s&offset=%d&limit=%d&ids=%s", c.baseURL, req.ID, req.Offset, req.Limit, req.IDsSubDepart), nil)
 	request.Header.Set("Authorization", token)
 
 	resp, err := c.client.Do(request.WithContext(ctx))

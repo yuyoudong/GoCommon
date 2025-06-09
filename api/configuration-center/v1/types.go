@@ -196,17 +196,17 @@ type FrontEndProcessorMetadata struct {
 	// 签收者 ID
 	RecipientID string `json:"recipient_id,omitempty"`
 	// 创建时间
-	CreationTimestamp meta.Time `json:"creation_timestamp,omitempty"`
+	CreationTimestamp string `json:"creation_timestamp,omitempty"`
 	// 更新时间
-	UpdateTimestamp meta.Time `json:"update_timestamp,omitempty"`
+	UpdateTimestamp string `json:"update_timestamp,omitempty"`
 	// 申请时间
-	RequestTimestamp meta.Time `json:"request_timestamp,omitempty"`
+	RequestTimestamp string `json:"request_timestamp,omitempty"`
 	// 分配时间
-	AllocationTimestamp meta.Time `json:"allocation_timestamp,omitempty"`
+	AllocationTimestamp string `json:"allocation_timestamp,omitempty"`
 	// 签收时间
-	ReceiptTimestamp meta.Time `json:"receipt_timestamp,omitempty"`
+	ReceiptTimestamp string `json:"receipt_timestamp,omitempty"`
 	// 回收时间
-	ReclaimTimestamp meta.Time `json:"reclaim_timestamp,omitempty"`
+	ReclaimTimestamp string `json:"reclaim_timestamp,omitempty"`
 }
 
 // 前置机申请
@@ -278,7 +278,7 @@ type FrontEndProcessorInfo struct {
 	// IP
 	IP string `json:"node_ip,omitempty"`
 	// 端口
-	Port string `json:"node_port,omitempty"`
+	Port int32 `json:"node_port,omitempty"`
 	// 节点名称
 	Name string `json:"node_name,omitempty"`
 	// 技术负责人名称
@@ -313,7 +313,7 @@ type FrontEndProcessorAllocation struct {
 	//Node *FrontEndProcessorNode `json:"node,omitempty"`
 	IP string `gorm:"column:node_ip" json:"ip,omitempty"`
 	// 端口
-	Port string `gorm:"column:node_port" json:"port,omitempty"`
+	Port int32 `gorm:"column:node_port" json:"port,omitempty"`
 	// 节点名称
 	Name string `gorm:"column:node_name" json:"name,omitempty"`
 	//技术负责人
@@ -327,8 +327,8 @@ type FrontEndProcessorAllocation struct {
 }
 
 type FrontEndProcessorItemList struct {
-	Items []*FrontEndProcessorItem `json:"items,omitempty"`
-	Total int                      `json:"total,omitempty"`
+	Items []*FrontEndProcessorItem `json:"items"`
+	Total int                      `json:"total"`
 }
 
 type FrontEndProcessorItem struct {
@@ -341,7 +341,7 @@ type FrontEndProcessorItem struct {
 	// node信息
 	IP string `gorm:"column:node_ip" json:"ip"`
 	// 端口
-	Port string `gorm:"column:node_port" json:"port"`
+	Port int32 `gorm:"column:node_port" json:"port"`
 	// 节点名称
 	Name string `gorm:"column:node_name" json:"name"`
 	//技术负责人
@@ -352,22 +352,35 @@ type FrontEndProcessorItem struct {
 	Status string `json:"status" `
 	// 前置库数量
 	LibraryCount string `gorm:"column:library_number" json:"library_number"`
+	// 前置库类型
+	LibraryType string `gorm:"column:type" json:"library_type"`
+	// 前置库时间
+	BusinessTime string `gorm:"column:update_time" json:"business_time"`
 	// 所属单位
 	Address string `gorm:"column:department_address" json:"department_address"`
 	// 部门编号
 	DepartmentID string `json:"department_id"`
+	// 所属单位
+	DepartmentName string `gorm:"-" json:"department_name"`
 	// 操作系统类型
-	OS string `gorm:"column:operator_system" json:"operator_system"`
+	OS string `gorm:"column:operator_system" json:"os"`
 	// 技术资源规格
-	Spec string `gorm:"column:computer_resource" json:"computer_resource"`
+	Spec string `gorm:"column:computer_resource" json:"spec"`
 	// 业务磁盘空间
-	BusinessDiskSpace string `gorm:"column:disk_space" json:"disk_space"`
+	BusinessDiskSpace string `gorm:"column:disk_space" json:"business_disk_space"`
+	// 分配时间
+	AllocationTimestamp string `gorm:"column:allocation_timestamp"  json:"allocation_timestamp"`
+	// 签收时间
+	ReceiptTimestamp string `gorm:"column:receipt_timestamp"  json:"receipt_timestamp"`
+	// 回收时间
+	ReclaimTimestamp string `gorm:"column:reclaim_timestamp"  json:"reclaim_timestamp"`
 }
 
 type FrontEndProcessorItemListOptions struct {
 	//meta.ListOptions
 	// 节点 IP，非空时模糊匹配
-	NodeIP string `json:"node_ip"  form:"node_ip"  binding:"omitempty"`
+	NodeIP  string `json:"node_ip"  form:"node_ip"  binding:"omitempty"`
+	Keyword string `json:"keyword"  form:"keyword"  binding:"omitempty"`
 	// 状态
 	Status string `json:"status"  form:"status"  binding:"omitempty"`
 	// 节点名称
@@ -379,7 +392,7 @@ type FrontEndProcessorItemListOptions struct {
 	//技术负责人电话
 	AdministratorPhone string `json:"administrator_phone"  form:"administrator_phone"  binding:"omitempty"`
 	// 部门编号
-	DepartmentID string `json:"department_id"  form:"department_id"  binding:"omitempty"`
+	DepartmentID string `json:"department_ids"  form:"department_ids"  binding:"omitempty"`
 	// 单位名称
 	DepartmentName string `json:"department_address"  form:"department_address"  binding:"omitempty"`
 	// limit
@@ -418,6 +431,8 @@ type FrontEndAllocationLibrary struct {
 	LibraryType string `gorm:"column:type" json:"library_type,omitempty"`
 	//前置库版本
 	LibraryVersion string `gorm:"column:version" json:"library_version,omitempty"`
+	// 前置库名称
+	Name string `json:"name,omitempty"`
 	//前置库用户名
 	Username string `json:"username,omitempty"`
 	//前置库密码
@@ -483,7 +498,7 @@ type FrontEnd struct {
 	ComputerResource   string            `json:"computer_resource"`
 	DiskSpace          string            `json:"disk_space"`
 	IP                 string            `json:"node_ip" gorm:"column:node_ip"`
-	Port               string            `json:"node_port" gorm:"column:node_port"`
+	Port               int32             `json:"node_port" gorm:"column:node_port"`
 	Node               string            `json:"node_name,omitempty" gorm:"column:node_name"`
 	AdministratorName  string            `json:"administrator_name,omitempty" gorm:"column:administrator_name"`
 	AdministratorPhone string            `json:"administrator_phone,omitempty" gorm:"column:administrator_phone"`
@@ -512,6 +527,7 @@ type FrontEndLibrary struct {
 	CreatedAt      string `json:"created_at" json:"created_at,omitempty"`
 	FrontEndItemID string `json:"front_end_item_id" gorm:"column:front_end_item_id"`
 	Version        string `json:"library_version" gorm:"column:version"`
+	BusinessTime   string `json:"business_time." gorm:"column:update_time"`
 }
 
 // tableName 方法指定表名

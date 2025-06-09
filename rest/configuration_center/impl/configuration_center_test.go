@@ -14,13 +14,13 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/common"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 func TestMain(m *testing.M) {
 	// 初始化日志器避免调用时 panic
-	log.InitLogger(zapx.LogConfigs{}, &common.TelemetryConf{})
+	log.InitLogger(zapx.LogConfigs{}, &telemetry.Config{})
 
 	m.Run()
 }
