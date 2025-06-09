@@ -15,6 +15,7 @@ type Driven interface {
 	GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (*CatalogTaskResp, error)
 	SandboxDriven
 	WorkOrderGetter
+	WorkOrderTaskGetter
 }
 
 // region GetTaskDetailById
