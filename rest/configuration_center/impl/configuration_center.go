@@ -757,3 +757,46 @@ func (c *ConfigurationCenterDriven) PutGlobalConfig(ctx context.Context, key, va
 	}
 	return nil
 }
+
+func (c *ConfigurationCenterDriven) GetCheckUserPermissionInfo(ctx context.Context, permissionId, uid string) (bool, error) {
+	var err error
+	ctx, span := af_trace.StartInternalSpan(ctx)
+	defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+
+	errorMsg := "DrivenConfigurationCenter GetCheckUserPermissionInfo "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/permission/check/%s/%s", c.baseURL, permissionId, uid)
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return false, err
+	}
+	request.Header.Set("Authorization", token)
+	resp, err := c.client.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
+		return false, errorcode.Detail(errorcode.GetRolesInfo, err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"io.ReadAll", zap.Error(err))
+		return false, errorcode.Detail(errorcode.GetRolesInfo, err.Error())
+	}
+	var has bool
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &has)
+		if err != nil {
+			log.WithContext(ctx).Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+			return false, errorcode.Detail(errorcode.GetRolesInfo, err)
+		}
+		return has, nil
+	} else if resp.StatusCode == http.StatusUnauthorized {
+		return false, errorcode.Detail(errorcode.GetRolesInfo, errors.New("401 UserNotLogin"))
+	} else if resp.StatusCode == http.StatusForbidden {
+		return false, errorcode.Detail(errorcode.GetRolesInfo, errors.New("403 UserNotHavePermission"))
+	} else {
+		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
+		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
+	}
+}

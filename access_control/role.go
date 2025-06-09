@@ -25,3 +25,7 @@ const ApplicationDeveloper = "00007030-4e75-4c5e-aa56-f1bdf7044791"      //应�
 const SecurityMgm = "00008516-45b3-44c9-9188-ca656969e20f"               //安全管理员
 const PortalMgm = "ab8b1165-5ab8-4054-aa29-2cbb579900f3"                 //门户管理员
 //endregion
+
+// 权限配置ID
+const ManagerDataView = "982eaf56-74fb-484a-a390-e205d4c80d95" //管理逻辑视图
+const FXGXDJ = "8e7406af-482f-4e6d-ac9e-37b19c69c717"          //分析和实施供需对接
