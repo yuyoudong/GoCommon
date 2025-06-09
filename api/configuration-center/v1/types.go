@@ -732,7 +732,7 @@ type AuditListGetReq struct {
 type FrontEndData struct {
 	Id               string `json:"id"`
 	OrderId          string `json:"order_id"`
-	AppleType        string `json:"apple_type"`
+	AppleType        string `json:"apply_type"`
 	RequestTimestamp string `json:"request_timestamp"`
 }
 
