@@ -10,12 +10,14 @@ import (
 	"time"
 )
 
-func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string) (*driven.ExploreReportResp, error) {
+func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty bool) (*driven.ExploreReportResp, error) {
 	urlStr := d.baseURL + "/api/data-view/v1/form-view/explore-report"
 	args := struct {
-		ID string `query:"id"`
+		ID         string `query:"id"`
+		ThirdParty bool   `query:"third_party"`
 	}{
-		ID: id,
+		ID:         id,
+		ThirdParty: thirdParty,
 	}
 	resp, err := base.GET[*driven.ExploreReportResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
@@ -36,7 +38,7 @@ func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (
 func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*driven.ViewExploreDetail, error) {
 	exploreResult := &driven.ViewExploreDetail{}
 	//step1:查询探查结果
-	exportDetail, err := d.GetExploreReport(ctx, formViewID)
+	exportDetail, err := d.GetExploreReport(ctx, formViewID, false)
 	if err != nil {
 		return exploreResult, err
 	}

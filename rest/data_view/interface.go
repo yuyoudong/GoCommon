@@ -29,7 +29,7 @@ type Driven interface {
 
 // FormViewExplore 原数据视图探查相关
 type FormViewExplore interface {
-	GetExploreReport(ctx context.Context, id string) (*ExploreReportResp, error)
+	GetExploreReport(ctx context.Context, id string, thirdParty bool) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
