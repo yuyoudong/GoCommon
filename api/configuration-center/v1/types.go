@@ -733,7 +733,7 @@ type FrontEndData struct {
 	Id               string `json:"id"`
 	OrderId          string `json:"order_id"`
 	AppleType        string `json:"apple_type"`
-	RequestTimestamp int64  `json:"request_timestamp"`
+	RequestTimestamp string `json:"request_timestamp"`
 }
 
 type AuditListResp struct {
