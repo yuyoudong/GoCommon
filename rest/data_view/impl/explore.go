@@ -111,7 +111,7 @@ func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*
 }
 
 func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleListReq) ([]*driven.GetRuleResp, error) {
-	urlStr := d.baseURL + "/api/data-view/v1/explore-config/rule"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/explore-config/rule"
 	args := struct {
 		FormViewId string `query:"form_view_id"` // 视图id
 		RuleLevel  string `query:"rule_level"`   // 规则级别，元数据级 字段级 行级 视图级
