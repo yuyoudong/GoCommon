@@ -30,3 +30,4 @@ const PortalMgm = "ab8b1165-5ab8-4054-aa29-2cbb579900f3"                 //门�
 const ManagerDataView = "982eaf56-74fb-484a-a390-e205d4c80d95"            //管理逻辑视图
 const FXGXDJ = "8e7406af-482f-4e6d-ac9e-37b19c69c717"                     //分析和实施供需对接
 const ManagerIndicatorPermission = "68e736d6-6a77-4b64-ad89-ead3d6c22c00" // 管理指标
+const ManagerDataFLFJPermission = "167d41c2-4b37-47e1-9c29-d103c4873f4f"  //管理数据分类分级
