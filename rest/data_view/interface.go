@@ -198,6 +198,7 @@ type GetFormViewDetailsRes struct {
 
 type GetFieldsRes struct {
 	FieldsRes             []*FieldsRes `json:"fields"`
+	ID                    string       `json:"id"`                       // 逻辑视图ID
 	LastPublishTime       int64        `json:"last_publish_time"`        // 最新发布时间（已发布）
 	UniformCatalogCode    string       `json:"uniform_catalog_code"`     // 逻辑视图编码
 	TechnicalName         string       `json:"technical_name"`           // 表技术名称
