@@ -36,6 +36,7 @@ type FormViewExplore interface {
 }
 type InternalFormView interface {
 	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
+	GetViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 }
 
 // region DeleteRelated

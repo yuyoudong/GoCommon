@@ -444,3 +444,11 @@ func (d *DrivenImpl) GetViewBasicInfoByName(ctx context.Context, req *driven.Get
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
+	errorMsg := "dataViewDriven GetViewField"
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+	resp, err := base.GET[*driven.GetFieldsRes](ctx, d.httpClient, urlStr, nil)
+	return resp, err
+}
