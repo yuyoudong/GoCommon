@@ -727,4 +727,34 @@ type AuditListGetReq struct {
 	Limit     int    `json:"limit" form:"limit,default=10" binding:"min=1,max=2000"`                              // 每页大小, 默认1
 	Direction string `json:"direction" form:"direction,default=desc" binding:"oneof=asc desc" default:"desc"`     // 排序方向，枚举：asc：正序；desc：倒序。默认倒序
 	Sort      string `json:"sort" form:"sort,default=apply_time" binding:"oneof=apply_time" default:"apply_time"` // 排序类型，枚举：apply_at：按申请时间排序
+	Keyword   string `json:"keyword" form:"keyword"`
+}
+
+type FrontEndData struct {
+	Id               string `json:"id"`
+	OrderId          string `json:"order_id"`
+	AppleType        string `json:"apply_type"`
+	RequestTimestamp string `json:"request_timestamp"`
+}
+
+type AuditListResp struct {
+	PageResults[AuditListItem]
+}
+
+type PageResults[T any] struct {
+	Entries    []*T  `json:"entries" binding:"required"`                       // 对象列表
+	TotalCount int64 `json:"total_count" binding:"required,gte=0" example:"3"` // 当前筛选条件下的对象数量
+}
+
+type AuditListItem struct {
+	ID          string `json:"id"`                              // 主键，uuid
+	OrderId     string `json:"order_id"`                        // 单号
+	ApplyType   string `json:"apply_type"`                      //申请类型
+	Applyer     string `json:"applyer"`                         // 申请人
+	ApplyTime   string `json:"apply_time"`                      // 申请时间
+	AuditStatus string `json:"audit_status" example:"auditing"` // 审核状态
+	AuditTime   string `json:"audit_time"`                      // 审核时间
+	ProcInstID  string `json:"proc_inst_id"`                    // 审核实例ID
+	TaskID      string `json:"task_id"`                         // 审核任务ID
+
 }

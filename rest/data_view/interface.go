@@ -36,6 +36,7 @@ type FormViewExplore interface {
 }
 type InternalFormView interface {
 	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
+	GetViewField(ctx context.Context, id string) (*GetFieldsRes, error)
 }
 
 // region DeleteRelated
@@ -199,6 +200,7 @@ type GetFieldsRes struct {
 	FieldsRes             []*FieldsRes `json:"fields"`
 	ID                    string       `json:"id"`                       // 逻辑视图ID
 	LastPublishTime       int64        `json:"last_publish_time"`        // 最新发布时间（已发布）
+	UniformCatalogCode    string       `json:"uniform_catalog_code"`     // 逻辑视图编码
 	TechnicalName         string       `json:"technical_name"`           // 表技术名称
 	BusinessName          string       `json:"business_name"`            // 表业务名称
 	Status                string       `json:"status"`                   // 表状态
@@ -206,39 +208,52 @@ type GetFieldsRes struct {
 	DatasourceId          string       `json:"datasource_id"`            // 数据源id
 	DatasourceType        string       `json:"datasource_type"`          // 数据源类型
 	ViewSourceCatalogName string       `json:"view_source_catalog_name"` // 视图源
+	Type                  string       `json:"type"`                     // 视图类型
 	ExploreJobId          string       `json:"explore_job_id"`           // 探查作业ID
 	ExploreJobVer         int          `json:"explore_job_version"`      // 探查作业版本
-	BusinessUpdateTime    string       `json:"business_update_time"`     // 业务更新时间
 }
 
 type FieldsRes struct {
-	ID                string  `json:"id"`                 // 列uuid
-	TechnicalName     string  `json:"technical_name"`     // 列技术名称
-	BusinessName      string  `json:"business_name"`      // 列业务名称
-	Status            string  `json:"status"`             // 列视图状态(扫描结果) 0：无变化、1：新增、2：删除
-	PrimaryKey        bool    `json:"primary_key"`        // 是否主键
-	DataType          string  `json:"data_type"`          // 数据类型
-	DataLength        int32   `json:"data_length"`        // 数据长度
-	DataAccuracy      int32   `json:"data_accuracy"`      // 数据精度（仅DECIMAL类型）
-	OriginalDataType  string  `json:"original_data_type"` // 原始数据类型
-	IsNullable        string  `json:"is_nullable"`        // 是否为空 (YES/NO)
-	BusinessTimestamp bool    `json:"business_timestamp"` // 是否业务时间字段
-	StandardCode      string  `json:"standard_code"`      // 数据标准code
-	Standard          string  `json:"standard"`           // 数据标准名称
-	StandardType      string  `json:"standard_type"`      // 数据标准类型
-	StandardTypeName  string  `json:"standard_type_name"` // 数据标准类型名称
-	StandardStatus    string  `json:"standard_status"`    // 数据标准状态
-	CodeTableID       string  `json:"code_table_id"`      // 码表ID
-	CodeTable         string  `json:"code_table"`         // 码表名称
-	CodeTableStatus   string  `json:"code_table_status"`  // 码表状态
-	AttributeID       *string `json:"attribute_id"`       // L5属性ID
-	AttributeName     string  `json:"attribute_name"`     // L5属性名称
-	LabelID           string  `json:"label_id"`           // 标签ID
-	LabelName         string  `json:"label_name"`         // 标签名称
-	LabelIcon         string  `json:"label_icon"`         // 标签颜色
-	LabelPath         string  `json:"label_path"`         // 标签路径
-	Comment           string  `json:"comment"`            // 列备注
-	ClassfityType     *int    `json:"classfity_type"`     // 属性分类
+	ID                  string  `json:"id"`                     // 列uuid
+	TechnicalName       string  `json:"technical_name"`         // 列技术名称
+	BusinessName        string  `json:"business_name"`          // 列业务名称
+	Comment             string  `json:"comment"`                // 列注释
+	Status              string  `json:"status"`                 // 列视图状态(扫描结果) 0：无变化、1：新增、2：删除
+	PrimaryKey          bool    `json:"primary_key"`            // 是否主键
+	DataType            string  `json:"data_type"`              // 数据类型
+	DataLength          int32   `json:"data_length"`            // 数据长度
+	DataAccuracy        int32   `json:"data_accuracy"`          // 数据精度（仅DECIMAL类型）
+	OriginalDataType    string  `json:"original_data_type"`     // 原始数据类型
+	IsNullable          string  `json:"is_nullable"`            // 是否为空 (YES/NO)
+	BusinessTimestamp   bool    `json:"business_timestamp"`     // 是否业务时间字段
+	StandardCode        string  `json:"standard_code"`          // 数据标准code
+	Standard            string  `json:"standard"`               // 数据标准名称
+	StandardType        string  `json:"standard_type"`          // 数据标准类型
+	StandardTypeName    string  `json:"standard_type_name"`     // 数据标准类型名称
+	StandardStatus      string  `json:"standard_status"`        // 数据标准状态
+	CodeTableID         string  `json:"code_table_id"`          // 码表ID
+	CodeTable           string  `json:"code_table"`             // 码表名称
+	CodeTableStatus     string  `json:"code_table_status"`      // 码表状态
+	IsReadable          bool    `json:"is_readable"`            // 当前用户是否有此字段的读取权限
+	IsDownloadable      bool    `json:"is_downloadable"`        // 当前用户是否有此字段的下载权限
+	AttributeID         *string `json:"attribute_id"`           // L5属性ID
+	AttributeName       string  `json:"attribute_name"`         // L5属性名称
+	AttributePath       string  `json:"attribute_path"`         // 路径id
+	LabelID             string  `json:"label_id"`               // 标签ID
+	LabelName           string  `json:"label_name"`             // 标签名称
+	LabelIcon           string  `json:"label_icon"`             // 标签颜色
+	LabelPath           string  `json:"label_path"`             //标签路径
+	LabelIsProtected    bool    `json:"label_is_protected"`     // 标签是否受数据查询保护
+	ClassfityType       *int    `json:"classfity_type"`         // 分类类型(1自动2人工)
+	GradeType           *int    `json:"grade_type"`             // 分级类型(1自动2人工)
+	EnableRules         int     `json:"enable_rules"`           // 已开启字段级规则数
+	TotalRules          int     `json:"total_rules"`            // 字段级规则总数
+	ResetBeforeDataType string  `json:"reset_before_data_type"` // 重置前数据类型
+	ResetConvertRules   string  `json:"reset_convert_rules"`    // 重置转换规则 （仅日期类型）
+	ResetDataLength     int32   `json:"reset_data_length" `     // 重置数据长度（仅DECIMAL类型）
+	ResetDataAccuracy   int32   `json:"reset_data_accuracy"`    // 重置数据精度（仅DECIMAL类型）
+	SimpleType          string  `json:"simple_type"`            // 数据大类型
+	Index               int     `json:"index"`                  // 字段顺序
 }
 
 //endregion

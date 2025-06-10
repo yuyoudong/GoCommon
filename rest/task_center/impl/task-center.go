@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
+	"path"
 
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
@@ -93,4 +95,13 @@ func (d *DrivenImpl) GetCatalogTask(ctx context.Context, formId, formName, catal
 		return nil, err
 	}
 	return res, nil
+}
+
+func (d *DrivenImpl) WorkOrderTasks() driven.WorkOrderTaskInterface {
+	u, _ := url.Parse(d.baseURL)
+	u.Path = path.Join(u.Path, "api", "task-center", "v1", "work-order-tasks")
+	return &workOrderTasks{
+		base:   u,
+		client: d.httpClient,
+	}
 }
