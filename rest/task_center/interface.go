@@ -16,6 +16,7 @@ type Driven interface {
 	SandboxDriven
 	WorkOrderGetter
 	WorkOrderTaskGetter
+	WorkOrderTaskInternalGetter
 }
 
 // region GetTaskDetailById

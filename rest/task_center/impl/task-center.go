@@ -12,6 +12,7 @@ import (
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	cc "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/configuration_center/impl"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
@@ -103,5 +104,15 @@ func (d *DrivenImpl) WorkOrderTasks() driven.WorkOrderTaskInterface {
 	return &workOrderTasks{
 		base:   u,
 		client: d.httpClient,
+	}
+}
+
+// WorkOrderTasksInternal implements task_center.Driven.
+func (d *DrivenImpl) WorkOrderTasksInternal() driven.WorkOrderTaskInternalInterface {
+	cc := cc.NewConfigurationCenterDrivenByService(d.httpClient)
+	return &workOrderTasksInternal{
+		workOrderTasks: d.WorkOrderTasks(),
+		dataSources:    cc,
+		departments:    cc,
 	}
 }

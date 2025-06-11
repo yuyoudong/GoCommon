@@ -15,3 +15,11 @@ type WorkOrderTaskGetter interface {
 type WorkOrderTaskInterface interface {
 	Get(ctx context.Context, id string) (result *task_center_v1.WorkOrderTask, err error)
 }
+
+type WorkOrderTaskInternalGetter interface {
+	WorkOrderTasksInternal() WorkOrderTaskInternalInterface
+}
+
+type WorkOrderTaskInternalInterface interface {
+	Get(ctx context.Context, id string) (result *task_center_v1.WorkOrderTaskInternal, err error)
+}
