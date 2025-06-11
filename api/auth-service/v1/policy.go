@@ -20,4 +20,6 @@ type Policy struct {
 type PolicyListOptions struct {
 	// 访问者，非空时返回访问者属于指定值的 Policy 列表
 	Subjects []Subject `json:"subjects,omitempty"`
+	// 资源，非空时返回指定资源的 Policy 列表
+	Objects []Object `json:"objects,omitempty"`
 }

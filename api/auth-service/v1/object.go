@@ -1,5 +1,7 @@
 package v1
 
+import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+
 // Object 定义资源
 type Object struct {
 	// 资源类型
@@ -11,9 +13,11 @@ type Object struct {
 // ObjectWithPermissions 定义资源及其权限
 type ObjectWithPermissions struct {
 	// 资源
-	Object `json:",inline"`
+	Object
 	// 权限
 	Permissions []Permission `json:"permissions,omitempty"`
+	// 过期时间，空值代表永久生效
+	ExpiredAt *meta_v1.Time `json:"expired_at,omitempty"`
 }
 
 // ObjectType 定义资源类型
