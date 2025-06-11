@@ -76,6 +76,7 @@ type QueryPageReqParam struct {
 	Limit        int    `json:"limit" form:"limit,default=10" binding:"min=0,max=100" default:"10"`                   // 每页大小，为0时不分页
 	ID           string `json:"id" form:"id" binding:"omitempty,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 对象id
 	IDsSubDepart string `json:"ids_sub_depart" form:"ids_sub_depart" `                                                // 多个对象id的子部门
+	ThirdDeptID  string `json:"third_dept_id,omitempty" form:"third_dept_id"`                                         // 第三方部门 ID
 }
 
 type QueryPageReapParam struct {
@@ -90,6 +91,8 @@ type SummaryInfo struct {
 
 	PathID string `json:"path_id"` // 对象ID路径
 	Expand bool   `json:"expand"`  // 是否能展开
+
+	ThirdDeptID string `json:"third_dept_id,omitempty"` // 第三方部门 ID
 }
 
 //endregion

@@ -316,6 +316,45 @@ func (c *MockDrivenGetAppsByAccountIdCall) DoAndReturn(f func(context.Context, s
 	return c
 }
 
+// GetCheckUserPermission mocks base method.
+func (m *MockDriven) GetCheckUserPermission(ctx context.Context, permissionId, uid string) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetCheckUserPermission", ctx, permissionId, uid)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetCheckUserPermission indicates an expected call of GetCheckUserPermission.
+func (mr *MockDrivenMockRecorder) GetCheckUserPermission(ctx, permissionId, uid any) *MockDrivenGetCheckUserPermissionCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetCheckUserPermission", reflect.TypeOf((*MockDriven)(nil).GetCheckUserPermission), ctx, permissionId, uid)
+	return &MockDrivenGetCheckUserPermissionCall{Call: call}
+}
+
+// MockDrivenGetCheckUserPermissionCall wrap *gomock.Call
+type MockDrivenGetCheckUserPermissionCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetCheckUserPermissionCall) Return(arg0 bool, arg1 error) *MockDrivenGetCheckUserPermissionCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetCheckUserPermissionCall) Do(f func(context.Context, string, string) (bool, error)) *MockDrivenGetCheckUserPermissionCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetCheckUserPermissionCall) DoAndReturn(f func(context.Context, string, string) (bool, error)) *MockDrivenGetCheckUserPermissionCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // GetChildDepartments mocks base method.
 func (m *MockDriven) GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[configuration_center.DepartmentObject], error) {
 	m.ctrl.T.Helper()
@@ -546,6 +585,45 @@ func (c *MockDrivenGetDepartmentListCall) Do(f func(context.Context, configurati
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockDrivenGetDepartmentListCall) DoAndReturn(f func(context.Context, configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error)) *MockDrivenGetDepartmentListCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetDepartmentListInternal mocks base method.
+func (m *MockDriven) GetDepartmentListInternal(ctx context.Context, reqParam configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetDepartmentListInternal", ctx, reqParam)
+	ret0, _ := ret[0].(*configuration_center.QueryPageReapParam)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetDepartmentListInternal indicates an expected call of GetDepartmentListInternal.
+func (mr *MockDrivenMockRecorder) GetDepartmentListInternal(ctx, reqParam any) *MockDrivenGetDepartmentListInternalCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDepartmentListInternal", reflect.TypeOf((*MockDriven)(nil).GetDepartmentListInternal), ctx, reqParam)
+	return &MockDrivenGetDepartmentListInternalCall{Call: call}
+}
+
+// MockDrivenGetDepartmentListInternalCall wrap *gomock.Call
+type MockDrivenGetDepartmentListInternalCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDrivenGetDepartmentListInternalCall) Return(res *configuration_center.QueryPageReapParam, err error) *MockDrivenGetDepartmentListInternalCall {
+	c.Call = c.Call.Return(res, err)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDrivenGetDepartmentListInternalCall) Do(f func(context.Context, configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error)) *MockDrivenGetDepartmentListInternalCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDrivenGetDepartmentListInternalCall) DoAndReturn(f func(context.Context, configuration_center.QueryPageReqParam) (*configuration_center.QueryPageReapParam, error)) *MockDrivenGetDepartmentListInternalCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

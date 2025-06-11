@@ -71,6 +71,7 @@ type DepartmentService interface {
 	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentObject, error) //获取部门列表，省市直达用，其他服务慎用
 	GetDepartmentsByCodeInternal(ctx context.Context, orgCode string) (*DepartmentObject, error)
 	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
+	GetDepartmentListInternal(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
 	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
 	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
 	// 删除部门关联文件
