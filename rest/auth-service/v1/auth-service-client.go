@@ -45,8 +45,7 @@ func New(base *url.URL, client *http.Client) *AuthServiceV1Client {
 func NewBaseClient(client *http.Client) AuthServiceV1Interface {
 	realURL, _ := url.Parse(base.Service.AuthServiceHost)
 	return &AuthServiceV1Client{
-		base:   realURL,
-		client: client,
+		base: realURL,
 	}
 }
 
