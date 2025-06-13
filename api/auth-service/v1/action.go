@@ -4,8 +4,7 @@ package v1
 type Action string
 
 const (
-	// 读取
-	ActionRead Action = "read"
-	// 下载
-	ActionDownload Action = "download"
+	ActionRead     Action = "read"     // 读取
+	ActionDownload Action = "download" // 下载
+	ActionManage   Action = "manage"   // 管理
 )

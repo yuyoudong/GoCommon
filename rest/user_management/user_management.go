@@ -67,7 +67,7 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 }
 
 func NewUserMgntByService(httpClient httpclient.HTTPClient) DrivenUserMgnt {
-	return NewUserMgnt(httpClient, base.Removechema(base.Service.UserMgnHost))
+	return NewUserMgnt(httpClient, base.RemoveSchema(base.Service.UserMgnHost))
 }
 
 // GetAccessorIDsByUserID 获取指定用户的访问令牌
