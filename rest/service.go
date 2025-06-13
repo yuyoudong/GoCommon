@@ -5,6 +5,7 @@ import (
 	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service"
 	af_sailor_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service/impl"
+	auth_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service/v1"
 	basic_bigdata_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
 	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
@@ -82,6 +83,7 @@ var Set = wire.NewSet(
 	basic_bigdata_service_impl.NewDriven,
 	sailor_impl.NewSailorDriven,
 	af_sailor_service_impl.NewSailorDriven,
+	auth_service_v1.NewBaseClient,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,
