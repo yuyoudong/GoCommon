@@ -22,7 +22,7 @@ func NewMiddleware(
 	hydra hydra.Hydra,
 	userMgm user_management.DrivenUserMgnt,
 	configurationCenterDriven configuration_center.Driven,
-// 审计日志的日志器
+	// 审计日志的日志器
 	auditLogger audit.Logger,
 	authServiceClient auth_service_v1.AuthServiceV1Interface,
 ) middleware.Middleware {

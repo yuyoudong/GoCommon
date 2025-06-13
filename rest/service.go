@@ -35,6 +35,7 @@ import (
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
 	task_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	virtual_engine_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow"
@@ -60,6 +61,7 @@ type Service struct {
 	BasicBigDataService    label.Driven
 	Sail                   af_sailor.Driven
 	SailService            af_sailor_service.Driven
+	UserManagement         user_management.DrivenUserMgnt
 }
 
 // Set 所有rest服务的注入集合
@@ -84,6 +86,7 @@ var Set = wire.NewSet(
 	sailor_impl.NewSailorDriven,
 	af_sailor_service_impl.NewSailorDriven,
 	auth_service_v1.NewBaseClient,
+	user_management.NewUserMgntByService,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,
