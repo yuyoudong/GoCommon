@@ -440,7 +440,7 @@ type FrontEndAllocationLibrary struct {
 	//前置库对接业务
 	BusinessName string `json:"business_name,omitempty"`
 	//前置库时间
-	UpdateTime string `json:"update_time,omitempty"`
+	UpdateTime string `json:"business_time,omitempty"`
 	//更新时间
 	UpdatedAt string `json:"updated_at,omitempty"`
 	//创建日期
