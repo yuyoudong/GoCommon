@@ -18,11 +18,25 @@ var (
 	ScopeCurrentDepartment = enum.New[EnumScope](2, "CurrentDepartment", "本部门")
 )
 
+type EnumAction enum.Object
+
+var (
+	EnumRad      = enum.New[EnumAction](1, "read", "读取")
+	EnumDownload = enum.New[EnumAction](2, "download", "下载") //权限资源中没有该枚举
+	EnumManage   = enum.New[EnumAction](3, "manage", "管理")
+)
+
 func GetScopeEn(s string) string {
 	if s == ScopeAll.Display {
 		return ScopeAll.String
 	}
 	return ScopeCurrentDepartment.String
+}
+func GetActionEn(s string) string {
+	if s == EnumRad.Display {
+		return EnumRad.String
+	}
+	return EnumManage.String
 }
 
 type PermissionResource struct {
@@ -76,6 +90,6 @@ func (c *Client) GetACByServiceName(ctx context.Context, serviceName string) ([]
 	if serviceHost == "" {
 		return nil, fmt.Errorf("service %s is not exist", serviceName)
 	}
-	baseURL := serviceHost + "/api/%s/v1/ac"
+	baseURL := serviceHost + fmt.Sprintf("/api/internal/%s/v1/ac", serviceName)
 	return base.GET[[]*PermissionResource](ctx, c.client, baseURL, nil)
 }

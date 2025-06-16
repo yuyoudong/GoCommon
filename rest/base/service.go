@@ -48,8 +48,8 @@ func (s *ServiceConfig) Init() {
 }
 
 func (s *ServiceConfig) ACHosts() [][]string {
-	st := reflect.TypeOf(s)
-	st = st.Elem()
+	st := reflect.TypeOf(s).Elem()
+	sv := reflect.ValueOf(s).Elem()
 
 	res := make([][]string, 0)
 	for i := 0; i < st.NumField(); i++ {
@@ -64,13 +64,18 @@ func (s *ServiceConfig) ACHosts() [][]string {
 		if fieldHostTag == "" {
 			continue
 		}
+		fieldValue := sv.Field(i).String()
+		if fieldValue == "" {
+			continue
+		}
+		//到这里就是符合条件的服务了
 		fvs := strings.Split(fieldHostTag, ":")
 		if len(fvs) != 2 {
 			continue
 		}
 		res = append(res, []string{
 			fvs[0],
-			fixSchema(fieldHostTag),
+			fixSchema(fieldValue),
 		})
 	}
 	return res
@@ -101,11 +106,11 @@ type ServiceConfig struct {
 	HydraAdminHost             string `env:"HYDRA_HOST" host:"hydra-admin:4445"`
 	HydraPublicHost            string `env:"HYDRA_PUBLIC_HOST" host:"hydra-public:4444"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST" host:"configuration-center:8133"`
-	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST" host:"business-grooming:8123"  permission:"true"`
-	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST" host:"indicator-management:8213`
-	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"  permission:"true"`
-	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"true"`
-	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"  permission:"true"`
+	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST" host:"business-grooming:8123"  permission:"false"`
+	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST" host:"indicator-management:8213"`
+	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"  permission:"false"`
+	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"false"`
+	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"  permission:"false"`
 	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"  permission:"true"`
 	MetaDataHost               string `env:"METADATA_HOST" host:"af-vega-metadata:80"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST" host:"data-application-service:8156"`
