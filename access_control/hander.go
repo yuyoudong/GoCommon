@@ -21,9 +21,9 @@ var (
 type EnumAction enum.Object
 
 var (
-	EnumRad      = enum.New[EnumAction](1, "read", "读取")
-	EnumDownload = enum.New[EnumAction](2, "download", "下载") //权限资源中没有该枚举
-	EnumManage   = enum.New[EnumAction](3, "manage", "管理")
+	ActionRad      = enum.New[EnumAction](1, "read", "读取")
+	ActionDownload = enum.New[EnumAction](2, "download", "下载") //权限资源中没有该枚举
+	ActionManage   = enum.New[EnumAction](3, "manage", "管理")
 )
 
 func GetScopeEn(s string) string {
@@ -33,10 +33,10 @@ func GetScopeEn(s string) string {
 	return ScopeCurrentDepartment.String
 }
 func GetActionEn(s string) string {
-	if s == EnumRad.Display {
-		return EnumRad.String
+	if s == ActionRad.Display {
+		return ActionRad.String
 	}
-	return EnumManage.String
+	return ActionManage.String
 }
 
 type PermissionResource struct {
