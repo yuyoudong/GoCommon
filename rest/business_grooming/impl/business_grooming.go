@@ -2,12 +2,16 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"fmt"
+	"github.com/jinzhu/copier"
+	"go.uber.org/zap"
 	"net/http"
 	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
+	drivenLabel "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label"
 )
 
 type DrivenImpl struct {
@@ -53,4 +57,44 @@ func (d DrivenImpl) GetFormViewTableDict(ctx context.Context, businessModelID st
 		ID:              ids,
 	}
 	return base.GET[map[string]string](ctx, d.httpClient, url, args)
+}
+
+func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, rangeTypeKey string, formIDs, tableKinds []string, pageNumber, pageSize int) (res []*driven.BusinessFormAndLabelDetail, err error) {
+	url := fmt.Sprintf("%s/api/internal/business-grooming/v1/business-model/forms?form_ids=%s&table_kind=%s&offset=%d&limit=%d", d.baseURL, strings.Join(formIDs, ","), strings.Join(tableKinds, ","), pageNumber, pageSize)
+	formLists, formErr := base.Call[[]*driven.BusinessFormDetail](ctx, d.httpClient, http.MethodGet, url, struct{}{})
+	if formErr != nil {
+		return nil, err
+	}
+	detailsLists := make([]*driven.BusinessFormAndLabelDetail, 0)
+	for _, detail := range formLists {
+		t := Copy[driven.BusinessFormAndLabelDetail](detail)
+		if len(detail.LabelIds) <= 0 {
+			detailsLists = append(detailsLists, t)
+			continue
+		}
+		path := "/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
+		url := d.baseURL + path
+		//处理参数
+		arg := struct {
+			ID        []string `query:"id"`
+			RangeType string   `query:"range_type"`
+		}{
+			ID:        detail.LabelIds,
+			RangeType: rangeTypeKey,
+		}
+		labelObs, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
+		if labelErr != nil {
+			log.WithContext(ctx).Error("GetBusinessFormDetailsFilterLabel getRangeTypeByIds err", zap.Error(err))
+		} else {
+			t.Labels = labelObs.LabelResp
+		}
+		detailsLists = append(detailsLists, t)
+	}
+	return detailsLists, nil
+}
+
+func Copy[T any](src any) *T {
+	t := new(T)
+	copier.Copy(t, &src)
+	return t
 }

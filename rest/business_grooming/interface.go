@@ -2,6 +2,7 @@ package business_grooming
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/label"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 )
@@ -21,6 +22,7 @@ type BusinessForm interface {
 	GetBusinessFormSource(ctx context.Context, formID string) (sourceFormIDs *BusinessFormSourceRes, err error)
 	GetBusinessFormDetails(ctx context.Context, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormDetail, err error)
 	GetFormViewTableDict(ctx context.Context, businessModelID string, ids []string) (res map[string]string, err error)
+	GetBusinessFormDetailsFilterLabel(ctx context.Context, rangeTypeKey string, formIDs, tableKinds []string, pageNumber, pageSize int) (formDetails []*BusinessFormAndLabelDetail, err error)
 }
 
 type Processing interface {
@@ -101,6 +103,12 @@ type BusinessFormDetail struct {
 	UpdateAt           int64             `json:"update_at"`                   //更新时间
 	UpdateBy           string            `json:"update_by"`                   //更新者
 	UpdateByName       string            `json:"update_by_name"`
+	LabelIds           []string          `json:"label_ids"` //资源标签：数组，标签ID
+}
+
+type BusinessFormAndLabelDetail struct {
+	BusinessFormDetail
+	Labels []*label.LabelResp `json:"labels"` //关联标签列表
 }
 
 const (
