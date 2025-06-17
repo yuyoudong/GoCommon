@@ -9,7 +9,7 @@ type Driven interface {
 	QueryRecLabelList(ctx context.Context, req *QueryRecommendLabelReq) (*SailorResp, error) // 获取标签推荐列表
 	StandardConsistency(ctx context.Context, tables []*StandardConsistencyTableInfo) ([][]*StandardConsistencyRespRec, error)
 	IndicatorConsistency(ctx context.Context, indicators []*IndicatorConsistency) ([][]*IndicatorConsistencyRespRec, error)
-	QueryBusinessSubjectRec(ctx context.Context, recReq []*SailorBusinessSubjectRecReq) (*SailorSubjectRecResp, error)
+	QueryBusinessSubjectRec(ctx context.Context, recReq []SailorBusinessSubjectRecReq) (*SailorSubjectRecResp, error)
 }
 
 type QueryRecommendLabelReq struct {
@@ -132,14 +132,14 @@ type IndicatorConsistencyRespRec struct {
 // 业务对象识别
 
 type SailorSubjectRecReq struct {
-	Query []*SailorBusinessSubjectRecReq `json:"query"  binding:"required,gte=0,dive"` //业务对象识别请求参数
+	Query []SailorBusinessSubjectRecReq `json:"query"  binding:"required,gte=0,dive"` //业务对象识别请求参数
 }
 type SailorBusinessSubjectRecReq struct {
-	TableId                    string                        `json:"table_id"  binding:"omitempty" `         // 业务表ID
-	TableName                  string                        `json:"table_name"  binding:"omitempty"`        //业务表名称
-	TableDesc                  string                        `json:"field_desc"  binding:"omitempty"`        //业务表描述
-	SailorTableFieldsRecReq    []*SailorTableFieldsRecReq    `json:"fields" binding:"required,gte=0,dive"`   //字段列表
-	SailorSubjectsFieldsRecReq []*SailorSubjectsFieldsRecReq `json:"subjects" binding:"required,gte=0,dive"` //逻辑实体属性列表
+	TableId                    string                       `json:"table_id"  binding:"omitempty" `         // 业务表ID
+	TableName                  string                       `json:"table_name"  binding:"omitempty"`        //业务表名称
+	TableDesc                  string                       `json:"field_desc"  binding:"omitempty"`        //业务表描述
+	SailorTableFieldsRecReq    []SailorTableFieldsRecReq    `json:"fields" binding:"required,gte=0,dive"`   //字段列表
+	SailorSubjectsFieldsRecReq []SailorSubjectsFieldsRecReq `json:"subjects" binding:"required,gte=0,dive"` //逻辑实体属性列表
 }
 
 type SailorTableFieldsRecReq struct {
