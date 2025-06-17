@@ -65,7 +65,7 @@ func (d *DrivenImpl) IndicatorConsistency(ctx context.Context, indicators []*dri
 	return resp.Data.Rec, nil
 }
 
-func (d *DrivenImpl) QueryBusinessSubjectRec(ctx context.Context, recReq []driven.SailorBusinessSubjectRecReq) (*driven.SailorSubjectRecResp, error) {
+func (d *DrivenImpl) QueryBusinessSubjectRec(ctx context.Context, recReq []*driven.SailorBusinessSubjectRecReq) (*driven.SailorSubjectRecResp, error) {
 	path := "/api/af-sailor/v1/internal/recommend/field/subject"
 	url := d.baseURL + path
 	args := &driven.SailorSubjectRecReq{
