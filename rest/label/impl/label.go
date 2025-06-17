@@ -34,3 +34,21 @@ func (d *DrivenImpl) GetLabelByIds(ctx context.Context, ids []string) (*driven.L
 	}
 	return &resp, err
 }
+
+func (d *DrivenImpl) GetRangeTypeByIds(ctx context.Context, rangeTypeKey string, ids []string) (*driven.LabelListResp, error) {
+	path := "/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
+	url := d.baseURL + path
+	//处理参数
+	arg := struct {
+		ID           []string `query:"id"`
+		RangeTypeKey string   `query:"range_type"`
+	}{
+		ID:           ids,
+		RangeTypeKey: rangeTypeKey,
+	}
+	resp, err := base.Call[driven.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}

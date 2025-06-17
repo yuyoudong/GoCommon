@@ -216,6 +216,7 @@ type GetFieldsRes struct {
 type FieldsRes struct {
 	ID                  string  `json:"id"`                     // 列uuid
 	TechnicalName       string  `json:"technical_name"`         // 列技术名称
+	OriginalName        string  `json:"original_name"`          // 原始字段名称
 	BusinessName        string  `json:"business_name"`          // 列业务名称
 	Comment             string  `json:"comment"`                // 列注释
 	Status              string  `json:"status"`                 // 列视图状态(扫描结果) 0：无变化、1：新增、2：删除
