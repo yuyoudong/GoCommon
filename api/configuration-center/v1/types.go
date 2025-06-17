@@ -225,6 +225,8 @@ type FrontEndProcessorRequest struct {
 	IsDraft bool `json:"is_draft,omitempty"`
 	// 申请类型
 	ApplyType string `json:"apply_type,omitempty"`
+	// 驳回理由
+	RejectReason string `json:"reject_reason,omitempty"`
 }
 
 // 前置机所属部门
@@ -553,6 +555,8 @@ type FrontEndProcessorStatus struct {
 	Phase FrontEndProcessorPhase
 	// workflow 审核的 ApplyID
 	ApplyID string
+	// 驳回理由
+	RejectReason string
 }
 
 // 前置机在生命周期中所处的阶段
@@ -638,6 +642,8 @@ type AggregatedFrontEndProcessorStatus struct {
 	Phase FrontEndProcessorPhase `json:"phase,omitempty"`
 	// workflow 审核状态
 	Audit *AggregatedWorkflowAudit `json:"audit,omitempty"`
+	// 驳回理由
+	RejectReason string `json:"reject_reason,omitempty"`
 }
 
 // 聚合的 workflow 审核状态，包括结果、意见
