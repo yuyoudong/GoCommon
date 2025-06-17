@@ -17,10 +17,10 @@ type QueryRecommendLabelReq struct {
 }
 
 type RecommendLabelReq struct {
-	Name         string `json:"name" form:"name" binding:"required,VerifyXssString,max=128" example:"A表"`             // 名称
+	Name         string `json:"name" form:"name" binding:"required,VerifyXssString,max=128" example:"A表"`  // 名称
 	Description  string `json:"desc" form:"desc" binding:"VerifyXssString,max=300" example:"用于信息系统建设的业务表"` // 描述
-	CategoryId   string `json:"category_id" form:"category_id" binding:"omitempty,max=200" example:"1,2"`              //标签分类ID,同一个名称和描述的多个分类id用","分割
-	RangeTypeKey string `json:"range_type" form:"range_type" binding:"omitempty,max=64" example:"3"`                   // 应用范围类型值（字典项码值）
+	CategoryId   string `json:"category_id" form:"category_id" binding:"omitempty,max=200" example:"1,2"`  //标签分类ID,同一个名称和描述的多个分类id用","分割
+	RangeTypeKey string `json:"range_type" form:"range_type" binding:"omitempty,max=64" example:"3"`       // 应用范围类型值（字典项码值）
 }
 
 type QueryBatchRecommendLabelResp struct {
@@ -43,15 +43,15 @@ type SailorResp struct {
 
 type SailorDataResp struct {
 	Name         string                `json:"name" form:"name" binding:"required,min=1,max=50" example:"信息建设"` // 标签名称
-	RangeTypeKey string                `json:"range_type" form:"range_type"  example:"1"`                           // 应用范围类型值（字典项码值）
-	Rec          []*SailorDataListResp `json:"rec"`                                                                 //推荐结果列表
+	RangeTypeKey string                `json:"range_type" form:"range_type"  example:"1"`                       // 应用范围类型值（字典项码值）
+	Rec          []*SailorDataListResp `json:"rec"`                                                             //推荐结果列表
 }
 
 type SailorDataListResp struct {
-	ID           string `json:"id" form:"id" binding:"required,min=1,max=20" example:"1"`                              //标签ID
+	ID           string `json:"id" form:"id" binding:"required,min=1,max=20" example:"1"`                          //标签ID
 	Name         string `json:"name" form:"name" binding:"required,min=1,max=50" example:"信息建设"`                   // 标签名称
 	CategoryName string `json:"category_name" form:"category_name" binding:"required,min=1,max=50" example:"信息系统"` // 标签分类名称
-	RangeTypeKey string `json:"range_type" form:"range_type" example:"1"`                                              // 应用范围类型值（字典项码值）
+	RangeTypeKey string `json:"range_type" form:"range_type" example:"1"`                                          // 应用范围类型值（字典项码值）
 	//Description string   `json:"description" form:"description" binding:"max=300" example:"用于信息系统建设的业务表的标签"` // 标签描述
 }
 
@@ -143,30 +143,30 @@ type SailorBusinessSubjectRecReq struct {
 }
 
 type SailorTableFieldsRecReq struct {
-	FieldId    string `json:"field_id" binding:"required" example:"1"`            // 字段ID
+	FieldId    string `json:"field_id" binding:"required" example:"1"`        // 字段ID
 	FieldName  string `json:"field_name" binding:"required" example:"字段名称"`   //字段名称
 	FieldDesc  string `json:"field_desc"  binding:"omitempty" example:"字段描述"` //字段描述
-	StandardId string `json:"standard_id"  binding:"omitempty" example:"1"`       //标准ID
+	StandardId string `json:"standard_id"  binding:"omitempty" example:"1"`   //标准ID
 }
 
 type SailorSubjectsFieldsRecReq struct {
-	SubjectId   string `json:"subject_id" binding:"required" example:"1"`          // 属性ID
+	SubjectId   string `json:"subject_id" binding:"required" example:"1"`      // 属性ID
 	SubjectName string `json:"subject_name" binding:"required" example:"属性名称"` //属性名称
-	SubjectPath string `json:"path"  binding:"omitempty" example:"主题域层级信息"` //主题域层级信息
+	SubjectPath string `json:"path"  binding:"omitempty" example:"主题域层级信息"`    //主题域层级信息
 }
 
 type SailorBusinessSubjectFieldsRecResp struct {
-	FieldId     string `json:"field_id" binding:"required" example:"1"`                    // 字段ID
-	FieldName   string `json:"field_name" binding:"required" example:"字段名称"`           //字段名称
-	SubjectId   string `json:"subject_id" binding:"required" example:"1"`                  //逻辑实体属性ID
+	FieldId     string `json:"field_id" binding:"required" example:"1"`            // 字段ID
+	FieldName   string `json:"field_name" binding:"required" example:"字段名称"`       //字段名称
+	SubjectId   string `json:"subject_id" binding:"required" example:"1"`          //逻辑实体属性ID
 	SubjectName string `json:"subject_name" binding:"required" example:"逻辑实体属性名称"` //逻辑实体属性名称
-	RecScore    string `json:"score" binding:"omitempty" example:"80"`                     //召回+排序阶段返回的检索得分
-	RecReason   string `json:"reason" binding:"omitempty" example:"大模型生成的推荐理由"`  //大模型生成的推荐理由，当前版本都是空
+	RecScore    string `json:"score" binding:"omitempty" example:"80"`             //召回+排序阶段返回的检索得分
+	RecReason   string `json:"reason" binding:"omitempty" example:"大模型生成的推荐理由"`    //大模型生成的推荐理由，当前版本都是空
 }
 
 type SailorBusinessSubjectRecResp struct {
 	TableName string                                `json:"table_name"  binding:"required" example:"业务表名称"` //业务标准表名称
-	Rec       []*SailorBusinessSubjectFieldsRecResp `json:"rec"`                                                 //字段与逻辑实体属性的对齐列表
+	Rec       []*SailorBusinessSubjectFieldsRecResp `json:"rec"`                                            //字段与逻辑实体属性的对齐列表
 }
 
 type SailorSubjectRecResp struct {
