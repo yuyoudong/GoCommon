@@ -132,7 +132,7 @@ type IndicatorConsistencyRespRec struct {
 // 业务对象识别
 
 type SailorSubjectRecReq struct {
-	Query SailorBusinessSubjectRecReq `json:"query"  binding:"required,gte=0,dive"` //业务对象识别请求参数
+	Query []*SailorBusinessSubjectRecReq `json:"query"  binding:"required,gte=0,dive"` //业务对象识别请求参数
 }
 type SailorBusinessSubjectRecReq struct {
 	TableId                    string                        `json:"table_id"  binding:"omitempty" `         // 业务表ID
