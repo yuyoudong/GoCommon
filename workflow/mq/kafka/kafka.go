@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"time"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
-	mq_common "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/mq/common"
-
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"github.com/IBM/sarama"
 	"github.com/avast/retry-go"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
+	mq_common "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/mq/common"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
 type kafkaSt struct {
@@ -60,6 +60,7 @@ func NewKafka(conf *common.MQConf) (mq_common.MQInterface, error) {
 			err = errors.New("kafka broker not connected")
 		}
 	}
+
 	return k, err
 }
 
@@ -85,7 +86,35 @@ func (k *kafkaSt) createTopic(topics []string) error {
 	for i := range topics {
 		req.TopicDetails[topics[i]] = topicDetail
 	}
-	resp, err := k.broker.CreateTopics(req)
+
+	// kafka controller，只有 controller 才能创建 topic。
+	var controller *sarama.Broker
+
+	// 从 metadata 获取 controller id 和 broker 列表
+	metadataRequest := sarama.NewMetadataRequest(k.config.Version, nil)
+	metadataRequest.AllowAutoTopicCreation = k.config.Metadata.AllowAutoTopicCreation
+	metadataResponse, err := k.broker.GetMetadata(metadataRequest)
+	if err != nil {
+		return fmt.Errorf("get metadata fail: %w", err)
+	}
+	for _, b := range metadataResponse.Brokers {
+		if b.ID() != metadataResponse.ControllerID {
+			continue
+		}
+		controller = b
+	}
+	if controller == nil {
+		return errors.New("kafka controller not found")
+	}
+
+	// 连接 kafka controller
+	if err := controller.Open(k.config); err != nil {
+		return fmt.Errorf("connect kafka controller fail: %w", err)
+	}
+	defer controller.Close()
+
+	// 使用 controller 创建 topic
+	resp, err := controller.CreateTopics(req)
 	if err == nil {
 		for topic, tErr := range resp.TopicErrors {
 			if tErr != nil {
