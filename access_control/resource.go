@@ -158,6 +158,15 @@ const (
 
 	// 数据处理 - 数据集管理
 	DataSetManagement Resource = 90
+
+	// 站点管理
+	SiteManagement Scope = 91
+	// 主站点-子站点管理
+	MainChildSited = 92
+	// 主站点-链接交易中心管理
+	MainConnectExchange = 93
+	// 子站点-链接主站点
+	ChildConnectMainSite = 94
 )
 
 func (i Resource) ToInt32() int32 {

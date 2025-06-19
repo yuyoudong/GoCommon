@@ -169,6 +169,15 @@ const (
 	PlatformServiceScope Scope = -108
 	// 平台服务管理
 	PlatformServiceManagementScope Scope = -109
+
+	// 站点管理
+	SiteManagementScope Scope = -110
+	// 主站点-子站点管理
+	MainChildSitedScope = -111
+	// 主站点-链接交易中心管理
+	MainConnectExchangeScope = -112
+	// 子站点-链接主站点
+	ChildConnectMainSiteScope = -113
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -329,6 +338,15 @@ type ScopeTransfer struct {
 	PlatformServiceScope int32 `type:"-108" json:"platform_service"`
 	// 平台服务管理
 	PlatformServiceManagementScope int32 `type:"-109" json:"platform_service_management"`
+
+	// 站点管理
+	SiteManagementScope int32 `type:"-110" json:"site_management_scope"`
+	// 主站点-子站点管理
+	MainChildSitedScope int32 `type:"-111" json:"main_child_sited_management"`
+	// 主站点-链接交易中心管理
+	MainConnectExchangeScope int32 `type:"-112" json:"main_connect_exchange_management"`
+	// 子站点-链接主站点
+	ChildConnectMainSiteScope int32 `type:"-113" json:"child_connect_main_site_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
