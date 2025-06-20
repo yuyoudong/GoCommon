@@ -67,7 +67,8 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 	}
 	detailsLists := make([]*driven.BusinessFormAndLabelDetail, 0)
 	for _, detail := range formLists {
-		t := Copy[driven.BusinessFormAndLabelDetail](detail)
+		t := &driven.BusinessFormAndLabelDetail{}
+		copier.Copy(t, detail)
 		if len(detail.LabelIds) <= 0 {
 			detailsLists = append(detailsLists, t)
 			continue
@@ -91,10 +92,4 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 		detailsLists = append(detailsLists, t)
 	}
 	return detailsLists, nil
-}
-
-func Copy[T any](src any) *T {
-	t := new(T)
-	copier.Copy(t, &src)
-	return t
 }
