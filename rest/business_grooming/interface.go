@@ -36,24 +36,24 @@ type Processing interface {
 type CollectingModelCreateReq struct {
 	Source      *DataTableCreateReq `json:"source" form:"source" binding:"required"`
 	Target      *DataTableCreateReq `json:"target" form:"target" binding:"required"`
-	Name        string              `json:"name" form:"name" example:"采集模型名" binding:"required,VerifyName128NoSpace"`                 // 采集模型名
+	Name        string              `json:"name" form:"name" example:"采集模型名" binding:"required,VerifyName128NoSpace"`                      // 采集模型名
 	Description string              `json:"description" form:"description" binding:"omitempty,VerifyDescription300"`                       //描述
 	TaskID      string              `json:"task_id" form:"task_id" binding:"required,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 任务id，uuid
 }
 
 type DataTableCreateReq struct {
 	DatasourceID string            `json:"datasource_id" form:"datasource_id" uri:"datasource_id" binding:"required,uuid"` // 数据源id，uuid
-	Name         string            `json:"name" form:"name" example:"表名" binding:"required"`                             // 表名
+	Name         string            `json:"name" form:"name" example:"表名" binding:"required"`                               // 表名
 	Fields       []*FieldCreateReq `json:"fields" binding:"required,gte=1,dive"`
 }
 
 type FieldCreateReq struct {
-	Name           string `json:"name" binding:"required" example:"字段1"`            // 字段名称
-	Type           string `json:"type" binding:"required" example:"char"`             // 字段类型，对应虚拟化引擎数据源配置的 sourceType。
-	Length         *int   `json:"length" example:"128" binding:"omitempty,min=0" `    // 字段长度
-	FieldPrecision *int   `json:"field_precision" binding:"omitempty,min=0" `         // 字段精度
-	Description    string `json:"description" binding:"omitempty" example:"字段注释"` // 字段注释
-	UnMapped       bool   `json:"unmapped"`                                           // 映射是否取消，true表示取消了映射。只有同步模型的target表需要该参数
+	Name           string `json:"name" binding:"required" example:"字段1"`           // 字段名称
+	Type           string `json:"type" binding:"required" example:"char"`          // 字段类型，对应虚拟化引擎数据源配置的 sourceType。
+	Length         *int   `json:"length" example:"128" binding:"omitempty,min=0" ` // 字段长度
+	FieldPrecision *int   `json:"field_precision" binding:"omitempty,min=0" `      // 字段精度
+	Description    string `json:"description" binding:"omitempty" example:"字段注释"`  // 字段注释
+	UnMapped       bool   `json:"unmapped"`                                        // 映射是否取消，true表示取消了映射。只有同步模型的target表需要该参数
 
 	// 字段类型，用于通过虚拟化引擎的接口创建表，对应虚拟化引擎数据源配置的 olkSearchType。只有 target 表需要此参数。
 	SearchType string `json:"searchType" example:"DECIMAL"`
@@ -63,7 +63,7 @@ type FieldCreateReq struct {
 
 type WorkflowCreateReq struct {
 	Name        string `json:"name" form:"name" example:"调度计划名" binding:"required,VerifyName128NoSpace"` // 调度计划名
-	Description string `json:"description" form:"description"  binding:"omitempty,VerifyDescription300"`      //描述
+	Description string `json:"description" form:"description"  binding:"omitempty,VerifyDescription300"` //描述
 	WorkflowBase
 }
 type WorkflowBase struct {
