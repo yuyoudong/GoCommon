@@ -44,6 +44,11 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 		//当前还不知道怎么处理结果
 		resp, err := m.authServiceInternalClient.PermissionCheck(c, authReq)
 		if err != nil {
+			//没有加的也允许通过
+			if strings.Contains(err.Error(), "record not found") {
+				c.Next()
+				return
+			}
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AuthServiceException))
 			return
 		}
