@@ -334,6 +334,15 @@ type Normal struct {
 	// 审计日志
 	AuditScope             int32 `json:"audit"`
 	SharedDeclarationScope int32 `json:"shared_declaration"`
+
+	// 站点管理
+	SiteManagementScope int32 `json:"site_management"`
+	// 主站点-子站点管理
+	MainChildSitedScope int32 `json:"main_child_sited_management"`
+	// 主站点-链接交易中心管理
+	MainConnectExchangeScope int32 `json:"main_connect_exchange_management"`
+	// 子站点-链接主站点
+	ChildConnectMainSiteScope int32 `json:"child_connect_main_site_management"`
 }
 type TaskStruct struct {
 	TaskBusinessModel     int32 `json:"business_model"`     //主干业务
