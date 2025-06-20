@@ -119,6 +119,15 @@ const (
 	ProvinceAppsReportScope Scope = -82 // 集成应用上报管理
 	AppsAuditScope          Scope = -83 // 集成应用审核管理
 	SharedDeclarationScope  Scope = -84 // 共享申请
+
+	// 站点管理
+	SiteManagementScope Scope = -110
+	// 主站点-子站点管理
+	MainChildSitedScope = -111
+	// 主站点-链接交易中心管理
+	MainConnectExchangeScope = -112
+	// 子站点-链接主站点
+	ChildConnectMainSiteScope = -113
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -223,6 +232,15 @@ type ScopeTransfer struct {
 	ProvinceAppsReportScope int32 `type:"-82"`
 	AppsAuditScope          int32 `type:"-83"`
 	SharedDeclarationScope  int32 `type:"-84"`
+
+	// 站点管理
+	SiteManagementScope int32 `type:"-110" json:"site_management_scope"`
+	// 主站点-子站点管理
+	MainChildSitedScope int32 `type:"-111" json:"main_child_sited_management"`
+	// 主站点-链接交易中心管理
+	MainConnectExchangeScope int32 `type:"-112" json:"main_connect_exchange_management"`
+	// 子站点-链接主站点
+	ChildConnectMainSiteScope int32 `type:"-113" json:"child_connect_main_site_management"`
 }
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
