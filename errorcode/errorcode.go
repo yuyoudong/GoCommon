@@ -33,11 +33,13 @@ const (
 
 	NotAuthentication                     = publicPreCoder + "NotAuthentication"
 	HydraException                        = publicPreCoder + "HydraException"
+	AuthServiceException                  = publicPreCoder + "AuthServiceException"
 	AuthenticationFailure                 = publicPreCoder + "AuthenticationFailure"
 	GetUserInfoFailure                    = publicPreCoder + "GetUserInfoFailure"
 	GetAppInfoFailure                     = publicPreCoder + "GetAppInfoFailure"
 	GetProtonAppInfoFailure               = publicPreCoder + "GetProtonAppInfoFailure"
 	AuthorizationFailure                  = publicPreCoder + "AuthorizationFailure"
+	PermissionCheckFailure                = publicPreCoder + "PermissionCheckFailure"
 	AccessTypeNotSupport                  = publicPreCoder + "AccessTypeNotSupport"
 	AccessControlClientTokenMustHasUserId = publicPreCoder + "AccessControlClientTokenMustHasUserId"
 
@@ -91,6 +93,9 @@ var publicErrorMap = ErrorCode{
 		Cause:       "",
 		Solution:    "",
 	},
+	AuthServiceException: {
+		Description: "授权服务异常",
+	},
 	AuthenticationFailure: {
 		Description: "用户登录已过期",
 		Cause:       "",
@@ -115,6 +120,9 @@ var publicErrorMap = ErrorCode{
 		Description: "暂无权限，您可联系系统管理员配置",
 		Cause:       "",
 		Solution:    "",
+	},
+	PermissionCheckFailure: {
+		Description: "暂无[permission_name]权限，您可联系管理员配置",
 	},
 	AccessTypeNotSupport: {
 		Description: "暂不支持的访问类型",

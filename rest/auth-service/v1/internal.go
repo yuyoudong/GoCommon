@@ -3,27 +3,28 @@ package v1
 import (
 	"bytes"
 	"context"
+	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"encoding/json"
 	"fmt"
+	"go.uber.org/zap"
 	"io"
 	"net/http"
 	"net/url"
 	"path"
-
-	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 )
 
-// auth-service 内部接口的客户端
+// AuthServiceInternalV1Interface  auth-service 内部接口的客户端
 type AuthServiceInternalV1Interface interface {
-	// 策略验证
-	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error)
-	// 获取权限策略列表
-	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)
-	// 获取指标维度规则列表
-	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)
+	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error)                                             // 策略验证
+	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) //  接口权限校验
+	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
+	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
 }
 
 type AuthServiceInternalV1Client struct {
@@ -41,8 +42,8 @@ func NewInternalForBase(client *http.Client) (AuthServiceInternalV1Interface, er
 	return &AuthServiceInternalV1Client{base: base, client: client}, nil
 }
 
-// 策略验证
-func (c *AuthServiceInternalV1Client) Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error) {
+// Enforce  策略验证
+func (c *AuthServiceInternalV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []v1.EnforceResponse, err error) {
 	ctx, span := trace.StartInternalSpan(ctx)
 	defer span.End()
 
@@ -75,10 +76,73 @@ func (c *AuthServiceInternalV1Client) Enforce(ctx context.Context, requests []v1
 		return nil, errorcode.Detail(errorcode.ReadResponseError, err.Error())
 	}
 
-	if err := json.Unmarshal(body, &responses); err != nil {
+	if err = json.Unmarshal(body, &responses); err != nil {
 		return nil, errorcode.NewUnmarshalResponseError(err, body)
 	}
+	return
+}
 
+// PermissionCheck implements AuthServiceV1Interface
+func (c *AuthServiceInternalV1Client) PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) {
+	log := log.WithContext(ctx)
+
+	ctx, span := trace.StartInternalSpan(ctx)
+	defer span.End()
+
+	log.Debug("marshal request body", zapx.Any("requests", requests))
+	body, err := json.Marshal(requests)
+	if err != nil {
+		span.RecordError(err)
+		return
+	}
+
+	// endpoint
+	base := *c.base
+	base.Path = path.Join(base.Path, "permission-resource/enforce")
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base.String(), bytes.NewReader(body))
+	if err != nil {
+		span.RecordError(err)
+		return
+	}
+	log.Debug(
+		"http request",
+		zap.String("method", req.Method),
+		zap.Stringer("url", req.URL),
+		zap.Any("header", req.Header),
+		zap.ByteString("body", body),
+	)
+	resp, err := c.client.Do(req)
+	if err != nil {
+		span.RecordError(err)
+		return
+	}
+	defer resp.Body.Close()
+
+	if body, err = io.ReadAll(resp.Body); err != nil {
+		span.RecordError(err)
+		body = []byte(fmt.Sprintf("read http response body fail: %v", err))
+	}
+	log.Debug(
+		"http response",
+		zap.String("method", resp.Request.Method),
+		zap.Stringer("url", resp.Request.URL),
+		zap.String("status", resp.Status),
+		zap.Any("header", resp.Header),
+		zap.ByteString("body", body),
+	)
+
+	if resp.StatusCode != http.StatusOK {
+		err = fmt.Errorf("server side error, status: %s, body: %s", resp.Status, body)
+		span.RecordError(err)
+		return
+	}
+
+	log.Debug("unmarshal http response body")
+	if err = json.Unmarshal(body, &responses); err != nil {
+		span.RecordError(err)
+		return
+	}
 	return
 }
 
@@ -129,7 +193,7 @@ func (c *AuthServiceInternalV1Client) ListPolicies(ctx context.Context, opts *v1
 	return result, nil
 }
 
-// 获取指标维度规则列表
+// ListIndicatorDimensionalRules 获取指标维度规则列表
 func (c *AuthServiceInternalV1Client) ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error) {
 	ctx, span := trace.StartInternalSpan(ctx)
 	defer span.End()

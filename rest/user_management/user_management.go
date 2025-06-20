@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 	"sync"
 
@@ -66,8 +67,8 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 	return usermgnt
 }
 
-func NewUserMgntByService(httpClient httpclient.HTTPClient) DrivenUserMgnt {
-	return NewUserMgnt(httpClient, base.RemoveSchema(base.Service.UserMgnHost))
+func NewUserMgntByService(client *http.Client) DrivenUserMgnt {
+	return NewUserMgnt(httpclient.NewMiddlewareHTTPClient(client), base.RemoveSchema(base.Service.UserMgnHost))
 }
 
 // GetAccessorIDsByUserID 获取指定用户的访问令牌

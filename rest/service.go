@@ -86,6 +86,7 @@ var Set = wire.NewSet(
 	sailor_impl.NewSailorDriven,
 	af_sailor_service_impl.NewSailorDriven,
 	auth_service_v1.NewBaseClient,
+	auth_service_v1.NewInternalForBase,
 	user_management.NewUserMgntByService,
 
 	label_impl.NewBigDataDriven,

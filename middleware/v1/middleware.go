@@ -14,8 +14,8 @@ type Middleware struct {
 	userMgm                   user_management.DrivenUserMgnt
 	configurationCenterDriven configuration_center.Driven
 	// 审计日志的日志器
-	auditLogger       audit.Logger
-	authServiceClient auth_service_v1.AuthServiceV1Interface
+	auditLogger               audit.Logger
+	authServiceInternalClient auth_service_v1.AuthServiceInternalV1Interface
 }
 
 func NewMiddleware(
@@ -24,13 +24,13 @@ func NewMiddleware(
 	configurationCenterDriven configuration_center.Driven,
 	// 审计日志的日志器
 	auditLogger audit.Logger,
-	authServiceClient auth_service_v1.AuthServiceV1Interface,
+	authServiceInternalClient auth_service_v1.AuthServiceInternalV1Interface,
 ) middleware.Middleware {
 	return &Middleware{
 		hydra:                     hydra,
 		userMgm:                   userMgm,
 		configurationCenterDriven: configurationCenterDriven,
 		auditLogger:               auditLogger,
-		authServiceClient:         authServiceClient,
+		authServiceInternalClient: authServiceInternalClient,
 	}
 }
