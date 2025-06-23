@@ -74,8 +74,7 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 			continue
 		}
 		log.Infof("===标签ids==%v", detail.LabelIds)
-		path := "/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
-		url := d.baseURL + path
+		labelUrl := "http://basic-bigdata-service:8287/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
 		//处理参数
 		arg := struct {
 			ID        []string `query:"id"`
@@ -84,7 +83,7 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 			ID:        detail.LabelIds,
 			RangeType: rangeTypeKey,
 		}
-		labelList, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
+		labelList, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, labelUrl, arg)
 		if labelErr != nil {
 			log.WithContext(ctx).Error("GetBusinessFormDetailsFilterLabel getRangeTypeByIds err", zap.Error(err))
 		} else {
