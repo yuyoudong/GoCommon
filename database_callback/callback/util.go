@@ -266,3 +266,14 @@ func CheckTxFinished(connPool gorm.ConnPool) bool {
 	_, err := tx.Exec(rawSQL)
 	return errors.Is(err, sql.ErrTxDone)
 }
+
+func CheckTxFinishedV3(db *gorm.DB) bool {
+	rawSQL := "SELECT COUNT(*) AS active_transactions FROM INFORMATION_SCHEMA.INNODB_TRX  " +
+		" WHERE trx_mysql_thread_id IN ( SELECT id FROM INFORMATION_SCHEMA.PROCESSLIST " +
+		" WHERE USER = CURRENT_USER());"
+	total := 0
+	if err := db.Raw(rawSQL).Scan(&total); err != nil {
+		return false
+	}
+	return total == 0
+}

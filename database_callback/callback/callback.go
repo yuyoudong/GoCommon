@@ -205,7 +205,8 @@ func (d *DatabaseCallback) WaitTx(r *Record) bool {
 			return false
 		case <-ti.C:
 			lock.Lock()
-			hasFinished := CheckTxFinished(r.ConnPool)
+			hasFinished := CheckTxFinishedV3(r.db)
+			fmt.Printf("tx result %v", hasFinished)
 			lock.Unlock()
 
 			if hasFinished {
