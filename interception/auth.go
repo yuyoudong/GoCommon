@@ -2,7 +2,6 @@ package interception
 
 import (
 	"context"
-
 	"github.com/gin-gonic/gin"
 )
 
