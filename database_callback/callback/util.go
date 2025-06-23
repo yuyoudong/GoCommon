@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/samber/lo"
 	"gorm.io/gorm"
@@ -261,12 +260,12 @@ func CheckTxFinished(connPool gorm.ConnPool) bool {
 	if !ok || tx == nil {
 		return true
 	}
-	rawSQL := `select 1 from dual`
-	//如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
-	stmt, err := tx.PrepareContext(context.Background(), rawSQL)
-	if err != nil {
-		return errors.Is(err, sql.ErrTxDone)
-	}
-	defer stmt.Close()
+	//rawSQL := `select 1 from dual`
+	////如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
+	//stmt, err := tx.PrepareContext(context.Background(), rawSQL)
+	//if err != nil {
+	//	return errors.Is(err, sql.ErrTxDone)
+	//}
+	//defer stmt.Close()
 	return false
 }
