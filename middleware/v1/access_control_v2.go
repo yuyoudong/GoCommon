@@ -61,6 +61,8 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 			}
 			return
 		}
+		//设置范围
+		c.Set(interception.PermissionScope, resp.Scope)
 		c.Next()
 		return
 	}
