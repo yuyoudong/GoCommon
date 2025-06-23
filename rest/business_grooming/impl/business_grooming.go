@@ -83,11 +83,11 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 			ID:        detail.LabelIds,
 			RangeType: rangeTypeKey,
 		}
-		labelObs, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
+		labelList, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
 		if labelErr != nil {
 			log.WithContext(ctx).Error("GetBusinessFormDetailsFilterLabel getRangeTypeByIds err", zap.Error(err))
 		} else {
-			t.Labels = labelObs.LabelResp
+			t.LabelListResp = labelList.LabelResp
 		}
 		detailsLists = append(detailsLists, t)
 	}
