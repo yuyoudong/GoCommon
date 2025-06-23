@@ -73,6 +73,7 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 			detailsLists = append(detailsLists, t)
 			continue
 		}
+		log.Infof("===标签ids==%v", detail.LabelIds)
 		path := "/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
 		url := d.baseURL + path
 		//处理参数
