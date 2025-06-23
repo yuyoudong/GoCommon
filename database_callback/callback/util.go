@@ -261,19 +261,12 @@ func CheckTxFinished(connPool gorm.ConnPool) bool {
 	if !ok || tx == nil {
 		return true
 	}
-	rawSQL := `CREATE TEMPORARY TABLE IF NOT EXISTS  temp_table_for_tx_status_check (id INT PRIMARY key)ENGINE=MEMORY;`
+	rawSQL := `select 1 from dual`
 	//如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
-	_, err := tx.Exec(rawSQL)
-	return errors.Is(err, sql.ErrTxDone)
-}
-
-func CheckTxFinishedV3(db *gorm.DB) bool {
-	rawSQL := "SELECT COUNT(*) AS active_transactions FROM INFORMATION_SCHEMA.INNODB_TRX  " +
-		" WHERE trx_mysql_thread_id IN ( SELECT id FROM INFORMATION_SCHEMA.PROCESSLIST " +
-		" WHERE USER = CURRENT_USER());"
-	total := 0
-	if err := db.Raw(rawSQL).Scan(&total); err != nil {
-		return false
+	stmt, err := tx.PrepareContext(context.Background(), rawSQL)
+	if err != nil {
+		return errors.Is(err, sql.ErrTxDone)
 	}
-	return total == 0
+	defer stmt.Close()
+	return false
 }
