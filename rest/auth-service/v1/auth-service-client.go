@@ -3,15 +3,6 @@ package v1
 import (
 	"bytes"
 	"context"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-	"net/url"
-	"path"
-
-	"go.uber.org/zap"
-
 	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	metaV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
@@ -19,6 +10,13 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
+	"encoding/json"
+	"fmt"
+	"go.uber.org/zap"
+	"io"
+	"net/http"
+	"net/url"
+	"path"
 )
 
 type AuthServiceV1Interface interface {
@@ -38,6 +36,14 @@ type AuthServiceV1Client struct {
 func New(base *url.URL, client *http.Client) *AuthServiceV1Client {
 	return &AuthServiceV1Client{
 		base:   base,
+		client: client,
+	}
+}
+
+func NewBaseClient(client *http.Client) AuthServiceV1Interface {
+	realURL, _ := url.Parse(base.Service.AuthServiceHost)
+	return &AuthServiceV1Client{
+		base:   realURL,
 		client: client,
 	}
 }

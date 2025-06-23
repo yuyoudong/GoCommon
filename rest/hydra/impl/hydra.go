@@ -72,7 +72,7 @@ func NewHydra(client *http.Client, hydraAdmin, hydraPublic string) Ihydra.Hydra 
 }
 
 func NewHydraByService(client *http.Client) Ihydra.Hydra {
-	return NewHydra(client, base.Removechema(base.Service.HydraAdminHost), base.Removechema(base.Service.HydraPublicHost))
+	return NewHydra(client, base.RemoveSchema(base.Service.HydraAdminHost), base.RemoveSchema(base.Service.HydraPublicHost))
 }
 
 // Introspect token内省

@@ -47,6 +47,58 @@ func (s *ServiceConfig) Init() {
 	}
 }
 
+func (s *ServiceConfig) ACHosts() [][]string {
+	st := reflect.TypeOf(s).Elem()
+	sv := reflect.ValueOf(s).Elem()
+
+	res := make([][]string, 0)
+	for i := 0; i < st.NumField(); i++ {
+		fieldType := st.Field(i)
+		//判断该服务是不是有权限
+		permissionTag := fieldType.Tag.Get("permission")
+		if permissionTag == "" || permissionTag != "true" {
+			continue
+		}
+		//解析host tag 赋值服务地址
+		fieldHostTag := fieldType.Tag.Get("host")
+		if fieldHostTag == "" {
+			continue
+		}
+		fieldValue := sv.Field(i).String()
+		if fieldValue == "" {
+			continue
+		}
+		//到这里就是符合条件的服务了
+		fvs := strings.Split(fieldHostTag, ":")
+		if len(fvs) != 2 {
+			continue
+		}
+		res = append(res, []string{
+			fvs[0],
+			fixSchema(fieldValue),
+		})
+	}
+	return res
+}
+
+func (s *ServiceConfig) GetServiceHostByName(name string) string {
+	st := reflect.TypeOf(s)
+	st = st.Elem()
+
+	for i := 0; i < st.NumField(); i++ {
+		fieldType := st.Field(i)
+		//解析host tag 赋值服务地址
+		fieldHostTag := fieldType.Tag.Get("host")
+		if fieldHostTag == "" {
+			continue
+		}
+		if strings.Contains(fieldHostTag, name+":") {
+			return fixSchema(fieldHostTag)
+		}
+	}
+	return ""
+}
+
 // ServiceConfig 服务地址注册
 type ServiceConfig struct {
 	AuthServiceHost            string `env:"AUTH_SERVICE_HOST" host:"auth-service:8155"`
@@ -54,12 +106,12 @@ type ServiceConfig struct {
 	HydraAdminHost             string `env:"HYDRA_HOST" host:"hydra-admin:4445"`
 	HydraPublicHost            string `env:"HYDRA_PUBLIC_HOST" host:"hydra-public:4444"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST" host:"configuration-center:8133"`
-	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST" host:"business-grooming:8123"`
+	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST" host:"business-grooming:8123"  permission:"false"`
 	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST" host:"indicator-management:8213"`
-	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"`
-	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"`
-	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"`
-	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"`
+	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"  permission:"false"`
+	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"false"`
+	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"  permission:"false"`
+	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"  permission:"true"`
 	MetaDataHost               string `env:"METADATA_HOST" host:"af-vega-metadata:80"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST" host:"data-application-service:8156"`
 	StandardizationHost        string `env:"STANDARDIZATION_HOST" host:"standardization:80"`
@@ -85,7 +137,7 @@ func fixSchema(s string) string {
 	return schema + s
 }
 
-func Removechema(s string) string {
+func RemoveSchema(s string) string {
 	if strings.HasPrefix(s, schema) {
 		return strings.TrimPrefix(s, schema)
 	}

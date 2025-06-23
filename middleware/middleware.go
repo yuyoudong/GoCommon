@@ -19,6 +19,7 @@ type Middleware interface {
 	//  - 通过 interception.AuthServiceSubjectFromContext 获取 auth-service Subject 用于鉴权
 	ShouldTokenInterception() gin.HandlerFunc
 	AccessControl(resource access_control.Resource) gin.HandlerFunc
+	CheckPermission() gin.HandlerFunc
 	MultipleAccessControl(resources ...access_control.Resource) gin.HandlerFunc
 	AccessControlWithAccessType(accessType access_control.AccessType, resource access_control.Resource) gin.HandlerFunc
 	AccessControlSkipTypeClient(resource access_control.Resource) gin.HandlerFunc

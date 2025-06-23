@@ -5,6 +5,7 @@ import (
 	sailor_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service"
 	af_sailor_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service/impl"
+	auth_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service/v1"
 	basic_bigdata_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
 	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
@@ -34,6 +35,7 @@ import (
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
 	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
 	task_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	virtual_engine_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/workflow"
@@ -59,6 +61,7 @@ type Service struct {
 	BasicBigDataService    label.Driven
 	Sail                   af_sailor.Driven
 	SailService            af_sailor_service.Driven
+	UserManagement         user_management.DrivenUserMgnt
 }
 
 // Set 所有rest服务的注入集合
@@ -82,6 +85,9 @@ var Set = wire.NewSet(
 	basic_bigdata_service_impl.NewDriven,
 	sailor_impl.NewSailorDriven,
 	af_sailor_service_impl.NewSailorDriven,
+	auth_service_v1.NewBaseClient,
+	auth_service_v1.NewInternalForBase,
+	user_management.NewUserMgntByService,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,

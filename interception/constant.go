@@ -20,3 +20,7 @@ const (
 	TokenTypeUser = iota
 	TokenTypeClient
 )
+
+const (
+	PermissionScope = "scope"
+)
