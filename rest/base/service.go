@@ -111,7 +111,7 @@ type ServiceConfig struct {
 	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"  permission:"false"`
 	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"false"`
 	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"  permission:"false"`
-	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"  permission:"true"`
+	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"  permission:"false"`
 	MetaDataHost               string `env:"METADATA_HOST" host:"af-vega-metadata:80"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST" host:"data-application-service:8156"`
 	StandardizationHost        string `env:"STANDARDIZATION_HOST" host:"standardization:80"`
