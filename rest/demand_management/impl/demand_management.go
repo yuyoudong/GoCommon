@@ -23,7 +23,7 @@ func NewDemandManagementDriven(httpClient *http.Client) driven.Driven {
 }
 
 func (d *DrivenImpl) GetShareApply(ctx context.Context, req *driven.GetShareApplyReq) (*driven.GetShareApplyResp, error) {
-	path := "/api/demand-management/v1/share-apply"
+	path := "/api/internal/demand-management/v1/share-apply"
 
 	url := d.baseURL + path
 	//处理参数
@@ -35,7 +35,7 @@ func (d *DrivenImpl) GetShareApply(ctx context.Context, req *driven.GetShareAppl
 }
 
 func (d *DrivenImpl) GetUserShareApplyResource(ctx context.Context, req *driven.UserShareApplyResourceReq) (*driven.UserShareApplyResourceResp, error) {
-	path := fmt.Sprintf("/api/demand-management/v1/share-apply/user-resources?type=%d&user_id=%s", req.Type, req.UserId)
+	path := fmt.Sprintf("/api/internal/demand-management/v1/share-apply/user-resources?type=%d&user_id=%s", req.Type, req.UserId)
 
 	url := d.baseURL + path
 	//处理参数
@@ -48,7 +48,7 @@ func (d *DrivenImpl) GetUserShareApplyResource(ctx context.Context, req *driven.
 
 // 通过分析场景产物ID查询产物及需求名称
 func (d *DrivenImpl) GetNameByAnalOutputItemID(ctx context.Context, analOutputItemID string) (*driven.NameGetResp, error) {
-	urlStr := fmt.Sprintf("%s/api/demand-management/v2/data-anal-require/anal-output-item/%s", d.baseURL, analOutputItemID)
+	urlStr := fmt.Sprintf("%s/api/internal/demand-management/v2/data-anal-require/anal-output-item/%s", d.baseURL, analOutputItemID)
 	//处理参数
 	resp, err := base.Call[driven.NameGetResp](ctx, d.httpClient, http.MethodGet, urlStr, nil)
 	if err != nil {
