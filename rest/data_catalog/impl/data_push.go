@@ -7,7 +7,7 @@ import (
 )
 
 func (d *DrivenImpl) CreateDataPush(ctx context.Context, req *driven.DataPushCreateReq) (string, error) {
-	url := d.baseURL + "/api/data-catalog/v1/data-push"
+	url := d.baseURL + "/api/internal/data-catalog/v1/data-push"
 	//处理参数
 	resp, err := base.POST[base.IDNameResp](ctx, d.httpClient, url, req)
 	if err != nil {
@@ -17,7 +17,7 @@ func (d *DrivenImpl) CreateDataPush(ctx context.Context, req *driven.DataPushCre
 }
 
 func (d *DrivenImpl) UpdateDataPush(ctx context.Context, req *driven.UpdateReq) (string, error) {
-	url := d.baseURL + "/api/data-catalog/v1/data-push"
+	url := d.baseURL + "/api/internal/data-catalog/v1/data-push"
 	//处理参数
 	resp, err := base.PUT[base.IDNameResp](ctx, d.httpClient, url, req)
 	if err != nil {
@@ -39,7 +39,7 @@ func (d *DrivenImpl) History(ctx context.Context, req *driven.TaskExecuteHistory
 // BatchUpdateStatus 批量更新草稿状态的推送
 // 返回成功的参数，中途遇到错误不会中止，同步执行，需要等到执行完毕才返回
 func (d *DrivenImpl) BatchUpdateStatus(ctx context.Context, req *driven.BatchUpdateStatusReq) ([]uint64, error) {
-	url := d.baseURL + "/api/data-catalog/v1/data-push/statues"
+	url := d.baseURL + "/api/internal/data-catalog/v1/data-push/statues"
 	//处理参数
 	resp, err := base.PUT[[]uint64](ctx, d.httpClient, url, req)
 	if err != nil {

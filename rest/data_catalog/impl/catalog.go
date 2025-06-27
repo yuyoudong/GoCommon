@@ -78,7 +78,7 @@ func (d *DrivenImpl) GetInfoCatalogByStandardForm(ctx context.Context, formID []
 
 func (d *DrivenImpl) GetTemplateDetail(ctx context.Context, id string) (*driven.TemplateReq, error) {
 	errorMsg := "CatalogDrivenImpl GetTemplateDetail "
-	url := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/template/detail?id=" + id
+	url := d.baseURL + "/api/internal/data-catalog/frontend/v1/data-comprehension/template/detail?id=" + id
 	res := &driven.TemplateReq{}
 	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
@@ -117,7 +117,7 @@ func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([
 
 func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*driven.ComprehensionDetail, error) {
 	errorMsg := "CatalogDrivenImpl GetComprehensionDetail "
-	path := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/" + catalogId
+	path := d.baseURL + "/api/internal/data-catalog/frontend/v1/data-comprehension/" + catalogId
 	if templateID != "" {
 		path = path + "?template_id=" + templateID
 	}
