@@ -1,6 +1,9 @@
 package v1
 
-import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+import (
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+	"path"
+)
 
 // Object 定义资源
 type Object struct {
@@ -8,6 +11,10 @@ type Object struct {
 	Type ObjectType `json:"object_type,omitempty"`
 	// 资源 ID
 	ID string `json:"object_id,omitempty"`
+}
+
+func (o *Object) Key() string {
+	return path.Join(string(o.Type), o.ID)
 }
 
 // ObjectWithPermissions 定义资源及其权限
