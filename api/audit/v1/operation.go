@@ -105,6 +105,8 @@ const (
 	OperationDeleteBusinessFlowcharts Operation = "delete_business_flowcharts"
 	// 修改业务流程图内容
 	OperationUpdateBusinessFlowchartsContent Operation = "update_business_flowcharts_content"
+	//导出业务流程图
+	OperationExportBusinessFlowcharts Operation = "export_business_flowcharts"
 	// 创建业务指标
 	OperationCreateBusinessIndicator Operation = "create_business_indicator"
 	// 编辑业务指标
@@ -299,6 +301,8 @@ const (
 	OperationSimplifiedChineseNameDeleteBusinessFlowcharts string = "删除流程图"
 	// 修改业务流程图内容
 	OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent string = "修改流程图内容"
+	// 导出业务流程图
+	OperationSimplifiedChineseNameExportBusinessFlowcharts string = "导出流程图"
 	// 创建业务指标
 	OperationSimplifiedChineseNameCreateBusinessIndicator string = "新建业务指标"
 	// 编辑业务指标
@@ -491,6 +495,8 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationDeleteBusinessFlowcharts: OperationSimplifiedChineseNameDeleteBusinessFlowcharts,
 	// 修改业务流程图内容
 	OperationUpdateBusinessFlowchartsContent: OperationSimplifiedChineseNameUpdateBusinessFlowchartsContent,
+	// 导出业务流程图
+	OperationExportBusinessFlowcharts: OperationSimplifiedChineseNameExportBusinessFlowcharts,
 	// 创建业务指标
 	OperationCreateBusinessIndicator: OperationSimplifiedChineseNameCreateBusinessIndicator,
 	// 编辑业务指标
@@ -709,6 +715,8 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationDeleteBusinessFlowcharts, auditType: AuditTypeManagement},
 	// 修改业务流程图内容
 	{operation: OperationUpdateBusinessFlowchartsContent, auditType: AuditTypeManagement},
+	//导出业务流程图
+	{operation: OperationExportBusinessFlowcharts, auditType: AuditTypeOperation},
 	// 创建业务指标
 	{operation: OperationCreateBusinessIndicator, auditType: AuditTypeManagement},
 	// 编辑业务指标

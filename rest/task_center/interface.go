@@ -13,6 +13,7 @@ type Driven interface {
 	GetProjectModels(ctx context.Context, id string) (*ProjectModelInfo, error)
 	GetCatalogTaskStatus(ctx context.Context, formId, formName, catalogId string) (*CatalogTaskStatusResp, error)
 	GetCatalogTask(ctx context.Context, formId, formName, catalogId string) (*CatalogTaskResp, error)
+	GetDataAggregationTask(ctx context.Context, formNames string) (*DataAggregationTaskResp, error)
 	SandboxDriven
 	WorkOrderGetter
 	WorkOrderTaskGetter
@@ -181,6 +182,22 @@ type DataComprehension struct {
 	DataComprehensionReportStatus int8   `json:"data_comprehension_report_status"` // 数据理解报告状态
 	AuditAdvice                   string `json:"audit_advice"`                     //审核意见，仅驳回时有用
 	ReportUpdatedAt               int64  `json:"report_updated_at"`                // 数据理解报告更新时间
+}
+
+//endregion
+
+//region GetDataAggregationTask
+
+type DataAggregationTaskResp struct {
+	Entries []*DataAggregationTaskInfo `json:"entries"`
+}
+type DataAggregationTaskInfo struct {
+	FormName    string `json:"form_name"`     // 表名称
+	WorkOrderId string `json:"work_order_id"` // 工单id
+	Status      string `json:"status"`        // 状态
+	CreatedAt   int64  `json:"created_at"`    // 创建时间
+	UpdatedAt   int64  `json:"updated_at"`    // 更新时间
+	Count       int    `json:"count"`         // 归集数量
 }
 
 //endregion

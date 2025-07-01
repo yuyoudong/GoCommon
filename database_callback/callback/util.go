@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/samber/lo"
 	"gorm.io/gorm"
@@ -257,12 +256,22 @@ func QueryFromDB[T QueryFromRawType](ctx context.Context, db *gorm.DB, data Data
 }
 
 func CheckTxFinished(connPool gorm.ConnPool) bool {
+	if connPool == nil {
+		return true
+	}
 	tx, ok := connPool.(*sql.Tx)
 	if !ok || tx == nil {
 		return true
 	}
-	rawSQL := `CREATE TEMPORARY TABLE IF NOT EXISTS  temp_table_for_tx_status_check (id INT PRIMARY key)ENGINE=InnoDB;`
-	//如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
-	_, err := tx.Exec(rawSQL)
-	return errors.Is(err, sql.ErrTxDone)
+	if reflect.ValueOf(tx).IsNil() {
+		return true
+	}
+	//rawSQL := `select 1 from dual`
+	////如果事务已经关闭或者回退，则无法执行下面的语句，说明事务结束
+	//stmt, err := connPool.PrepareContext(context.Background(), rawSQL)
+	//if err != nil {
+	//	return errors.Is(err, sql.ErrTxDone)
+	//}
+	//defer stmt.Close()
+	return false
 }

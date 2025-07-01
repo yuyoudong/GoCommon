@@ -67,13 +67,14 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 	}
 	detailsLists := make([]*driven.BusinessFormAndLabelDetail, 0)
 	for _, detail := range formLists {
-		t := Copy[driven.BusinessFormAndLabelDetail](detail)
+		t := &driven.BusinessFormAndLabelDetail{}
+		copier.Copy(t, detail)
 		if len(detail.LabelIds) <= 0 {
 			detailsLists = append(detailsLists, t)
 			continue
 		}
-		path := "/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
-		url := d.baseURL + path
+		log.Infof("===标签ids==%v", detail.LabelIds)
+		labelUrl := "http://basic-bigdata-service:8287/api/internal/basic-bigdata-service/v1/label/getRangeTypeByIds"
 		//处理参数
 		arg := struct {
 			ID        []string `query:"id"`
@@ -82,19 +83,13 @@ func (d DrivenImpl) GetBusinessFormDetailsFilterLabel(ctx context.Context, range
 			ID:        detail.LabelIds,
 			RangeType: rangeTypeKey,
 		}
-		labelObs, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, url, arg)
+		labelList, labelErr := base.Call[drivenLabel.LabelListResp](ctx, d.httpClient, http.MethodGet, labelUrl, arg)
 		if labelErr != nil {
 			log.WithContext(ctx).Error("GetBusinessFormDetailsFilterLabel getRangeTypeByIds err", zap.Error(err))
 		} else {
-			t.Labels = labelObs.LabelResp
+			t.LabelListResp = labelList.LabelResp
 		}
 		detailsLists = append(detailsLists, t)
 	}
 	return detailsLists, nil
-}
-
-func Copy[T any](src any) *T {
-	t := new(T)
-	copier.Copy(t, &src)
-	return t
 }
