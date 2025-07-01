@@ -109,7 +109,7 @@ type ServiceConfig struct {
 	BusinessGroomingHost       string `env:"BUSINESS_GROOMING_HOST" host:"business-grooming:8123"  permission:"false"`
 	IndicatorManagement        string `env:"INDICATOR_MANAGEMENT_HOST" host:"indicator-management:8213"`
 	TaskCenterHost             string `env:"TASK_CENTER_HOST" host:"task-center:8143"  permission:"false"`
-	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"true"`
+	DataCatalogHost            string `env:"DATA_CATALOG_HOST" host:"data-catalog:8153"  permission:"false"`
 	DataSubjectHost            string `env:"DATA_SUBJECT_HOST" host:"data-subject:8123"  permission:"false"`
 	DataViewHost               string `env:"DATA_VIEW_HOST" host:"data-view:8123"  permission:"false"`
 	MetaDataHost               string `env:"METADATA_HOST" host:"af-vega-metadata:80"`
@@ -123,7 +123,7 @@ type ServiceConfig struct {
 	AfSailorHost         string `env:"AF_SAILOR_HOST" host:"af-sailor:9797"`
 	BasicBigDataHost     string `env:"BASIC_BIGDATA_HOST" host:"basic-bigdata-service:8287"`
 	DataSyncHost         string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
-	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8280"   permission:"true"`
+	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8280"   permission:"false"`
 	// basic-search
 	BasicSearchHost     string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
 	SceneAnalysisHost   string `env:"SCENE_ANALYSIS_HOST" host:"scene-analysis:8193"`
