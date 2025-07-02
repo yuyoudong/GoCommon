@@ -21,8 +21,9 @@ import (
 
 // AuthServiceInternalV1Interface  auth-service 内部接口的客户端
 type AuthServiceInternalV1Interface interface {
-	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error)                                             // 策略验证
-	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) //  接口权限校验
+	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error) // 策略验证
+	RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *v1.RulePolicyEnforceEffect, err error)
+	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) // 接口权限校验
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
 }
@@ -235,4 +236,41 @@ func (c *AuthServiceInternalV1Client) ListIndicatorDimensionalRules(ctx context.
 	}
 
 	return &result, nil
+}
+
+// RuleEnforce  策略验证
+func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *v1.RulePolicyEnforceEffect, err error) {
+	ctx, span := trace.StartInternalSpan(ctx)
+	defer span.End()
+
+	// endpoint
+	base := *c.base
+	base.Path = path.Join(base.Path, "rule/enforce")
+	// body
+	reqBody, _ := json.Marshal(arg)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base.String(), bytes.NewReader(reqBody))
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.DoRequestError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.NewErrorForHTTPResponse(resp)
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.ReadResponseError, err.Error())
+	}
+
+	if err = json.Unmarshal(body, &effectResp); err != nil {
+		return nil, errorcode.NewUnmarshalResponseError(err, body)
+	}
+	return
 }
