@@ -21,8 +21,8 @@ import (
 
 // AuthServiceInternalV1Interface  auth-service 内部接口的客户端
 type AuthServiceInternalV1Interface interface {
-	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error)                                             // 策略验证
-	RuleEnforce(ctx context.Context, arg *authServiceV1.EnforceRequest) (effectResp *v1.EnforceResponse, err error)                                    // 验证当前用户是否有行列规则行列
+	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error) // 策略验证
+	RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *v1.RulePolicyEnforceEffect, err error)
 	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) // 接口权限校验
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
@@ -239,7 +239,7 @@ func (c *AuthServiceInternalV1Client) ListIndicatorDimensionalRules(ctx context.
 }
 
 // RuleEnforce  策略验证
-func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *authServiceV1.EnforceRequest) (effectResp *v1.EnforceResponse, err error) {
+func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *v1.RulePolicyEnforceEffect, err error) {
 	ctx, span := trace.StartInternalSpan(ctx)
 	defer span.End()
 
