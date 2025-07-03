@@ -46,4 +46,5 @@ const (
 	// 指标维度规则
 	ObjectIndicatorDimensionalRule ObjectType = "indicator_dimensional_rule"
 	ObjectTypePermissionResource              = "permission_resource" // 功能接口
+	ObjectSubService               ObjectType = "sub_service"
 )
