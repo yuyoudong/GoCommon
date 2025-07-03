@@ -175,9 +175,11 @@ func (c *ConfigurationCenterDriven) GetDepartAndSubDepartIds(ctx context.Context
 		return nil, err
 	}
 	subDepartmentIDs := make([]string, 0)
+	var set = map[string]bool{}
 	for _, entry := range departmentList.Entries {
-		if entry.ID != "" {
+		if entry.ID != "" && !set[entry.ID] {
 			subDepartmentIDs = append(subDepartmentIDs, entry.ID)
+			set[entry.ID] = true
 		}
 	}
 	return subDepartmentIDs, nil
