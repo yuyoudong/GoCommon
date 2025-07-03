@@ -78,6 +78,7 @@ type DepartmentService interface {
 	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
 	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
 	GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[DepartmentObject], error)
+	GetDepartAndSubDepartIds(ctx context.Context, userId string) ([]string, error)
 }
 
 type GlobalConfig interface {

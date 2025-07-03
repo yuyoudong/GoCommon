@@ -157,3 +157,28 @@ func (c *ConfigurationCenterDriven) GetChildDepartments(ctx context.Context, org
 	}
 	return base.GET[*base.PageResult[configuration_center.DepartmentObject]](ctx, c.client, url, args)
 }
+
+// 获取用户部门及子部门ID集合
+func (c *ConfigurationCenterDriven) GetDepartAndSubDepartIds(ctx context.Context, userId string) ([]string, error) {
+
+	userDepartment, err := c.GetDepartmentsByUserID(ctx, userId)
+	if err != nil {
+		return nil, err
+	}
+	var iDsSubDepart string
+	for _, department := range userDepartment {
+		iDsSubDepart = iDsSubDepart + department.ID + ","
+	}
+	iDsSubDepart = strings.TrimSuffix(iDsSubDepart, ",")
+	departmentList, err := c.GetDepartmentList(ctx, configuration_center.QueryPageReqParam{Offset: 1, Limit: 0, IDsSubDepart: iDsSubDepart}) //limit 0 Offset 1 not available
+	if err != nil {
+		return nil, err
+	}
+	subDepartmentIDs := make([]string, 0)
+	for _, entry := range departmentList.Entries {
+		if entry.ID != "" {
+			subDepartmentIDs = append(subDepartmentIDs, entry.ID)
+		}
+	}
+	return subDepartmentIDs, nil
+}
