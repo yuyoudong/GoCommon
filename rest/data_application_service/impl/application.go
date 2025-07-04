@@ -65,7 +65,7 @@ func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error
 	return result, nil
 }
 
-func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
+func (d *DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
 	path := "/api/data-application-service/internal/v1/stats/subject-relation-count"
 	args := driven.QueryDomainServicesArgs{
 		Flag:       flag,
@@ -81,7 +81,7 @@ func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOper
 	return &resp, err
 }
 
-func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
+func (d *DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
 	result := make(map[string]int64)
 	resp, err := d.QueryDomainServices(ctx, flag, isOperator, id...)
 	if err != nil {

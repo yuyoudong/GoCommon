@@ -34,6 +34,7 @@ type PermissionCheckResponse struct {
 }
 
 type RulePolicyEnforce struct {
+	UserID     string `json:"user_id" form:"user_id"`                                             //用户ID
 	ObjectId   string `json:"object_id" form:"object_id" binding:"required,VerifyNameEn,max=128"` //资源id
 	ObjectType string `json:"object_type" form:"object_type" binding:"required"`                  //资源类型 domain 主题域 data_view 逻辑视图 api 接口 sub_view 子视图 indicator 指标
 	Action     string `json:"action" form:"action" binding:"required"`                            //请求动作 view 查看 read 读取 download 下载
