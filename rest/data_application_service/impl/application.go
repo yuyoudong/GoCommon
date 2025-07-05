@@ -33,7 +33,7 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 
 // Service implements data_application_service.Driven.
 func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error) {
-	url := fmt.Sprintf("%s/api/data-application-service/v1/services/%s", d.baseURL, id)
+	url := fmt.Sprintf("%s/api/internal/data-application-service/v1/services/%s", d.baseURL, id)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
 	if err != nil {

@@ -13,43 +13,51 @@ type Service struct {
 
 // ServiceInfo 定义接口服务的基本信息
 type ServiceInfo struct {
-	ServiceID          string     `json:"service_id,omitempty"`
-	ServiceCode        string     `json:"service_code,omitempty"`           // 编码
-	ServiceName        string     `json:"service_name,omitempty"`           // 接口名称
-	Department         Department `json:"department"`                       // 所属部门
-	PublishStatus      string     `json:"publish_status"`                   // 发布状态
-	PublishTime        string     `json:"publish_time"`                     // 发布时间
-	OnlineStatus       string     `json:"status"`                           // 上线状态
-	ApplyNum           uint64     `json:"apply_num,omitempty"`              // 申请数
-	PreviewNum         uint64     `json:"preview_num,omitempty"`            // 预览数
-	Status             string     `json:"status" form:"status"`             // 状态 draft 草稿 publish 已发布
-	AuditType          string     `json:"audit_type" form:"audit_type"`     // 审核类型 unpublished 未发布 af-data-application-publish 发布审核
-	AuditStatus        string     `json:"audit_status" form:"audit_status"` // 审核状态 unpublished 未发布 auditing 审核中 pass 通过 reject 驳回
-	AuditAdvice        string     `json:"audit_advice"`                     // 审核意见，仅驳回时有用
-	OnlineAuditAdvice  string     `json:"online_audit_advice"`
-	SubjectDomainId    string     `json:"subject_domain_id" form:"subject_domain_id"`     // 主题域id
-	SubjectDomainName  string     `json:"subject_domain_name" form:"subject_domain_name"` // 主题域名称
-	ServiceType        string     `json:"service_type" form:"service_type"`               // 接口类型 service_generate 接口生成 service_register 接口注册
-	OwnerId            string     `json:"owner_id"`                                       // 数据owner用户id
-	OwnerName          string     `json:"owner_name"`                                     // 数据owner用户名
-	GatewayUrl         string     `json:"gateway_url"`                                    // 网关地址
-	ServicePath        string     `json:"service_path"`                                   // 接口路径
-	BackendServiceHost string     `json:"backend_service_host"`                           // 后台服务域名/IP
-	BackendServicePath string     `json:"backend_service_path"`                           // 后台服务路径
-	HTTPMethod         string     `json:"http_method"`                                    // 请求方式 post get
-	ReturnType         string     `json:"return_type"`                                    // 返回类型 json
-	Protocol           string     `json:"protocol"`                                       // 协议 http
-	File               File       `json:"file"`                                           // 接口文档
-	Description        string     `json:"description"`                                    // 接口说明
-	RateLimiting       int64      `json:"rate_limiting"`                                  // 调用频次 次/秒
-	Timeout            int64      `json:"timeout"`                                        // 超时时间
-	OnlineTime         string     `json:"online_time,omitempty"`
-	ChangedServiceId   string     `json:"changed_service_id" form:"changed_service_id"` //发起变更的接口的service_id
-	IsChanged          string     `json:"is_changed" form:"is_changed"`                 //已变更1，未变更0，默认0,用于标记service是否已变更
-	CreateTime         string     `json:"create_time,omitempty"`                        // 创建时间
-	UpdateTime         string     `json:"update_time,omitempty"`                        // 更新时间
-	CreatedBy          string     `json:"created_by,omitempty"`
-	UpdateBy           string     `json:"update_by,omitempty"`
+	ServiceID         string     `json:"service_id,omitempty"`
+	ServiceCode       string     `json:"service_code,omitempty"`           // 编码
+	ServiceName       string     `json:"service_name,omitempty"`           // 接口名称
+	Department        Department `json:"department"`                       // 所属部门
+	PublishStatus     string     `json:"publish_status"`                   // 发布状态
+	PublishTime       string     `json:"publish_time"`                     // 发布时间
+	OnlineStatus      string     `json:"status"`                           // 上线状态
+	ApplyNum          uint64     `json:"apply_num,omitempty"`              // 申请数
+	PreviewNum        uint64     `json:"preview_num,omitempty"`            // 预览数
+	Status            string     `json:"status" form:"status"`             // 状态 draft 草稿 publish 已发布
+	AuditType         string     `json:"audit_type" form:"audit_type"`     // 审核类型 unpublished 未发布 af-data-application-publish 发布审核
+	AuditStatus       string     `json:"audit_status" form:"audit_status"` // 审核状态 unpublished 未发布 auditing 审核中 pass 通过 reject 驳回
+	AuditAdvice       string     `json:"audit_advice"`                     // 审核意见，仅驳回时有用
+	OnlineAuditAdvice string     `json:"online_audit_advice"`
+	SubjectDomainId   string     `json:"subject_domain_id" form:"subject_domain_id"`     // 主题域id
+	SubjectDomainName string     `json:"subject_domain_name" form:"subject_domain_name"` // 主题域名称
+	ServiceType       string     `json:"service_type" form:"service_type"`               // 接口类型 service_generate 接口生成 service_register 接口注册
+	// Deprecated: use Owners.OwnerID
+	OwnerId string `json:"owner_id"`
+	// Deprecated: use Owners.OwnerName``
+	OwnerName          string                        `json:"owner_name"` // 数据owner用户名
+	Owners             []DataApplicationServiceOwner `json:"owners,omitempty"`
+	GatewayUrl         string                        `json:"gateway_url"`          // 网关地址
+	ServicePath        string                        `json:"service_path"`         // 接口路径
+	BackendServiceHost string                        `json:"backend_service_host"` // 后台服务域名/IP
+	BackendServicePath string                        `json:"backend_service_path"` // 后台服务路径
+	HTTPMethod         string                        `json:"http_method"`          // 请求方式 post get
+	ReturnType         string                        `json:"return_type"`          // 返回类型 json
+	Protocol           string                        `json:"protocol"`             // 协议 http
+	File               File                          `json:"file"`                 // 接口文档
+	Description        string                        `json:"description"`          // 接口说明
+	RateLimiting       int64                         `json:"rate_limiting"`        // 调用频次 次/秒
+	Timeout            int64                         `json:"timeout"`              // 超时时间
+	OnlineTime         string                        `json:"online_time,omitempty"`
+	ChangedServiceId   string                        `json:"changed_service_id" form:"changed_service_id"` //发起变更的接口的service_id
+	IsChanged          string                        `json:"is_changed" form:"is_changed"`                 //已变更1，未变更0，默认0,用于标记service是否已变更
+	CreateTime         string                        `json:"create_time,omitempty"`                        // 创建时间
+	UpdateTime         string                        `json:"update_time,omitempty"`                        // 更新时间
+	CreatedBy          string                        `json:"created_by,omitempty"`
+	UpdateBy           string                        `json:"update_by,omitempty"`
+}
+
+type DataApplicationServiceOwner struct {
+	OwnerID   string `json:"owner_id"`
+	OwnerName string `json:"owner_name"`
 }
 
 type File struct {

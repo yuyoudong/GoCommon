@@ -8,6 +8,6 @@ import (
 )
 
 func (d *DrivenImpl) GetSubServiceSimple(ctx context.Context, id string) (*driven.SubService, error) {
-	urlStr := d.baseURL + fmt.Sprintf("/api/internal/data-application-service/v1/sub_service/%s", id)
+	urlStr := d.baseURL + fmt.Sprintf("/api/internal/data-application-service/v1/sub-service/%s", id)
 	return base.GET[*driven.SubService](ctx, d.httpClient, urlStr, nil)
 }
