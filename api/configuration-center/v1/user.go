@@ -32,6 +32,10 @@ type UserSpec struct {
 	MailAddress string `json:"mail_address,omitempty"`
 	// 用户状态
 	Status UserStatus `json:"status,omitempty"`
+	// 注册时间
+	RegisteredAt string `json:"register_at,omitempty"`
+	// 是否注册
+	Registered int32 `json:"registered,omitempty"`
 }
 
 // 用户类型
