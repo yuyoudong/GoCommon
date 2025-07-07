@@ -64,6 +64,8 @@ type UserListOptions struct {
 	Keyword string `json:"keyword,omitempty" form:"keyword"`
 	// 所属部门 ID
 	DepartmentID string `json:"department_id,omitempty" form:"department_id"`
+	// 是否注册
+	Registered int32 `json:"registered,omitempty" form:"registered"`
 }
 
 type UserRoleOrRoleGroupBinding struct {
