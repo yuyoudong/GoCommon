@@ -1,6 +1,7 @@
 package callback
 
 import (
+	data_application_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/v1"
 	data_catalog_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_catalog/v1"
 	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/task_center/v1"
 )
@@ -16,6 +17,11 @@ func (Hollow) TaskCenterV1() task_center_v1.Interface {
 // DataCatalogV1 implements Interface.
 func (Hollow) DataCatalogV1() data_catalog_v1.Interface {
 	return &data_catalog_v1.Hollow{}
+}
+
+// DataApplicationServiceV1 implements Interface.
+func (Hollow) DataApplicationServiceV1() data_application_service_v1.Interface {
+	return &data_application_service_v1.Hollow{}
 }
 
 var _ Interface = &Hollow{}
