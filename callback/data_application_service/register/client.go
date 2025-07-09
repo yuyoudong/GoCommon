@@ -1,4 +1,4 @@
-package v1
+package register
 
 import grpc "google.golang.org/grpc"
 

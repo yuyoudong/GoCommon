@@ -4,7 +4,7 @@
 // 	protoc        v6.31.0
 // source: service.proto
 
-package v1
+package register
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -336,7 +336,7 @@ var File_service_proto protoreflect.FileDescriptor
 
 const file_service_proto_rawDesc = "" +
 	"\n" +
-	"\rservice.proto\x12\x1bdata_application_service.v1\"7\n" +
+	"\rservice.proto\x12\bregister\"7\n" +
 	"\x06Result\x12\x1b\n" +
 	"\tsync_flag\x18\x01 \x01(\tR\bsyncFlag\x12\x10\n" +
 	"\x03msg\x18\x02 \x01(\tR\x03msg\"\xfb\x01\n" +
@@ -363,11 +363,11 @@ const file_service_proto_rawDesc = "" +
 	"\x13StatusUpdateRequest\x12\x17\n" +
 	"\apaas_id\x18\x01 \x01(\tR\x06paasId\x12\x15\n" +
 	"\x06svc_id\x18\x02 \x01(\tR\x05svcId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status2\xca\x02\n" +
-	"%DataApplicationServiceCallbackService\x12[\n" +
-	"\x06Create\x12*.data_application_service.v1.CreateRequest\x1a#.data_application_service.v1.Result\"\x00\x12[\n" +
-	"\x06Update\x12*.data_application_service.v1.UpdateRequest\x1a#.data_application_service.v1.Result\"\x00\x12g\n" +
-	"\fStatusUpdate\x120.data_application_service.v1.StatusUpdateRequest\x1a#.data_application_service.v1.Result\"\x00BUZSdevops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1b\x06proto3"
+	"\x06status\x18\x03 \x01(\tR\x06status2\xd8\x01\n" +
+	"%DataApplicationServiceCallbackService\x125\n" +
+	"\x06Create\x12\x17.register.CreateRequest\x1a\x10.register.Result\"\x00\x125\n" +
+	"\x06Update\x12\x17.register.UpdateRequest\x1a\x10.register.Result\"\x00\x12A\n" +
+	"\fStatusUpdate\x12\x1d.register.StatusUpdateRequest\x1a\x10.register.Result\"\x00B`Z^devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/registerb\x06proto3"
 
 var (
 	file_service_proto_rawDescOnce sync.Once
@@ -383,18 +383,18 @@ func file_service_proto_rawDescGZIP() []byte {
 
 var file_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_service_proto_goTypes = []any{
-	(*Result)(nil),              // 0: data_application_service.v1.Result
-	(*CreateRequest)(nil),       // 1: data_application_service.v1.CreateRequest
-	(*UpdateRequest)(nil),       // 2: data_application_service.v1.UpdateRequest
-	(*StatusUpdateRequest)(nil), // 3: data_application_service.v1.StatusUpdateRequest
+	(*Result)(nil),              // 0: register.Result
+	(*CreateRequest)(nil),       // 1: register.CreateRequest
+	(*UpdateRequest)(nil),       // 2: register.UpdateRequest
+	(*StatusUpdateRequest)(nil), // 3: register.StatusUpdateRequest
 }
 var file_service_proto_depIdxs = []int32{
-	1, // 0: data_application_service.v1.DataApplicationServiceCallbackService.Create:input_type -> data_application_service.v1.CreateRequest
-	2, // 1: data_application_service.v1.DataApplicationServiceCallbackService.Update:input_type -> data_application_service.v1.UpdateRequest
-	3, // 2: data_application_service.v1.DataApplicationServiceCallbackService.StatusUpdate:input_type -> data_application_service.v1.StatusUpdateRequest
-	0, // 3: data_application_service.v1.DataApplicationServiceCallbackService.Create:output_type -> data_application_service.v1.Result
-	0, // 4: data_application_service.v1.DataApplicationServiceCallbackService.Update:output_type -> data_application_service.v1.Result
-	0, // 5: data_application_service.v1.DataApplicationServiceCallbackService.StatusUpdate:output_type -> data_application_service.v1.Result
+	1, // 0: register.DataApplicationServiceCallbackService.Create:input_type -> register.CreateRequest
+	2, // 1: register.DataApplicationServiceCallbackService.Update:input_type -> register.UpdateRequest
+	3, // 2: register.DataApplicationServiceCallbackService.StatusUpdate:input_type -> register.StatusUpdateRequest
+	0, // 3: register.DataApplicationServiceCallbackService.Create:output_type -> register.Result
+	0, // 4: register.DataApplicationServiceCallbackService.Update:output_type -> register.Result
+	0, // 5: register.DataApplicationServiceCallbackService.StatusUpdate:output_type -> register.Result
 	3, // [3:6] is the sub-list for method output_type
 	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

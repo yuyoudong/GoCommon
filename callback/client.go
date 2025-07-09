@@ -3,7 +3,7 @@ package callback
 import (
 	"google.golang.org/grpc"
 
-	data_application_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/v1"
+	data_application_service_register "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/register"
 	data_catalog_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_catalog/v1"
 	task_center_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/task_center/v1"
 )
@@ -28,8 +28,8 @@ func (c *Client) DataCatalogV1() data_catalog_v1.Interface {
 }
 
 // DataApplicationServiceV1 implements Interface.
-func (c *Client) DataApplicationServiceV1() data_application_service_v1.Interface {
-	return data_application_service_v1.New(c.conn)
+func (c *Client) DataApplicationServiceV1() data_application_service_register.Interface {
+	return data_application_service_register.New(c.conn)
 }
 
 var _ Interface = &Client{}

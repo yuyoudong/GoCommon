@@ -4,7 +4,7 @@
 // - protoc             v6.31.0
 // source: service.proto
 
-package v1
+package register
 
 import (
 	context "context"
@@ -19,9 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DataApplicationServiceCallbackService_Create_FullMethodName       = "/data_application_service.v1.DataApplicationServiceCallbackService/Create"
-	DataApplicationServiceCallbackService_Update_FullMethodName       = "/data_application_service.v1.DataApplicationServiceCallbackService/Update"
-	DataApplicationServiceCallbackService_StatusUpdate_FullMethodName = "/data_application_service.v1.DataApplicationServiceCallbackService/StatusUpdate"
+	DataApplicationServiceCallbackService_Create_FullMethodName       = "/register.DataApplicationServiceCallbackService/Create"
+	DataApplicationServiceCallbackService_Update_FullMethodName       = "/register.DataApplicationServiceCallbackService/Update"
+	DataApplicationServiceCallbackService_StatusUpdate_FullMethodName = "/register.DataApplicationServiceCallbackService/StatusUpdate"
 )
 
 // DataApplicationServiceCallbackServiceClient is the client API for DataApplicationServiceCallbackService service.
@@ -187,7 +187,7 @@ func _DataApplicationServiceCallbackService_StatusUpdate_Handler(srv interface{}
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var DataApplicationServiceCallbackService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "data_application_service.v1.DataApplicationServiceCallbackService",
+	ServiceName: "register.DataApplicationServiceCallbackService",
 	HandlerType: (*DataApplicationServiceCallbackServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

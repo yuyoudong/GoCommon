@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package data_application_service.v1;
+package register;
 
-option go_package = "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1";
+option go_package = "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/register";
 
 // 服务定义
 service DataApplicationServiceCallbackService {
