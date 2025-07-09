@@ -81,7 +81,7 @@ func (d *DrivenImpl) GetTemplateDetail(ctx context.Context, id string) (*driven.
 	url := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/template/detail?id=" + id
 	res := &driven.TemplateReq{}
 	log.Infof(errorMsg+" url:%s \n ", url)
-	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodGet, url, nil, res)
 	if err != nil {
 		return res, err
 	}
@@ -122,7 +122,7 @@ func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, temp
 		path = path + "?template_id=" + templateID
 	}
 	res := &driven.ComprehensionDetail{}
-	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, path, nil, res)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodGet, path, nil, res)
 	if err != nil {
 		return res, err
 	}

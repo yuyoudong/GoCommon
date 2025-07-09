@@ -11,8 +11,6 @@ import (
 	"strings"
 	"time"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
-
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
 
@@ -194,11 +192,6 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	request.Header.Set("Authorization", token)
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
@@ -242,11 +235,6 @@ func (d *DrivenImpl) GetDataViewFieldByInternal(ctx context.Context, id string) 
 	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	request.Header.Set("Authorization", token)
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
