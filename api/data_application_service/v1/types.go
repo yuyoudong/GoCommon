@@ -30,6 +30,12 @@ type ServiceInfo struct {
 	SubjectDomainId   string     `json:"subject_domain_id" form:"subject_domain_id"`     // 主题域id
 	SubjectDomainName string     `json:"subject_domain_name" form:"subject_domain_name"` // 主题域名称
 	ServiceType       string     `json:"service_type" form:"service_type"`               // 接口类型 service_generate 接口生成 service_register 接口注册
+	// 同步标识(success、fail)
+	SyncFlag string `json:"sync_flag" form:"sync_flag" binding:"omitempty" example:"success"`
+	// 同步消息
+	SyncMsg string `json:"sync_msg" form:"sync_msg" binding:"omitempty" example:"同步消息"`
+	// 同步类型(create、update、status_update)
+	SyncType string `json:"sync_type" form:"sync_type" binding:"omitempty" example:"create"`
 	// Deprecated: use Owners.OwnerID
 	OwnerId string `json:"owner_id"`
 	// Deprecated: use Owners.OwnerName``

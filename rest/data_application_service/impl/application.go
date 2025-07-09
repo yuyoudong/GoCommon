@@ -197,3 +197,72 @@ func (d *DrivenImpl) InternalBatchPublishAndOnline(ctx context.Context, batch *v
 	}
 	return
 }
+
+// InternalGetServicesByIDs 通过接口ID列表获取接口列表
+func (d *DrivenImpl) InternalGetServicesByIDs(ctx context.Context, ids []string) (*driven.ArrayResult[v1.Service], error) {
+	body, err := json.Marshal(map[string][]string{"ids": ids})
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	url := d.baseURL + "/api/data-application-service/internal/v1/batch/services"
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	got, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK("data_application_service.InternalGetServicesByIDs", resp.StatusCode, got)
+	}
+
+	result := &driven.ArrayResult[v1.Service]{}
+	if err := json.Unmarshal(got, &result); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(got)})
+	}
+
+	return result, nil
+}
+
+// InternalSyncServicesToGateway 通过接口ID与网关同步
+func (d *DrivenImpl) InternalSyncServicesToGateway(ctx context.Context, id string) (driven.SyncServicesToGatewayRes, error) {
+	url := d.baseURL + "/api/data-application-service/v1/services/sync/" + id
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, http.NoBody)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	got, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return driven.SyncServicesToGatewayRes{}, base.StatusCodeNotOK("data_application_service.InternalSyncServicesToGateway", resp.StatusCode, got)
+	}
+
+	result := driven.SyncServicesToGatewayRes{}
+	if err := json.Unmarshal(got, &result); err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(got)})
+	}
+
+	return result, nil
+}

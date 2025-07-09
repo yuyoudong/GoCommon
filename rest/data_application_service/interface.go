@@ -2,6 +2,7 @@ package data_application_service
 
 import (
 	"context"
+
 	"github.com/google/uuid"
 
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1"
@@ -20,6 +21,10 @@ type Driven interface {
 	// 批量发布、上线接口服务
 	InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) error
 	GetSubServiceSimple(ctx context.Context, id string) (*SubService, error)
+	// 通过接口ID列表获取接口列表
+	InternalGetServicesByIDs(ctx context.Context, ids []string) (*ArrayResult[v1.Service], error)
+	// 通过接口ID与网关同步
+	InternalSyncServicesToGateway(ctx context.Context, id string) (SyncServicesToGatewayRes, error)
 }
 
 // region QueryDomainServices
@@ -85,3 +90,13 @@ type SubService struct {
 	//  授权范围, 可能是视图ID，可能是行列规则
 	AuthScopeID uuid.UUID `json:"auth_scope_id,omitempty"`
 }
+
+//region SyncServicesToGateway
+
+type SyncServicesToGatewayRes struct {
+	SyncFlag string `json:"sync_flag"`
+	SyncType string `json:"sync_type"`
+	SyncMsg  string `json:"sync_msg"`
+}
+
+//endregion
