@@ -11,7 +11,7 @@ import (
 )
 
 func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty bool) (*driven.ExploreReportResp, error) {
-	urlStr := d.baseURL + "/api/data-view/v1/form-view/explore-report"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report"
 	args := struct {
 		ID         string `query:"id"`
 		ThirdParty bool   `query:"third_party"`
@@ -24,7 +24,7 @@ func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty
 }
 
 func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (*driven.GetBusinessUpdateTimeResp, error) {
-	urlStr := d.baseURL + "/api/data-view/v1/form-view/:id/business-update-time"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/:id/business-update-time"
 	args := struct {
 		ID string `uri:"id"`
 	}{

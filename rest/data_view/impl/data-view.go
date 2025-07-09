@@ -191,7 +191,7 @@ func (d *DrivenImpl) GetDataViewDetails(ctx context.Context, id string) (*driven
 func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewField"
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
 	token, err := util.GetToken(ctx)
@@ -239,7 +239,7 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 func (d *DrivenImpl) GetDataViewFieldByInternal(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewFieldByInternal"
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
 	token, err := util.GetToken(ctx)
@@ -392,7 +392,7 @@ func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceI
 }
 
 func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq) (*driven.GetViewInfoResp, error) {
-	urlStr := d.baseURL + "/api/data-view/v1/form-view/basic"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/basic"
 	params := make([]string, 0, len(req.IDs))
 	for _, v := range req.IDs {
 		params = append(params, "ids="+v)
@@ -412,7 +412,7 @@ func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq
 func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
 	errorMsg := "dataViewDriven GetDataPreview "
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/data-preview", d.baseURL)
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
 	d.httpClient.Timeout = 50 * time.Second
