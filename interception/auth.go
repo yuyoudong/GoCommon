@@ -2,7 +2,6 @@ package interception
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/access_control"
 	"github.com/gin-gonic/gin"
 )
 
@@ -53,12 +52,4 @@ func get(ctx context.Context, key string) (string, error) {
 	}
 
 	return t, nil
-}
-
-func IsCurrentDepartmentScope(ctx context.Context) bool {
-	v := ctx.Value(PermissionScope)
-	if v == nil {
-		return true
-	}
-	return v.(string) == access_control.ScopeCurrentDepartment.String
 }

@@ -107,8 +107,25 @@ type BusinessFormDetail struct {
 }
 
 type BusinessFormAndLabelDetail struct {
-	BusinessFormDetail
-	Labels []*label.LabelResp `json:"labels"` //关联标签列表
+	ID                 string             `json:"id"`                          //业务表ID
+	Name               string             `json:"name"`                        //业务表名称
+	ModelID            string             `json:"business_model_id,omitempty"` //业务模型ID
+	Description        string             `json:"description"`                 //业务表描述
+	DepartmentID       string             `json:"department_id"`               //所属部门ID
+	DepartmentName     string             `json:"department_name"`             //所属部门名称
+	DepartmentPath     string             `json:"department_path"`             //所属部门路径
+	RelatedInfoSystems []base.IDNameResp  `json:"related_info_systems"`        //关联信息系统列表
+	BusinessDomainID   string             `json:"business_domain_id"`          //业务流程ID
+	BusinessDomainName string             `json:"business_domain_name"`        //业务流程名称
+	DomainID           string             `json:"domain_id"`                   //业务域ID
+	DomainName         string             `json:"domain_name"`                 //业务域名称
+	DomainGroupID      string             `json:"domain_group_id"`             //业务域分组ID
+	DomainGroupName    string             `json:"domain_group_name"`           //业务域分组名称
+	UpdateAt           int64              `json:"update_at"`                   //更新时间
+	UpdateBy           string             `json:"update_by"`                   //更新者
+	UpdateByName       string             `json:"update_by_name"`
+	LabelIds           []string           `json:"label_ids"`       //资源标签：数组，标签ID
+	LabelListResp      []*label.LabelResp `json:"label_list_resp"` //关联标签列表
 }
 
 const (

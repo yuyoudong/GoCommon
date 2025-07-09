@@ -116,3 +116,13 @@ func (d *DrivenImpl) WorkOrderTasksInternal() driven.WorkOrderTaskInternalInterf
 		departments:    cc,
 	}
 }
+
+func (d *DrivenImpl) GetDataAggregationTask(ctx context.Context, formNames string) (data *driven.DataAggregationTaskResp, err error) {
+	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/work-order-tasks/data-aggregation?form_names=%s", d.baseURL, formNames)
+	log.Infof("task_center Driven GetDataAggregationTask url:%s \n", urlStr)
+	data, err = base.GET[*driven.DataAggregationTaskResp](ctx, d.httpClient, urlStr, struct{}{})
+	if err != nil {
+		return nil, err
+	}
+	return data, nil
+}
