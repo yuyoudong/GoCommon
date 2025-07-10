@@ -221,6 +221,8 @@ type Apps struct {
 	ID             string   `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                                // 应用ID
 	Name           string   `json:"name" example:"name"`                                                                                              // 应用名称
 	Description    string   `json:"description" example:"description"`                                                                                // 应用描述
+	PassID         string   `json:"pass_id" example:"passid"`                                                                                         // PassID
+	Token          string   `json:"token" example:"token"`                                                                                            // Token
 	AccountName    string   `json:"account_name" example:"account_name"`                                                                              // 账号名称
 	AccountID      string   `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
 	AuthorityScope []string `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
