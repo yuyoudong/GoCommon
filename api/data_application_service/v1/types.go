@@ -34,8 +34,11 @@ type ServiceInfo struct {
 	SyncFlag string `json:"sync_flag" form:"sync_flag" binding:"omitempty" example:"success"`
 	// 同步消息
 	SyncMsg string `json:"sync_msg" form:"sync_msg" binding:"omitempty" example:"同步消息"`
-	// 同步类型(create、update、status_update)
-	SyncType string `json:"sync_type" form:"sync_type" binding:"omitempty" example:"create"`
+	// 更新标识(success、fail)
+	UpdateFlag string `json:"update_flag" form:"update_flag" binding:"omitempty" example:"success"`
+	// 更新消息
+	UpdateMsg string `json:"update_msg" form:"update_msg" binding:"omitempty" example:"更新消息"`
+
 	// Deprecated: use Owners.OwnerID
 	OwnerId string `json:"owner_id"`
 	// Deprecated: use Owners.OwnerName``
