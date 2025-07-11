@@ -3,6 +3,8 @@ package v1
 type Rule struct {
 	// 名称
 	Name string `json:"name,omitempty"`
+	//固定范围的字段，
+	ScopeField []string `json:"scope_field,omitempty"`
 	// 列、字段列表
 	Fields []Field `json:"fields,omitempty"`
 	// 行过滤规则，nil 代表没有过滤规则
@@ -19,7 +21,6 @@ type Field struct {
 	NameEn string `json:"name_en,omitempty"`
 	// 数据类型,由逻辑视图定义。
 	DataType string `json:"data_type,omitempty"`
-	Creator  string `json:"creator,omitempty"`
 }
 
 // 行过滤条件
@@ -45,6 +46,6 @@ type Member struct {
 	// 限定条件
 	Operator string `json:"operator,omitempty"`
 	// 限定比较值
-	Value   string `json:"value,omitempty"`
-	Creator string `json:"creator,omitempty"`
+	Value      string `json:"value,omitempty"`
+	FixedRange bool   `json:"fixed_range,omitempty"`
 }

@@ -6,6 +6,7 @@ import (
 	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -253,6 +254,11 @@ func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *auth
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
 	}
+	token, err := interception.BearerTokenFromContextCompatible(ctx)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", token)
 
 	resp, err := c.client.Do(req)
 	if err != nil {
