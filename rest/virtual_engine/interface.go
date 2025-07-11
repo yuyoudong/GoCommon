@@ -6,6 +6,7 @@ type Driven interface {
 	DatabaseTypeMapping(ctx context.Context, req *DatabaseTypeMappingReq) (*DatabaseTypeMappingResp, error)
 	TableFieldsDetail(ctx context.Context, catalog, schema, table string) ([]DataTableFieldResp, error)
 	DBConnectorConfig(ctx context.Context, connector string) (*ConnectorConfigResp, error)
+	GetPreview(ctx context.Context, req *ViewEntries) (*FetchDataRes, error)
 }
 
 type DatabaseTypeMappingReq struct {
@@ -74,4 +75,22 @@ type ConnectorConfigColumn struct {
 	OlkWriteType  string `json:"olkWriteType"`
 	MinTypeLength int    `json:"minTypeLength"`
 	MaxTypeLength int    `json:"maxTypeLength"`
+}
+
+type ViewEntries struct {
+	CatalogName string `json:"catalogName"`
+	ViewName    string `json:"viewName"`
+	Schema      string `json:"schema"`
+	Limit       int    `json:"limit"`
+	UserId      string `json:"user_id"`
+}
+
+type FetchDataRes struct {
+	TotalCount int       `json:"total_count"`
+	Columns    []*Column `json:"columns"`
+	Data       [][]any   `json:"data"`
+}
+type Column struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
 }

@@ -2,8 +2,15 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest"
+	"fmt"
+	jsoniter "github.com/json-iterator/go"
+	"go.uber.org/zap"
+	"io"
 	"net/http"
 	"strings"
 )
@@ -70,4 +77,54 @@ func (d DrivenImpl) DBConnectorConfig(ctx context.Context, connector string) (*v
 		return nil, err
 	}
 	return &resp, err
+}
+
+func (v *DrivenImpl) GetPreview(ctx context.Context, req *virtual_engine.ViewEntries) (*virtual_engine.FetchDataRes, error) {
+	drivenMsg := "DrivenVirtualizationEngine GetPreview "
+	log.Infof(drivenMsg+"%+v", *req)
+	urlStr := fmt.Sprintf("%s/api/virtual_engine_service/v1/preview/%s/%s/%s?limit=%d&user_id=%s", v.baseURL, req.CatalogName, req.Schema, req.ViewName, req.Limit, req.UserId)
+
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+	if err != nil {
+		log.WithContext(ctx).Error(drivenMsg+"http.NewRequest error", zap.Error(err))
+		return nil, err
+	}
+	request.Header.Add("X-Presto-User", "admin")
+
+	resp, err := v.httpClient.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Error(drivenMsg+"client.Do error", zap.Error(err))
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(drivenMsg+" io.ReadAll error", zap.Error(err))
+		return nil, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		res := &virtual_engine.FetchDataRes{}
+		if err = jsoniter.Unmarshal(body, &res); err != nil {
+			log.WithContext(ctx).Error(drivenMsg+" jsoniter.Unmarshal error", zap.Error(err))
+			return nil, err
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			return nil, Unmarshal(ctx, body, drivenMsg)
+		} else {
+			log.WithContext(ctx).Error(drivenMsg+"http status error", zap.String("status", resp.Status), zap.String("body", string(body)))
+			return nil, err
+		}
+	}
+}
+func Unmarshal(ctx context.Context, body []byte, drivenMsg string) error {
+	var res rest.HttpError
+	if err := jsoniter.Unmarshal(body, &res); err != nil {
+		log.WithContext(ctx).Error(drivenMsg+" jsoniter.Unmarshal error", zap.Error(err))
+		return err
+	}
+	log.WithContext(ctx).Errorf("%+v", res)
+	return errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 }
