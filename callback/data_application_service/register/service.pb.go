@@ -363,8 +363,8 @@ const file_service_proto_rawDesc = "" +
 	"\x13StatusUpdateRequest\x12\x17\n" +
 	"\apaas_id\x18\x01 \x01(\tR\x06paasId\x12\x15\n" +
 	"\x06svc_id\x18\x02 \x01(\tR\x05svcId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status2\xd8\x01\n" +
-	"%DataApplicationServiceCallbackService\x125\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status2\xbe\x01\n" +
+	"\vUserService\x125\n" +
 	"\x06Create\x12\x17.register.CreateRequest\x1a\x10.register.Result\"\x00\x125\n" +
 	"\x06Update\x12\x17.register.UpdateRequest\x1a\x10.register.Result\"\x00\x12A\n" +
 	"\fStatusUpdate\x12\x1d.register.StatusUpdateRequest\x1a\x10.register.Result\"\x00B`Z^devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/registerb\x06proto3"
@@ -389,12 +389,12 @@ var file_service_proto_goTypes = []any{
 	(*StatusUpdateRequest)(nil), // 3: register.StatusUpdateRequest
 }
 var file_service_proto_depIdxs = []int32{
-	1, // 0: register.DataApplicationServiceCallbackService.Create:input_type -> register.CreateRequest
-	2, // 1: register.DataApplicationServiceCallbackService.Update:input_type -> register.UpdateRequest
-	3, // 2: register.DataApplicationServiceCallbackService.StatusUpdate:input_type -> register.StatusUpdateRequest
-	0, // 3: register.DataApplicationServiceCallbackService.Create:output_type -> register.Result
-	0, // 4: register.DataApplicationServiceCallbackService.Update:output_type -> register.Result
-	0, // 5: register.DataApplicationServiceCallbackService.StatusUpdate:output_type -> register.Result
+	1, // 0: register.UserService.Create:input_type -> register.CreateRequest
+	2, // 1: register.UserService.Update:input_type -> register.UpdateRequest
+	3, // 2: register.UserService.StatusUpdate:input_type -> register.StatusUpdateRequest
+	0, // 3: register.UserService.Create:output_type -> register.Result
+	0, // 4: register.UserService.Update:output_type -> register.Result
+	0, // 5: register.UserService.StatusUpdate:output_type -> register.Result
 	3, // [3:6] is the sub-list for method output_type
 	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

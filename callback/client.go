@@ -27,8 +27,8 @@ func (c *Client) DataCatalogV1() data_catalog_v1.Interface {
 	return data_catalog_v1.New(c.conn)
 }
 
-// DataApplicationServiceV1 implements Interface.
-func (c *Client) DataApplicationServiceV1() data_application_service_register.Interface {
+// UserServiceV1 implements Interface.
+func (c *Client) UserServiceV1() data_application_service_register.Interface {
 	return data_application_service_register.New(c.conn)
 }
 

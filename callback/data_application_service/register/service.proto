@@ -5,7 +5,7 @@ package register;
 option go_package = "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/callback/data_application_service/register";
 
 // 服务定义
-service DataApplicationServiceCallbackService {
+service UserService {
   // 服务创建接口
   rpc Create(CreateRequest) returns (Result){};
   // 服务修改接口

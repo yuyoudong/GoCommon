@@ -9,5 +9,5 @@ import (
 type Interface interface {
 	TaskCenterV1() grpc_task_center_v1.Interface
 	DataCatalogV1() grpc_data_catalog_v1.Interface
-	DataApplicationServiceV1() grpc_data_application_service_register.Interface
+	UserServiceV1() grpc_data_application_service_register.Interface
 }

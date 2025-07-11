@@ -8,9 +8,9 @@ type Client struct {
 
 func New(conn grpc.ClientConnInterface) *Client { return &Client{conn: conn} }
 
-// DataApplicationService implements Interface.
-func (c *Client) DataApplicationService() DataApplicationServiceCallbackServiceClient {
-	return NewDataApplicationServiceCallbackServiceClient(c.conn)
+// UserService implements Interface.
+func (c *Client) UserService() UserServiceClient {
+	return NewUserServiceClient(c.conn)
 }
 
 var _ Interface = &Client{}

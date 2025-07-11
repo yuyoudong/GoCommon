@@ -19,8 +19,8 @@ func (Hollow) DataCatalogV1() data_catalog_v1.Interface {
 	return &data_catalog_v1.Hollow{}
 }
 
-// DataApplicationServiceV1 implements Interface.
-func (Hollow) DataApplicationServiceV1() data_application_service_register.Interface {
+// UserServiceV1 implements Interface.
+func (Hollow) UserServiceV1() data_application_service_register.Interface {
 	return &data_application_service_register.Hollow{}
 }
 
