@@ -4,8 +4,6 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/google/uuid"
-
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util/ptr"
 )
@@ -22,7 +20,7 @@ type Notification struct {
 // NotificationSpec 代表消息通知的内容
 type NotificationSpec struct {
 	// 收件人 ID
-	RecipientID uuid.UUID `json:"recipient_id,omitempty"`
+	RecipientID string `json:"recipient_id,omitempty"`
 	// 用户收到这个消息通知的理由，例如：数据质量工单告警
 	Reason Reason `json:"reason,omitempty"`
 	// 工单的 ID，通知的理由是数据质量工单告警时有值
