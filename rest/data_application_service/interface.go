@@ -94,9 +94,8 @@ type SubService struct {
 //region SyncServicesToGateway
 
 type SyncServicesToGatewayRes struct {
-	SyncFlag string `json:"sync_flag"`
-	SyncType string `json:"sync_type"`
-	SyncMsg  string `json:"sync_msg"`
+	Result string `json:"result"`
+	Msg    string `json:"msg"`
 }
 
 //endregion
