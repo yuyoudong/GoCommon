@@ -237,7 +237,7 @@ func (d *DrivenImpl) InternalGetServicesByIDs(ctx context.Context, ids []string)
 
 // InternalSyncServicesToGateway 通过接口ID与网关同步
 func (d *DrivenImpl) InternalSyncServicesToGateway(ctx context.Context, id string) (driven.SyncServicesToGatewayRes, error) {
-	url := d.baseURL + "api/data-application-service/internal/v1/services/sync/" + id
+	url := d.baseURL + "/api/data-application-service/internal/v1/services/sync/" + id
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, http.NoBody)
 	if err != nil {
