@@ -218,19 +218,25 @@ type Role struct {
 
 // region 应用授权信息
 type Apps struct {
-	ID             string   `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                                // 应用ID
-	Name           string   `json:"name" example:"name"`                                                                                              // 应用名称
-	Description    string   `json:"description" example:"description"`                                                                                // 应用描述
-	PassID         string   `json:"pass_id" example:"passid"`                                                                                         // PassID
-	Token          string   `json:"token" example:"token"`                                                                                            // Token
-	AccountName    string   `json:"account_name" example:"account_name"`                                                                              // 账号名称
-	AccountID      string   `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
-	AuthorityScope []string `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
-	CreatedAt      int64    `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
-	CreatedName    string   `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
-	UpdatedAt      int64    `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
-	UpdatedName    string   `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
+	ID             string    `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"` // 应用ID
+	Name           string    `json:"name" example:"name"`                               // 应用名称
+	Description    string    `json:"description" example:"description"`                 // 应用描述
+	PassID         string    `json:"pass_id" example:"passid"`                          // PassID
+	Token          string    `json:"token" example:"token"`                             // Token
+	IpAddrs        []*IpAddr `json:"ip_addr"`
+	AccountName    string    `json:"account_name" example:"account_name"`                                                                              // 账号名称
+	AccountID      string    `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
+	AuthorityScope []string  `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
+	CreatedAt      int64     `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
+	CreatedName    string    `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
+	UpdatedAt      int64     `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
+	UpdatedName    string    `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
 
+}
+
+type IpAddr struct {
+	IP   string `json:"ip"`
+	Port int    `json:"port"`
 }
 
 // endregion
