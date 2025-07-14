@@ -38,6 +38,10 @@ type ServiceInfo struct {
 	UpdateFlag string `json:"update_flag" form:"update_flag" binding:"omitempty" example:"success"`
 	// 更新消息
 	UpdateMsg string `json:"update_msg" form:"update_msg" binding:"omitempty" example:"更新消息"`
+	// 授权id
+	PaasID string `json:"paas_id" form:"paas_id" binding:"omitempty" example:"授权id"`
+	// 网关路径前缀
+	PrePath string `json:"pre_path" form:"pre_path" binding:"omitempty" example:"网关路径前缀"`
 
 	// Deprecated: use Owners.OwnerID
 	OwnerId string `json:"owner_id"`
