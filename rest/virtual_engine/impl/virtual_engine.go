@@ -2,11 +2,9 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest"
 	"fmt"
 	jsoniter "github.com/json-iterator/go"
 	"go.uber.org/zap"
@@ -112,19 +110,10 @@ func (v *DrivenImpl) GetPreview(ctx context.Context, req *virtual_engine.ViewEnt
 		return res, nil
 	} else {
 		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
-			return nil, Unmarshal(ctx, body, drivenMsg)
+			return nil, base.Unmarshal(ctx, body, drivenMsg)
 		} else {
 			log.WithContext(ctx).Error(drivenMsg+"http status error", zap.String("status", resp.Status), zap.String("body", string(body)))
 			return nil, err
 		}
 	}
-}
-func Unmarshal(ctx context.Context, body []byte, drivenMsg string) error {
-	var res rest.HttpError
-	if err := jsoniter.Unmarshal(body, &res); err != nil {
-		log.WithContext(ctx).Error(drivenMsg+" jsoniter.Unmarshal error", zap.Error(err))
-		return err
-	}
-	log.WithContext(ctx).Errorf("%+v", res)
-	return errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 }
