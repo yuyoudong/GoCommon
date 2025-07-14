@@ -9,6 +9,8 @@ type Rule struct {
 	Fields []Field `json:"fields,omitempty"`
 	// 行过滤规则，nil 代表没有过滤规则
 	RowFilters *RowFilters `json:"row_filters,omitempty"`
+	// 固定的行过滤规则
+	FixedRowFilters *RowFilters `json:"fixed_row_filters,omitempty"`
 }
 
 // 列、字段
@@ -46,6 +48,5 @@ type Member struct {
 	// 限定条件
 	Operator string `json:"operator,omitempty"`
 	// 限定比较值
-	Value      string `json:"value,omitempty"`
-	FixedRange bool   `json:"fixed_range,omitempty"`
+	Value string `json:"value,omitempty"`
 }
