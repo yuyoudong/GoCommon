@@ -23,6 +23,7 @@ type Driven interface {
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
+	GetSampleData(ctx context.Context, id string) (*FetchDataRes, error)
 	FormViewExplore
 	InternalFormView
 }
