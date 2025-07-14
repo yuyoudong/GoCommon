@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -458,10 +459,10 @@ func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFi
 	return resp, err
 }
 
-func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*driven.FetchDataRes, error) {
+func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error) {
 	errorMsg := "dataViewDriven GetSampleData"
 	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/synthetic-data", d.baseURL, id)
 	log.Infof(errorMsg+" url:%s \n ", urlStr)
-	resp, err := base.GET[*driven.FetchDataRes](ctx, d.httpClient, urlStr, nil)
+	resp, err := base.GET[*virtual_engine.FetchDataRes](ctx, d.httpClient, urlStr, nil)
 	return resp, err
 }
