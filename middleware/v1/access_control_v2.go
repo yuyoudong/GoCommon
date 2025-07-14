@@ -45,7 +45,7 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 		resp, err := m.authServiceInternalClient.PermissionCheck(c, authReq)
 		if err != nil {
 			//没有加的也允许通过
-			if strings.Contains(err.Error(), "record not found") {
+			if strings.Contains(err.Error(), "ResourceNotFoundErr") {
 				c.Next()
 				return
 			}

@@ -13,8 +13,8 @@ service NotificationService {
 
 // 消息通知
 message Notification {
-  // 收件人 ID
-  string recipientID = 1;
+  // 收件人手机号
+  string phoneNumber = 1;
   // 通知的内容
   string message = 2;
 }

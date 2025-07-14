@@ -3,6 +3,7 @@ package data_view
 import (
 	"bytes"
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"encoding/json"
 	"io"
 )
@@ -23,6 +24,7 @@ type Driven interface {
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
+	GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error)
 	FormViewExplore
 	InternalFormView
 }

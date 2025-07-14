@@ -33,7 +33,7 @@ func NewDrivenImpl(httpClient *http.Client) driven.Driven {
 
 // Service implements data_application_service.Driven.
 func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error) {
-	url := fmt.Sprintf("%s/api/data-application-service/v1/services/%s", d.baseURL, id)
+	url := fmt.Sprintf("%s/api/internal/data-application-service/v1/services/%s", d.baseURL, id)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
 	if err != nil {
@@ -65,7 +65,7 @@ func (d *DrivenImpl) Service(ctx context.Context, id string) (*v1.Service, error
 	return result, nil
 }
 
-func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
+func (d *DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOperator bool, id ...string) (*driven.QueryDomainServicesResp, error) {
 	path := "/api/data-application-service/internal/v1/stats/subject-relation-count"
 	args := driven.QueryDomainServicesArgs{
 		Flag:       flag,
@@ -81,7 +81,7 @@ func (d DrivenImpl) QueryDomainServices(ctx context.Context, flag string, isOper
 	return &resp, err
 }
 
-func (d DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
+func (d *DrivenImpl) QueryDomainApplicationServiceCountMap(ctx context.Context, flag string, isOperator bool, id ...string) (map[string]int64, error) {
 	result := make(map[string]int64)
 	resp, err := d.QueryDomainServices(ctx, flag, isOperator, id...)
 	if err != nil {
@@ -196,4 +196,73 @@ func (d *DrivenImpl) InternalBatchPublishAndOnline(ctx context.Context, batch *v
 		err = base.StatusCodeNotOK("data_application_service.InternalBatchPublishAndOnline", resp.StatusCode, got)
 	}
 	return
+}
+
+// InternalGetServicesByIDs 通过接口ID列表获取接口列表
+func (d *DrivenImpl) InternalGetServicesByIDs(ctx context.Context, ids []string) (*driven.ArrayResult[v1.Service], error) {
+	body, err := json.Marshal(map[string][]string{"ids": ids})
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	url := d.baseURL + "/api/data-application-service/internal/v1/batch/services"
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	got, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, base.StatusCodeNotOK("data_application_service.InternalGetServicesByIDs", resp.StatusCode, got)
+	}
+
+	result := &driven.ArrayResult[v1.Service]{}
+	if err := json.Unmarshal(got, &result); err != nil {
+		return nil, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(got)})
+	}
+
+	return result, nil
+}
+
+// InternalSyncServicesToGateway 通过接口ID与网关同步
+func (d *DrivenImpl) InternalSyncServicesToGateway(ctx context.Context, id string) (driven.SyncServicesToGatewayRes, error) {
+	url := d.baseURL + "/api/data-application-service/internal/v1/services/sync/" + id
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, http.NoBody)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	defer resp.Body.Close()
+
+	got, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		return driven.SyncServicesToGatewayRes{}, base.StatusCodeNotOK("data_application_service.InternalSyncServicesToGateway", resp.StatusCode, got)
+	}
+
+	result := driven.SyncServicesToGatewayRes{}
+	if err := json.Unmarshal(got, &result); err != nil {
+		return driven.SyncServicesToGatewayRes{}, errorcode.Detail(errorcode.UnmarshalResponseError, map[string]any{"statusCode": resp.StatusCode, "body": json.RawMessage(got)})
+	}
+
+	return result, nil
 }

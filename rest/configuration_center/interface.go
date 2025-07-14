@@ -34,6 +34,7 @@ type ApplicationService interface {
 type AccessControlService interface {
 	HasAccessPermission(ctx context.Context, uid string, accessType access_control.AccessType, resource access_control.Resource) (bool, error)
 	GetProcessBindByAuditType(ctx context.Context, auditType *GetProcessBindByAuditTypeReq) (res *GetProcessBindByAuditTypeRes, err error)
+	GetProcessBindByResourceId(ctx context.Context, id string) (res *GetProcessBindByAuditTypeRes, err error)
 	DeleteProcessBindByAuditType(ctx context.Context, auditType *DeleteProcessBindByAuditTypeReq) (err error)
 	HasAppsAccessPermission(ctx context.Context, uid string, resource string) (bool, error)
 }

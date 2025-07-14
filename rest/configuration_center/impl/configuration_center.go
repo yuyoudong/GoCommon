@@ -579,6 +579,43 @@ func (c *ConfigurationCenterDriven) GetProcessBindByAuditType(ctx context.Contex
 
 }
 
+func (c *ConfigurationCenterDriven) GetProcessBindByResourceId(ctx context.Context, id string) (res *configuration_center.GetProcessBindByAuditTypeRes, err error) {
+	errorMsg := "DrivenConfigurationCenter GetProcessBindByResourceId "
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/audit_policy/resource/%s/audit-process", c.baseURL, id)
+
+	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, id)
+
+	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodGet, urlStr, c.client, nil)
+	if err != nil {
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
+	}
+
+	if statusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, base.StatusCodeNotOK(errorMsg, statusCode, body).Error())
+	}
+	res = &configuration_center.GetProcessBindByAuditTypeRes{}
+	if err = jsoniter.Unmarshal(body, &res); err != nil {
+		log.Error(errorMsg+" json.Unmarshal error", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.GetProcessBindByAuditTypeError, err.Error())
+	}
+	// 封装查绑定表后，调用workflow校验process_key的合法性
+	if res.ProcDefKey != "" {
+		// 若该类型未绑定审核流程，则不用校验
+		processDefinition, err := c.workflow.GetAuditProcessDefinition(ctx, res.ProcDefKey)
+		if err != nil {
+			return nil, err
+		}
+		if processDefinition == nil || processDefinition.Key != res.ProcDefKey || processDefinition.Type != res.AuditType || processDefinition.Effectivity > 0 {
+			log.Error(errorMsg+" workflow GetAuditProcessDefinition error", zap.String("processDefinition.Key", processDefinition.Key), zap.String("res.ProcDefKey", res.ProcDefKey))
+			return nil, errorcode.Desc(errorcode.AuditProcessNotExist)
+		}
+	}
+
+	return res, nil
+
+}
+
 func (c *ConfigurationCenterDriven) DeleteProcessBindByAuditType(ctx context.Context, auditType *configuration_center.DeleteProcessBindByAuditTypeReq) (err error) {
 	errorMsg := "DrivenConfigurationCenter GetProcessBindByAuditType "
 

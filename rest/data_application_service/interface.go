@@ -3,6 +3,8 @@ package data_application_service
 import (
 	"context"
 
+	"github.com/google/uuid"
+
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/data_application_service/v1"
 )
 
@@ -18,6 +20,11 @@ type Driven interface {
 	InternalGetServiceDetail(ctx context.Context, id string) (*v1.Service, error)
 	// 批量发布、上线接口服务
 	InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) error
+	GetSubServiceSimple(ctx context.Context, id string) (*SubService, error)
+	// 通过接口ID列表获取接口列表
+	InternalGetServicesByIDs(ctx context.Context, ids []string) (*ArrayResult[v1.Service], error)
+	// 通过接口ID与网关同步
+	InternalSyncServicesToGateway(ctx context.Context, id string) (SyncServicesToGatewayRes, error)
 }
 
 // region QueryDomainServices
@@ -68,6 +75,27 @@ type ServicesGetByDataViewId struct {
 	ServiceID   string `json:"service_id"`   // 接口ID
 	ServiceCode string `json:"service_code"` // 接口编码
 	ServiceName string `json:"service_name"` // 接口名称
+}
+
+//endregion
+
+// SubService 子视图
+type SubService struct {
+	// ID
+	ID uuid.UUID `json:"id,omitempty" path:"id"`
+	// 名称
+	Name string `json:"name,omitempty"`
+	// 子视图所属逻辑视图的 ID
+	ServiceID uuid.UUID `json:"service_id,omitempty"`
+	//  授权范围, 可能是视图ID，可能是行列规则
+	AuthScopeID uuid.UUID `json:"auth_scope_id,omitempty"`
+}
+
+//region SyncServicesToGateway
+
+type SyncServicesToGatewayRes struct {
+	Result string `json:"result"`
+	Msg    string `json:"msg"`
 }
 
 //endregion

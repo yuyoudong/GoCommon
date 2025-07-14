@@ -2,7 +2,6 @@ package interception
 
 import (
 	"context"
-
 	"github.com/gin-gonic/gin"
 )
 
@@ -22,7 +21,7 @@ func SetGinContextWithUser(c *gin.Context, u *User) {
 	c.Set(contextKeyUser, u)
 }
 
-// 从 Context 获取 User。User 可能是应用或用户。
+// UserFromGinContext 从 Context 获取 User。User 可能是应用或用户。
 func UserFromGinContext(c *gin.Context) (*User, error) {
 	v, exists := c.Get(contextKeyUser)
 	if !exists {
@@ -37,7 +36,7 @@ func UserFromGinContext(c *gin.Context) (*User, error) {
 	return u, nil
 }
 
-// 从 Context 获取 UserID。UserID 可能是应用 ID 或用户 ID。
+// UserIDFromGinContext 从 Context 获取 UserID。UserID 可能是应用 ID 或用户 ID。
 func UserIDFromGinContext(c *gin.Context) (string, error) {
 	v, exists := c.Get(contextKeyUser)
 	if !exists {

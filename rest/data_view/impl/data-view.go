@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -456,4 +457,43 @@ func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFi
 	log.Infof(errorMsg+" url:%s \n ", urlStr)
 	resp, err := base.GET[*driven.GetFieldsRes](ctx, d.httpClient, urlStr, args)
 	return resp, err
+}
+
+func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error) {
+	errorMsg := "dataViewDriven GetSampleData"
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/synthetic-data", d.baseURL, id)
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"http.NewRequest error", zap.Error(err))
+		return nil, err
+	}
+	resp, err := d.httpClient.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+" io.ReadAll error", zap.Error(err))
+		return nil, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		res := &virtual_engine.FetchDataRes{}
+		if err = jsoniter.Unmarshal(body, &res); err != nil {
+			log.WithContext(ctx).Error(errorMsg+" jsoniter.Unmarshal error", zap.Error(err))
+			return nil, err
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			return nil, base.Unmarshal(ctx, body, errorMsg)
+		} else {
+			log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status), zap.String("body", string(body)))
+			return nil, err
+		}
+	}
 }
