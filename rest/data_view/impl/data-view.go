@@ -458,9 +458,9 @@ func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFi
 	return resp, err
 }
 
-func (d *DrivenImpl) GetSampleData(ctx context.Context, id string) (*driven.FetchDataRes, error) {
+func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*driven.FetchDataRes, error) {
 	errorMsg := "dataViewDriven GetSampleData"
-	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/sample-data", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/synthetic-data", d.baseURL, id)
 	log.Infof(errorMsg+" url:%s \n ", urlStr)
 	resp, err := base.GET[*driven.FetchDataRes](ctx, d.httpClient, urlStr, nil)
 	return resp, err
