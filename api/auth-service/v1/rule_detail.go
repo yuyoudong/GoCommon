@@ -4,7 +4,7 @@ type Rule struct {
 	// 名称
 	Name string `json:"name,omitempty"`
 	//固定范围的字段，
-	ScopeField []string `json:"scope_field,omitempty"`
+	ScopeFields []string `json:"scope_fields,omitempty"`
 	// 列、字段列表
 	Fields []Field `json:"fields,omitempty"`
 	// 行过滤规则，nil 代表没有过滤规则
