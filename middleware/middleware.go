@@ -27,6 +27,8 @@ type Middleware interface {
 	AuditLogger() gin.HandlerFunc
 	// 根据候选角色身份校验用户权限，exclude为true时用户拥有候选列表以外身份时才有权限
 	PermissionControl(roleIDs []string, exclude bool) gin.HandlerFunc
+	//内部接口自动注册Token透传中间件
+	TokenPassThrough() gin.HandlerFunc
 }
 
 type User struct {
