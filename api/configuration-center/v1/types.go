@@ -362,6 +362,8 @@ type FrontEndProcessorItem struct {
 	Address string `gorm:"column:department_address" json:"department_address"`
 	// 部门编号
 	DepartmentID string `json:"department_id"`
+	// 创建人
+	CreatorId string `json:"creator_id"`
 	// 所属单位
 	DepartmentName string `gorm:"-" json:"department_name"`
 	// 操作系统类型
