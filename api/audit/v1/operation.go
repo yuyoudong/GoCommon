@@ -77,11 +77,11 @@ const (
 	OperationUpdateBusinessDomain Operation = "update_business_domain"
 	// 删除业务域
 	OperationDeleteBusinessDomain Operation = "delete_business_domain"
-	// 创建业务流程
+	// 创建主干业务
 	OperationCreateBusinessProcess Operation = "create_business_process"
-	// 编辑业务流程
+	// 编辑主干业务
 	OperationUpdateBusinessProcess Operation = "update_business_process"
-	// 删除业务流程
+	// 删除主干业务
 	OperationDeleteBusinessProcess Operation = "delete_business_process"
 	// 创建业务模型
 	OperationCreateBusinessModel Operation = "create_business_model"
@@ -273,12 +273,12 @@ const (
 	OperationSimplifiedChineseNameUpdateBusinessDomain string = "修改业务域"
 	// 删除业务域
 	OperationSimplifiedChineseNameDeleteBusinessDomain string = "删除业务域"
-	// 创建业务流程
-	OperationSimplifiedChineseNameCreateBusinessProcess string = "新建业务流程"
-	// 编辑业务流程
-	OperationSimplifiedChineseNameUpdateBusinessProcess string = "修改业务流程"
-	// 删除业务流程
-	OperationSimplifiedChineseNameDeleteBusinessProcess string = "删除业务流程"
+	// 创建主干业务
+	OperationSimplifiedChineseNameCreateBusinessProcess string = "新建主干业务"
+	// 编辑主干业务
+	OperationSimplifiedChineseNameUpdateBusinessProcess string = "修改主干业务"
+	// 删除主干业务
+	OperationSimplifiedChineseNameDeleteBusinessProcess string = "删除主干业务"
 	// 创建业务模型
 	OperationSimplifiedChineseNameCreateBusinessModel string = "新建业务模型"
 	// 编辑业务模型
@@ -467,11 +467,11 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationUpdateBusinessDomain: OperationSimplifiedChineseNameUpdateBusinessDomain,
 	// 删除业务域
 	OperationDeleteBusinessDomain: OperationSimplifiedChineseNameDeleteBusinessDomain,
-	// 创建业务流程
+	// 创建主干业务
 	OperationCreateBusinessProcess: OperationSimplifiedChineseNameCreateBusinessProcess,
-	// 编辑业务流程
+	// 编辑主干业务
 	OperationUpdateBusinessProcess: OperationSimplifiedChineseNameUpdateBusinessProcess,
-	// 删除业务流程
+	// 删除主干业务
 	OperationDeleteBusinessProcess: OperationSimplifiedChineseNameDeleteBusinessProcess,
 	// 创建业务模型
 	OperationCreateBusinessModel: OperationSimplifiedChineseNameCreateBusinessModel,
@@ -687,11 +687,11 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationUpdateBusinessDomain, auditType: AuditTypeManagement},
 	// 删除业务域
 	{operation: OperationDeleteBusinessDomain, auditType: AuditTypeManagement},
-	// 创建业务流程
+	// 创建主干业务
 	{operation: OperationCreateBusinessProcess, auditType: AuditTypeManagement},
-	// 编辑业务流程
+	// 编辑主干业务
 	{operation: OperationUpdateBusinessProcess, auditType: AuditTypeManagement},
-	// 删除业务流程
+	// 删除主干业务
 	{operation: OperationDeleteBusinessProcess, auditType: AuditTypeManagement},
 	// 创建业务模型
 	{operation: OperationCreateBusinessModel, auditType: AuditTypeManagement},
