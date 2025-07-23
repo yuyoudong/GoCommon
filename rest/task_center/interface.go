@@ -160,8 +160,9 @@ type DataQualityAudit struct {
 }
 
 type DataFusion struct {
-	DataFusionStatus     string                  `json:"data_fusion_status"`      // 数据融合任务状态
-	DataFusionSourceForm []*DataFusionSourceForm `json:"data_fusion_source_form"` // 融合任务来源表信息
+	DataFusionStatus      string                  `json:"data_fusion_status"`       // 数据融合任务状态
+	DataFusionSourceForm  []*DataFusionSourceForm `json:"data_fusion_source_form"`  // 融合任务来源表信息
+	DataFusionSourceField []string                `json:"data_fusion_source_field"` // 融合任务来源字段信息
 }
 
 type DataFusionSourceForm struct {
