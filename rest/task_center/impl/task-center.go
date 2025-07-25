@@ -44,7 +44,7 @@ func (d *DrivenImpl) GetWorkOrderList(ctx context.Context, req *driven.GetWorkOr
 	errorMsg := "task_center GetWorkOrderList "
 	urlStr := fmt.Sprintf("%s/api/internal/task-center/v1/work-order/list", d.baseURL)
 	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s", errorMsg, urlStr)
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, d.httpClient, req)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetWorkOrderListError, err.Error())
 	}
