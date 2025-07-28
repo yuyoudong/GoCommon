@@ -150,8 +150,8 @@ func (c *ConfigurationCenterDriven) GetBaseUserByIds(ctx context.Context, ids []
 	base, err := url.Parse(c.baseURL)
 	if err != nil {
 		span.RecordError(err)
-		log.Error("parse configuration-center QueryBaseUserByIds url fail", zap.Error(err), zap.String("baseURL", c.baseURL))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center QueryBaseUserByIds url fail"))
+		log.Error("parse configuration-center GetBaseUserByIds url fail", zap.Error(err), zap.String("baseURL", c.baseURL))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center GetBaseUserByIds url fail"))
 	}
 	base.Path = path.Join(base.Path, "api/internal/configuration-center/v1/users/batchByIds", strings.Join(ids, ","))
 
