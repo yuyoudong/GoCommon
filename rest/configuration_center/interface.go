@@ -26,7 +26,7 @@ type Driven interface {
 type ApplicationService interface {
 	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
 	GetApplication(ctx context.Context, id string) (*Apps, error)                        // 获取应用
-	GetApplicationInternal(ctx context.Context, id string) (*Apps, error)          // 根据应用名称获取应用
+	GetApplicationInternal(ctx context.Context, id string) (*Apps, error)                // 根据应用名称获取应用
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error) //获取应用列表，指定应用开发者
 	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
 	// GetAppsByAccountIDs(ctx context.Context, ids []string) ([]*Apps, error)
@@ -50,6 +50,7 @@ type DataSourceService interface {
 type UserAndRoleService interface {
 	GetUser(ctx context.Context, id string, opts GetUserOptions) (*User, error)
 	GetUsers(ctx context.Context, ids []string) ([]*User, error)
+	QueryBaseUserByIds(ctx context.Context, ids []string) ([]*UserBase, error)
 	//UsersRoles 返回当前用户拥有的角色列表
 	UsersRoles(ctx context.Context) ([]Role, error)
 	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)

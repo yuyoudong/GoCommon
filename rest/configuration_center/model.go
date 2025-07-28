@@ -310,6 +310,14 @@ type User struct {
 	ParentDeps []DepartmentPath `json:"parent_deps,omitempty"`
 }
 
+// User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。
+type UserBase struct {
+	// 用户 ID
+	ID string `json:"id,omitempty"`
+	// 用户显示名
+	Name string `json:"name,omitempty"`
+}
+
 // DepartmentPath 定义用户部门的层级结构，由高到低。
 type DepartmentPath []Department
 
