@@ -33,6 +33,10 @@ type ConfigurationCenterDriven struct {
 	workflow workflow.WorkflowDriven
 }
 
+func (c *ConfigurationCenterDriven) QueryBaseUserByIds(ctx context.Context, ids []string) ([]*configuration_center.UserBase, error) {
+	return make([]*configuration_center.UserBase, 0), nil
+}
+
 func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
 		client:   client,
