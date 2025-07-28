@@ -27,6 +27,7 @@ type Driven interface {
 	GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error)
 	FormViewExplore
 	InternalFormView
+	GetTableCount(ctx context.Context, departmentID string) (int64, error)
 }
 
 // FormViewExplore 原数据视图探查相关
