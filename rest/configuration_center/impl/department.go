@@ -184,3 +184,31 @@ func (c *ConfigurationCenterDriven) GetDepartAndSubDepartIds(ctx context.Context
 	}
 	return subDepartmentIDs, nil
 }
+
+func (c *ConfigurationCenterDriven) GetDepartmentsByIds(ctx context.Context, ids []string) ([]*configuration_center.DepartmentObject, error) {
+
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/objects/departments/batchByIds", c.baseURL, strings.Join(ids, ","))
+	request, _ := http.NewRequest("GET", urlStr, nil)
+	resp, err := c.client.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Errorf("GetDepartments GetDepartmentsByIds client.Do error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	defer func() {
+		_ = resp.Body.Close()
+	}()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Errorf("DrivenConfigurationCenter GetDepartmentsByIds io.ReadAll error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	var depts configuration_center.DepartmentsResp
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
+	}
+	if err = json.Unmarshal(body, &depts); err != nil {
+		log.WithContext(ctx).Errorf("DrivenConfigurationCenter GetDepartmentsByIds json.Unmarshal error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	return depts.Entries, nil
+}

@@ -364,6 +364,10 @@ type DepartmentObject struct {
 	ThirdDeptId      string `json:"third_dept_id"` //第三方部门ID
 }
 
+type DepartmentsResp struct {
+	Entries []*DepartmentObject `json:"entries" binding:"required"` // 对象列表
+}
+
 //endregion
 
 type ObjectUpdateFileReq struct {

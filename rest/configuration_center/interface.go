@@ -82,6 +82,7 @@ type DepartmentService interface {
 	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
 	GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[DepartmentObject], error)
 	GetDepartAndSubDepartIds(ctx context.Context, userId string) ([]string, error)
+	GetDepartmentsByIds(ctx context.Context, ids []string) ([]*DepartmentObject, error)
 }
 
 type GlobalConfig interface {
