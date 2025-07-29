@@ -1,6 +1,8 @@
 package virtual_engine
 
-import "context"
+import (
+	"context"
+)
 
 type Driven interface {
 	DatabaseTypeMapping(ctx context.Context, req *DatabaseTypeMappingReq) (*DatabaseTypeMappingResp, error)
@@ -23,8 +25,8 @@ type DatabaseTypeMappingResp struct {
 type SourceFieldObject struct {
 	Index          int    `json:"index"`
 	SourceTypeName string `json:"sourceTypeName"`
-	Precision      int    `json:"precision,omitempty"`
-	DecimalDigits  int    `json:"decimalDigits,omitempty"`
+	Precision      int32  `json:"precision,omitempty"`
+	DecimalDigits  *int32 `json:"decimalDigits,omitempty"`
 }
 
 type TargetFieldObject struct {

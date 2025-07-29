@@ -310,6 +310,14 @@ type User struct {
 	ParentDeps []DepartmentPath `json:"parent_deps,omitempty"`
 }
 
+// User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。
+type UserBase struct {
+	// 用户 ID
+	ID string `json:"id,omitempty"`
+	// 用户显示名
+	Name string `json:"name,omitempty"`
+}
+
 // DepartmentPath 定义用户部门的层级结构，由高到低。
 type DepartmentPath []Department
 
@@ -354,6 +362,10 @@ type DepartmentObject struct {
 	DeletedAt        int32  `json:"deleted_at"`    // 删除时间(逻辑删除)
 	Subtype          int32  `json:"subtype"`       // 对象子类型，用于对象类型二次分类，有效值包括0-未分类 1-行政区 2-部门 3-处（科）室
 	ThirdDeptId      string `json:"third_dept_id"` //第三方部门ID
+}
+
+type DepartmentsResp struct {
+	Entries []*DepartmentObject `json:"entries" binding:"required"` // 对象列表
 }
 
 //endregion

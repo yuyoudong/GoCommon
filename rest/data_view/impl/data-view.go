@@ -392,6 +392,18 @@ func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceI
 	return resp, err
 }
 
+func (d *DrivenImpl) GetTableCount(ctx context.Context, departmentID string) (int64, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/count"
+	args := struct {
+		ID string `query:"department_id"` // 将id作为查询参数传递
+	}{
+		ID: departmentID,
+	}
+	resp, err := base.GET[int64](ctx, d.httpClient, urlStr, args)
+	log.Infof("GetTableCount id:%s, count:%d", departmentID, resp)
+	return resp, err
+}
+
 func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq) (*driven.GetViewInfoResp, error) {
 	urlStr := d.baseURL + "/api/data-view/v1/form-view/basic"
 	params := make([]string, 0, len(req.IDs))
@@ -413,7 +425,7 @@ func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq
 func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
 	errorMsg := "dataViewDriven GetDataPreview "
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/GetTableCount", d.baseURL)
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
 	d.httpClient.Timeout = 50 * time.Second

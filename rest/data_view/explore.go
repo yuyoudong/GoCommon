@@ -74,6 +74,7 @@ type GetRuleResp struct {
 	RuleLevel       string  `json:"rule_level"`       // 规则级别，元数据级 字段级 行级 视图级
 	FieldId         string  `json:"field_id"`         // 字段id
 	Dimension       string  `json:"dimension"`        // 维度，完整性 规范性 唯一性 准确性 一致性 及时性
+	DimensionType   string  `json:"dimension_type"`   // 维度类型
 	RuleConfig      *string `json:"rule_config"`      // 规则配置
 	Enable          bool    `json:"enable"`           // 是否启用
 	TemplateId      string  `json:"template_id"`      // 模板id

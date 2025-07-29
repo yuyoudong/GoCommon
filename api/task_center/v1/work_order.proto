@@ -98,6 +98,13 @@ message DataComprehensionDetail {}
 message DataFusionDetail {
     string table_name =1;
     repeated FusionField fields =2;
+    int32 fusion_type =3;
+    string run_cron_strategy =4;
+    string exec_sql =5;
+    string run_start_at =6;
+    string run_end_at =7;
+    string datasource_id =8;
+    string datasource_name =9;
 }
 message FusionField  {
     string c_name =1;

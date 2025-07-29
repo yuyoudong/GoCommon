@@ -140,6 +140,16 @@ func (c *ConfigurationCenterDriven) GetUsers(ctx context.Context, ids []string) 
 	return users, nil
 }
 
+func (c *ConfigurationCenterDriven) GetBaseUserByIds(ctx context.Context, ids []string) ([]*configuration_center.UserBase, error) {
+	urlStr := c.baseURL + "/api/internal/configuration-center/v1/users/batchByIds"
+	args := struct {
+		IDs []string `query:"ids"`
+	}{
+		IDs: ids,
+	}
+	return base.GET[[]*configuration_center.UserBase](ctx, c.client, urlStr, args)
+}
+
 type detailError struct {
 	Err     string `json:"err,omitempty"`
 	Message string `json:"message,omitempty"`

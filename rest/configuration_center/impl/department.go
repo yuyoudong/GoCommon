@@ -184,3 +184,13 @@ func (c *ConfigurationCenterDriven) GetDepartAndSubDepartIds(ctx context.Context
 	}
 	return subDepartmentIDs, nil
 }
+
+func (c *ConfigurationCenterDriven) GetDepartmentsByIds(ctx context.Context, ids []string) ([]*configuration_center.DepartmentObject, error) {
+	urlStr := c.baseURL + "/api/internal/configuration-center/v1/objects/departments/batchByIds"
+	args := struct {
+		IDs []string `query:"ids"`
+	}{
+		IDs: ids,
+	}
+	return base.GET[[]*configuration_center.DepartmentObject](ctx, c.client, urlStr, args)
+}
