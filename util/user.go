@@ -11,8 +11,6 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
-// Deprecated: Use GoCommon/interception's AuthFromContext or
-// BearerTokenFromContext instead.
 func ObtainToken(c context.Context) string {
 	value := c.Value(interception.Token)
 	if value == nil {
@@ -38,8 +36,6 @@ func ObtainUserInfo(ctx context.Context) *middleware.User {
 	return user
 }
 
-// Deprecated: Use GoCommon/interception's AuthFromContext or
-// BearerTokenFromContext instead.
 func GetToken(ctx context.Context) (string, error) {
 	value := ctx.Value(interception.Token)
 	if value == nil {
