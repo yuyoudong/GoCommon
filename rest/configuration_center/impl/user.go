@@ -141,60 +141,13 @@ func (c *ConfigurationCenterDriven) GetUsers(ctx context.Context, ids []string) 
 }
 
 func (c *ConfigurationCenterDriven) GetBaseUserByIds(ctx context.Context, ids []string) ([]*configuration_center.UserBase, error) {
-	ctx, span := trace.StartInternalSpan(ctx)
-	defer span.End()
-
-	log := log.WithContext(ctx)
-
-	// create api endpoint
-	base, err := url.Parse(c.baseURL)
-	if err != nil {
-		span.RecordError(err)
-		log.Error("parse configuration-center GetBaseUserByIds url fail", zap.Error(err), zap.String("baseURL", c.baseURL))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center GetBaseUserByIds url fail"))
+	urlStr := c.baseURL + "/api/internal/configuration-center/v1/users/batchByIds"
+	args := struct {
+		IDs []string `query:"ids"`
+	}{
+		IDs: ids,
 	}
-	base.Path = path.Join(base.Path, "api/internal/configuration-center/v1/users/batchByIds", strings.Join(ids, ","))
-
-	// create request
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
-	if err != nil {
-		span.RecordError(err)
-		log.Error("create http request fail", zap.Error(err), zap.String("method", http.MethodGet), zap.Stringer("url", base))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "create http request fail"))
-	}
-
-	// send request
-	resp, err := c.client.Do(req)
-	if err != nil {
-		span.RecordError(err)
-		log.Error("send http request fail", zap.Error(err), zap.Any("request", req))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "send http request fail"))
-	}
-	defer resp.Body.Close()
-
-	// read response body
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		span.RecordError(err)
-		log.Error("read http response body fail", zap.Error(err))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "read http response body fail"))
-	}
-
-	// check response status code
-	if resp.StatusCode != http.StatusOK {
-		log.Error("call api fail", zap.String("method", req.Method), zap.Stringer("url", req.URL), zap.String("status", resp.Status), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(nil, "call api %s %s fail, status: %s, body: %s", req.Method, req.URL, resp.Status, body))
-	}
-
-	// decode response body
-	var users []*configuration_center.UserBase
-	if err := json.Unmarshal(body, &users); err != nil {
-		span.RecordError(err)
-		log.Error("decode response body fail", zap.Error(err), zap.Any("target", users), zap.ByteString("body", body))
-		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "decode response body to %T fail", users))
-	}
-
-	return users, nil
+	return base.GET[[]*configuration_center.UserBase](ctx, c.client, urlStr, args)
 }
 
 type detailError struct {
