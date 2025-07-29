@@ -7,7 +7,6 @@ import (
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
@@ -21,19 +20,6 @@ func ObtainToken(c context.Context) string {
 		return ""
 	}
 	return token
-}
-
-func ObtainUserInfo(ctx context.Context) *middleware.User {
-	user := &middleware.User{}
-	value := ctx.Value(interception.InfoName)
-	if value == nil {
-		return user
-	}
-	user, ok := value.(*middleware.User)
-	if !ok {
-		return user
-	}
-	return user
 }
 
 func GetToken(ctx context.Context) (string, error) {
@@ -53,20 +39,4 @@ func GetToken(ctx context.Context) (string, error) {
 		return "", errorcode.Desc(errorcode.ContextNotHaveToken)
 	}
 	return token, nil
-}
-
-func GetUserInfo(ctx context.Context) (*middleware.User, error) {
-	//获取用户信息
-	value := ctx.Value(interception.InfoName)
-	if value == nil {
-		log.WithContext(ctx).Error("GetUserInfo Get TokenIntrospectInfo not exist")
-		return nil, errorcode.Desc(errorcode.ContextNotHaveUserInfo)
-	}
-	user, ok := value.(*middleware.User)
-	if !ok {
-		pc, _, line, _ := runtime.Caller(1)
-		log.WithContext(ctx).Error("GetUserInfo transfer middleware User error" + runtime.FuncForPC(pc).Name() + " | " + strconv.Itoa(line))
-		return nil, errorcode.Desc(errorcode.ContextNotHaveUserInfo)
-	}
-	return user, nil
 }
