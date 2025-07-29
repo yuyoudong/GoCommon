@@ -3,7 +3,6 @@ package base
 import (
 	"bytes"
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/util"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest"
 	"errors"
 	"io"
@@ -14,6 +13,7 @@ import (
 	"go.uber.org/zap"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 )
 
@@ -38,10 +38,7 @@ func StatusCodeNotOK(errorMsg string, statusCode int, body []byte, code ...strin
 // DOWithToken 根据 context 设置 HTTP Header Authorization，发送 HTTP 请求
 func DOWithToken(ctx context.Context, errorMsg string, method string, urlStr string, client *http.Client, req any) (int, []byte, error) {
 	head := http.Header{}
-	auth, err := util.GetToken(ctx)
-	if err != nil {
-		return 0, nil, err
-	}
+	auth, err := interception.AuthFromContextCompatible(ctx)
 	head.Set("Authorization", auth)
 	if err != nil {
 		return 0, nil, err
