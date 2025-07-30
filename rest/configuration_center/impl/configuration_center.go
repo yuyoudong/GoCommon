@@ -868,11 +868,11 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/permission/check/%s/%s", c.baseURL, permissionId, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return false, err
-	}
-	request.Header.Set("Authorization", token)
+	//token, err := util.GetToken(ctx)
+	//if err != nil {
+	//	return false, err
+	//}
+	//request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request)
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
