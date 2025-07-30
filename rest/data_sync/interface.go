@@ -150,6 +150,7 @@ type TaskLogInfo struct {
 	StepName          string `json:"step_name"`           //步骤名称，uuid
 	StepId            string `json:"step_id"`             //步骤ID，序号
 	ProcessInstanceId string `json:"process_instance_id"` //处理实例ID
+	ErrorMessage      string `json:"error_message"`       //错误信息
 }
 
 type ProcessModelCreateReq struct {

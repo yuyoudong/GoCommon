@@ -2,7 +2,6 @@ package virtual_engine
 
 import (
 	"context"
-	"encoding/json"
 )
 
 type Driven interface {
@@ -26,27 +25,15 @@ type DatabaseTypeMappingResp struct {
 type SourceFieldObject struct {
 	Index          int    `json:"index"`
 	SourceTypeName string `json:"sourceTypeName"`
-	Precision      int    `json:"precision,omitempty"`
-	DecimalDigits  int    `json:"decimalDigits,omitempty"`
-}
-
-func (s *SourceFieldObject) MarshalJSON() ([]byte, error) {
-	if s.Precision <= 0 {
-		return json.Marshal(s)
-	}
-	tmp := make(map[string]interface{})
-	tmp["index"] = s.Index
-	tmp["sourceTypeName"] = s.SourceTypeName
-	tmp["precision"] = s.Precision
-	tmp["decimalDigits"] = s.DecimalDigits
-	return json.Marshal(tmp)
+	Precision      int32  `json:"precision,omitempty"`
+	DecimalDigits  *int32 `json:"decimalDigits,omitempty"`
 }
 
 type TargetFieldObject struct {
 	Index          int    `json:"index"`
 	TargetTypeName string `json:"targetTypeName"`
 	Precision      int    `json:"precision,omitempty"`
-	DecimalDigits  int    `json:"decimalDigits,omitempty"`
+	DecimalDigits  *int   `json:"decimalDigits,omitempty"`
 }
 
 type TableWithFieldsResp struct {

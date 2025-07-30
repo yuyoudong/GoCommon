@@ -481,6 +481,11 @@ func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*v
 		log.WithContext(ctx).Error(errorMsg+"http.NewRequest error", zap.Error(err))
 		return nil, err
 	}
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
 	resp, err := d.httpClient.Do(request)
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))

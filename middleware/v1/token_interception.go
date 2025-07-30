@@ -171,3 +171,29 @@ func (m *Middleware) ShouldTokenInterception() gin.HandlerFunc {
 		}
 	}
 }
+
+// TokenPassThrough 内部接口自动注册Token透传中间件
+func (m *Middleware) TokenPassThrough() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var err error
+		newCtx, span := af_trace.StartInternalSpan(c.Request.Context())
+		defer func() { af_trace.TelemetrySpanEnd(span, err) }()
+
+		tokenID := c.GetHeader("Authorization")
+		token := strings.TrimPrefix(tokenID, "Bearer ")
+		if token != "" {
+			info, err := m.hydra.Introspect(newCtx, token)
+			if err == nil {
+				name, _, depInfos, err := m.userMgm.GetUserNameByUserID(newCtx, info.VisitorID)
+				if err == nil {
+					userInfo := &middleware.User{ID: info.VisitorID, Name: name, OrgInfos: depInfos, UserType: interception.TokenTypeUser}
+					c.Set(interception.InfoName, userInfo)
+					c.Set(interception.Token, tokenID)
+					c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
+					c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
+				}
+			}
+		}
+		c.Next()
+	}
+}
