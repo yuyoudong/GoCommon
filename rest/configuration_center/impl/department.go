@@ -192,5 +192,12 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByIds(ctx context.Context, ids
 	}{
 		IDs: ids,
 	}
-	return base.GET[[]*configuration_center.DepartmentObject](ctx, c.client, urlStr, args)
+	departmentInfoSlice, err := base.GET[[]*configuration_center.DepartmentObject](ctx, c.client, urlStr, args)
+	if err != nil {
+		return nil, err
+	}
+	if len(departmentInfoSlice) <= 0 {
+		return nil, errorcode.Desc(errorcode.PublicResourceNotFoundError)
+	}
+	return departmentInfoSlice, nil
 }
