@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/samber/lo"
 	"io"
 	"net/http"
 	"net/url"
@@ -186,11 +187,24 @@ func (c *ConfigurationCenterDriven) GetDepartAndSubDepartIds(ctx context.Context
 }
 
 func (c *ConfigurationCenterDriven) GetDepartmentsByIds(ctx context.Context, ids []string) ([]*configuration_center.DepartmentObject, error) {
+	ids = lo.Filter(ids, func(item string, index int) bool {
+		return item != ""
+	})
+	if len(ids) <= 0 {
+		return nil, errorcode.Desc(errorcode.PublicInvalidParameter)
+	}
 	urlStr := c.baseURL + "/api/internal/configuration-center/v1/objects/departments/batchByIds"
 	args := struct {
 		IDs []string `query:"ids"`
 	}{
 		IDs: ids,
 	}
-	return base.GET[[]*configuration_center.DepartmentObject](ctx, c.client, urlStr, args)
+	departmentInfoSlice, err := base.GET[[]*configuration_center.DepartmentObject](ctx, c.client, urlStr, args)
+	if err != nil {
+		return nil, err
+	}
+	if len(departmentInfoSlice) <= 0 {
+		return nil, errorcode.Desc(errorcode.PublicResourceNotFoundError)
+	}
+	return departmentInfoSlice, nil
 }

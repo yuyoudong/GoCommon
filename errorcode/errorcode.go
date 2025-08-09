@@ -46,6 +46,8 @@ const (
 	ContextNotHaveToken    = publicPreCoder + "ContextNotHaveToken"
 	ContextNotHaveUserInfo = publicPreCoder + "ContextNotHaveUserInfo"
 	CallAfSailorError      = publicPreCoder + "CallAfSailorError"
+
+	PublicResourceNotFoundError = publicPreCoder + "ResourceNotFoundError"
 )
 
 var publicErrorMap = ErrorCode{
@@ -147,6 +149,10 @@ var publicErrorMap = ErrorCode{
 	CallAfSailorError: {
 		Description: "请求认知助手服务失败",
 		Solution:    "请检查配置及服务",
+	},
+	PublicResourceNotFoundError: {
+		Description: "资源不存在",
+		Solution:    "请检查参数和数据",
 	},
 }
 
