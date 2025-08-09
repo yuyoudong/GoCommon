@@ -102,6 +102,21 @@ func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColum
 	return data, nil
 }
 
+func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.CheckV1Resp) (map[uint64]*driven.CheckV1Resp, error) {
+	const path = "/api/internal/data-catalog/v1/data-catalog/favorite"
+
+	resp, err := base.Call[driven.CheckV1Resp](ctx, d.httpClient, http.MethodPost, d.baseURL+path, req)
+	log.Infof("CatalogDrivenImpl GetResourceFavoriteByID response: %+v \n", resp)
+	if err != nil {
+		return nil, err
+	}
+	// 构造 map 返回值
+	result := make(map[uint64]*driven.CheckV1Resp)
+	// 假设 resp 中有 ID 字段
+	result[resp.FavorID] = &resp
+	return result, nil
+}
+
 func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([]*driven.ColumnInfo, error) {
 	path := d.baseURL + "/api/internal/data-catalog/v1/data-catalog/resource/:id/column"
 	args := &struct {

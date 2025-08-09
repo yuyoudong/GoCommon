@@ -27,6 +27,7 @@ type Catalog interface {
 
 	GetCatalogColumnByViewID(ctx context.Context, id string) ([]*ColumnInfo, error)
 	GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*ComprehensionDetail, error)
+	GetResourceFavoriteByID(ctx context.Context, req *CheckV1Resp) (map[uint64]*CheckV1Resp, error)
 }
 
 type DataPush interface {
@@ -270,6 +271,14 @@ type TemplateConfig struct {
 
 type GetColumnListByIdsReq struct {
 	IDs []uint64 `json:"ids"` // 信息项id
+}
+type FavorIDBase struct {
+	ID    uint64 `gorm:"column:id;primaryKey" json:"id,string"` // 收藏项ID
+	ResID string `gorm:"column:res_id" json:"res_id"`           // 资源ID
+}
+type CheckV1Resp struct {
+	IsFavored bool   `json:"is_favored"`                // 是否已收藏
+	FavorID   uint64 `json:"favor_id,string,omitempty"` // 收藏项ID，仅已收藏时返回该字段
 }
 type GetColumnListByIdsResp struct {
 	Columns []*ColumnNameInfo `json:"columns"` // 信息项
