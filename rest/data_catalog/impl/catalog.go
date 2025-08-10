@@ -102,7 +102,7 @@ func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColum
 	return data, nil
 }
 
-func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.CheckV1Resp) (map[uint64]*driven.CheckV1Resp, error) {
+func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.CheckV1Resp) (map[string]*driven.CheckV1Resp, error) {
 	const path = "/api/internal/data-catalog/v1/data-catalog/favorite"
 
 	resp, err := base.Call[driven.CheckV1Resp](ctx, d.httpClient, http.MethodPost, d.baseURL+path, req)
@@ -111,8 +111,8 @@ func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.Ch
 		return nil, err
 	}
 	// 构造 map 返回值
-	result := make(map[uint64]*driven.CheckV1Resp)
-	// 假设 resp 中有 ID 字段
+	result := make(map[string]*driven.CheckV1Resp)
+	// resp 中有 ID 字段
 	result[resp.FavorID] = &resp
 	return result, nil
 }
