@@ -27,6 +27,7 @@ type Catalog interface {
 
 	GetCatalogColumnByViewID(ctx context.Context, id string) ([]*ColumnInfo, error)
 	GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*ComprehensionDetail, error)
+	GetResourceFavoriteByID(ctx context.Context, req *CheckV1Req) (map[uint64]*CheckV1Resp, error)
 }
 
 type DataPush interface {
@@ -370,3 +371,13 @@ type Choice struct {
 }
 
 //endregion
+
+type CheckV1Resp struct {
+	IsFavored bool   `json:"is_favored"`                // 是否已收藏
+	FavorID   uint64 `json:"favor_id,string,omitempty"` // 收藏项ID，仅已收藏时返回该字段
+}
+
+type CheckV1Req struct {
+	ResType string `form:"res_type" json:"res_type" binding:"TrimSpace,required,oneof=data-catalog info-catalog elec-licence-catalog data-view interface-svc indicator" example:"data-catalog"` // 收藏资源类型 data-catalog 数据资源目录 info-catalog 信息资源目录 elec-licence-catalog 电子证照目录
+	ResID   string `form:"res_id" json:"res_id" binding:"TrimSpace,required,min=1,max=64" example:"544217704094017271"`                                                                         // 收藏资源ID
+}

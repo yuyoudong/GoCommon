@@ -1,10 +1,13 @@
 package impl
 
 import (
+	"bytes"
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/data_catalog"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
+	"encoding/json"
+	"fmt"
 	"net/http"
 )
 
@@ -127,4 +130,49 @@ func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, temp
 		return res, err
 	}
 	return res, nil
+}
+
+func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.CheckV1Req) (map[uint64]*driven.CheckV1Resp, error) {
+	const path = "/api/internal/data-catalog/v1/data-catalog/favorite"
+
+	// 将请求参数序列化为 JSON
+	reqBody, err := json.Marshal(req)
+	log.Infof("CatalogDrivenImpl GetResourceFavoriteByID request: %s \n", reqBody)
+	if err != nil {
+		return nil, err
+	}
+
+	// 创建 HTTP 请求
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, d.baseURL+path, bytes.NewReader(reqBody))
+	if err != nil {
+		return nil, err
+	}
+
+	// 设置请求头
+	httpReq.Header.Set("Content-Type", "application/json")
+
+	// 发送请求
+	httpResp, err := d.httpClient.Do(httpReq)
+	if err != nil {
+		return nil, err
+	}
+	defer httpResp.Body.Close()
+
+	// 检查响应状态
+	if httpResp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("HTTP request failed with status: %d", httpResp.StatusCode)
+	}
+
+	// 解析响应
+	var resp driven.CheckV1Resp
+	if err := json.NewDecoder(httpResp.Body).Decode(&resp); err != nil {
+		return nil, err
+	}
+
+	log.Infof("CatalogDrivenImpl GetResourceFavoriteByID response: %+v \n", resp)
+
+	// 构造 map 返回值
+	result := make(map[uint64]*driven.CheckV1Resp)
+	result[resp.FavorID] = &resp
+	return result, nil
 }
