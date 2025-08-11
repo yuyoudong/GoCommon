@@ -24,13 +24,13 @@ func NewMiddleware(
 	configurationCenterDriven configuration_center.Driven,
 	// 审计日志的日志器
 	auditLogger audit.Logger,
-	authServiceInternalClient auth_service_v1.AuthServiceInternalV1Interface,
+	// authServiceInternalClient auth_service_v1.AuthServiceInternalV1Interface,
 ) middleware.Middleware {
 	return &Middleware{
 		hydra:                     hydra,
 		userMgm:                   userMgm,
 		configurationCenterDriven: configurationCenterDriven,
 		auditLogger:               auditLogger,
-		authServiceInternalClient: authServiceInternalClient,
+		//authServiceInternalClient: authServiceInternalClient,
 	}
 }
