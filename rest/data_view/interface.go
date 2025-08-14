@@ -34,9 +34,11 @@ type FormViewExplore interface {
 	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 }
+
 type InternalFormView interface {
 	GetViewBasicInfoByName(ctx context.Context, req *GetViewListByTechnicalNameInMultiDatasourceReq) (*GetViewListByTechnicalNameInMultiDatasourceRes, error)
 	GetViewField(ctx context.Context, id string) (*GetFieldsRes, error)
+	UserViewAuth(ctx context.Context, userID string, viewID ...string) ([]string, error)
 }
 
 // region DeleteRelated

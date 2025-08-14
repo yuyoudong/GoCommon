@@ -20,6 +20,7 @@ type Driven interface {
 	// 批量发布、上线接口服务
 	InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) error
 	GetSubServiceSimple(ctx context.Context, id string) (*SubService, error)
+	UserServiceAuth(ctx context.Context, userID string, serviceID ...string) ([]string, error)
 }
 
 // region QueryDomainServices

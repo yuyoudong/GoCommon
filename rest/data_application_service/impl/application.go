@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"go.uber.org/zap"
 
@@ -196,4 +197,17 @@ func (d *DrivenImpl) InternalBatchPublishAndOnline(ctx context.Context, batch *v
 		err = base.StatusCodeNotOK("data_application_service.InternalBatchPublishAndOnline", resp.StatusCode, got)
 	}
 	return
+}
+
+func (d *DrivenImpl) UserServiceAuth(ctx context.Context, userID string, serviceID ...string) ([]string, error) {
+	urlStr := fmt.Sprintf("%s/api/data-application-service/internal/v1/services/authed", d.baseURL)
+	args := struct {
+		UserID    string `query:"user_id"`
+		serviceID string `query:"service_id"`
+	}{
+		UserID:    userID,
+		serviceID: strings.Join(serviceID, ","),
+	}
+	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
+	return resp, err
 }

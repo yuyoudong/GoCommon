@@ -457,3 +457,16 @@ func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFi
 	resp, err := base.GET[*driven.GetFieldsRes](ctx, d.httpClient, urlStr, args)
 	return resp, err
 }
+
+func (d *DrivenImpl) UserViewAuth(ctx context.Context, userID string, viewID ...string) ([]string, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/authed", d.baseURL)
+	args := struct {
+		UserID string `json:"user_id"`
+		ViewID string `json:"view_id"`
+	}{
+		UserID: userID,
+		ViewID: strings.Join(viewID, ","),
+	}
+	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
