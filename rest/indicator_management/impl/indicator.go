@@ -3,7 +3,6 @@ package impl
 import (
 	"context"
 	"fmt"
-	"github.com/samber/lo"
 	"net/http"
 	"strings"
 
@@ -67,17 +66,14 @@ func (d *DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag stri
 	return result, nil
 }
 
-func (d *DrivenImpl) UserIndicatorAuth(ctx context.Context, userID string, indicatorID ...uint64) ([]string, error) {
+func (d *DrivenImpl) UserIndicatorAuth(ctx context.Context, userID string, indicatorID ...string) ([]string, error) {
 	urlStr := fmt.Sprintf("%s/api/internal/indicator-management/v1/indicator/authed", d.baseURL)
-	ids := lo.Times(len(indicatorID), func(index int) string {
-		return fmt.Sprintf("%v", indicatorID[index])
-	})
 	args := struct {
 		UserID      string `query:"user_id"`
 		IndicatorID string `query:"indicator_id"`
 	}{
 		UserID:      userID,
-		IndicatorID: strings.Join(ids, ","),
+		IndicatorID: strings.Join(indicatorID, ","),
 	}
 	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
 	return resp, err
