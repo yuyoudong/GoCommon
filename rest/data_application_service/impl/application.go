@@ -203,10 +203,10 @@ func (d *DrivenImpl) UserServiceAuth(ctx context.Context, userID string, service
 	urlStr := fmt.Sprintf("%s/api/data-application-service/internal/v1/services/authed", d.baseURL)
 	args := struct {
 		UserID    string `query:"user_id"`
-		serviceID string `query:"service_id"`
+		ServiceID string `query:"service_id"`
 	}{
 		UserID:    userID,
-		serviceID: strings.Join(serviceID, ","),
+		ServiceID: strings.Join(serviceID, ","),
 	}
 	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
 	return resp, err
