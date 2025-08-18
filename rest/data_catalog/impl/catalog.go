@@ -173,6 +173,6 @@ func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.Ch
 
 	// 构造 map 返回值
 	result := make(map[uint64]*driven.CheckV1Resp)
-	result[resp.FavorID] = &resp
+	result[uint64(resp.FavorID)] = &resp
 	return result, nil
 }
