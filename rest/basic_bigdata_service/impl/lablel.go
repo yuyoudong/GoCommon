@@ -8,7 +8,7 @@ import (
 	"net/http"
 )
 
-func (d *driven) GetLabelByIds(ctx context.Context, ids []string) (res *basic_bigdata_service.PreviewPdfResp, err error) {
+func (d *driven) GetLabelByIds(ctx context.Context, ids []string) (res *basic_bigdata_service.GetLabelByIdsRes, err error) {
 	tmpIds := ""
 	for i, id := range ids {
 		if i == 0 {
@@ -18,6 +18,6 @@ func (d *driven) GetLabelByIds(ctx context.Context, ids []string) (res *basic_bi
 		}
 	}
 	url := fmt.Sprintf("%s/api/basic-bigdata-service/v1/label/getByIds?%s", d.baseURL, tmpIds)
-	res, err = base.Call[*basic_bigdata_service.PreviewPdfResp](ctx, d.httpClient, http.MethodGet, url, nil)
+	res, err = base.Call[*basic_bigdata_service.GetLabelByIdsRes](ctx, d.httpClient, http.MethodGet, url, nil)
 	return
 }
