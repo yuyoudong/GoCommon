@@ -26,7 +26,7 @@ type Driven interface {
 	// 预览文件链接
 	PreviewPdfHref(ctx context.Context, req *PreviewPdfReq) (res *PreviewPdfResp, err error)
 
-	LabelByIds(ctx context.Context, ids []string) (res *GetLabelByIdsRes, err error)
+	GetLabelByIds(ctx context.Context, ids []string) (res *GetLabelByIdsRes, err error)
 }
 
 type UploadReq struct {
