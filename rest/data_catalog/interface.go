@@ -373,8 +373,8 @@ type Choice struct {
 //endregion
 
 type CheckV1Resp struct {
-	IsFavored bool   `json:"is_favored"`         // 是否已收藏
-	FavorID   uint64 `json:"favor_id,omitempty"` // 收藏项ID，仅已收藏时返回该字段
+	IsFavored bool  `json:"is_favored"`         // 是否已收藏
+	FavorID   int64 `json:"favor_id,omitempty"` // 收藏项ID，仅已收藏时返回该字段
 }
 
 type CheckV1Req struct {
