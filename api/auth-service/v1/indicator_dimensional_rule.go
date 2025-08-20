@@ -95,3 +95,8 @@ const (
 	// 限
 	IndicatorDimensionalRuleSortIsAuthorized IndicatorDimensionalRuleSort = "is_authorized"
 )
+
+// IndicatorDimensionalRuleListArgs  获取指标维度规则列表的选项, 逗号拼接，支持多个
+type IndicatorDimensionalRuleListArgs struct {
+	IndicatorRuleID string `json:"indicator_rule_id" form:"indicator_rule_id" binding:"required"`
+}
