@@ -301,3 +301,11 @@ func (c *AuthServiceInternalV1Client) GetIndicatorRules(ctx context.Context, rul
 	ds, err = base.GET[[]*v1.IndicatorDimensionalRule](ctx, c.client, realURL, args)
 	return ds, err
 }
+
+// GetRulesByIndicators  查询指标规则
+func (c *AuthServiceInternalV1Client) GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error) {
+	realURL := c.path("indicator-dimensional-rules/batch")
+	realURL = fmt.Sprintf("%s?indicator_id=%s", realURL, strings.Join(indicators, ","))
+	ds, err = base.GET[map[string][]string](ctx, c.client, realURL, nil)
+	return ds, err
+}
