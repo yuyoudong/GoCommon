@@ -287,7 +287,7 @@ func setHeaderAuthorization(ctx context.Context, req *http.Request) {
 		return
 	}
 
-	if t, err := interception.BearerTokenFromContext(ctx); err == nil {
+	if t, err := interception.BearerTokenFromContextCompatible(ctx); err == nil {
 		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", t))
 		return
 	}
