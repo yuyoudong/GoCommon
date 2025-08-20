@@ -18,6 +18,7 @@ type Driven interface {
 	GetDataViewFieldByInternal(ctx context.Context, id string) (*GetFieldsRes, error)
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
+	GeSubViewByViews(ctx context.Context, ids []string) (map[string][]string, error)                                 // 批量获取视图的子视图
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)

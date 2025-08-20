@@ -470,3 +470,9 @@ func (d *DrivenImpl) UserViewAuth(ctx context.Context, userID string, viewID ...
 	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
 	return resp, err
 }
+
+func (d *DrivenImpl) GeSubViewByViews(ctx context.Context, ids []string) (map[string][]string, error) {
+	urlStr := d.baseURL + fmt.Sprintf("/api/internal/data-view/v1/sub-view/batch?logic_view_id=%s", strings.Join(ids, ","))
+	resp, err := base.GET[map[string][]string](ctx, d.httpClient, urlStr, nil)
+	return resp, err
+}

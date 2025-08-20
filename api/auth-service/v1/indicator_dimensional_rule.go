@@ -100,3 +100,8 @@ const (
 type IndicatorDimensionalRuleListArgs struct {
 	IndicatorRuleID string `json:"indicator_rule_id" form:"indicator_rule_id" binding:"required"`
 }
+
+// IndicatorDimensionalByIndicatorRulesReq  获取指标维度规则列表的选项,指标ID, 逗号拼接，支持多个
+type IndicatorDimensionalByIndicatorRulesReq struct {
+	IndicatorID string `json:"indicator_id" form:"indicator_id" binding:"required"`
+}
