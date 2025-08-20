@@ -240,14 +240,14 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 func (d *DrivenImpl) GetDataViewFieldByInternal(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewFieldByInternal"
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	request.Header.Set("Authorization", token)
+	//token, err := util.GetToken(ctx)
+	//if err != nil {
+	//	return nil, err
+	//}
+	//request.Header.Set("Authorization", token)
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
