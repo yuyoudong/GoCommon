@@ -18,6 +18,7 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	"strings"
 )
 
 // AuthServiceInternalV1Interface  auth-service 内部接口的客户端
@@ -27,6 +28,7 @@ type AuthServiceInternalV1Interface interface {
 	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) // 接口权限校验
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
+	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
 }
 
 type AuthServiceInternalV1Client struct {
@@ -42,6 +44,12 @@ func NewInternalForBase(client *http.Client) (AuthServiceInternalV1Interface, er
 	base.Path = path.Join(base.Path, "/api/internal/auth-service/v1")
 
 	return &AuthServiceInternalV1Client{base: base, client: client}, nil
+}
+
+func (c *AuthServiceInternalV1Client) path(s string) string {
+	base := *c.base
+	base.Path = path.Join(base.Path, s)
+	return base.String()
 }
 
 // Enforce  策略验证
@@ -279,4 +287,17 @@ func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *auth
 		return nil, errorcode.NewUnmarshalResponseError(err, body)
 	}
 	return
+}
+
+// GetIndicatorRules  查询指标规则
+func (c *AuthServiceInternalV1Client) GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error) {
+	args := &struct {
+		IndicatorRuleID string `query:"indicator_rule_id"`
+	}{
+		IndicatorRuleID: strings.Join(ruleID, ","),
+	}
+
+	realURL := c.path("indicator-dimensional-rules/indicators")
+	ds, err = base.GET[[]*v1.IndicatorDimensionalRule](ctx, c.client, realURL, args)
+	return ds, err
 }
