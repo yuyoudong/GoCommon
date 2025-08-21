@@ -86,7 +86,7 @@ func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []strin
 	}
 	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetStandardDictError, err.Error())
 	}
