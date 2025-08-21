@@ -29,6 +29,7 @@ type AuthServiceInternalV1Interface interface {
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
 	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
+	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
 }
 
 type AuthServiceInternalV1Client struct {
