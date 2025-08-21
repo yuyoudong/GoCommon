@@ -21,6 +21,7 @@ type Driven interface {
 	InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) error
 	GetSubServiceSimple(ctx context.Context, id string) (*SubService, error)
 	UserServiceAuth(ctx context.Context, userID string, serviceID ...string) ([]string, error)
+	GeSubServiceByServices(ctx context.Context, ids []string) (map[string][]string, error)
 }
 
 // region QueryDomainServices
