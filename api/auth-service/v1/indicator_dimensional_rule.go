@@ -21,6 +21,8 @@ type IndicatorDimensionalRuleSpec struct {
 	AuthScopeID int `json:"auth_scope_id,omitempty,string"`
 	// 维度规则所属指标的 ID
 	IndicatorID int `json:"indicator_id,omitempty,string"`
+	//当前用户是否有该指标维度的授权权限
+	CanAuth bool `json:"can_auth"`
 	// 规则
 	Rule
 }
@@ -37,8 +39,6 @@ type IndicatorDimensionalRuleListOptions struct {
 	Sort IndicatorDimensionalRuleSort `form:"sort" json:"sort,omitempty"`
 	// 排序的方向
 	Direction meta_v1.Direction `form:"direction,default=asc" json:"direction,omitempty"`
-	//查询授权范围的
-	IsAuthed bool `form:"is_authed,omitempty" json:"is_authed"`
 }
 
 func (opts *IndicatorDimensionalRuleListOptions) MarshalQuery() (url.Values, error) {
