@@ -38,6 +38,8 @@ type UserSpec struct {
 	Registered int32 `json:"registered,omitempty"`
 	// 第三方服务ID
 	ThirdServiceID string `json:"gateway_id,omitempty"`
+	// 第三方用户ID
+	ThirdUserId string `json:"third_user_id,omitempty"` //第三方用户ID
 }
 
 // 用户类型
