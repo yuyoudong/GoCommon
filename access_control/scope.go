@@ -169,6 +169,8 @@ const (
 	PlatformServiceScope Scope = -108
 	// 平台服务管理
 	PlatformServiceManagementScope Scope = -109
+	// 数据反馈管理
+	FeedbackManagementScope Scope = -110
 )
 
 // ScopeTransfer 2.前端资源转换结构体
@@ -329,6 +331,8 @@ type ScopeTransfer struct {
 	PlatformServiceScope int32 `type:"-108" json:"platform_service"`
 	// 平台服务管理
 	PlatformServiceManagementScope int32 `type:"-109" json:"platform_service_management"`
+	// 数据反馈管理
+	DataFeedbackManagementScope int32 `type:"-110" json:"data_feedback_management"`
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
