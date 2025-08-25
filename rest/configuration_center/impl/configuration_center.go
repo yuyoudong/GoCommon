@@ -901,3 +901,38 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
 	}
 }
+
+func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req *configuration_center.GetBusinessMattersReq) (res *configuration_center.GetBusinessMattersRes, err error) {
+	var ids string
+	for i, id := range req.IDS {
+		if i == 0 {
+			ids += id
+		} else {
+			ids += "," + id
+		}
+	}
+	errorMsg := "DrivenConfigurationCenter GetBusinessMatters "
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/business_matters/list/%s", c.baseURL, ids)
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+
+	resp, err := c.client.Do(request)
+	if err != nil {
+		return res, errorcode.Detail(errorcode.PublicInternalError, err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return res, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+	}
+	entries := make([]*configuration_center.BusinessMattersObject, 0)
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		if err != nil {
+			return res, errorcode.Detail(errorcode.PublicInternalError, err)
+		}
+		res.Entries = entries
+		return
+	} else {
+		return res, errorcode.Detail(errorcode.PublicInternalError, errorMsg+string(body))
+	}
+}

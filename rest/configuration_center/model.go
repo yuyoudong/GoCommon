@@ -374,3 +374,14 @@ type ObjectUpdateFileReq struct {
 	FileId   string `json:"file_id" binding:"required,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 文件ID
 	FileName string `json:"file_name" binding:"required" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"`    // 文件名称
 }
+
+type GetBusinessMattersReq struct {
+	IDS []string `json:"ids"`
+}
+type GetBusinessMattersRes struct {
+	Entries []*BusinessMattersObject
+}
+type BusinessMattersObject struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
