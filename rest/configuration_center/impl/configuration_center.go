@@ -903,6 +903,9 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 }
 
 func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req *configuration_center.GetBusinessMattersReq) (res *configuration_center.GetBusinessMattersRes, err error) {
+	if len(req.IDS) == 0 {
+		return res, nil
+	}
 	var ids string
 	for i, id := range req.IDS {
 		if i == 0 {
@@ -917,22 +920,22 @@ func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req 
 
 	resp, err := c.client.Do(request)
 	if err != nil {
-		return res, errorcode.Detail(errorcode.PublicInternalError, err)
+		return res, err
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return res, errorcode.Detail(errorcode.PublicInternalError, err.Error())
+		return res, err
 	}
 	entries := make([]*configuration_center.BusinessMattersObject, 0)
 	if resp.StatusCode == http.StatusOK {
 		err = jsoniter.Unmarshal(body, &res)
 		if err != nil {
-			return res, errorcode.Detail(errorcode.PublicInternalError, err)
+			return res, err
 		}
 		res.Entries = entries
 		return
 	} else {
-		return res, errorcode.Detail(errorcode.PublicInternalError, errorMsg+string(body))
+		return res, errors.New(errorMsg + string(body))
 	}
 }
