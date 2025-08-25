@@ -929,7 +929,7 @@ func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req 
 	}
 	entries := make([]*configuration_center.BusinessMattersObject, 0)
 	if resp.StatusCode == http.StatusOK {
-		err = jsoniter.Unmarshal(body, &res)
+		err = jsoniter.Unmarshal(body, &entries)
 		if err != nil {
 			return res, err
 		}
