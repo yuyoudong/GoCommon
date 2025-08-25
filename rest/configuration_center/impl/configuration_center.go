@@ -902,20 +902,20 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 	}
 }
 
-func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req *configuration_center.GetBusinessMattersReq) (res *configuration_center.GetBusinessMattersRes, err error) {
-	if len(req.IDS) == 0 {
+func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, ids []string) (res []*configuration_center.BusinessMattersObject, err error) {
+	if len(ids) == 0 {
 		return res, nil
 	}
-	var ids string
-	for i, id := range req.IDS {
+	var idString string
+	for i, id := range ids {
 		if i == 0 {
-			ids += id
+			idString += id
 		} else {
-			ids += "," + id
+			idString += "," + id
 		}
 	}
 	errorMsg := "DrivenConfigurationCenter GetBusinessMatters "
-	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/business_matters/list/%s", c.baseURL, ids)
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/business_matters/list/%s", c.baseURL, idString)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
 
 	resp, err := c.client.Do(request)
@@ -927,13 +927,8 @@ func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, req 
 	if err != nil {
 		return res, err
 	}
-	entries := make([]*configuration_center.BusinessMattersObject, 0)
 	if resp.StatusCode == http.StatusOK {
-		err = jsoniter.Unmarshal(body, &entries)
-		if err != nil {
-			return res, err
-		}
-		res.Entries = entries
+		err = jsoniter.Unmarshal(body, &res)
 		return
 	} else {
 		return res, errors.New(errorMsg + string(body))

@@ -21,7 +21,7 @@ type Driven interface {
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
-	GetBusinessMatters(ctx context.Context, req *GetBusinessMattersReq) (res *GetBusinessMattersRes, err error)
+	GetBusinessMatters(ctx context.Context, ids []string) (res []*BusinessMattersObject, err error)
 }
 
 type ApplicationService interface {
