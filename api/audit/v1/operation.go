@@ -89,6 +89,12 @@ const (
 	OperationUpdateBusinessModel Operation = "update_business_model"
 	// 删除业务模型
 	OperationDeleteBusinessModel Operation = "delete_business_model"
+	// 创建数据模型
+	OperationCreateDataModel Operation = "create_data_model"
+	// 编辑数据模型
+	OperationUpdateDataModel Operation = "update_data_model"
+	// 删除数据模型
+	OperationDeleteDataModel Operation = "delete_data_model"
 	// 创建业务表
 	OperationCreateBusinessForms Operation = "create_business_form"
 	// 编辑业务表
@@ -97,6 +103,14 @@ const (
 	OperationDeleteBusinessForms Operation = "delete_business_form"
 	// 修改业务表表结构
 	OperationUpdateBusinessFormsContent Operation = "update_business_form_content"
+	// 创建数据表
+	OperationCreateDataForms Operation = "create_data_form"
+	// 编辑数据表
+	OperationUpdateDataForms Operation = "update_data_form"
+	// 删除数据表
+	OperationDeleteDataForms Operation = "delete_data_form"
+	// 修改数据表表结构
+	OperationUpdateDataFormsContent Operation = "update_data_form_content"
 	// 创建业务流程图
 	OperationCreateBusinessFlowcharts Operation = "create_business_flowcharts"
 	// 编辑业务流程图
@@ -113,6 +127,12 @@ const (
 	OperationUpdateBusinessIndicator Operation = "update_business_indicator"
 	// 删除业务指标
 	OperationDeleteBusinessIndicator Operation = "delete_business_indicator"
+	// 创建数据指标
+	OperationCreateDataIndicator Operation = "create_data_indicator"
+	// 编辑数据指标
+	OperationUpdateDataIndicator Operation = "update_data_indicator"
+	// 删除数据指标
+	OperationDeleteDataIndicator Operation = "delete_data_indicator"
 	// 创建主题域分组
 	OperationCreateSubjectDomainGroup Operation = "create_subject_domain_group"
 	// 编辑主题域分组
@@ -285,6 +305,12 @@ const (
 	OperationSimplifiedChineseNameUpdateBusinessModel string = "修改业务模型"
 	// 删除业务模型
 	OperationSimplifiedChineseNameDeleteBusinessModel string = "删除业务模型"
+	// 创建数据模型
+	OperationSimplifiedChineseNameCreateDataModel string = "新建数据模型"
+	// 编辑数据模型
+	OperationSimplifiedChineseNameUpdateDataModel string = "修改数据模型"
+	// 删除数据模型
+	OperationSimplifiedChineseNameDeleteDataModel string = "删除数据模型"
 	// 创建业务表
 	OperationSimplifiedChineseNameCreateBusinessForms string = "新建业务表"
 	// 编辑业务表
@@ -293,6 +319,14 @@ const (
 	OperationSimplifiedChineseNameDeleteBusinessForms string = "删除业务表"
 	// 修改业务表表结构
 	OperationSimplifiedChineseNameUpdateBusinessFormsContent string = "修改业务表表结构"
+	//创建数据表
+	OperationSimplifiedChineseNameCreateDataForms string = "新建数据表"
+	// 编辑数据表
+	OperationSimplifiedChineseNameUpdateDataForms string = "修改数据表基本信息"
+	// 删除数据表
+	OperationSimplifiedChineseNameDeleteDataForms string = "删除数据表"
+	// 修改数据表结构
+	OperationSimplifiedChineseNameUpdateDataFormsContent string = "修改业务表表结构"
 	// 创建业务流程图
 	OperationSimplifiedChineseNameCreateBusinessFlowcharts string = "新建流程图"
 	// 编辑业务流程图
@@ -309,6 +343,12 @@ const (
 	OperationSimplifiedChineseNameUpdateBusinessIndicator string = "修改业务指标"
 	// 删除业务指标
 	OperationSimplifiedChineseNameDeleteBusinessIndicator string = "删除业务指标"
+	//创建数据指标
+	OperationSimplifiedChineseNameCreateDataIndicator string = "新建数据指标"
+	// 编辑数据指标
+	OperationSimplifiedChineseNameUpdateDataIndicator string = "修改数据指标"
+	// 删除数据指标
+	OperationSimplifiedChineseNameDeleteDataIndicator string = "删除数据指标"
 	// 创建主题域分组
 	OperationSimplifiedChineseNameCreateSubjectDomainGroup string = "新建主题域分组"
 	// 编辑主题域分组
@@ -479,14 +519,31 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationUpdateBusinessModel: OperationSimplifiedChineseNameUpdateBusinessModel,
 	// 删除业务模型
 	OperationDeleteBusinessModel: OperationSimplifiedChineseNameDeleteBusinessModel,
+
+	// 创建数据模型
+	OperationCreateDataModel: OperationSimplifiedChineseNameCreateDataModel,
+	// 编辑数据模型
+	OperationUpdateDataModel: OperationSimplifiedChineseNameUpdateDataModel,
+	// 删除数据模型
+	OperationDeleteDataModel: OperationSimplifiedChineseNameDeleteDataModel,
+
 	// 创建业务表
 	OperationCreateBusinessForms: OperationSimplifiedChineseNameCreateBusinessForms,
 	// 编辑业务表
 	OperationUpdateBusinessForms: OperationSimplifiedChineseNameUpdateBusinessForms,
 	// 删除业务表
 	OperationDeleteBusinessForms: OperationSimplifiedChineseNameDeleteBusinessForms,
+
 	// 修改业务表表结构
 	OperationUpdateBusinessFormsContent: OperationSimplifiedChineseNameUpdateBusinessFormsContent,
+	// 创建数据表
+	OperationCreateDataForms: OperationSimplifiedChineseNameCreateDataForms,
+	// 编辑数据表
+	OperationUpdateDataForms: OperationSimplifiedChineseNameUpdateDataForms,
+	// 删除数据表
+	OperationDeleteDataForms: OperationSimplifiedChineseNameDeleteDataForms,
+	//修改数据表结构
+	OperationUpdateDataFormsContent: OperationSimplifiedChineseNameUpdateDataFormsContent,
 	// 创建业务流程图
 	OperationCreateBusinessFlowcharts: OperationSimplifiedChineseNameCreateBusinessFlowcharts,
 	// 编辑业务流程图
@@ -503,6 +560,12 @@ var operationSimplifiedChineseNameMap = map[Operation]string{
 	OperationUpdateBusinessIndicator: OperationSimplifiedChineseNameUpdateBusinessIndicator,
 	// 删除业务指标
 	OperationDeleteBusinessIndicator: OperationSimplifiedChineseNameDeleteBusinessIndicator,
+	//创建数据指标
+	OperationCreateDataIndicator: OperationSimplifiedChineseNameCreateDataIndicator,
+	// 编辑数据指标
+	OperationUpdateDataIndicator: OperationSimplifiedChineseNameUpdateDataIndicator,
+	// 删除数据指标
+	OperationDeleteDataIndicator: OperationSimplifiedChineseNameDeleteDataIndicator,
 	// 创建主题域分组
 	OperationCreateSubjectDomainGroup: OperationSimplifiedChineseNameCreateSubjectDomainGroup,
 	// 编辑主题域分组
@@ -699,6 +762,12 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationUpdateBusinessModel, auditType: AuditTypeManagement},
 	// 删除业务模型
 	{operation: OperationDeleteBusinessModel, auditType: AuditTypeManagement},
+	// 创建数据模型
+	{operation: OperationCreateDataModel, auditType: AuditTypeManagement},
+	// 编辑数据模型
+	{operation: OperationUpdateDataModel, auditType: AuditTypeManagement},
+	// 删除数据模型
+	{operation: OperationDeleteDataModel, auditType: AuditTypeManagement},
 	// 创建业务表
 	{operation: OperationCreateBusinessForms, auditType: AuditTypeManagement},
 	// 编辑业务表
@@ -706,6 +775,14 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	// 删除业务表
 	{operation: OperationDeleteBusinessForms, auditType: AuditTypeManagement},
 	// 修改业务表表结构
+	{operation: OperationUpdateBusinessFormsContent, auditType: AuditTypeManagement},
+	// 创建数据表
+	{operation: OperationCreateDataForms, auditType: AuditTypeManagement},
+	// 编辑数据表
+	{operation: OperationUpdateDataForms, auditType: AuditTypeManagement},
+	// 删除数据表
+	{operation: OperationDeleteDataForms, auditType: AuditTypeManagement},
+	// 修改数据表表结构
 	{operation: OperationUpdateBusinessFormsContent, auditType: AuditTypeManagement},
 	// 创建业务流程图
 	{operation: OperationCreateBusinessFlowcharts, auditType: AuditTypeManagement},
@@ -723,6 +800,12 @@ var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
 	{operation: OperationUpdateBusinessIndicator, auditType: AuditTypeManagement},
 	// 删除业务指标
 	{operation: OperationDeleteBusinessIndicator, auditType: AuditTypeManagement},
+	// 创建数据指标
+	{operation: OperationCreateDataIndicator, auditType: AuditTypeManagement},
+	// 编辑数据指标
+	{operation: OperationUpdateDataIndicator, auditType: AuditTypeManagement},
+	// 删除数据指标
+	{operation: OperationDeleteDataIndicator, auditType: AuditTypeManagement},
 
 	// 创建主题域分组
 	{operation: OperationCreateSubjectDomainGroup, auditType: AuditTypeManagement},
