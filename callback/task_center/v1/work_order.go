@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"google.golang.org/grpc"
-	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 //go:generate protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative work_order.proto
@@ -17,8 +16,8 @@ type WorkOrderGetter interface {
 type HollowWorkOrderCallbackServiceClient struct{}
 
 // OnApproved implements WorkOrderCallbackServiceClient.
-func (HollowWorkOrderCallbackServiceClient) OnApproved(ctx context.Context, in *WorkOrderApprovedEvent, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	return &emptypb.Empty{}, nil
+func (HollowWorkOrderCallbackServiceClient) OnApproved(ctx context.Context, in *WorkOrderApprovedEvent, opts ...grpc.CallOption) (*CommonResult, error) {
+	return &CommonResult{}, nil
 }
 
 var _ WorkOrderCallbackServiceClient = &HollowWorkOrderCallbackServiceClient{}

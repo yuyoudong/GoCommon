@@ -901,3 +901,36 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
 	}
 }
+
+func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, ids []string) (res []*configuration_center.BusinessMattersObject, err error) {
+	if len(ids) == 0 {
+		return res, nil
+	}
+	var idString string
+	for i, id := range ids {
+		if i == 0 {
+			idString += id
+		} else {
+			idString += "," + id
+		}
+	}
+	errorMsg := "DrivenConfigurationCenter GetBusinessMatters "
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/business_matters/list/%s", c.baseURL, idString)
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+
+	resp, err := c.client.Do(request)
+	if err != nil {
+		return res, err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return res, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		return
+	} else {
+		return res, errors.New(errorMsg + string(body))
+	}
+}
