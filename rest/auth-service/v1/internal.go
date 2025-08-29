@@ -30,6 +30,7 @@ type AuthServiceInternalV1Interface interface {
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
 	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
 	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
+	FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error)
 }
 
 type AuthServiceInternalV1Client struct {
@@ -308,5 +309,18 @@ func (c *AuthServiceInternalV1Client) GetRulesByIndicators(ctx context.Context, 
 	realURL := c.path("indicator-dimensional-rules/batch")
 	realURL = fmt.Sprintf("%s?indicator_id=%s", realURL, strings.Join(indicators, ","))
 	ds, err = base.GET[map[string][]string](ctx, c.client, realURL, nil)
+	return ds, err
+}
+
+// FilterPolicyHasExpiredObjects 过滤有过期的object
+func (c *AuthServiceInternalV1Client) FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error) {
+	args := &struct {
+		ObjectID []string `query:"object_id"`
+	}{
+		ObjectID: objectID,
+	}
+
+	realURL := c.path("/objects/policy/expired")
+	ds, err = base.GET[[]string](ctx, c.client, realURL, args)
 	return ds, err
 }
