@@ -2,14 +2,18 @@ syntax = "proto3";
 
 package task_center.v1;
 
-import "google/protobuf/empty.proto";
-
 option go_package = "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/task_center/v1";
 
 // 工单回调服务接口（由集成开发实现）
 service WorkOrderCallbackService {
     // 工单通过审批
-    rpc OnApproved(WorkOrderApprovedEvent) returns (google.protobuf.Empty);
+    rpc OnApproved(WorkOrderApprovedEvent) returns (CommonResult);
+}
+
+message CommonResult {
+  //errcode 0 errmsg OK 执行成功
+  string errcode = 1;
+  string errmsg = 2;
 }
 
 // 事件：工单通过审批
@@ -98,6 +102,13 @@ message DataComprehensionDetail {}
 message DataFusionDetail {
     string table_name =1;
     repeated FusionField fields =2;
+    int32 fusion_type =3;
+    string run_cron_strategy =4;
+    string exec_sql =5;
+    string run_start_at =6;
+    string run_end_at =7;
+    string datasource_id =8;
+    string datasource_name =9;
 }
 message FusionField  {
     string c_name =1;

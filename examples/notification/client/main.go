@@ -25,19 +25,19 @@ func main() {
 
 var notifications = []pb.Notification{
 	{
-		RecipientID: "0197bfc5-2fb8-7298-b16b-a58c9f10a11a",
+		PhoneNumber: "13900001111",
 		Message:     "【<a><b>工单名称 0000</b>(gd0000)</a>】<c>距离截止日期仅剩 3 天</c>，请及时处理！",
 	},
 	{
-		RecipientID: "0197bfc5-2fb8-7298-b16b-a58c9f10a11a",
+		PhoneNumber: "13900001111",
 		Message:     "【<a><b>工单名称 0000</b>(gd0000)</a>】<c>距离截止日期仅剩 2 天</c>，请及时处理！",
 	},
 	{
-		RecipientID: "0197bfc5-2fb8-7298-b16b-a58c9f10a11a",
+		PhoneNumber: "13900001111",
 		Message:     "【<a><b>工单名称 0000</b>(gd0000)</a>】<c>距离截止日期仅剩 1 天</c>，请及时处理！",
 	},
 	{
-		RecipientID: "0197bfc5-2fb8-7298-b16b-a58c9f10a11a",
+		PhoneNumber: "13900001111",
 		Message:     "【<a><b>工单名称 0000</b>(gd0000)</a>】已到截止时间，请及时处理！",
 	},
 }
@@ -52,7 +52,7 @@ func createNotifications(ctx context.Context, address string) error {
 	c := pb.NewNotificationServiceClient(conn)
 
 	for _, n := range notifications {
-		log.Printf("create notification, recipientID: %s, message: %s", n.RecipientID, n.Message)
+		log.Printf("create notification, phoneNumber: %s, message: %s", n.PhoneNumber, n.Message)
 		if _, err := c.Create(ctx, &n); err != nil {
 			return fmt.Errorf("create notification fail: %w", err)
 		}

@@ -1,19 +1,17 @@
 package frontend
 
 import (
-	"github.com/google/uuid"
-
 	asset_portal_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/asset_portal/v1"
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 )
 
 // Notification 代表用户收到的一条通知
 type Notification struct {
-	ID uuid.UUID `json:"id,omitempty"`
+	ID string `json:"id,omitempty"`
 	// 发送时间
 	Time meta_v1.Time `json:"time,omitempty"`
 	// 收件人 ID
-	RecipientID uuid.UUID `json:"recipient_id,omitempty"`
+	RecipientID string `json:"recipient_id,omitempty"`
 	// 通知的内容
 	Message string `json:"message,omitempty"`
 	// 是否已读
@@ -26,7 +24,7 @@ type Notification struct {
 
 // WorkOrder 代表通知中引用的工单
 type WorkOrder struct {
-	ID uuid.UUID `json:"id,omitempty"`
+	ID string `json:"id,omitempty"`
 	// 名称
 	Name string `json:"name,omitempty"`
 	// 编号

@@ -3,6 +3,7 @@ package base
 import (
 	"bytes"
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest"
 	"errors"
 	"io"
 	"net/http"
@@ -107,4 +108,14 @@ func DOWithOutToken(ctx context.Context, errorMsg string, method string, urlStr 
 		return 0, nil, err
 	}
 	return resp.StatusCode, body, nil
+}
+
+func Unmarshal(ctx context.Context, body []byte, drivenMsg string) error {
+	var res rest.HttpError
+	if err := jsoniter.Unmarshal(body, &res); err != nil {
+		log.WithContext(ctx).Error(drivenMsg+" jsoniter.Unmarshal error", zap.Error(err))
+		return err
+	}
+	log.WithContext(ctx).Errorf("%+v", res)
+	return errorcode.New(res.Code, res.Description, res.Cause, res.Solution, res.Detail, "")
 }

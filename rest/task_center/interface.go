@@ -98,7 +98,8 @@ type TaskInfo struct {
 	TaskName     string `json:"task_name"`      // 任务名称
 	DataSourceId string `json:"data_source_id"` // 数据源id，融合工单任务使用
 	// 数据表名称，融合工单使用
-	DataTable string `json:"data_table,omitempty"`
+	DataTable       string                                                `json:"data_table,omitempty"`
+	DataAggregation []task_center_v1.WorkOrderTaskDetailAggregationDetail `json:"data_aggregation,omitempty"`
 }
 
 //endregion
@@ -160,8 +161,9 @@ type DataQualityAudit struct {
 }
 
 type DataFusion struct {
-	DataFusionStatus     string                  `json:"data_fusion_status"`      // 数据融合任务状态
-	DataFusionSourceForm []*DataFusionSourceForm `json:"data_fusion_source_form"` // 融合任务来源表信息
+	DataFusionStatus      string                  `json:"data_fusion_status"`       // 数据融合任务状态
+	DataFusionSourceForm  []*DataFusionSourceForm `json:"data_fusion_source_form"`  // 融合任务来源表信息
+	DataFusionSourceField []string                `json:"data_fusion_source_field"` // 融合任务来源字段信息
 }
 
 type DataFusionSourceForm struct {

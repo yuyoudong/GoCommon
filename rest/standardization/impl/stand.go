@@ -86,7 +86,7 @@ func (s *StandardizationDriven) GetStandardDict(ctx context.Context, ids []strin
 	}
 	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetStandardDictError, err.Error())
 	}
@@ -122,13 +122,13 @@ func (s StandardizationDriven) DeleteStandFile(ctx context.Context, standFileID 
 
 func (s *StandardizationDriven) GetStandardRule(ctx context.Context, ids []string) (data map[string]driven.RuleResp, err error) {
 	errorMsg := "DrivenStandardizationRepo GetStandardRule "
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/rule/queryByIds", s.baseURL)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/rule/internal/queryByIds", s.baseURL)
 	bodyReq := map[string][]string{
 		"ids": ids,
 	}
 	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
 	}
@@ -153,13 +153,13 @@ func (s *StandardizationDriven) GetStandardRule(ctx context.Context, ids []strin
 
 func (s *StandardizationDriven) GetStandardFiles(ctx context.Context, ids ...string) (data map[string]driven.RuleResp, err error) {
 	errorMsg := "DrivenStandardizationRepo GetStandardFiles "
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/std-file/queryByIds", s.baseURL)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/std-file/internal/queryByIds", s.baseURL)
 	bodyReq := map[string][]string{
 		"ids": ids,
 	}
 	log.WithContext(ctx).Infof("errorMsg :%s,urlStr :%s,ids :%s,", errorMsg, urlStr, bodyReq)
 
-	statusCode, body, err := base.DOWithToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
+	statusCode, body, err := base.DOWithOutToken(ctx, errorMsg, http.MethodPost, urlStr, s.httpClient, bodyReq)
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.GetStandardRuleError, err.Error())
 	}
@@ -182,11 +182,11 @@ func (s *StandardizationDriven) GetStandardFiles(ctx context.Context, ids ...str
 }
 
 func (s *StandardizationDriven) GetStandardList(ctx context.Context, req driven.GetListReq) (*driven.GetStandardListRes, error) {
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/internal/list?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
 
 	log.Infof("StandardizationDriven GetStandardList url:%s \n", urlStr)
 	res := &driven.GetStandardListRes{}
-	err := base.CallWithToken(ctx, s.httpClient, "StandardizationDriven GetStandardList", http.MethodGet, urlStr, nil, res)
+	err := base.CallInternal(ctx, s.httpClient, "StandardizationDriven GetStandardList", http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
 	}
@@ -194,11 +194,11 @@ func (s *StandardizationDriven) GetStandardList(ctx context.Context, req driven.
 }
 
 func (s *StandardizationDriven) GetCodeTableList(ctx context.Context, req driven.GetListReq) (*driven.GetCodeTableListRes, error) {
-	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
+	urlStr := fmt.Sprintf("%s/api/standardization/v1/dataelement/dict/internal/list?catalog_id=%s&keyword=%s", s.baseURL, req.CatalogID, req.Keyword)
 
 	log.Infof("StandardizationDriven GetCodeTableList url:%s \n", urlStr)
 	res := &driven.GetCodeTableListRes{}
-	err := base.CallWithToken(ctx, s.httpClient, "StandardizationDriven GetCodeTableList", http.MethodGet, urlStr, nil, res)
+	err := base.CallInternal(ctx, s.httpClient, "StandardizationDriven GetCodeTableList", http.MethodGet, urlStr, nil, res)
 	if err != nil {
 		return nil, err
 	}

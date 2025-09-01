@@ -58,7 +58,7 @@ type server struct {
 
 // 创建消息通知
 func (s *server) Create(_ context.Context, n *pb.Notification) (result *emptypb.Empty, err error) {
-	log.Printf("received request, recipientID: %s, message: %s", n.RecipientID, n.Message)
+	log.Printf("received request, phoneNumber: %s, message: %s", n.PhoneNumber, n.Message)
 	return
 }
 

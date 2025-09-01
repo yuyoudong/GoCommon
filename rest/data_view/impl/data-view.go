@@ -2,6 +2,7 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -239,14 +240,14 @@ func (d *DrivenImpl) GetDataViewField(ctx context.Context, id string) (*driven.G
 func (d *DrivenImpl) GetDataViewFieldByInternal(ctx context.Context, id string) (*driven.GetFieldsRes, error) {
 	errorMsg := "dataViewDriven GetDataViewFieldByInternal"
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/%s", d.baseURL, id)
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/%s", d.baseURL, id)
 
 	request, _ := http.NewRequest(http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	request.Header.Set("Authorization", token)
+	//token, err := util.GetToken(ctx)
+	//if err != nil {
+	//	return nil, err
+	//}
+	//request.Header.Set("Authorization", token)
 
 	resp, err := d.httpClient.Do(request.WithContext(ctx))
 	if err != nil {
@@ -391,6 +392,18 @@ func (d *DrivenImpl) GetViewByName(ctx context.Context, name string, datasourceI
 	return resp, err
 }
 
+func (d *DrivenImpl) GetTableCount(ctx context.Context, departmentID string) (int64, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/count"
+	args := struct {
+		ID string `query:"department_id"` // 将id作为查询参数传递
+	}{
+		ID: departmentID,
+	}
+	resp, err := base.GET[int64](ctx, d.httpClient, urlStr, args)
+	log.Infof("GetTableCount id:%s, count:%d", departmentID, resp)
+	return resp, err
+}
+
 func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq) (*driven.GetViewInfoResp, error) {
 	urlStr := d.baseURL + "/api/data-view/v1/form-view/basic"
 	params := make([]string, 0, len(req.IDs))
@@ -412,7 +425,7 @@ func (d *DrivenImpl) GetViewInfo(ctx context.Context, req *driven.GetViewInfoReq
 func (d *DrivenImpl) GetDataPreview(ctx context.Context, req *driven.DataPreviewReq) (*driven.DataPreviewResp, error) {
 	errorMsg := "dataViewDriven GetDataPreview "
 
-	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/data-preview", d.baseURL)
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/form-view/GetTableCount", d.baseURL)
 
 	log.Infof(errorMsg+" url:%s \n req : %v", urlStr, req)
 	d.httpClient.Timeout = 50 * time.Second
@@ -475,4 +488,48 @@ func (d *DrivenImpl) GeSubViewByViews(ctx context.Context, ids []string) (map[st
 	urlStr := d.baseURL + fmt.Sprintf("/api/internal/data-view/v1/sub-view/batch?logic_view_id=%s", strings.Join(ids, ","))
 	resp, err := base.GET[map[string][]string](ctx, d.httpClient, urlStr, nil)
 	return resp, err
+}
+
+func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error) {
+	errorMsg := "dataViewDriven GetSampleData"
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/synthetic-data", d.baseURL, id)
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"http.NewRequest error", zap.Error(err))
+		return nil, err
+	}
+	token, err := util.GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Authorization", token)
+	resp, err := d.httpClient.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+" io.ReadAll error", zap.Error(err))
+		return nil, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		res := &virtual_engine.FetchDataRes{}
+		if err = jsoniter.Unmarshal(body, &res); err != nil {
+			log.WithContext(ctx).Error(errorMsg+" jsoniter.Unmarshal error", zap.Error(err))
+			return nil, err
+		}
+		return res, nil
+	} else {
+		if resp.StatusCode == http.StatusBadRequest || resp.StatusCode == http.StatusInternalServerError || resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+			return nil, base.Unmarshal(ctx, body, errorMsg)
+		} else {
+			log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status), zap.String("body", string(body)))
+			return nil, err
+		}
+	}
 }

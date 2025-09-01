@@ -25,6 +25,8 @@ type Driven interface {
 	DeleteExcludeFiles(ctx context.Context, req *DeleteExcludeOssIdsReq) (err error)
 	// 预览文件链接
 	PreviewPdfHref(ctx context.Context, req *PreviewPdfReq) (res *PreviewPdfResp, err error)
+
+	GetLabelByIds(ctx context.Context, ids []string) (res *GetLabelByIdsRes, err error)
 }
 
 type UploadReq struct {
@@ -119,3 +121,17 @@ var (
 	EnumConstructionContent        = enum.New[EnumOfficeDocumentFileType](4, "construct_content", "建设内容")
 	EnumFileResource               = enum.New[EnumOfficeDocumentFileType](5, "file_resource", "文件资源")
 ) // [/]
+
+type GetLabelByIdsRes struct {
+	// LabelResp 标签列表
+	LabelResp []LabelItem `json:"label_resp"`
+}
+
+// LabelItem 标签项
+type LabelItem struct {
+	ID string `json:":"id"`
+	// Name 标签名称
+	Name string `json:"name"`
+	// Path 标签路径
+	Path string `json:"path"`
+}

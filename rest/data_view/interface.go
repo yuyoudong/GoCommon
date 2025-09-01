@@ -3,6 +3,7 @@ package data_view
 import (
 	"bytes"
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
 	"encoding/json"
 	"io"
 )
@@ -24,8 +25,10 @@ type Driven interface {
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
+	GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error)
 	FormViewExplore
 	InternalFormView
+	GetTableCount(ctx context.Context, departmentID string) (int64, error)
 }
 
 // FormViewExplore 原数据视图探查相关
@@ -382,6 +385,7 @@ type GetViewListByTechnicalNameInMultiDatasourceReq struct {
 type GetViewListDatasource struct {
 	DatasourceID  string   `json:"datasource_id"`
 	TechnicalName []string `json:"technical_name"`
+	OriginalName  []string `json:"original_name"` // 原始表名称
 }
 type GetViewListByTechnicalNameInMultiDatasourceRes struct {
 	FormViews []*FormView `json:"form_views"`
@@ -391,6 +395,7 @@ type FormView struct {
 	ID                    string `json:"id"`                       // 逻辑视图uuid
 	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
 	TechnicalName         string `json:"technical_name"`           // 表技术名称
+	OriginalName          string `json:"original_name"`            // 原始表名称
 	BusinessName          string `json:"business_name"`            // 表业务名称
 	Type                  string `json:"type"`                     // 逻辑视图来源
 	DatasourceId          string `json:"datasource_id"`            // 数据源id

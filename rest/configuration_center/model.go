@@ -217,18 +217,32 @@ type Role struct {
 //endregion
 
 // region 应用授权信息
-type Apps struct {
-	ID             string   `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                                // 应用ID
-	Name           string   `json:"name" example:"name"`                                                                                              // 应用名称
-	Description    string   `json:"description" example:"description"`                                                                                // 应用描述
-	AccountName    string   `json:"account_name" example:"account_name"`                                                                              // 账号名称
-	AccountID      string   `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
-	AuthorityScope []string `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
-	CreatedAt      int64    `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
-	CreatedName    string   `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
-	UpdatedAt      int64    `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
-	UpdatedName    string   `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
 
+type Apps struct {
+	ID             string      `json:"id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"` // 应用ID
+	Name           string      `json:"name" example:"name"`                               // 应用名称
+	Description    string      `json:"description" example:"description"`                 // 应用描述
+	PassID         string      `json:"pass_id" example:"passid"`                          // PassID
+	Token          string      `json:"token" example:"token"`                             // Token
+	InfoSystem     *SystemInfo `json:"info_systems"`                                      // 信息系统
+	IpAddrs        []*IpAddr   `json:"ip_addr"`
+	AccountName    string      `json:"account_name" example:"account_name"`                                                                              // 账号名称
+	AccountID      string      `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
+	AuthorityScope []string    `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
+	CreatedAt      int64       `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
+	CreatedName    string      `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
+	UpdatedAt      int64       `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
+	UpdatedName    string      `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
+
+}
+
+type SystemInfo struct {
+	ID   string `json:"id"`   // 信息系统id，uuid
+	Name string `json:"name"` // 信息系统名称
+}
+type IpAddr struct {
+	IP   string `json:"ip"`
+	Port int    `json:"port"`
 }
 
 // endregion
@@ -296,6 +310,14 @@ type User struct {
 	ParentDeps []DepartmentPath `json:"parent_deps,omitempty"`
 }
 
+// User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。
+type UserBase struct {
+	// 用户 ID
+	ID string `json:"id,omitempty"`
+	// 用户显示名
+	Name string `json:"name,omitempty"`
+}
+
 // DepartmentPath 定义用户部门的层级结构，由高到低。
 type DepartmentPath []Department
 
@@ -342,9 +364,18 @@ type DepartmentObject struct {
 	ThirdDeptId      string `json:"third_dept_id"` //第三方部门ID
 }
 
+type DepartmentsResp struct {
+	Entries []*DepartmentObject `json:"entries" binding:"required"` // 对象列表
+}
+
 //endregion
 
 type ObjectUpdateFileReq struct {
 	FileId   string `json:"file_id" binding:"required,uuid" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"` // 文件ID
 	FileName string `json:"file_name" binding:"required" example:"4a5a3cc0-0169-4d62-9442-62214d8fcd8d"`    // 文件名称
+}
+
+type BusinessMattersObject struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }

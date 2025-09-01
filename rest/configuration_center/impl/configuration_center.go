@@ -33,6 +33,10 @@ type ConfigurationCenterDriven struct {
 	workflow workflow.WorkflowDriven
 }
 
+func (c *ConfigurationCenterDriven) QueryBaseUserByIds(ctx context.Context, ids []string) ([]*configuration_center.UserBase, error) {
+	return make([]*configuration_center.UserBase, 0), nil
+}
+
 func NewConfigurationCenterDrivenByService(client *http.Client) configuration_center.Driven {
 	return &ConfigurationCenterDriven{
 		client:   client,
@@ -864,11 +868,11 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/permission/check/%s/%s", c.baseURL, permissionId, uid)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
-	token, err := util.GetToken(ctx)
-	if err != nil {
-		return false, err
-	}
-	request.Header.Set("Authorization", token)
+	//token, err := util.GetToken(ctx)
+	//if err != nil {
+	//	return false, err
+	//}
+	//request.Header.Set("Authorization", token)
 	resp, err := c.client.Do(request)
 	if err != nil {
 		log.WithContext(ctx).Error(errorMsg+"client.Do error", zap.Error(err))
@@ -895,5 +899,38 @@ func (c *ConfigurationCenterDriven) GetCheckUserPermission(ctx context.Context, 
 	} else {
 		log.WithContext(ctx).Error(errorMsg+"http status error", zap.String("status", resp.Status))
 		return false, errorcode.Desc(errorcode.GetRolesInfo, errors.New("http status error: "+resp.Status))
+	}
+}
+
+func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, ids []string) (res []*configuration_center.BusinessMattersObject, err error) {
+	if len(ids) == 0 {
+		return res, nil
+	}
+	var idString string
+	for i, id := range ids {
+		if i == 0 {
+			idString += id
+		} else {
+			idString += "," + id
+		}
+	}
+	errorMsg := "DrivenConfigurationCenter GetBusinessMatters "
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/business_matters/list/%s", c.baseURL, idString)
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+
+	resp, err := c.client.Do(request)
+	if err != nil {
+		return res, err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return res, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		return
+	} else {
+		return res, errors.New(errorMsg + string(body))
 	}
 }
