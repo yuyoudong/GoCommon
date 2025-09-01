@@ -6,6 +6,7 @@ import (
 	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -17,6 +18,7 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	"strings"
 )
 
 // AuthServiceInternalV1Interface  auth-service 内部接口的客户端
@@ -26,6 +28,9 @@ type AuthServiceInternalV1Interface interface {
 	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) // 接口权限校验
 	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
+	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
+	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
+	FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error)
 }
 
 type AuthServiceInternalV1Client struct {
@@ -41,6 +46,12 @@ func NewInternalForBase(client *http.Client) (AuthServiceInternalV1Interface, er
 	base.Path = path.Join(base.Path, "/api/internal/auth-service/v1")
 
 	return &AuthServiceInternalV1Client{base: base, client: client}, nil
+}
+
+func (c *AuthServiceInternalV1Client) path(s string) string {
+	base := *c.base
+	base.Path = path.Join(base.Path, s)
+	return base.String()
 }
 
 // Enforce  策略验证
@@ -253,6 +264,11 @@ func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *auth
 	if err != nil {
 		return nil, errorcode.Detail(errorcode.PublicInternalError, err.Error())
 	}
+	token, err := interception.BearerTokenFromContextCompatible(ctx)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", token)
 
 	resp, err := c.client.Do(req)
 	if err != nil {
@@ -273,4 +289,38 @@ func (c *AuthServiceInternalV1Client) RuleEnforce(ctx context.Context, arg *auth
 		return nil, errorcode.NewUnmarshalResponseError(err, body)
 	}
 	return
+}
+
+// GetIndicatorRules  查询指标规则
+func (c *AuthServiceInternalV1Client) GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error) {
+	args := &struct {
+		IndicatorRuleID string `query:"indicator_rule_id"`
+	}{
+		IndicatorRuleID: strings.Join(ruleID, ","),
+	}
+
+	realURL := c.path("indicator-dimensional-rules/indicators")
+	ds, err = base.GET[[]*v1.IndicatorDimensionalRule](ctx, c.client, realURL, args)
+	return ds, err
+}
+
+// GetRulesByIndicators  查询指标规则
+func (c *AuthServiceInternalV1Client) GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error) {
+	realURL := c.path("indicator-dimensional-rules/batch")
+	realURL = fmt.Sprintf("%s?indicator_id=%s", realURL, strings.Join(indicators, ","))
+	ds, err = base.GET[map[string][]string](ctx, c.client, realURL, nil)
+	return ds, err
+}
+
+// FilterPolicyHasExpiredObjects 过滤有过期的object
+func (c *AuthServiceInternalV1Client) FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error) {
+	args := &struct {
+		ObjectID []string `query:"object_id"`
+	}{
+		ObjectID: objectID,
+	}
+
+	realURL := c.path("/objects/policy/expired")
+	ds, err = base.GET[[]string](ctx, c.client, realURL, args)
+	return ds, err
 }

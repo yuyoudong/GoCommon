@@ -21,6 +21,8 @@ type Driven interface {
 	// 批量发布、上线接口服务
 	InternalBatchPublishAndOnline(ctx context.Context, batch *v1.BatchPublishAndOnline) error
 	GetSubServiceSimple(ctx context.Context, id string) (*SubService, error)
+	UserServiceAuth(ctx context.Context, userID string, serviceID ...string) ([]string, error)
+	GeSubServiceByServices(ctx context.Context, ids []string) (map[string][]string, error)
 	// 通过接口ID列表获取接口列表
 	InternalGetServicesByIDs(ctx context.Context, ids []string) (*ArrayResult[v1.Service], error)
 	// 通过接口ID与网关同步

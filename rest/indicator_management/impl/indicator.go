@@ -2,7 +2,9 @@ package impl
 
 import (
 	"context"
+	"fmt"
 	"net/http"
+	"strings"
 
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/indicator_management"
@@ -34,7 +36,7 @@ func (d *DrivenImpl) GetIndicator(ctx context.Context, id string) (*driven.Indic
 	return &resp, nil
 }
 
-func (d DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id ...string) (*driven.QueryDomainIndicatorsResp, error) {
+func (d *DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id ...string) (*driven.QueryDomainIndicatorsResp, error) {
 	path := "/api/internal/indicator-management/v1/indicator"
 	args := driven.QueryDomainIndicatorsArgs{
 		Flag: flag,
@@ -49,7 +51,7 @@ func (d DrivenImpl) QueryDomainIndicators(ctx context.Context, flag string, id .
 	return &resp, err
 }
 
-func (d DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
+func (d *DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error) {
 	result := make(map[string]int64)
 	resp, err := d.QueryDomainIndicators(ctx, flag, id...)
 	if err != nil {
@@ -62,4 +64,17 @@ func (d DrivenImpl) QueryDomainIndicatorCountMap(ctx context.Context, flag strin
 		result[node.SubjectDomainID] = node.RelationCount
 	}
 	return result, nil
+}
+
+func (d *DrivenImpl) UserIndicatorAuth(ctx context.Context, userID string, indicatorID ...string) ([]string, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/indicator-management/v1/indicator/authed", d.baseURL)
+	args := struct {
+		UserID      string `query:"user_id"`
+		IndicatorID string `query:"indicator_id"`
+	}{
+		UserID:      userID,
+		IndicatorID: strings.Join(indicatorID, ","),
+	}
+	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
+	return resp, err
 }

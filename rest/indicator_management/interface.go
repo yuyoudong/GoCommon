@@ -9,6 +9,7 @@ type Driven interface {
 	GetIndicator(ctx context.Context, id string) (*Indicator, error)
 	QueryDomainIndicators(ctx context.Context, flag string, id ...string) (*QueryDomainIndicatorsResp, error)
 	QueryDomainIndicatorCountMap(ctx context.Context, flag string, id ...string) (map[string]int64, error)
+	UserIndicatorAuth(ctx context.Context, userID string, indicatorID ...string) ([]string, error)
 }
 
 // region GetIndicator
