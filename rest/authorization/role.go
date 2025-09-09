@@ -12,23 +12,33 @@ type Role interface {
 	UpdateRoleMembers(ctx context.Context, req *UpdateRoleMemberArgs) error
 }
 
-type RoleListArgs struct {
-	Offset  int    `query:"offset"`  //default:0,>=0,获取数据起始下标
-	Limit   int    `query:"limit"`   //default:20,[1,1000],获取数据量
-	Keyword string `query:"keyword"` //搜索内容, 即角色名
-}
-
-type RoleMemberArgs struct {
-	ID     string `uri:"id"`       //角色唯一标识
-	Offset int    `query:"offset"` //default:0,>=0,获取数据起始下标
-	Limit  int    `query:"limit"`  //default:20,[1,1000],获取数据量
-}
+//region  GetRole
 
 type RoleDetail struct {
 	Id                string             `json:"id"`   //角色唯一标识
 	Name              string             `json:"name"` //角色名称，唯一
 	Description       string             `json:"description"`
 	ResourceTypeScope *ResourceTypeScope `json:"resource_type_scope"` //资源类型范围
+}
+
+//endregion
+
+//region ListRoles
+
+type RoleListArgs struct {
+	Offset  int    `query:"offset"`  //default:0,>=0,获取数据起始下标
+	Limit   int    `query:"limit"`   //default:20,[1,1000],获取数据量
+	Keyword string `query:"keyword"` //搜索内容, 即角色名
+}
+
+//endregion
+
+//region ListRoleMembers
+
+type RoleMemberArgs struct {
+	ID     string `uri:"id"`       //角色唯一标识
+	Offset int    `query:"offset"` //default:0,>=0,获取数据起始下标
+	Limit  int    `query:"limit"`  //default:20,[1,1000],获取数据量
 }
 
 type MemberInfo struct {
@@ -44,6 +54,10 @@ type DepartmentObject struct {
 	Type string `json:"type"` //固定为"department"
 }
 
+//endregion
+
+//region UpdateRoleMembers
+
 type UpdateRoleMemberArgs struct {
 	ID      string              `uri:"id"`       //角色唯一标识
 	Method  string              `json:"method"`  //方法名，目前支持添加和删除操作,POST添加，DELETE删除
@@ -54,3 +68,5 @@ type MemberSimpleInfo struct {
 	Id   string `json:"id"`   //成员id
 	Type string `json:"type"` //user用户,department部门,group用户组,app应用账户
 }
+
+//endregion
