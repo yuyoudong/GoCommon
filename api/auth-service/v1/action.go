@@ -10,3 +10,7 @@ const (
 	ActionAuth     Action = "auth"     // 授权
 	ActionAllocate Action = "allocate" // 授权仅分配
 )
+
+func (a Action) Str() string {
+	return string(a)
+}

@@ -82,6 +82,8 @@ type CreateRequest struct {
 	PubPath       string                 `protobuf:"bytes,6,opt,name=pub_path,json=pubPath,proto3" json:"pub_path,omitempty"`                      //网关公共路径，留空
 	TargetPath    string                 `protobuf:"bytes,7,opt,name=target_path,json=targetPath,proto3" json:"target_path,omitempty"`             //网关目标路径，由AF接口服务路径拼接而成(/{固定前缀ebus}/{paas_id}/{接口路径服务路径})
 	TargetIsHttps bool                   `protobuf:"varint,8,opt,name=target_is_https,json=targetIsHttps,proto3" json:"target_is_https,omitempty"` //接口uri是否https
+	SvcCode       string                 `protobuf:"bytes,9,opt,name=svc_code,json=svcCode,proto3" json:"svc_code,omitempty"`                      //服务code
+	IsOldSvc      bool                   `protobuf:"varint,10,opt,name=is_old_svc,json=isOldSvc,proto3" json:"is_old_svc,omitempty"`               // 是否为老的服务
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -172,6 +174,20 @@ func (x *CreateRequest) GetTargetIsHttps() bool {
 	return false
 }
 
+func (x *CreateRequest) GetSvcCode() string {
+	if x != nil {
+		return x.SvcCode
+	}
+	return ""
+}
+
+func (x *CreateRequest) GetIsOldSvc() bool {
+	if x != nil {
+		return x.IsOldSvc
+	}
+	return false
+}
+
 type UpdateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PaasId        string                 `protobuf:"bytes,1,opt,name=paas_id,json=paasId,proto3" json:"paas_id,omitempty"`                         //网关注册id，对应AF应用ID
@@ -182,6 +198,8 @@ type UpdateRequest struct {
 	TargetPath    string                 `protobuf:"bytes,6,opt,name=target_path,json=targetPath,proto3" json:"target_path,omitempty"`             //网关目标路径，由AF接口服务路径拼接而成(/{固定前缀ebus}/{paas_id}/{接口路径服务路径})
 	TargetIsHttps bool                   `protobuf:"varint,7,opt,name=target_is_https,json=targetIsHttps,proto3" json:"target_is_https,omitempty"` //接口uri是否https
 	Description   string                 `protobuf:"bytes,8,opt,name=description,proto3" json:"description,omitempty"`                             //服务描述，对应AF接口服务描述
+	SvcCode       string                 `protobuf:"bytes,9,opt,name=svc_code,json=svcCode,proto3" json:"svc_code,omitempty"`                      //服务code
+	IsOldSvc      bool                   `protobuf:"varint,10,opt,name=is_old_svc,json=isOldSvc,proto3" json:"is_old_svc,omitempty"`               // 是否为老的服务
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -272,11 +290,27 @@ func (x *UpdateRequest) GetDescription() string {
 	return ""
 }
 
+func (x *UpdateRequest) GetSvcCode() string {
+	if x != nil {
+		return x.SvcCode
+	}
+	return ""
+}
+
+func (x *UpdateRequest) GetIsOldSvc() bool {
+	if x != nil {
+		return x.IsOldSvc
+	}
+	return false
+}
+
 type StatusUpdateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	PaasId        string                 `protobuf:"bytes,1,opt,name=paas_id,json=paasId,proto3" json:"paas_id,omitempty"` //网关注册id，对应AF应用ID
-	SvcId         string                 `protobuf:"bytes,2,opt,name=svc_id,json=svcId,proto3" json:"svc_id,omitempty"`    //服务id，对应AF接口服务ID
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`               //状态，对应AF接口服务的状态（下线0上线1）
+	PaasId        string                 `protobuf:"bytes,1,opt,name=paas_id,json=paasId,proto3" json:"paas_id,omitempty"`          //网关注册id，对应AF应用ID
+	SvcId         string                 `protobuf:"bytes,2,opt,name=svc_id,json=svcId,proto3" json:"svc_id,omitempty"`             //服务id，对应AF接口服务ID
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`                        //状态，对应AF接口服务的状态（下线0上线1）
+	SvcCode       string                 `protobuf:"bytes,4,opt,name=svc_code,json=svcCode,proto3" json:"svc_code,omitempty"`       //服务code
+	IsOldSvc      bool                   `protobuf:"varint,5,opt,name=is_old_svc,json=isOldSvc,proto3" json:"is_old_svc,omitempty"` // 是否为老的服务
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -332,6 +366,20 @@ func (x *StatusUpdateRequest) GetStatus() string {
 	return ""
 }
 
+func (x *StatusUpdateRequest) GetSvcCode() string {
+	if x != nil {
+		return x.SvcCode
+	}
+	return ""
+}
+
+func (x *StatusUpdateRequest) GetIsOldSvc() bool {
+	if x != nil {
+		return x.IsOldSvc
+	}
+	return false
+}
+
 var File_service_proto protoreflect.FileDescriptor
 
 const file_service_proto_rawDesc = "" +
@@ -339,7 +387,7 @@ const file_service_proto_rawDesc = "" +
 	"\rservice.proto\x12\bregister\"7\n" +
 	"\x06Result\x12\x1b\n" +
 	"\tsync_flag\x18\x01 \x01(\tR\bsyncFlag\x12\x10\n" +
-	"\x03msg\x18\x02 \x01(\tR\x03msg\"\xfb\x01\n" +
+	"\x03msg\x18\x02 \x01(\tR\x03msg\"\xb4\x02\n" +
 	"\rCreateRequest\x12\x17\n" +
 	"\apaas_id\x18\x01 \x01(\tR\x06paasId\x12\x15\n" +
 	"\x06svc_id\x18\x02 \x01(\tR\x05svcId\x12\x19\n" +
@@ -349,7 +397,11 @@ const file_service_proto_rawDesc = "" +
 	"\bpub_path\x18\x06 \x01(\tR\apubPath\x12\x1f\n" +
 	"\vtarget_path\x18\a \x01(\tR\n" +
 	"targetPath\x12&\n" +
-	"\x0ftarget_is_https\x18\b \x01(\bR\rtargetIsHttps\"\xfb\x01\n" +
+	"\x0ftarget_is_https\x18\b \x01(\bR\rtargetIsHttps\x12\x19\n" +
+	"\bsvc_code\x18\t \x01(\tR\asvcCode\x12\x1c\n" +
+	"\n" +
+	"is_old_svc\x18\n" +
+	" \x01(\bR\bisOldSvc\"\xb4\x02\n" +
 	"\rUpdateRequest\x12\x17\n" +
 	"\apaas_id\x18\x01 \x01(\tR\x06paasId\x12\x15\n" +
 	"\x06svc_id\x18\x02 \x01(\tR\x05svcId\x12\x19\n" +
@@ -359,11 +411,18 @@ const file_service_proto_rawDesc = "" +
 	"\vtarget_path\x18\x06 \x01(\tR\n" +
 	"targetPath\x12&\n" +
 	"\x0ftarget_is_https\x18\a \x01(\bR\rtargetIsHttps\x12 \n" +
-	"\vdescription\x18\b \x01(\tR\vdescription\"]\n" +
+	"\vdescription\x18\b \x01(\tR\vdescription\x12\x19\n" +
+	"\bsvc_code\x18\t \x01(\tR\asvcCode\x12\x1c\n" +
+	"\n" +
+	"is_old_svc\x18\n" +
+	" \x01(\bR\bisOldSvc\"\x96\x01\n" +
 	"\x13StatusUpdateRequest\x12\x17\n" +
 	"\apaas_id\x18\x01 \x01(\tR\x06paasId\x12\x15\n" +
 	"\x06svc_id\x18\x02 \x01(\tR\x05svcId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status2\xbe\x01\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x19\n" +
+	"\bsvc_code\x18\x04 \x01(\tR\asvcCode\x12\x1c\n" +
+	"\n" +
+	"is_old_svc\x18\x05 \x01(\bR\bisOldSvc2\xbe\x01\n" +
 	"\vUserService\x125\n" +
 	"\x06Create\x12\x17.register.CreateRequest\x1a\x10.register.Result\"\x00\x125\n" +
 	"\x06Update\x12\x17.register.UpdateRequest\x1a\x10.register.Result\"\x00\x12A\n" +

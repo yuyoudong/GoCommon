@@ -105,6 +105,33 @@ func (d *DrivenImpl) GetColumnMapByIds(ctx context.Context, req *driven.GetColum
 	return data, nil
 }
 
+func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([]*driven.ColumnInfo, error) {
+	path := d.baseURL + "/api/internal/data-catalog/v1/data-catalog/resource/:id/column"
+	args := &struct {
+		ID string `uri:"id"`
+	}{ID: id}
+
+	resp, err := base.GET[[]*driven.ColumnInfo](ctx, d.httpClient, path, args)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*driven.ComprehensionDetail, error) {
+	errorMsg := "CatalogDrivenImpl GetComprehensionDetail "
+	path := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/" + catalogId
+	if templateID != "" {
+		path = path + "?template_id=" + templateID
+	}
+	res := &driven.ComprehensionDetail{}
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, path, nil, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
+}
+
 func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.CheckV1Req) (map[uint64]*driven.CheckV1Resp, error) {
 	const path = "/api/internal/data-catalog/v1/data-catalog/favorite"
 
@@ -148,31 +175,4 @@ func (d *DrivenImpl) GetResourceFavoriteByID(ctx context.Context, req *driven.Ch
 	result := make(map[uint64]*driven.CheckV1Resp)
 	result[resp.FavorID] = &resp
 	return result, nil
-}
-
-func (d *DrivenImpl) GetCatalogColumnByViewID(ctx context.Context, id string) ([]*driven.ColumnInfo, error) {
-	path := d.baseURL + "/api/internal/data-catalog/v1/data-catalog/resource/:id/column"
-	args := &struct {
-		ID string `uri:"id"`
-	}{ID: id}
-
-	resp, err := base.GET[[]*driven.ColumnInfo](ctx, d.httpClient, path, args)
-	if err != nil {
-		return nil, err
-	}
-	return resp, nil
-}
-
-func (d *DrivenImpl) GetComprehensionDetail(ctx context.Context, catalogId, templateID string) (*driven.ComprehensionDetail, error) {
-	errorMsg := "CatalogDrivenImpl GetComprehensionDetail "
-	path := d.baseURL + "/api/data-catalog/frontend/v1/data-comprehension/" + catalogId
-	if templateID != "" {
-		path = path + "?template_id=" + templateID
-	}
-	res := &driven.ComprehensionDetail{}
-	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodGet, path, nil, res)
-	if err != nil {
-		return res, err
-	}
-	return res, nil
 }

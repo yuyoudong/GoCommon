@@ -471,6 +471,25 @@ func (d *DrivenImpl) GetViewField(ctx context.Context, id string) (*driven.GetFi
 	return resp, err
 }
 
+func (d *DrivenImpl) UserViewAuth(ctx context.Context, userID string, viewID ...string) ([]string, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/form-view/authed", d.baseURL)
+	args := struct {
+		UserID string `query:"user_id"`
+		ViewID string `query:"view_id"`
+	}{
+		UserID: userID,
+		ViewID: strings.Join(viewID, ","),
+	}
+	resp, err := base.GET[[]string](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
+func (d *DrivenImpl) GeSubViewByViews(ctx context.Context, ids []string) (map[string][]string, error) {
+	urlStr := d.baseURL + fmt.Sprintf("/api/internal/data-view/v1/sub-view/batch?logic_view_id=%s", strings.Join(ids, ","))
+	resp, err := base.GET[map[string][]string](ctx, d.httpClient, urlStr, nil)
+	return resp, err
+}
+
 func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error) {
 	errorMsg := "dataViewDriven GetSampleData"
 	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/logic-view/%s/synthetic-data", d.baseURL, id)
