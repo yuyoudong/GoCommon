@@ -125,7 +125,7 @@ func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleList
 		Dimension:  req.Dimension,
 		FieldId:    req.FieldId,
 		Keyword:    req.Keyword,
-		Enable:     req.Enable,
+		Enable:     &req.Enable,
 	}
 	resp, err := base.GET[[]*driven.GetRuleResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
