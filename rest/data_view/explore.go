@@ -64,7 +64,7 @@ type GetRuleListReq struct {
 	Dimension  string `json:"dimension" form:"dimension" binding:"omitempty,oneof=completeness standardization uniqueness accuracy consistency timeliness data_statistics"` // 维度，完整性 规范性 唯一性 准确性 一致性 及时性 数据统计
 	FieldId    string `json:"field_id" form:"field_id" binding:"omitempty,uuid" example:"962b749f-32e6-41d1-bd79-33ce839a8598"`                                             // 字段id
 	Keyword    string `json:"keyword" form:"keyword" binding:"KeywordTrimSpace,omitempty,min=1,max=128"`                                                                    // 关键字查询
-	Enable     *bool  `json:"enable" form:"enable" binding:"omitempty"`                                                                                                     // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
+	Enable     bool   `json:"enable" form:"enable" binding:"omitempty"`                                                                                                     // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
 }
 
 type GetRuleResp struct {
