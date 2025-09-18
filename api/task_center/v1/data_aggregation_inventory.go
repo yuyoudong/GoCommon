@@ -216,6 +216,8 @@ type AggregatedDataAggregationInventory struct {
 	RequestedAt *meta_v1.Time `json:"requested_at,omitempty"`
 	// 申请人的显示名称，提交归集清单申请的人
 	RequesterName string `json:"requester_name,omitempty"`
+
+	AuditApplyID string `json:"audit_apply_id,omitempty"` // 审核申请ID
 }
 
 // 聚合的数据归集资源，与 DataAggregationResource 相比包含其引用的其他资源
