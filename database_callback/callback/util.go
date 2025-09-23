@@ -241,7 +241,11 @@ type QueryFromRawType interface {
 
 func QueryFromRaw[T QueryFromRawType](ctx context.Context, db *gorm.DB, idValue string) (dest T, err error) {
 	var callbackModel CallbackModel = dest
-	sql := fmt.Sprintf("select * from `%s` where %s='%s'", callbackModel.TableName(), callbackModel.UniqueKey(), idValue)
+	tableName := callbackModel.TableName()
+	sql := fmt.Sprintf("select * from `%s` where %s='%s'", tableName, callbackModel.UniqueKey(), idValue)
+	if strings.Contains("dm8", db.Name()) || db.Name() == "oracle" {
+		sql = fmt.Sprintf(`select * from "%s" where %s='%s'`, tableName, callbackModel.UniqueKey(), idValue)
+	}
 	err = db.WithContext(ctx).Raw(sql).Unscoped().Take(&dest).Error
 	return dest, err
 }
