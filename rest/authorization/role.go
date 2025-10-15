@@ -14,10 +14,14 @@ type Role interface {
 
 //region  GetRole
 
+type RoleMetaInfo struct {
+	Id          string `json:"id"`   //角色唯一标识
+	Name        string `json:"name"` //角色名称，唯一
+	Description string `json:"description"`
+}
+
 type RoleDetail struct {
-	Id                string             `json:"id"`   //角色唯一标识
-	Name              string             `json:"name"` //角色名称，唯一
-	Description       string             `json:"description"`
+	RoleMetaInfo
 	ResourceTypeScope *ResourceTypeScope `json:"resource_type_scope"` //资源类型范围
 }
 
