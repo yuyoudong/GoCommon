@@ -16,6 +16,14 @@ func init() {
 	Service.Init()
 }
 
+func (s *ServiceConfig) SetDebug(remoteHost string) {
+	sv := reflect.ValueOf(s)
+	sv = sv.Elem()
+	for i := 0; i < sv.NumField(); i++ {
+		sv.Field(i).SetString(remoteHost)
+	}
+}
+
 // Init 初始化服务注册，省去了诸多服务名的注册，更新chart的麻烦
 func (s *ServiceConfig) Init() {
 	st := reflect.TypeOf(s)
