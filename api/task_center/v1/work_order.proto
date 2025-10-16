@@ -151,4 +151,5 @@ message DataQualityRuleResource {
     string rule_config =6;
     string rule_description =7;
     string data_source_id = 8;
+    string dimension_type =9;
 }
