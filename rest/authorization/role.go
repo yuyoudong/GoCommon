@@ -33,6 +33,13 @@ type RoleListArgs struct {
 	Offset  int    `query:"offset"`  //default:0,>=0,获取数据起始下标
 	Limit   int    `query:"limit"`   //default:20,[1,1000],获取数据量
 	Keyword string `query:"keyword"` //搜索内容, 即角色名
+	//Source 角色来源:
+	//- system 系统
+	//- business 业务内置
+	//- user 用户自定义
+	//返回结果默认按照system、business、user 顺序排序
+	//参数不传时默认返回business、user
+	Source string `query:"source"`
 }
 
 //endregion
@@ -40,20 +47,21 @@ type RoleListArgs struct {
 //region ListRoleMembers
 
 type RoleMemberArgs struct {
-	ID     string `uri:"id"`       //角色唯一标识
-	Offset int    `query:"offset"` //default:0,>=0,获取数据起始下标
-	Limit  int    `query:"limit"`  //default:20,[1,1000],获取数据量
+	ID      string `uri:"id"`        //角色唯一标识
+	Keyword string `query:"keyword"` //搜索内容, 即成员名称。
+	Offset  int    `query:"offset"`  //default:0,>=0,获取数据起始下标
+	Limit   int    `query:"limit"`   //default:20,[1,1000],获取数据量
 }
 
 type MemberInfo struct {
-	Id         string                `json:"id"`          //成员id，可以是用户id，部门id
+	ID         string                `json:"id"`          //成员id，可以是用户id，部门id
 	Name       string                `json:"name"`        //成员显示名
 	Type       string                `json:"type"`        //枚举：user用户，department部门，group用户组，app应用账户
 	ParentDeps [][]*DepartmentObject `json:"parent_deps"` //父部门信息，描述多个父部门的层级关系信息，每个父部门层级数组内第一个对象是根部门，最后一个对象是直接父部门
 }
 
 type DepartmentObject struct {
-	Id   string `json:"id"`   //部门ID
+	ID   string `json:"id"`   //部门ID
 	Name string `json:"name"` //部门名称
 	Type string `json:"type"` //固定为"department"
 }
@@ -69,7 +77,7 @@ type UpdateRoleMemberArgs struct {
 }
 
 type MemberSimpleInfo struct {
-	Id   string `json:"id"`   //成员id
+	ID   string `json:"id"`   //成员id
 	Type string `json:"type"` //user用户,department部门,group用户组,app应用账户
 }
 
