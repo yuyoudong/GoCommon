@@ -2,7 +2,6 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -10,6 +9,8 @@ import (
 	"net/url"
 	"path"
 	"strings"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 
 	"go.uber.org/zap"
 
@@ -199,4 +200,9 @@ func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID
 		UserID: userID,
 	}
 	return base.GET[*base.PageResult[configuration_center.UserRespItem]](ctx, c.client, urlStr, args)
+}
+
+func (c *ConfigurationCenterDriven) GetUsersByDeptRoleID(ctx context.Context, deptID, roleID string) ([]*configuration_center.UserRespItem, error) {
+	urlStr := fmt.Sprintf("%v%v/%v/%v", c.baseURL, "/api/internal/configuration-center/v1/users/filter?role_id=%v&depart_id=%v", roleID, deptID)
+	return base.GET[[]*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
 }
