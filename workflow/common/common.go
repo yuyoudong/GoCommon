@@ -101,7 +101,12 @@ func (apm *AuditProcessMsg) GetAuditMsg() *string {
 	if len(apm.ProcessInputModel.Fields.AuditMsg) > 0 {
 		return &apm.ProcessInputModel.WFCurComment
 	}
-	return &apm.ProcessInputModel.Fields.AuditMsg
+	auditAdvice := apm.ProcessInputModel.Fields.AuditMsg
+	// workflow 里不填审核意见时默认是 default_comment, 排除这种情况
+	if auditAdvice == "default_comment" {
+		auditAdvice = ""
+	}
+	return &auditAdvice
 }
 
 func (apm *AuditProcessMsg) GetAuditType() string {
