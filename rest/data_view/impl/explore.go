@@ -35,10 +35,10 @@ func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (
 }
 
 // QueryViewExplore 查询整理探查结果
-func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*driven.ViewExploreDetail, error) {
+func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*driven.ViewExploreDetail, error) {
 	exploreResult := &driven.ViewExploreDetail{}
 	//step1:查询探查结果
-	exportDetail, err := d.GetExploreReport(ctx, formViewID, false)
+	exportDetail, err := d.GetExploreReport(ctx, formViewID, thirdParty)
 	if err != nil {
 		return exploreResult, err
 	}

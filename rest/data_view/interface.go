@@ -35,7 +35,7 @@ type Driven interface {
 type FormViewExplore interface {
 	GetExploreReport(ctx context.Context, id string, thirdParty bool) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
-	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+	QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 }
 
