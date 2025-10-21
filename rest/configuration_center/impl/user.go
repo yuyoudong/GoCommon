@@ -203,6 +203,6 @@ func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID
 }
 
 func (c *ConfigurationCenterDriven) GetUsersByDeptRoleID(ctx context.Context, deptID, roleID string) ([]*configuration_center.UserRespItem, error) {
-	urlStr := fmt.Sprintf("%v%v/%v/%v", c.baseURL, "/api/internal/configuration-center/v1/users/filter?role_id=%v&depart_id=%v", roleID, deptID)
+	urlStr := fmt.Sprintf("%v%v?role_id=%v&depart_id=%v", c.baseURL, "/api/internal/configuration-center/v1/users/filter", roleID, deptID)
 	return base.GET[[]*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
 }
