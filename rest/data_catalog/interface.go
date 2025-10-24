@@ -39,8 +39,9 @@ type DataPush interface {
 }
 
 type QueryCatalogIDReq struct {
-	CatalogID string `uri:"catalog_id"`
-	Limit     int    `query:"limit"`
+	CatalogID  string `uri:"catalog_id"`
+	Limit      int    `query:"limit"`
+	ReportShow bool   `json:"report_show"` //上报信息展示
 }
 
 type QueryCatalogSimpleResp struct {
