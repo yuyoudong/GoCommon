@@ -30,6 +30,8 @@ message CreateRequest {
     string pub_path = 6; //网关公共路径，留空
     string target_path = 7; //网关目标路径，由AF接口服务路径拼接而成(/{固定前缀ebus}/{paas_id}/{接口路径服务路径})
     bool target_is_https = 8; //接口uri是否https
+    string svc_code = 9; //服务code
+    bool is_old_svc = 10; // 是否为老的服务
 }
 
 message UpdateRequest {
@@ -41,10 +43,14 @@ message UpdateRequest {
     string target_path = 6; //网关目标路径，由AF接口服务路径拼接而成(/{固定前缀ebus}/{paas_id}/{接口路径服务路径})
     bool target_is_https = 7; //接口uri是否https
     string description = 8; //服务描述，对应AF接口服务描述
+    string svc_code = 9; //服务code
+    bool is_old_svc = 10; // 是否为老的服务
 }
 
 message StatusUpdateRequest {
     string paas_id = 1; //网关注册id，对应AF应用ID
     string svc_id = 2; //服务id，对应AF接口服务ID
     string status = 3; //状态，对应AF接口服务的状态（下线0上线1）
+    string svc_code = 4; //服务code
+    bool is_old_svc = 5; // 是否为老的服务
 }

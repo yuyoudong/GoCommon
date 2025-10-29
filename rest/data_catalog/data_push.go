@@ -35,7 +35,7 @@ type SyncModelCheckField struct {
 	PrimaryKey     bool   `json:"primary_key" `                        // 是不是主键
 	DataType       string `json:"data_type"`                           // 数据类型
 	DataLength     int32  `json:"data_length"`                         // 数据长度
-	Precision      int    `json:"precision"`                           // 数据精度
+	Precision      *int   `json:"precision"`                           // 数据精度
 	Comment        string `json:"comment"`                             // 字段注释
 	IsNullable     string `json:"is_nullable"`                         // 是否为空
 }

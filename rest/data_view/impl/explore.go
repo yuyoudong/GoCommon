@@ -35,10 +35,10 @@ func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (
 }
 
 // QueryViewExplore 查询整理探查结果
-func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*driven.ViewExploreDetail, error) {
+func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*driven.ViewExploreDetail, error) {
 	exploreResult := &driven.ViewExploreDetail{}
 	//step1:查询探查结果
-	exportDetail, err := d.GetExploreReport(ctx, formViewID, false)
+	exportDetail, err := d.GetExploreReport(ctx, formViewID, thirdParty)
 	if err != nil {
 		return exploreResult, err
 	}
@@ -118,7 +118,7 @@ func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleList
 		Dimension  string `query:"dimension"`    // 维度，完整性 规范性 唯一性 准确性 一致性 及时性 数据统计
 		FieldId    string `query:"field_id"`     // 字段id
 		Keyword    string `query:"keyword"`      // 关键字查询
-		Enable     *bool  `query:"enable"`       // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
+		Enable     bool   `query:"enable"`       // 启用状态，true为已启用，false为未启用，不传该参数则不跟据启用状态筛选
 	}{
 		FormViewId: req.FormViewId,
 		RuleLevel:  req.RuleLevel,

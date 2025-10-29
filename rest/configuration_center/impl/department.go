@@ -93,7 +93,7 @@ func (c *ConfigurationCenterDriven) GetDepartments(ctx context.Context, orgCodes
 	}()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		log.WithContext(ctx).Errorf("DrivenConfigurationCenter GetDepartments io.ReadAll error, %v", err)
+		log.WithContext(ctx).Errorf("DrivenConfigurationCenter GetGetDepartAndSubDepartIdsDepartments io.ReadAll error, %v", err)
 		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
 	}
 	var depts configuration_center.QueryDepartmentPageResp
@@ -152,9 +152,11 @@ func (c *ConfigurationCenterDriven) GetChildDepartments(ctx context.Context, org
 	args := struct {
 		ID    string `query:"id"`
 		ISAll bool   `query:"is_all"`
+		Limit int    `query:"limit"`
 	}{
 		ID:    orgCode,
 		ISAll: true,
+		Limit: 0,
 	}
 	return base.GET[*base.PageResult[configuration_center.DepartmentObject]](ctx, c.client, url, args)
 }
