@@ -24,6 +24,14 @@ const TCNormal = "0000663b-46a9-45e4-b6f7-a6bd8c18bd46"                  //普�
 const ApplicationDeveloper = "00007030-4e75-4c5e-aa56-f1bdf7044791"      //应用开发者
 const SecurityMgm = "00008516-45b3-44c9-9188-ca656969e20f"               //安全管理员
 const PortalMgm = "ab8b1165-5ab8-4054-aa29-2cbb579900f3"                 //门户管理员
+
+// 下面是国开特有的内置用户
+
+const HeadQuarterManager = "ce99ae74-ccbb-cbfa-2e3c-8f18890a751f"  //总部管理员
+const HeadQuarterUser = "dca665fa-5446-7705-6af1-277f3c9d93f6"     //总部普通用户
+const BranchOfficeManager = "d89c7833-6068-20b8-50eb-baadc310e0af" //分部管理员
+const BranchOfficeUser = "732ca3e4-9e5c-1af1-8db1-cf9726b04127"    //分部普通用户
+
 //endregion
 
 // 权限配置ID
