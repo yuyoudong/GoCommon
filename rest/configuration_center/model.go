@@ -236,6 +236,11 @@ type Apps struct {
 
 }
 
+type AppSimpleInfo struct {
+	ID   string `json:"id"`   // 应用ID
+	Name string `json:"name"` // 应用名称
+}
+
 type SystemInfo struct {
 	ID   string `json:"id"`   // 信息系统id，uuid
 	Name string `json:"name"` // 信息系统名称

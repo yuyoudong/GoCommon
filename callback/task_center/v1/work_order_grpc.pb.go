@@ -8,9 +8,12 @@ package v1
 
 import (
 	context "context"
+	"go.uber.org/zap"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	"log"
+	"time"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -41,6 +44,15 @@ func NewWorkOrderCallbackServiceClient(cc grpc.ClientConnInterface) WorkOrderCal
 }
 
 func (c *workOrderCallbackServiceClient) OnApproved(ctx context.Context, in *WorkOrderApprovedEvent, opts ...grpc.CallOption) (*CommonResult, error) {
+	deadline, ok := ctx.Deadline()
+	if ok {
+		log.Println("==grpc==Context 截止时间:==", zap.Any("deadline", deadline))
+		log.Println("===grpc===Context 剩余时间:==", zap.Any("deadline", time.Until(deadline)))
+	} else {
+		log.Println("==grpc===Context 没有设置截止时间==")
+	}
+	// 记录调用堆栈，查看是谁调用的
+	//log.Printf("调用堆栈: %s", debug.Stack())
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CommonResult)
 	err := c.cc.Invoke(ctx, WorkOrderCallbackService_OnApproved_FullMethodName, in, out, cOpts...)

@@ -62,6 +62,20 @@ func (c *ConfigurationCenterDriven) GetAppsByAccountId(ctx context.Context, id s
 	}
 }
 
+func (c *ConfigurationCenterDriven) GetAppSimpleInfo(ctx context.Context, ids []string) ([]*driven.AppSimpleInfo, error) {
+	errorMsg := "DrivenConfigurationCenter GetAppsByAccountIDs"
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/apps/simple", c.baseURL)
+	log.Infof(errorMsg+"%s", urlStr)
+
+	args := struct {
+		ID string `query:"id"`
+	}{
+		ID: strings.Join(ids, ","),
+	}
+
+	return base.GET[[]*driven.AppSimpleInfo](ctx, c.client, urlStr, args)
+}
+
 func (c *ConfigurationCenterDriven) GetAppsByAccountIDs(ctx context.Context, ids []string) ([]*driven.Apps, error) {
 	errorMsg := "DrivenConfigurationCenter GetAppsByAccountIDs "
 	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/apps/accounts/%s", c.baseURL, strings.Join(ids, ","))

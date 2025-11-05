@@ -20,6 +20,7 @@ type Driven interface {
 	GetInfoSystemsPrecision(ctx context.Context, ids []string, names []string) ([]*GetInfoSystemByIdsRes, error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
+	GetCssjjSwitch(ctx context.Context) (bool, error) // 获取长沙数据局开关配置
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 	GetBusinessMatters(ctx context.Context, ids []string) (res []*BusinessMattersObject, err error)
 }
@@ -27,6 +28,7 @@ type Driven interface {
 type ApplicationService interface {
 	HasAccessPermissionApps(ctx context.Context) (*AppList, error)
 	GetApplication(ctx context.Context, id string) (*Apps, error)                        // 获取应用
+	GetAppSimpleInfo(ctx context.Context, ids []string) ([]*AppSimpleInfo, error)        //　批量查询app的简单信息，当前仅国开分支有该接口
 	GetApplicationInternal(ctx context.Context, id string) (*Apps, error)                // 根据应用名称获取应用
 	ListApplicationsByDeveloperID(ctx context.Context, id string) ([]Application, error) //获取应用列表，指定应用开发者
 	GetAppsByAccountId(ctx context.Context, id string) (*Apps, error)
@@ -61,6 +63,8 @@ type UserAndRoleService interface {
 	GetUserInfo(ctx context.Context, userID string) (*UserRespItem, error)
 	GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[UserRespItem], error)
 	GetCheckUserPermission(ctx context.Context, permissionId, uid string) (bool, error)
+
+	GetUsersByDeptRoleID(ctx context.Context, deptID, roleID string) ([]*UserRespItem, error)
 }
 
 type LabelService interface {

@@ -793,6 +793,11 @@ func (c *ConfigurationCenterDriven) GetUsingType(ctx context.Context) (t int, er
 
 }
 
+// GetCssjjSwitch 获取长沙数据局开关配置
+func (c *ConfigurationCenterDriven) GetCssjjSwitch(ctx context.Context) (bool, error) {
+	return c.GetGlobalSwitch(ctx, configuration_center.CSSJJ_SWITCH_KEY)
+}
+
 func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, count int) (*configuration_center.CodeList, error) {
 	msg := "DrivenConfigurationCenter Generate "
 	if count == 0 {
