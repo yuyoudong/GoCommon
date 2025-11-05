@@ -29,6 +29,7 @@ type Driven interface {
 	FormViewExplore
 	InternalFormView
 	GetTableCount(ctx context.Context, departmentID string) (int64, error)
+	GetByAuditStatus(ctx context.Context, req *GetByAuditStatusReq) (*GetByAuditStatusResp, error)
 }
 
 // FormViewExplore 原数据视图探查相关
@@ -410,6 +411,32 @@ type FormView struct {
 	AuditAdvice           string `json:"audit_advice"`             // 审核意见，仅驳回时有用
 	EditStatus            string `json:"edit_status"`              // 内容状态
 	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
+}
+
+//endregion
+
+//region GetByAuditStatusReq
+
+type GetByAuditStatusReq struct {
+	Offset         *int     `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                // 页码，默认1
+	Limit          *int     `json:"limit" form:"limit,default=10" binding:"min=1,max=2000"  default:"10"`      // 每页大小，默认10
+	Keyword        string   `json:"keyword" form:"keyword" binding:"KeywordTrimSpace,omitempty,min=1,max=255"` // 关键字查询，字符无限制
+	DatasourceType string   `json:"datasource_type" form:"datasource_type" binding:"omitempty"`                // 数据源类型
+	DatasourceIds  []string `json:"-" `
+	DatasourceId   string   `json:"datasource_id" form:"datasource_id" binding:"omitempty,uuid"`                        // 数据源id
+	PublishStatus  string   `json:"publish_status" form:"publish_status" binding:"omitempty,oneof=publish unpublished"` // 发布状态
+	IsAudited      *bool    `json:"is_audited"  form:"is_audited" binding:"omitempty"`                                  // 是否已稽核
+}
+
+type GetByAuditStatusResp struct {
+	Entries    []*FormViewInfo `json:"entries" binding:"required"`                       // 对象列表
+	TotalCount int64           `json:"total_count" binding:"required,gte=0" example:"3"` // 当前筛选条件下的对象数量
+}
+
+type FormViewInfo struct {
+	ID            string `json:"id"`             // 逻辑视图uuid
+	TechnicalName string `json:"technical_name"` // 表技术名称
+	BusinessName  string `json:"business_name"`  // 表业务名称
 }
 
 //endregion
