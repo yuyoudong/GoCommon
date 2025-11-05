@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"github.com/araddon/dateparse"
 	"github.com/jinzhu/copier"
+	"net/http"
 	"time"
 )
 
@@ -129,4 +130,15 @@ func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleList
 	}
 	resp, err := base.GET[[]*driven.GetRuleResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
+}
+
+func (d *DrivenImpl) BatchGetExploreReport(ctx context.Context, req *driven.BatchGetExploreReportReq) (*driven.BatchGetExploreReportResp, error) {
+	errorMsg := "dataViewDriven BatchGetExploreReport "
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report/batch"
+	res := &driven.BatchGetExploreReportResp{}
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
 }

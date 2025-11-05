@@ -37,6 +37,7 @@ type FormViewExplore interface {
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
 	QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
+	BatchGetExploreReport(ctx context.Context, req *BatchGetExploreReportReq) (*BatchGetExploreReportResp, error)
 }
 
 type InternalFormView interface {
@@ -412,3 +413,22 @@ type FormView struct {
 }
 
 //endregion
+
+type BatchGetExploreReportReq struct {
+	IDs              []string `json:"ids" binding:"required,min=1,dive,uuid"` // 逻辑视图ID列表（至少1个，支持单个ID）
+	Version          *int32   `json:"version" binding:"omitempty"`            // 报告版本（可选，不传默认nil，获取最新版本）
+	ThirdParty       bool     `json:"third_party" binding:"omitempty"`        // 第三方报告（可选，不传默认false）
+	HasQualityReport bool     `json:"has_quality_report" binding:"omitempty"` // 是否有质量报告标识（可选，不传默认false）
+}
+
+type BatchGetExploreReportResp struct {
+	Reports []*BatchExploreReportItem `json:"reports"` // 报告列表
+}
+
+type BatchExploreReportItem struct {
+	FormViewID       string             `json:"form_view_id"`       // 逻辑视图ID
+	Success          bool               `json:"success"`            // 是否成功获取报告
+	HasQualityReport bool               `json:"has_quality_report"` // 是否存在质量报告（可用性标识）
+	Error            string             `json:"error,omitempty"`    // 错误信息（如果失败）
+	Report           *ExploreReportResp `json:"report,omitempty"`   // 报告内容（如果成功）
+}
