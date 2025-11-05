@@ -533,3 +533,31 @@ func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*v
 		}
 	}
 }
+
+func (d *DrivenImpl) GetByAuditStatus(ctx context.Context, req *driven.GetByAuditStatusReq) (*driven.GetByAuditStatusResp, error) {
+	errorMsg := "dataViewDriven GetByAuditStatus "
+	urlStr := d.baseURL + "/api/data-view/v1//form-view/by-audit-status"
+	args := struct {
+		Offset         *int   `query:"offset"`          // 页码，默认1
+		Limit          *int   `query:"limit"`           // 每页大小，默认10
+		Keyword        string `query:"keyword"`         // 关键字查询，字符无限制
+		DatasourceType string `query:"datasource_type"` // 数据源类型
+		DatasourceId   string `query:"datasource_id"`   // 数据源id
+		PublishStatus  string `query:"publish_status"`  // 发布状态
+		IsAudited      *bool  `query:"is_audited"`      // 是否已稽核
+	}{
+		Offset:         req.Offset,
+		Limit:          req.Limit,
+		Keyword:        req.Keyword,
+		DatasourceType: req.DatasourceType,
+		DatasourceId:   req.DatasourceId,
+		PublishStatus:  req.PublishStatus,
+		IsAudited:      req.IsAudited,
+	}
+	resp, err := base.Call[driven.GetByAuditStatusResp](ctx, d.httpClient, http.MethodGet, urlStr, args)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"http.NewRequest error", zap.Error(err))
+		return nil, err
+	}
+	return &resp, nil
+}
