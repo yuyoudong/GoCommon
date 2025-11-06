@@ -158,6 +158,11 @@ const (
 
 	// 数据处理 - 数据集管理
 	DataSetManagement Resource = 90
+
+	// 国开需求管理
+	DemandGKApply   Resource = 91 // 国开需求申请
+	DemandGKSignoff Resource = 92 // 国开需求签收
+	DemandGKProcess Resource = 93 // 国开需求处理
 )
 
 func (i Resource) ToInt32() int32 {

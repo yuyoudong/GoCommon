@@ -32,6 +32,8 @@ const HeadQuarterUser = "dca665fa-5446-7705-6af1-277f3c9d93f6"     //总部普�
 const BranchOfficeManager = "d89c7833-6068-20b8-50eb-baadc310e0af" //分部管理员
 const BranchOfficeUser = "732ca3e4-9e5c-1af1-8db1-cf9726b04127"    //分部普通用户
 
+const DemandAnalyser = "0f84f565-b9f9-11f0-8ee2-ea8585c4a8d6" //需求分析员
+
 //endregion
 
 // 权限配置ID

@@ -171,6 +171,11 @@ const (
 	PlatformServiceManagementScope Scope = -109
 	// 数据反馈管理
 	FeedbackManagementScope Scope = -110
+
+	// 国开需求管理
+	DemandGKApplyScope   Scope = -111 //国开需求申请
+	DemandGKSignoffScope Scope = -112 //国开需求签收
+	DemandGKProcessScope Scope = -113 //国开需求处理
 )
 
 // AccessControl 3.前端资源返回结构体，增加的属性名字需与 （2.前端资源转换结构体 ScopeTransfer）中对应
@@ -266,6 +271,11 @@ type Normal struct {
 	SharedDeclarationScope int32 `json:"shared_declaration"`
 	// 数据反馈管理
 	FeedbackManagementScope int32 `json:"data_feedback_management"`
+
+	// 国开需求管理
+	DemandGKApplyScope   int32 `json:"demand_gk_apply"`   //国开需求申请
+	DemandGKSignoffScope int32 `json:"demand_gk_signoff"` //国开需求签收
+	DemandGKProcessScope int32 `json:"demand_gk_process"` //国开需求处理
 }
 
 type TaskStruct struct {
@@ -385,6 +395,11 @@ type ScopeTransfer struct {
 	SharedDeclarationScope  int32 `type:"-84"`
 	// 数据反馈管理
 	FeedbackManagementScope int32 `type:"-110"`
+
+	// 国开需求管理
+	DemandGKApplyScope   int32 `type:"-111"` //国开需求申请
+	DemandGKSignoffScope int32 `type:"-112"` //国开需求签收
+	DemandGKProcessScope int32 `type:"-113"` //国开需求处理
 }
 
 //————————————————————————————————————————————————————分割线——————————————————————————————————————————————————
