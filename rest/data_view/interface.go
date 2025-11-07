@@ -30,6 +30,7 @@ type Driven interface {
 	InternalFormView
 	GetTableCount(ctx context.Context, departmentID string) (int64, error)
 	GetByAuditStatus(ctx context.Context, req *GetByAuditStatusReq) (*GetByAuditStatusResp, error)
+	CreateWorkOrderTask(ctx context.Context, req *CreateWorkOrderTaskReq) (*CreateWorkOrderTaskResp, error)
 }
 
 // FormViewExplore 原数据视图探查相关
@@ -434,9 +435,12 @@ type GetByAuditStatusResp struct {
 }
 
 type FormViewInfo struct {
-	ID            string `json:"id"`             // 逻辑视图uuid
-	TechnicalName string `json:"technical_name"` // 表技术名称
-	BusinessName  string `json:"business_name"`  // 表业务名称
+	ID                 string `json:"id"`                   // 逻辑视图uuid
+	UniformCatalogCode string `json:"uniform_catalog_code"` // 逻辑视图编码
+	TechnicalName      string `json:"technical_name"`       // 表技术名称
+	BusinessName       string `json:"business_name"`        // 表业务名称
+	DepartmentID       string `json:"department_id"`        // 所属部门id
+	DepartmentPath     string `json:"department_path"`      // 所属部门路径
 }
 
 //endregion
@@ -459,3 +463,22 @@ type BatchExploreReportItem struct {
 	Error            string             `json:"error,omitempty"`    // 错误信息（如果失败）
 	Report           *ExploreReportResp `json:"report,omitempty"`   // 报告内容（如果成功）
 }
+
+//region CreateWorkOrderTaskReq
+
+type CreateWorkOrderTaskReq struct {
+	WorkOrderID string   `json:"work_order_id" form:"work_order_id" binding:"required,uuid"` // 工单id
+	FormViewIDs []string `json:"form_view_ids" form:"form_view_ids" binding:"required"`      // 视图id
+}
+
+type CreateWorkOrderTaskResp struct {
+	Result []Result `json:"result"`
+}
+
+type Result struct {
+	FormViewId string
+	TaskId     string
+	Error      error
+}
+
+//endregion
