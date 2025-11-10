@@ -136,7 +136,7 @@ func (d *DrivenImpl) BatchGetExploreReport(ctx context.Context, req *driven.Batc
 	errorMsg := "dataViewDriven BatchGetExploreReport "
 	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report/batch"
 	res := &driven.BatchGetExploreReportResp{}
-	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
 	if err != nil {
 		return res, err
 	}
