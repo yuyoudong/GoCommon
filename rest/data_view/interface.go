@@ -20,6 +20,7 @@ type Driven interface {
 	GetSubViewIDs(ctx context.Context, opts *GetSubViewIDsOptions) ([]string, error)                                 // 获取子视图（行列规则）ID 列表
 	GetSubViewLogicViewID(ctx context.Context, id string) (string, error)                                            // 获取子视图（行列规则）所属逻辑视图的 ID
 	GeSubViewByViews(ctx context.Context, ids []string) (map[string][]string, error)                                 // 批量获取视图的子视图
+	GetSubView(ctx context.Context, id string) (*SubView, error)                                                     // 查询子视图
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
@@ -171,28 +172,29 @@ func (s *SimpleViewField) IsRequired() int32 {
 }
 
 type GetFormViewDetailsRes struct {
-	TechnicalName         string `json:"technical_name"`           // 表技术名称
-	BusinessName          string `json:"business_name"`            // 表业务名称
-	UniformCatalogCode    string `json:"uniform_catalog_code"`     // 逻辑视图编码
-	DatasourceName        string `json:"datasource_name"`          // 数据源名称 （不可编辑）
-	DatasourceID          string `json:"datasource_id"`            //　数据源ID
-	Schema                string `json:"schema"`                   // 库名称  （不可编辑）
-	InfoSystem            string `json:"info_system"`              // 关联信息系统  （不可编辑）
-	Description           string `json:"description"`              // 描述
-	SubjectID             string `json:"subject_id"`               // 所属主题id
-	SubjectPathID         string `json:"subject_path_id"`          // 所属主题path id
-	Subject               string `json:"subject"`                  // 所属主题
-	DepartmentID          string `json:"department_id"`            // 所属部门id
-	Department            string `json:"department"`               // 所属部门
-	OwnerID               string `json:"owner_id"`                 // 数据Owner id
-	Owner                 string `json:"owner"`                    // 数据Owner
-	SceneAnalysisId       string `json:"scene_analysis_id"`        // 场景分析画布id
-	ViewSourceCatalogName string `json:"view_source_catalog_name"` // 视图源
-	PublishAt             int64  `json:"publish_at"`               // 发布时间
-	CreatedAt             int64  `json:"created_at"`               // 创建时间
-	CreatedByUser         string `json:"created_by"`               // 创建人
-	UpdatedAt             int64  `json:"updated_at"`               // 编辑时间
-	UpdatedByUser         string `json:"updated_by"`               // 编辑人
+	TechnicalName         string          `json:"technical_name"`       // 表技术名称
+	BusinessName          string          `json:"business_name"`        // 表业务名称
+	UniformCatalogCode    string          `json:"uniform_catalog_code"` // 逻辑视图编码
+	DatasourceName        string          `json:"datasource_name"`      // 数据源名称 （不可编辑）
+	DatasourceID          string          `json:"datasource_id"`        //　数据源ID
+	Schema                string          `json:"schema"`               // 库名称  （不可编辑）
+	InfoSystem            string          `json:"info_system"`          // 关联信息系统  （不可编辑）
+	Description           string          `json:"description"`          // 描述
+	SubjectID             string          `json:"subject_id"`           // 所属主题id
+	SubjectPathID         string          `json:"subject_path_id"`      // 所属主题path id
+	Subject               string          `json:"subject"`              // 所属主题
+	DepartmentID          string          `json:"department_id"`        // 所属部门id
+	Department            string          `json:"department"`           // 所属部门
+	OwnerID               string          `json:"owner_id"`             // 数据Owner id
+	Owner                 string          `json:"owner"`                // 数据Owner
+	Owners                []DataViewOwner `json:"owners,omitempty"`
+	SceneAnalysisId       string          `json:"scene_analysis_id"`        // 场景分析画布id
+	ViewSourceCatalogName string          `json:"view_source_catalog_name"` // 视图源
+	PublishAt             int64           `json:"publish_at"`               // 发布时间
+	CreatedAt             int64           `json:"created_at"`               // 创建时间
+	CreatedByUser         string          `json:"created_by"`               // 创建人
+	UpdatedAt             int64           `json:"updated_at"`               // 编辑时间
+	UpdatedByUser         string          `json:"updated_by"`               // 编辑人
 
 	Sheet            string `json:"sheet"`               // sheet页,逗号分隔
 	StartCell        string `json:"start_cell"`          // 起始单元格
@@ -200,6 +202,14 @@ type GetFormViewDetailsRes struct {
 	HasHeaders       bool   `json:"has_headers"`         // 是否首行作为列名
 	SheetAsNewColumn bool   `json:"sheet_as_new_column"` // 是否将sheet作为新列
 	ExcelFileName    string `json:"excel_file_name"`     // excel文件名
+}
+
+// DataViewOwner 逻辑视图的 Owner
+type DataViewOwner struct {
+	// 数据Owner id
+	OwnerID string `json:"owner_id,omitempty"`
+	// 数据Owner
+	Owner string `json:"owner,omitempty"`
 }
 
 type GetFieldsRes struct {
@@ -412,3 +422,20 @@ type FormView struct {
 }
 
 //endregion
+
+type SubView struct {
+	ID string `json:"id,omitempty" example:"0194078b-5413-7022-a7a8-75a820dbf994"`
+
+	SubViewSpec `json:",inline"`
+}
+
+type SubViewSpec struct {
+	// 行列规则（子视图）名称
+	Name string `json:"name,omitempty" example:"北区数据"`
+	//授权范围
+	AuthScopeID string `json:"auth_scope_id"`
+	// 行列规则（子视图）所属的逻辑视图 ID
+	LogicViewID string `json:"logic_view_id,omitempty" example:"0194077d-2290-7387-b505-ac3208b20087"`
+	// 行列规则（子视图）的详细定义，JSON 字符串
+	Detail string `json:"detail,omitempty" example:"{\"fields\":[{\"id\":\"84d26012-e586-4559-93c3-42e1caa49707\",\"name_en\":\"a1611\",\"name\":\"a1611\",\"data_type\":\"int\"}],\"row_filters\":{\"where\":[],\"where_relation\":\"and\"}}"`
+}

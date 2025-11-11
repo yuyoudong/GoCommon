@@ -39,48 +39,57 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 		}
 		value = value.Elem()
 	}
-	if value.Kind() != reflect.Struct {
-		panic("req param T must struct")
+	if value.Kind() != reflect.Struct && value.Kind() != reflect.Slice {
+		panic("req param T must struct slice or map")
 	}
-	typ := value.Type()
 
 	queryValues := make(url.Values)
 	formUrlEncoded := make(url.Values)
 	bodyValues := make(map[string]any)
+	bodyValueSlice := make([]any, 0)
 
+	typ := value.Type()
 	//需要通过反射设置的值
 	bodyRef := reflect.ValueOf(bodyValues)
 
-	//只处理最外层参数
-	for i := 0; i < typ.NumField(); i++ {
-		fieldType := typ.Field(i)
-		fieldValue := value.Field(i)
+	// 默认这两种是json类型的
+	if value.Kind() == reflect.Slice {
+		for i := 0; i < value.Len(); i++ {
+			bodyValueSlice = append(bodyValueSlice, value.Index(i).Interface())
+		}
+	} else {
+		//只处理最外层参数
+		for i := 0; i < typ.NumField(); i++ {
+			fieldType := typ.Field(i)
+			fieldValue := value.Field(i)
 
-		// 忽略未导出的字段（以小写字母开头的字段）
-		if !IsExported(fieldType) {
-			continue
-		}
-		//处理路径参数
-		if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeUri); len(vs) > 0 {
-			path = strings.ReplaceAll(path, ":"+k, vs[0])
-			continue
-		}
-		//处理query参数
-		if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeQuery); len(vs) > 0 {
-			queryValues[k] = vs
-			continue
-		}
-		//处理form参数
-		if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeForm); len(vs) > 0 {
-			formUrlEncoded[k] = vs
-			continue
-		}
-		//处理body参数
-		if k, vs := getKeyJsonValue(fieldType, fieldValue, ParamKeyTypeJson); k != "" {
-			bodyRef.SetMapIndex(reflect.ValueOf(k), vs)
-			continue
+			// 忽略未导出的字段（以小写字母开头的字段）
+			if !IsExported(fieldType) {
+				continue
+			}
+			//处理路径参数
+			if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeUri); len(vs) > 0 {
+				path = strings.ReplaceAll(path, ":"+k, vs[0])
+				continue
+			}
+			//处理query参数
+			if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeQuery); len(vs) > 0 {
+				queryValues[k] = vs
+				continue
+			}
+			//处理form参数
+			if k, vs := getKeyStringValue(fieldType, fieldValue, ParamKeyTypeForm); len(vs) > 0 {
+				formUrlEncoded[k] = vs
+				continue
+			}
+			//处理body参数
+			if k, vs := getKeyJsonValue(fieldType, fieldValue, ParamKeyTypeJson); k != "" {
+				bodyRef.SetMapIndex(reflect.ValueOf(k), vs)
+				continue
+			}
 		}
 	}
+
 	var reader io.Reader
 	header := make(http.Header)
 	//处理query参数
@@ -88,13 +97,23 @@ func NewRequest(ctx context.Context, method, path string, args any) (*http.Reque
 		path = path + "?" + queryValues.Encode()
 	}
 	//处理body参数
-	if len(bodyValues) > 0 {
-		bts, err := json.Marshal(bodyValues)
-		if err != nil {
-			return nil, err
+	if len(bodyValues) > 0 || len(bodyValueSlice) > 0 {
+		if len(bodyValues) > 0 {
+			bts, err := json.Marshal(bodyValues)
+			if err != nil {
+				return nil, err
+			}
+			fmt.Printf("base.NewRequest body:%v\n", string(bts))
+			reader = bytes.NewReader(bts)
 		}
-		fmt.Printf("base.NewRequest body:%v\n", string(bts))
-		reader = bytes.NewReader(bts)
+		if len(bodyValueSlice) > 0 {
+			bts, err := json.Marshal(bodyValueSlice)
+			if err != nil {
+				return nil, err
+			}
+			fmt.Printf("base.NewRequest body:%v\n", string(bts))
+			reader = bytes.NewReader(bts)
+		}
 		header.Set("Content-Type", "application/json")
 	}
 	//处理form-data参数

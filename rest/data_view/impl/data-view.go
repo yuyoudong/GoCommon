@@ -2,7 +2,11 @@ package impl
 
 import (
 	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/virtual_engine"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agcodes"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx/agerrors"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -532,4 +536,58 @@ func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*v
 			return nil, err
 		}
 	}
+}
+
+// GetSubView implements DataViewRepo.
+func (d *DrivenImpl) GetSubView(ctx context.Context, id string) (*driven.SubView, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/data-view/v1/sub-views/%s", d.baseURL, id)
+
+	// create http request
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, http.NoBody)
+	if err != nil {
+		log.WithContext(ctx).Error("create http request fail", zap.Error(err), zap.String("method", http.MethodGet), zap.String("url", urlStr))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, fmt.Sprintf("create http request fail: %v", err))
+	}
+	// Set authorization
+	if t, err := interception.BearerTokenFromContextCompatible(ctx); err == nil {
+		req.Header.Set("Authorization", "Bearer "+t)
+	}
+
+	// send http request
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		log.WithContext(ctx).Error("send http request fail", zap.Error(err), zap.String("method", http.MethodGet), zap.String("url", urlStr))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, fmt.Sprintf("send http request fail: %v", err))
+	}
+	defer resp.Body.Close()
+
+	// status code other than 200 is considered a failure
+	if resp.StatusCode != http.StatusOK {
+		var body []byte
+		if body, err = io.ReadAll(resp.Body); err != nil {
+			log.WithContext(ctx).Error("read response body fail", zap.Error(err))
+		}
+		log.WithContext(ctx).Error("invoke API GetSubView fail", zap.Error(err), zap.String("method", http.MethodGet), zap.String("url", urlStr), zap.ByteString("response.body", body))
+
+		// 结构化错误
+		var errH ginx.HttpError
+		if err = json.Unmarshal(body, &errH); err != nil || errH.Code == "" {
+			return nil, errorcode.Detail(errorcode.PublicInternalError, map[string]any{
+				"method": req.Method,
+				"url":    req.URL.String(),
+				"status": resp.Status,
+				"body":   body,
+			})
+		}
+		return nil, agerrors.NewCode(agcodes.New(errH.Code, errH.Description, errH.Cause, errH.Solution, errH.Detail, ""))
+	}
+
+	var result driven.SubView
+	// decode response body as json
+	if err = json.NewDecoder(resp.Body).Decode(&result); err != nil {
+		log.WithContext(ctx).Error("decode response body of API GetSubView fail", zap.Error(err))
+		return nil, errorcode.Detail(errorcode.PublicInternalError, fmt.Sprintf("decode response body of API dto.SubView fail: %v", err))
+	}
+
+	return &result, nil
 }

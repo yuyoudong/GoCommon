@@ -9,6 +9,10 @@ type Resource interface {
 	GetResource(ctx context.Context, id string) (*ResourceConfig, error)
 	//DeleteResource 删除资源
 	DeleteResource(ctx context.Context, id string) error
+	//GetResourceTypeOperations 获取资源类型操作
+	GetResourceTypeOperations(ctx context.Context, req *GetResourceTypeOperationsArgs) ([]*ResourceOperations, error)
+	//GetResourceOperations 获取资源操作
+	GetResourceOperations(ctx context.Context, req *GetResourceOperationsArgs) ([]*ResourceOperations, error)
 }
 
 type ResourceConfig struct {
@@ -52,3 +56,26 @@ type OperationObject struct {
 	Name        string `json:"name"`        //操作名称
 	Description string `json:"description"` //操作描述
 }
+
+// region GetResourceOperations
+
+type GetResourceOperationsArgs struct {
+	Method    string            `json:"method"`    //方法  GET，必填
+	Resources []*ResourceObject `json:"resources"` //资源列表, 必填
+}
+
+type ResourceOperations struct {
+	ID        string   `json:"id"`        //资源唯一标识
+	Operation []string `json:"operation"` //操作
+}
+
+//endregion
+
+//region ResourceTypeOperations
+
+type GetResourceTypeOperationsArgs struct {
+	Method        string   `json:"method"`         //方法, GET
+	ResourceTypes []string `json:"resource_types"` //资源类型数组
+}
+
+//endregion
