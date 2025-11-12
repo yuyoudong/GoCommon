@@ -136,7 +136,7 @@ type ServiceConfig struct {
 	BasicSearchHost     string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
 	SceneAnalysisHost   string `env:"SCENE_ANALYSIS_HOST" host:"scene-analysis:8193"`
 	AfSailorServiceHost string `env:"AF_SAILOR_SERVICE_HOST" host:"af-sailor-service:80"`
-	Authorization       string `env:"AUTHORIZATION_HOST" host:"authorization:80"`
+	Authorization       string `env:"AUTHORIZATION_HOST" host:"authorization:30920"`
 }
 
 func fixSchema(s string) string {

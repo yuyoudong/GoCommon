@@ -59,9 +59,11 @@ type Operations struct {
 //region OperationCheck
 
 type OperationCheckArgs struct {
-	Method    string          `json:"method"`    //方法,GET,必填
-	Resource  *ResourceObject `json:"resource"`  //资源信息,必填
-	Operation []string        `json:"operation"` //检查的操作,必填
+	Method    string         `json:"method"`    //方法,GET,必填
+	Accessor  Accessor       `json:"accessor"`  //访问者,必填
+	Resource  ResourceObject `json:"resource"`  //资源信息,必填
+	Operation []string       `json:"operation"` //检查的操作,必填
+	Include   []string       `json:"include"`   //是否包含义务，operation_obligations
 }
 
 type OperationCheckResult struct {
