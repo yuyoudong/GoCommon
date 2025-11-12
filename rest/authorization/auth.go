@@ -60,7 +60,7 @@ type Operations struct {
 
 type OperationCheckArgs struct {
 	Method    string          `json:"method"`    //方法,GET,必填
-	Resources *ResourceObject `json:"resources"` //资源信息,必填
+	Resource  *ResourceObject `json:"resource"`  //资源信息,必填
 	Operation []string        `json:"operation"` //检查的操作,必填
 }
 
