@@ -37,10 +37,10 @@ var totalActions = []v1.Action{
 func init() {
 	//访问是接口，只能给读取权限
 	binding(v1.SubjectAPP, v1.ObjectAPI, v1.ActionRead)
-	binding(v1.SubjectAPP, v1.ObjectDataView, v1.ActionRead)
+	binding(v1.SubjectAPP, v1.ObjectDataView, v1.ActionRead, v1.ActionDownload)
 	binding(v1.SubjectAPP, v1.ObjectIndicator, v1.ActionRead)
 	binding(v1.SubjectAPP, v1.ObjectIndicatorDimensionalRule, v1.ActionRead)
-	binding(v1.SubjectAPP, v1.ObjectSubView, v1.ActionRead)
+	binding(v1.SubjectAPP, v1.ObjectSubView, v1.ActionRead, v1.ActionDownload)
 	binding(v1.SubjectAPP, v1.ObjectSubService, v1.ActionRead)
 	//访问者是用户，用户可以被授予全部权限
 	binding(v1.SubjectUser, v1.ObjectAPI, totalActions...)
