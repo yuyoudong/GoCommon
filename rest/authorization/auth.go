@@ -67,7 +67,36 @@ type OperationCheckArgs struct {
 }
 
 type OperationCheckResult struct {
-	Result bool `json:"result"`
+	Result  bool                   `json:"result"`
+	Include *ObligationIncludeBody `json:"include,omitempty"`
+}
+
+type ObligationIncludeBody struct {
+	OperationObligations []OperationObligation `json:"operation_obligations"`
+}
+
+type OperationObligation struct {
+	Operation   string       `json:"operation"`
+	Obligations []Obligation `json:"obligations"`
+}
+
+type Obligation struct {
+	Value  ObligationValue `json:"value"`
+	TypeId string          `json:"type_id"`
+}
+
+type ObligationValue struct {
+	Scope string `json:"scope"`
+}
+
+func (o *OperationCheckResult) OperationScope() string {
+	if o.Include == nil || len(o.Include.OperationObligations) <= 0 {
+		return ""
+	}
+	if len(o.Include.OperationObligations[0].Obligations) <= 0 {
+		return ""
+	}
+	return o.Include.OperationObligations[0].Obligations[0].Value.Scope
 }
 
 //endregion
