@@ -17,6 +17,11 @@ func (d drivenImpl) OperationCheck(ctx context.Context, req *driven.OperationChe
 	return base.POST[*driven.OperationCheckResult](ctx, d.httpClient, d.path(uri), req)
 }
 
+func (d drivenImpl) ResourceFilter(ctx context.Context, req *driven.ResourceFilterArgs) ([]*driven.ResourceFilterResp, error) {
+	uri := "/api/authorization/v1/resource-filter"
+	return base.POST[[]*driven.ResourceFilterResp](ctx, d.httpClient, d.path(uri), req)
+}
+
 func (d drivenImpl) GetResourceOperations(ctx context.Context, req *driven.GetResourceOperationsArgs) ([]*driven.ResourceOperations, error) {
 	uri := "/api/authorization/v1/resource-operation"
 	return base.POST[[]*driven.ResourceOperations](ctx, d.httpClient, d.path(uri), req)

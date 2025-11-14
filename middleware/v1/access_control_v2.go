@@ -1,10 +1,11 @@
 package v1
 
 import (
-	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware/apis"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 	"github.com/gin-gonic/gin"
 	"net/http"
@@ -36,16 +37,23 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AccessControlClientTokenMustHasUserId))
 			return
 		}
-		authReq := &authServiceV1.PermissionCheckRequest{
-			UserID: userID,
-			Path:   requestPath,
-			Method: c.Request.Method,
+		menusName, keys, action := apis.GetMenuResourceKey(requestPath, c.Request.Method)
+		//如果该接口没有设置，放过，
+		if menusName == "" || action == "" {
+			c.Next()
+			return
+		}
+		//标注了，但是根据菜单名称未找到key，那可能是名称不匹配
+		if len(keys) > 0 {
+			log.Warnf("api: %v:%v menu name %v may changed or error signed", requestPath, c.Request.Method, menusName)
+			c.Next()
+			return
 		}
 		//当前还不知道怎么处理结果
-		resp, err := m.authServiceInternalClient.PermissionCheck(c, authReq)
+		resp, err := m.authorization.MenuResourceEnforce(c, userID, action, keys...)
 		if err != nil {
 			//没有加的也允许通过
-			if strings.Contains(err.Error(), "ResourceNotFoundErr") {
+			if strings.Contains(err.Error(), "MenuResourceEnforce") {
 				c.Next()
 				return
 			}
@@ -53,9 +61,9 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 			return
 		}
 		//被拒绝了
-		if resp.Effect == "deny" {
-			if resp.PermissionName != "" {
-				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, resp.PermissionName))
+		if !resp.Effect {
+			if menusName != "" {
+				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, menusName))
 			} else {
 				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
 			}

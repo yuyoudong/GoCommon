@@ -3,6 +3,7 @@ package authorization
 import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+	"fmt"
 	"time"
 )
 
@@ -19,6 +20,14 @@ type Authorization interface {
 	OperationCheck(ctx context.Context, req *OperationCheckArgs) (*OperationCheckResult, error)
 	//GetResourcePolicy 获取资源实例策略配置
 	GetResourcePolicy(ctx context.Context, req *GetResourcePolicyReq) (*base.PageResult[ResourcePolicy], error)
+	//ResourceFilter  资源过滤
+	ResourceFilter(ctx context.Context, req *ResourceFilterArgs) ([]*ResourceFilterResp, error)
+
+	AuthExtend
+}
+
+type AuthExtend interface {
+	MenuResourceEnforce(ctx context.Context, userID string, operation string, keys ...string) (policyEnforceEffect *MenuResourceEnforceResult, err error)
 }
 
 // region  GetAccessorPolicy
@@ -45,7 +54,7 @@ type AccessorPolicy struct {
 
 type ResourceObject struct {
 	ID   string `json:"id"`   //资源唯一标识
-	Name string `json:"name"` //资源名称
+	Name string `json:"name"` //资源名称, 仅作结果返回
 	Type string `json:"type"` //资源类型
 }
 
@@ -81,22 +90,32 @@ type OperationObligation struct {
 }
 
 type Obligation struct {
-	Value  ObligationValue `json:"value"`
-	TypeId string          `json:"type_id"`
+	Value  map[string]any `json:"value"`
+	TypeId string         `json:"type_id"`
 }
 
-type ObligationValue struct {
-	Scope string `json:"scope"`
+func (o *ObligationIncludeBody) OperationScope() string {
+	if len(o.OperationObligations) <= 0 {
+		return ""
+	}
+	if len(o.OperationObligations[0].Obligations) <= 0 {
+		return ""
+	}
+	if len(o.OperationObligations[0].Obligations[0].Value) <= 0 {
+		return ""
+	}
+	v, ok := o.OperationObligations[0].Obligations[0].Value["scope"]
+	if !ok {
+		return ""
+	}
+	return fmt.Sprintf("%v", v)
 }
 
 func (o *OperationCheckResult) OperationScope() string {
-	if o.Include == nil || len(o.Include.OperationObligations) <= 0 {
+	if o.Include == nil {
 		return ""
 	}
-	if len(o.Include.OperationObligations[0].Obligations) <= 0 {
-		return ""
-	}
-	return o.Include.OperationObligations[0].Obligations[0].Value.Scope
+	return o.Include.OperationScope()
 }
 
 //endregion
@@ -111,9 +130,11 @@ type CreatePolicyReq struct {
 }
 
 type Accessor struct {
-	ID   string `json:"id"`   //资源唯一标识
-	Type string `json:"type"` //资源类型
-	Name string `json:"name"` //资源名称
+	ID         string `json:"id"`          //资源唯一标识
+	Type       string `json:"type"`        //资源类型
+	Name       string `json:"name"`        //资源名称
+	Ip         string `json:"ip"`          //访问ip
+	ClientType string `json:"client_type"` //终端类型
 }
 
 type CreatePolicyResp struct {
@@ -157,6 +178,41 @@ type ResourcePolicy struct {
 	Accessor  Accessor   `json:"accessor"`   //访问者
 	Operation Operations `json:"operation"`  //操作
 	ExpiresAt time.Time  `json:"expires_at"` //到期时间(秒级)
+}
+
+//endregion
+
+//region MenuResourceEnforce
+
+type MenuResourceEnforceResult struct {
+	Scope  string `json:"scope"`
+	Effect bool   `json:"effect"`
+}
+
+//endregion
+
+//region  ResourceFilter
+
+type ResourceFilterArgs struct {
+	Method         string           `json:"method"`
+	Accessor       Accessor         `json:"accessor"`
+	Resources      []ResourceObject `json:"resources"`
+	Operation      []string         `json:"operation"`
+	AllowOperation bool             `json:"allow_operation"`
+	Include        []string         `json:"include"`
+}
+
+type ResourceFilterResp struct {
+	Id             string                 `json:"id"`
+	AllowOperation []string               `json:"allow_operation"`
+	Include        *ObligationIncludeBody `json:"include,omitempty"`
+}
+
+func (r *ResourceFilterResp) OperationScope() string {
+	if r.Include == nil {
+		return ""
+	}
+	return r.Include.OperationScope()
 }
 
 //endregion
