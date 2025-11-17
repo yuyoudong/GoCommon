@@ -536,7 +536,7 @@ func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*v
 
 func (d *DrivenImpl) GetByAuditStatus(ctx context.Context, req *driven.GetByAuditStatusReq) (*driven.GetByAuditStatusResp, error) {
 	errorMsg := "dataViewDriven GetByAuditStatus "
-	urlStr := d.baseURL + "/api/data-view/v1//form-view/by-audit-status"
+	urlStr := d.baseURL + "/api/data-view/v1/form-view/by-audit-status"
 	args := struct {
 		Offset         *int   `query:"offset"`          // 页码，默认1
 		Limit          *int   `query:"limit"`           // 每页大小，默认10
