@@ -467,8 +467,8 @@ type BatchExploreReportItem struct {
 //region CreateWorkOrderTaskReq
 
 type CreateWorkOrderTaskReq struct {
-	WorkOrderID string   `json:"work_order_id" form:"work_order_id" binding:"required,uuid"` // 工单id
-	FormViewIDs []string `json:"form_view_ids" form:"form_view_ids" binding:"required"`      // 视图id
+	WorkOrderID string   `json:"work_order_id" binding:"required,uuid"` // 工单id
+	FormViewIDs []string `json:"form_view_ids" binding:"required"`      // 视图id
 }
 
 type CreateWorkOrderTaskResp struct {
