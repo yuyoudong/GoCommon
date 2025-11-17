@@ -40,6 +40,7 @@ type FormViewExplore interface {
 	QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 	BatchGetExploreReport(ctx context.Context, req *BatchGetExploreReportReq) (*BatchGetExploreReportResp, error)
+	GetExploreTskList(ctx context.Context, workOrderId string) (*ListExploreTaskResp, error)
 }
 
 type InternalFormView interface {
@@ -479,6 +480,32 @@ type Result struct {
 	FormViewId string
 	TaskId     string
 	Error      error
+}
+
+//endregion
+
+//region GetExploreTskList
+
+type ListExploreTaskResp struct {
+	Entries    []*ExploreTaskInfo `json:"entries"`     // 对象列表
+	TotalCount int64              `json:"total_count"` // 当前筛选条件下的对象数量
+}
+
+type ExploreTaskInfo struct {
+	TaskID         string `json:"task_id"`         // 任务id
+	Type           string `json:"type"`            // 任务类型
+	DatasourceID   string `json:"datasource_id"`   // 数据源id
+	DatasourceName string `json:"datasource_name"` // 数据源名称
+	DatasourceType string `json:"datasource_type"` // 数据源类型
+	FormViewID     string `json:"form_view_id"`    // 视图id
+	FormViewName   string `json:"form_view_name"`  // 视图名称
+	FormViewType   string `json:"form_view_type"`  // 视图类型
+	Status         string `json:"status"`          // 任务状态
+	Config         string `json:"config"`          // 探查配置
+	CreatedAt      int64  `json:"created_at"`      // 开始时间
+	CreatedBy      string `json:"created_by"`      // 发起人
+	FinishedAt     int64  `json:"finished_at"`     // 结束时间
+	Remark         string `json:"remark"`          // 异常原因
 }
 
 //endregion

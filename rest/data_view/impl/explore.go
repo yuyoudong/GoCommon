@@ -142,3 +142,14 @@ func (d *DrivenImpl) BatchGetExploreReport(ctx context.Context, req *driven.Batc
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) GetExploreTskList(ctx context.Context, workOrderId string) (*driven.ListExploreTaskResp, error) {
+	urlStr := d.baseURL + "/api/data-view/v1/explore-task"
+	args := struct {
+		WorkOrderId string `query:"work_order_id"`
+	}{
+		WorkOrderId: workOrderId,
+	}
+	resp, err := base.GET[*driven.ListExploreTaskResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
