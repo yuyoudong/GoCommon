@@ -798,6 +798,10 @@ func (c *ConfigurationCenterDriven) GetCssjjSwitch(ctx context.Context) (bool, e
 	return c.GetGlobalSwitch(ctx, configuration_center.CSSJJ_SWITCH_KEY)
 }
 
+func (c *ConfigurationCenterDriven) GetThirdPartySwitch(ctx context.Context) (bool, error) {
+	return c.GetGlobalSwitch(ctx, configuration_center.THIRD_PARTY_KEY)
+}
+
 func (c *ConfigurationCenterDriven) Generate(ctx context.Context, id string, count int) (*configuration_center.CodeList, error) {
 	msg := "DrivenConfigurationCenter Generate "
 	if count == 0 {

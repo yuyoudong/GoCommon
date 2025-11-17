@@ -21,6 +21,7 @@ type Driven interface {
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
 	GetCssjjSwitch(ctx context.Context) (bool, error) // 获取长沙数据局开关配置
+	GetThirdPartySwitch(ctx context.Context) (bool, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 	GetBusinessMatters(ctx context.Context, ids []string) (res []*BusinessMattersObject, err error)
 }
