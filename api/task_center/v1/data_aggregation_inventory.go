@@ -228,8 +228,12 @@ type AggregatedDataAggregationResource struct {
 	BusinessName string `json:"business_name,omitempty"`
 	// 技术名称，即逻辑视图的技术名称
 	TechnicalName string `json:"technical_name,omitempty"`
+	// 数据来源ID，即资源所属数据源的ID
+	DatasourceID string `json:"datasource_id,omitempty"`
 	// 数据来源，即资源所属数据源的名称
 	DatasourceName string `json:"datasource_name,omitempty"`
+	// 数据来源类型，即资源所属数据源的类型
+	DatasourceType string `json:"datasource_type,omitempty"`
 	// 数源单位，即资源所属部门的路径
 	DepartmentPath string `json:"department_path,omitempty"`
 	// 采集方式
