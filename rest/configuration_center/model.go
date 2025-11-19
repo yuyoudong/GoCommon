@@ -230,9 +230,9 @@ type Apps struct {
 	AccountID      string      `json:"account_id" example:"f5600699-b4c8-443e-a37e-39e3fd5d2159"`                                                        // 账号Id
 	AuthorityScope []string    `json:"authority_scope" example:"demand_task,business_grooming,standardization,resource_management,configuration_center"` // 权限范围
 	CreatedAt      int64       `json:"created_at" example:"1684301771000"`                                                                               // 创建时间
-	CreatedName    string      `json:"creator_name" example:"创建人名称"`                                                                                     //创建人
+	CreatedName    string      `json:"creator_name" example:"创建人名称"`                                                                                //创建人
 	UpdatedAt      int64       `json:"updated_at" example:"1684301771000"`                                                                               // 更新时间
-	UpdatedName    string      `json:"updater_name" example:"更新人名称"`                                                                                     //更新人
+	UpdatedName    string      `json:"updater_name" example:"更新人名称"`                                                                                //更新人
 
 }
 
@@ -305,6 +305,11 @@ type GetConfigValueRes struct {
 }
 
 // endregion
+const (
+	GetUserIncludeDepartment = "department"
+	GetUserIncludeRole       = "role"
+)
+
 // User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。
 type User struct {
 	// 用户 ID
@@ -313,6 +318,8 @@ type User struct {
 	Name string `json:"name,omitempty"`
 	// 用户所属的部门。因为用户可以属于多个部门，所以是个 slice。
 	ParentDeps []DepartmentPath `json:"parent_deps,omitempty"`
+	// 用户角色
+	Roles []*Role `json:"roles,omitempty"`
 }
 
 // User 定义用户结构。仅包含用到的属性，需要其他属性时再补充。

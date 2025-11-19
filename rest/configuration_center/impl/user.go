@@ -84,7 +84,7 @@ func (c *ConfigurationCenterDriven) GetUser(ctx context.Context, id string, opts
 	return &user, nil
 }
 
-func (c *ConfigurationCenterDriven) GetUsers(ctx context.Context, ids []string) ([]*configuration_center.User, error) {
+func (c *ConfigurationCenterDriven) GetUsers(ctx context.Context, ids []string, include ...string) ([]*configuration_center.User, error) {
 	ctx, span := trace.StartInternalSpan(ctx)
 	defer span.End()
 
@@ -98,6 +98,9 @@ func (c *ConfigurationCenterDriven) GetUsers(ctx context.Context, ids []string) 
 		return nil, errorcode.Detail(errorcode.PublicInternalError, newDetail(err, "parse configuration-center base url fail"))
 	}
 	base.Path = path.Join(base.Path, "api/internal/configuration-center/v1/users", strings.Join(ids, ","))
+	base.RawQuery = url.Values{
+		"include": include,
+	}.Encode()
 
 	// create request
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)
