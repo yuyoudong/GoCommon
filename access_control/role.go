@@ -31,6 +31,8 @@ const HeadQuarterManager = "ce99ae74-ccbb-cbfa-2e3c-8f18890a751f"  //总部管�
 const HeadQuarterUser = "dca665fa-5446-7705-6af1-277f3c9d93f6"     //总部普通用户
 const BranchOfficeManager = "d89c7833-6068-20b8-50eb-baadc310e0af" //分部管理员
 const BranchOfficeUser = "732ca3e4-9e5c-1af1-8db1-cf9726b04127"    //分部普通用户
+const AuthManager = "550e8400-e29b-41d4-a716-446655440002"         //授权管理员
+const AuthUser = "6ba7b810-9dad-11d1-80b4-00c04fd430c9"            //授权普通用户
 
 const DemandAnalyser = "0f84f565-b9f9-11f0-8ee2-ea8585c4a8d6" //需求分析员
 
