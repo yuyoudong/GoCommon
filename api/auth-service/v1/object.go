@@ -30,6 +30,10 @@ type ObjectWithPermissions struct {
 // ObjectType 定义资源类型
 type ObjectType string
 
+func (o ObjectType) Str() string {
+	return string(o)
+}
+
 const (
 	// 主题域
 	ObjectDomain ObjectType = "domain"
