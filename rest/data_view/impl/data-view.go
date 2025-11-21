@@ -564,7 +564,7 @@ func (d *DrivenImpl) GetByAuditStatus(ctx context.Context, req *driven.GetByAudi
 
 func (d *DrivenImpl) CreateWorkOrderTask(ctx context.Context, req *driven.CreateWorkOrderTaskReq) (*driven.CreateWorkOrderTaskResp, error) {
 	errorMsg := "dataViewDriven CreateWorkOrderTask "
-	urlStr := d.baseURL + "/api/data-view/v1/explore-task/work-order"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/explore-task/work-order"
 	log.Infof(errorMsg+" url:%s \n ", urlStr)
 	resp, err := base.Call[driven.CreateWorkOrderTaskResp](ctx, d.httpClient, http.MethodPost, urlStr, req)
 	if err != nil {
