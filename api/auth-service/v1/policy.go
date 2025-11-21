@@ -1,6 +1,8 @@
 package v1
 
-import meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+import (
+	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+)
 
 // Policy 定义一条权限策略
 type Policy struct {
@@ -22,4 +24,13 @@ type PolicyListOptions struct {
 	Subjects []Subject `json:"subjects,omitempty"`
 	// 资源，非空时返回指定资源的 Policy 列表
 	Objects []Object `json:"objects,omitempty"`
+}
+
+// IsExpired 判断hash值有没有过期,true过期，  false不过期
+func (r *Policy) IsExpired() bool {
+	if r.ExpiredAt == nil || r.ExpiredAt.Unix() == 0 {
+		return false
+	}
+	now := meta_v1.Now()
+	return r.ExpiredAt.Before(&now)
 }
