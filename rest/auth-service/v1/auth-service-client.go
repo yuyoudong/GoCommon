@@ -5,6 +5,7 @@ import (
 	"context"
 	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	metaV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
@@ -22,6 +23,7 @@ import (
 type AuthServiceV1Interface interface {
 	// 策略验证
 	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]authServiceV1.EnforceResponse, error)
+	EnforceResourceReadScope(ctx context.Context, uid string, objectType, objectID string) (responses *authServiceV1.EnforceResponse, err error)
 	// 策略验证扩展接口，没有父资源的权限，会检查子资源的权限，有一个有即可
 	EnforceExtend(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error)
 	// 获取指定的指标维度规则
@@ -141,6 +143,28 @@ func (c *AuthServiceV1Client) Enforce(ctx context.Context, requests []authServic
 	return
 }
 
+func (c *AuthServiceV1Client) EnforceResourceReadScope(ctx context.Context, uid string, objectType, objectID string) (responses *authServiceV1.EnforceResponse, err error) {
+	args := make([]authServiceV1.EnforceRequest, 0)
+	args = append(args, authServiceV1.EnforceRequest{
+		Subject: authServiceV1.Subject{
+			ID:   uid,
+			Type: authServiceV1.SubjectUser,
+		},
+		Object: authServiceV1.Object{
+			ID:   objectID,
+			Type: authServiceV1.ObjectType(objectType),
+		},
+		Action: authServiceV1.ActionRead,
+	})
+	rs, err := c.EnforceExtend(ctx, args)
+	if err != nil {
+		return nil, err
+	}
+	if len(rs) == 0 {
+		return nil, errorcode.Desc(errorcode.PublicInternalError)
+	}
+	return &rs[0], err
+}
 func (c *AuthServiceV1Client) EnforceExtend(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error) {
 	log := log.WithContext(ctx)
 
