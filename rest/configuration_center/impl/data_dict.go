@@ -49,7 +49,7 @@ func (c *ConfigurationCenterDriven) GetDictItemPage(ctx context.Context, req *dr
 
 func (c *ConfigurationCenterDriven) GetGradeLabel(ctx context.Context, req *driven.GetGradeLabelReq) (*driven.GetGradeLabelRes, error) {
 	errorMsg := "ConfigurationCenterDriven GetGradeLabel "
-	url := c.baseURL + "/api/configuration-center/v1/grade-label"
+	url := c.baseURL + "/api/internal/configuration-center/v1/grade-label"
 	res := &driven.GetGradeLabelRes{}
 	log.Infof(errorMsg+" url:%s \n ", url)
 	err := base.CallWithToken(ctx, c.client, errorMsg, http.MethodGet, url, nil, res)
