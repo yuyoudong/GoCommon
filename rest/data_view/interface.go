@@ -22,6 +22,7 @@ type Driven interface {
 	GeSubViewByViews(ctx context.Context, ids []string) (map[string][]string, error)                                 // 批量获取视图的子视图
 	GetLogicViewReportInfo(ctx context.Context, req *GetLogicViewReportInfoBody) (*GetLogicViewReportInfoRes, error) // 获取逻辑视图上报信息
 	GetDataViewBasic(ctx context.Context, ids []string) ([]*ViewBasicInfo, error)
+	GetSimpleViewByLogicNamePath(ctx context.Context, key string) (*FormViewSimpleInfo, error)
 	GetDataPreview(ctx context.Context, req *DataPreviewReq) (*DataPreviewResp, error)
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
@@ -301,6 +302,17 @@ type ViewBasicInfo struct {
 	DatasourceId       string      `json:"datasource_id"`
 	PublishAt          interface{} `json:"publish_at"`
 	EditStatus         int         `json:"edit_status"`
+}
+
+//endregion
+
+//region FormViewSimpleInfo
+
+type FormViewSimpleInfo struct {
+	ID            string `json:"id"`             // 逻辑视图uuid
+	TechnicalName string `json:"technical_name"` // 表技术名称
+	BusinessName  string `json:"business_name"`  // 表业务名称
+	OwnerID       string `json:"owner_id"`       // 数据Owner id
 }
 
 //endregion
