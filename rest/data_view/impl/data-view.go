@@ -369,7 +369,7 @@ func (d *DrivenImpl) GetLogicViewReportInfo(ctx context.Context, req *driven.Get
 }
 
 func (d *DrivenImpl) GetSimpleViewByLogicNamePath(ctx context.Context, key string) (*driven.FormViewSimpleInfo, error) {
-	urlStr := d.baseURL + "/api/internal/data-view/v1//form-view/simple/" + key
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/simple/" + key
 	resp, err := base.GET[*driven.FormViewSimpleInfo](ctx, d.httpClient, urlStr, nil)
 	return resp, err
 }
