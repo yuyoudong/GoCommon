@@ -23,13 +23,16 @@ import (
 type AuthServiceV1Interface interface {
 	// 策略验证
 	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]authServiceV1.EnforceResponse, error)
+	// 验证当前的用户是否有当前资源的范围的读取权限
 	EnforceResourceReadScope(ctx context.Context, uid string, objectType, objectID string) (responses *authServiceV1.EnforceResponse, err error)
 	// 策略验证扩展接口，没有父资源的权限，会检查子资源的权限，有一个有即可
 	EnforceExtend(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error)
 	// 获取指定的指标维度规则
 	GetIndicatorDimensionalRule(ctx context.Context, id string) (*authServiceV1.IndicatorDimensionalRule, error)
-	// 获取访问者拥有的资源
+	// ListSubjectObjects 获取访问者拥有的资源
 	ListSubjectObjects(ctx context.Context, opts *authServiceV1.SubjectObjectsListOptions) (*metaV1.List[authServiceV1.ObjectWithPermissions], error)
+	// QueryUserAuthedObjects 查询用户拥有的资源，仅返回ID，国开授权管理和我的资源页面使用
+	QueryUserAuthedObjects(ctx context.Context, opts *authServiceV1.QueryUserAuthedObjectsArgs) (*authServiceV1.QueryUserAuthedObjectsResp, error)
 }
 
 type AuthServiceV1Client struct {
@@ -376,6 +379,12 @@ func (c *AuthServiceV1Client) ListSubjectObjects(ctx context.Context, opts *auth
 	}
 
 	return
+}
+
+// QueryUserAuthedObjects implements AuthServiceV1Interface.
+func (c *AuthServiceV1Client) QueryUserAuthedObjects(ctx context.Context, opts *authServiceV1.QueryUserAuthedObjectsArgs) (*authServiceV1.QueryUserAuthedObjectsResp, error) {
+	urlStr := path.Join(c.base.Path, "/policy", "/objects/authed")
+	return base.GET[*authServiceV1.QueryUserAuthedObjectsResp](ctx, c.client, urlStr, opts)
 }
 
 var _ AuthServiceV1Interface = &AuthServiceV1Client{}

@@ -50,3 +50,17 @@ type APIAuthorizingRequestGetOptions struct {
 	// 是否获取接口授权申请所引用的资源
 	Reference bool `json:"reference,omitempty"`
 }
+
+type QueryUserAuthedObjectsArgs struct {
+	AppId string `query:"query"` // 应用ID
+	// 权限规则状态过滤器，非空时根据滤逻辑视图及其子视图的权限规则状态过滤。
+	//
+	//  Active：返回所有规则都处于有效期的逻辑视图
+	//  Expired：返回任意规则已过期的逻辑视图
+	PolicyStatus string `query:"policy_status"`
+	ObjectType   string `query:"object_type"` //需要过滤的objectType
+}
+
+type QueryUserAuthedObjectsResp struct {
+	Objects []string `json:"objects"` //object的授权信息，都是父类资源
+}
