@@ -383,7 +383,7 @@ func (c *AuthServiceV1Client) ListSubjectObjects(ctx context.Context, opts *auth
 
 // QueryUserAuthedObjects implements AuthServiceV1Interface.
 func (c *AuthServiceV1Client) QueryUserAuthedObjects(ctx context.Context, opts *authServiceV1.QueryUserAuthedObjectsArgs) (*authServiceV1.QueryUserAuthedObjectsResp, error) {
-	urlStr := path.Join(c.base.Path, "/policy", "/objects/authed")
+	urlStr := fmt.Sprintf("%s/policy/objects/authed", c.base.String())
 	return base.GET[*authServiceV1.QueryUserAuthedObjectsResp](ctx, c.client, urlStr, opts)
 }
 
