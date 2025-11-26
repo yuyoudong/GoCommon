@@ -24,6 +24,8 @@ type PolicyListOptions struct {
 	Subjects []Subject `json:"subjects,omitempty"`
 	// 资源，非空时返回指定资源的 Policy 列表
 	Objects []Object `json:"objects,omitempty"`
+	//是否过滤掉过期的，默认不过滤
+	SkipExpired string `json:"skip_expired" form:"skip_expired"  binding:"omitempty,oneof=true false"` //是否过滤掉过去的，默认不过滤
 }
 
 // IsExpired 判断hash值有没有过期,true过期，  false不过期

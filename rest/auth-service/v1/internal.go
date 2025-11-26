@@ -175,6 +175,9 @@ func (c *AuthServiceInternalV1Client) ListPolicies(ctx context.Context, opts *v1
 	for _, o := range opts.Objects {
 		query.Add("object", fmt.Sprintf("%s:%s", o.Type, o.ID))
 	}
+	if opts.SkipExpired != "" {
+		query.Add("skip_expired", opts.SkipExpired)
+	}
 	base.RawQuery = query.Encode()
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base.String(), http.NoBody)

@@ -13,8 +13,6 @@ type SubjectObjectsListOptions struct {
 	SubjectID string `json:"subject_id,omitempty"`
 	// 资源类型列表
 	ObjectTypes []ObjectType `json:"object_type,omitempty"`
-	//是否过滤掉过期的，默认不过滤
-	SkipExpired string `json:"skip_expired" form:"skip_expired"  binding:"omitempty,oneof=true false"` //是否过滤掉过去的，默认不过滤
 }
 
 // MarshalQueryParameter 将 SubjectObjectsListOptions 转为 query 字符串
@@ -36,9 +34,6 @@ func (opts *SubjectObjectsListOptions) MarshalQueryParameter() (string, error) {
 	}
 	if objectTypes != nil {
 		v.Set("object_type", strings.Join(objectTypes, ","))
-	}
-	if opts.SkipExpired != "" {
-		v.Set("skip_expired", opts.SkipExpired)
 	}
 	return v.Encode(), nil
 }
