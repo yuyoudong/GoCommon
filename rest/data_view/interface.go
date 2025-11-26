@@ -420,8 +420,8 @@ type FormView struct {
 //region GetByAuditStatusReq
 
 type GetByAuditStatusReq struct {
-	Offset         *int     `json:"offset" form:"offset,default=1" binding:"min=1" default:"1"`                // 页码，默认1
-	Limit          *int     `json:"limit" form:"limit,default=10" binding:"min=1,max=2000"  default:"10"`      // 每页大小，默认10
+	Offset         *int     `json:"offset" form:"offset" binding:"omitempty"`
+	Limit          *int     `json:"limit" form:"limit" binding:"omitempty"`
 	Keyword        string   `json:"keyword" form:"keyword" binding:"KeywordTrimSpace,omitempty,min=1,max=255"` // 关键字查询，字符无限制
 	DatasourceType string   `json:"datasource_type" form:"datasource_type" binding:"omitempty"`                // 数据源类型
 	DatasourceIds  []string `json:"-" `
