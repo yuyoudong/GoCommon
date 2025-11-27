@@ -1,6 +1,8 @@
 package v1
 
-import "path"
+import (
+	"fmt"
+)
 
 // Subject 定义访问者
 type Subject struct {
@@ -11,7 +13,7 @@ type Subject struct {
 }
 
 func (s *Subject) Key() string {
-	return path.Join(string(s.Type), s.ID)
+	return fmt.Sprintf("%s:%s", string(s.Type), s.ID)
 }
 
 // SubjectType 定义访问者的类型

@@ -2,7 +2,7 @@ package v1
 
 import (
 	meta_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
-	"path"
+	"fmt"
 )
 
 // Object 定义资源
@@ -14,7 +14,7 @@ type Object struct {
 }
 
 func (o *Object) Key() string {
-	return path.Join(string(o.Type), o.ID)
+	return fmt.Sprintf("%s:%s", o.Type.Str(), o.ID)
 }
 
 // ObjectWithPermissions 定义资源及其权限
