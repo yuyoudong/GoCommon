@@ -61,5 +61,6 @@ type QueryUserAuthedObjectsArgs struct {
 }
 
 type QueryUserAuthedObjectsResp struct {
+	Include bool     `json:"include"` //应用在DB查询的时候，是包含，还是不包含
 	Objects []string `json:"objects"` //object的授权信息，都是父类资源
 }
