@@ -20,8 +20,6 @@ type Driven interface {
 	GetInfoSystemsPrecision(ctx context.Context, ids []string, names []string) ([]*GetInfoSystemByIdsRes, error)
 	GetThirdPartyAddr(ctx context.Context, name string) ([]*GetThirdPartyAddressRes, error)
 	GetUsingType(ctx context.Context) (int, error)
-	GetCssjjSwitch(ctx context.Context) (bool, error) // 获取长沙数据局开关配置
-	GetThirdPartySwitch(ctx context.Context) (bool, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 	GetBusinessMatters(ctx context.Context, ids []string) (res []*BusinessMattersObject, err error)
 }
@@ -75,29 +73,14 @@ type LabelService interface {
 	GetLabelByName(ctx context.Context, name string) (*GetLabelByIdRes, error)
 }
 
-type DepartmentService interface {
-	GetDepartments(ctx context.Context, orgCodes []string) ([]*DepartmentObject, error)  //获取部门列表，省市直达用，其他服务慎用
-	GetDepartmentsByCode(ctx context.Context, orgCode string) (*DepartmentObject, error) //获取部门列表，省市直达用，其他服务慎用
-	GetDepartmentsByCodeInternal(ctx context.Context, orgCode string) (*DepartmentObject, error)
-	GetDepartmentList(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
-	GetDepartmentListInternal(ctx context.Context, reqParam QueryPageReqParam) (res *QueryPageReapParam, err error)
-	GetDepartmentPrecision(ctx context.Context, ids []string) (res *GetDepartmentPrecisionRes, err error)
-	GetDepartmentByPath(ctx context.Context, paths *GetDepartmentByPathReq) (res *GetDepartmentByPathRes, err error)
-	// 删除部门关联文件
-	DeleteFile(ctx context.Context, deptID string, ossID string, fileName string) (err error)
-	GetDepartmentsByUserID(ctx context.Context, userID string) ([]*DepartmentObject, error)
-	GetChildDepartments(ctx context.Context, orgCode string) (*base.PageResult[DepartmentObject], error)
-	GetDepartAndSubDepartIds(ctx context.Context, userId string) ([]string, error)
-	GetDepartmentsByIds(ctx context.Context, ids []string) ([]*DepartmentObject, error)
-	GetMainDepartIdsByUserID(ctx context.Context, userID string) ([]string, error)
-}
-
 type GlobalConfig interface {
 	// GetGlobalConfig  获取配置中心全局配置通用接口
 	GetGlobalConfig(ctx context.Context, key string) (string, error)
 	GetGlobalSwitch(ctx context.Context, key string) (bool, error)
 	// PutGlobalConfig  修改配置中心全局配置通用接口
 	PutGlobalConfig(ctx context.Context, key, value string) error
+	GetCssjjSwitch(ctx context.Context) (bool, error) // 获取长沙数据局开关配置
+	GetThirdPartySwitch(ctx context.Context) (bool, error)
 }
 
 // DataDict  数据字典接口，2.0.9发布
