@@ -73,3 +73,29 @@ func (d DrivenImpl) GetNodeChild(ctx context.Context, nodeID string) ([]*driven.
 	resp, err := base.Call[[]*driven.BusinessNodeObject](ctx, d.httpClient, http.MethodGet, url, nil)
 	return resp, err
 }
+
+// BatchQueryMainBusinessModel 批量查询主干业务及其关联的业务模型信息（内部函数）
+func (d DrivenImpl) BatchQueryMainBusinessModel(ctx context.Context, mainBusinessIDs []string) ([]driven.MainBusinessModelResp, error) {
+	if len(mainBusinessIDs) == 0 {
+		return []driven.MainBusinessModelResp{}, nil
+	}
+	url := d.baseURL + "/api/internal/business-grooming/v1/main-businesses/models"
+	args := struct {
+		MainBusinessIDs []string `query:"main_business_ids"`
+	}{
+		MainBusinessIDs: mainBusinessIDs,
+	}
+	// API返回的是PageResult结构，提取Entries数组并转换为值数组返回
+	pageResult, err := base.GET[*base.PageResult[driven.MainBusinessModelResp]](ctx, d.httpClient, url, args)
+	if err != nil {
+		return nil, err
+	}
+	// 将指针数组转换为值数组，返回 [{}, {}] 格式
+	result := make([]driven.MainBusinessModelResp, 0, len(pageResult.Entries))
+	for _, item := range pageResult.Entries {
+		if item != nil {
+			result = append(result, *item)
+		}
+	}
+	return result, nil
+}
