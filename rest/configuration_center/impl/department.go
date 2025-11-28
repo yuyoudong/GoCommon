@@ -238,3 +238,13 @@ func (c *ConfigurationCenterDriven) GetMainDepartIdsByUserID(ctx context.Context
 	}
 	return dept, nil
 }
+
+func (c *ConfigurationCenterDriven) GetDepartmentInMap(ctx context.Context, ids []string) (res map[string]*configuration_center.DepartmentObject, err error) {
+	infoSlice, err := c.GetDepartmentsByIds(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	return lo.SliceToMap(infoSlice, func(item *configuration_center.DepartmentObject) (string, *configuration_center.DepartmentObject) {
+		return item.ID, item
+	}), nil
+}
