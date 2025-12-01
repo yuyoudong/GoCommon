@@ -11,6 +11,10 @@ type Operation string
 //
 // TODO: 补充逻辑视图、维度模型、指标相关 Operation
 const (
+	//用户登录
+	OperationLogin Operation = "login"
+	// 用户登出
+	OperationLogout Operation = "logout"
 	// 生成接口
 	OperationGenerateAPI Operation = "generate_api"
 	// 注册接口
@@ -226,6 +230,10 @@ const (
 	// 未知操作
 	OperationSimplifiedChineseNameUnknown string = "未知操作"
 
+	// 用户登录
+	OperationSimplifiedChineseNameLogin string = "登录"
+	// 用户登出
+	OperationSimplifiedChineseNameLogout string = "登出"
 	// 生成接口
 	OperationSimplifiedChineseNameGenerateAPI string = "生成接口"
 	// 注册接口
@@ -440,6 +448,10 @@ const (
 
 // operationSimplifiedChineseNameMap 定义 Operation 与中文简体名称的映射关系
 var operationSimplifiedChineseNameMap = map[Operation]string{
+	//用户登录
+	OperationLogin: OperationSimplifiedChineseNameLogin,
+	//用户登出
+	OperationLogout: OperationSimplifiedChineseNameLogout,
 	// 生成接口
 	OperationGenerateAPI: OperationSimplifiedChineseNameGenerateAPI,
 	// 注册接口
@@ -670,6 +682,8 @@ const (
 	AuditTypeManagement AuditType = "Management"
 	// 操作日志
 	AuditTypeOperation AuditType = "Operation"
+	// 登录日志
+	AuditTypeLogin AuditType = "Login"
 )
 
 // 定义审计日志类型 AuditType 与操作类型 Operation 之间的映射关系
@@ -680,6 +694,10 @@ type operationAndAuditTypeBinding struct {
 
 // 定义审计日志类型 AuditType 与操作类型 Operation 之间的映射关系
 var operationAndAuditTypeBindings = []operationAndAuditTypeBinding{
+	// 用户登录
+	{operation: OperationLogin, auditType: AuditTypeLogin},
+	// 用户登出
+	{operation: OperationLogout, auditType: AuditTypeLogin},
 	// 生成接口
 	{operation: OperationGenerateAPI, auditType: AuditTypeManagement},
 	// 注册接口
