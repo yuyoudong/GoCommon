@@ -1,6 +1,6 @@
 module devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon
 
-go 1.18
+go 1.22
 
 require (
 	devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils v1.0.2

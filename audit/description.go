@@ -8,6 +8,10 @@ import (
 
 const descriptionFormat = "%s%q%s%q"
 
+func GenerateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, object audit.ResourceObject) string {
+	return generateSimplifiedChineseDescription(operator, operation, object)
+}
+
 // generateSimplifiedChineseDescription generates Simplified Chinese
 func generateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, object audit.ResourceObject) string {
 	// 操作者的类型、名称
