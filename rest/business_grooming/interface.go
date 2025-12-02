@@ -31,6 +31,8 @@ type Processing interface {
 	CreateWorkflow(ctx context.Context, req *WorkflowCreateReq) (*base.IDNameResp, error)
 	CheckTableName(ctx context.Context, datasourceID, tableName string) (bool, error)
 	QueryFormPathInfo(ctx context.Context, formID string) (*FormPathInfoResp, error)
+	// BatchQueryMainBusinessModel 批量查询主干业务及其关联的业务模型信息（内部函数）
+	BatchQueryMainBusinessModel(ctx context.Context, mainBusinessIDs []string) ([]MainBusinessModelResp, error)
 }
 
 type CollectingModelCreateReq struct {
