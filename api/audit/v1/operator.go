@@ -8,8 +8,8 @@ type Operator struct {
 	ID string `json:"id,omitempty"`
 	// 操作者名称，如果是用户则显示为用户名
 	Name string `json:"name,omitempty"`
-	// 显示名
-	VisionName string `json:"vision_name"`
+	// 登录名称
+	LoginName string `json:"login_name"`
 	// 用户所属部门，仅当 Type 为 OperatorAuthenticatedUser 时需要
 	Department []Department `json:"department,omitempty"`
 	// 用户代理，仅当 Type 为 OperatorAuthenticatedUser 时需要
