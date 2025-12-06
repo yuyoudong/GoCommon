@@ -18,6 +18,17 @@ const (
 )
 
 const (
+	AUDIT_PENDING     string = "pending"     // 待处理
+	AUDIT_AUDITING    string = "auditing"    // 审批中
+	AUDIT_REJECTED    string = "rejected"    // 申请被拒绝
+	AUDIT_APPROVED    string = "approved"    // 申请被允许
+	AUDIT_UNDONE      string = "undone"      // 申请被发起者撤回
+	AUDIT_AUTHORIZING string = "authorizing" // 授权中
+	AUDIT_FAILED      string = "failed"      // 失败。创建资源失败，或应用权限策略失败
+	AUDIT_COMPLETED   string = "completed"   // 完成
+)
+
+const (
 	AUDIT_PROCESS_TOPIC = "workflow.audit.msg" // 审核进度消息TOPIC（SUB）
 
 	TOPIC_PUB_NSQ_AUDIT_APPLY  = "workflow.audit.apply"  // 发起审核TOPIC（PUB）

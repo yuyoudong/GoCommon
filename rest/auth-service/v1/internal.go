@@ -13,6 +13,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/trace"
 	"encoding/json"
 	"fmt"
+	"github.com/samber/lo"
 	"go.uber.org/zap"
 	"io"
 	"net/http"
@@ -31,6 +32,7 @@ type AuthServiceInternalV1Interface interface {
 	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
 	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
 	FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error)
+	QueryViewHasDWHDataAuthRequestForm(ctx context.Context, uid string, dataViewIDSlice []string) (map[string]int, error)
 }
 
 type AuthServiceInternalV1Client struct {
@@ -323,4 +325,26 @@ func (c *AuthServiceInternalV1Client) FilterPolicyHasExpiredObjects(ctx context.
 	realURL := c.path("/objects/policy/expired")
 	ds, err = base.GET[[]string](ctx, c.client, realURL, args)
 	return ds, err
+}
+
+// QueryViewHasDWHDataAuthRequestForm 查询某个视图用户是否有数仓数据申请单
+func (c *AuthServiceInternalV1Client) QueryViewHasDWHDataAuthRequestForm(ctx context.Context, uid string, dataViewIDSlice []string) (map[string]int, error) {
+	args := &struct {
+		Applicant string `query:"applicant"` // 申请人
+		DataID    string `query:"data_id"`   //数据ID，支持多个
+	}{
+		Applicant: uid,
+		DataID:    strings.Join(dataViewIDSlice, ","),
+	}
+	type DWHDataAuthRequestInfoResp struct {
+		DataID string `json:"data_id"` //库表ID
+	}
+	realURL := c.path("dwh-data-auth-request")
+	ds, err := base.GET[[]*DWHDataAuthRequestInfoResp](ctx, c.client, realURL, args)
+	if err != nil {
+		return nil, err
+	}
+	return lo.SliceToMap(ds, func(item *DWHDataAuthRequestInfoResp) (string, int) {
+		return item.DataID, 1
+	}), err
 }
