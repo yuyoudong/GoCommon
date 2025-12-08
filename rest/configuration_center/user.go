@@ -18,8 +18,9 @@ type UserRespItem struct {
 }
 
 type DepartV1 struct {
-	ID   string `json:"department_id"`   // 部门标识
-	Name string `json:"department_name"` // 部门名称
+	ID          string `json:"department_id"`   // 部门标识
+	Name        string `json:"department_name"` // 部门名称
+	ThirdDeptId string `json:"third_dept_id"`   // 第三方部门ID，部分接口可能没有，具体见接口注释！注意！
 }
 
 type GetUserListReq struct {

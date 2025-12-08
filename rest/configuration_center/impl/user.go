@@ -187,7 +187,7 @@ func messageFromMsgAndArgs(msgAndArgs ...any) string {
 	return fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...)
 }
 
-// GetUserInfo 获取用户信息，
+// GetUserInfo 获取用户信息，带第三方部门ID
 // 国开分支还没有该接口
 func (c *ConfigurationCenterDriven) GetUserInfo(ctx context.Context, userID string) (*configuration_center.UserRespItem, error) {
 	urlStr := fmt.Sprintf("%v%v/%v", c.baseURL, "/api/internal/configuration-center/v1/user", userID)
