@@ -17,11 +17,12 @@ const (
 	AUDIT_RESULT_UNDONE = "undone"
 )
 
+// 常见的审核状态，客户端保存的, 不是workflow定义的状态
 const (
 	AUDIT_PENDING     string = "pending"     // 待处理
 	AUDIT_AUDITING    string = "auditing"    // 审批中
-	AUDIT_REJECTED    string = "rejected"    // 申请被拒绝
-	AUDIT_APPROVED    string = "approved"    // 申请被允许
+	AUDIT_REJECTED    string = "reject"      // 申请被拒绝
+	AUDIT_APPROVED    string = "pass"        // 申请被允许
 	AUDIT_UNDONE      string = "undone"      // 申请被发起者撤回
 	AUDIT_AUTHORIZING string = "authorizing" // 授权中
 	AUDIT_FAILED      string = "failed"      // 失败。创建资源失败，或应用权限策略失败
