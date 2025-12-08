@@ -17,6 +17,18 @@ type UserRespItem struct {
 	Roles      []*Role      `json:"roles"`
 }
 
+// GetFirstDepartCode 获取用户第一个第三方部门ID，没有就返回AF的部门ID
+func (u *UserRespItem) GetFirstDepartCode() string {
+	if len(u.ParentDeps) <= 0 || len(u.ParentDeps[0]) <= 0 {
+		return ""
+	}
+	lastThirdDept := u.ParentDeps[0][len(u.ParentDeps[0])-1]
+	if lastThirdDept.ThirdDeptId != "" {
+		return lastThirdDept.ThirdDeptId
+	}
+	return lastThirdDept.ID
+}
+
 type DepartV1 struct {
 	ID          string `json:"department_id"`   // 部门标识
 	Name        string `json:"department_name"` // 部门名称

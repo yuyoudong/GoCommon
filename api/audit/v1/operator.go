@@ -12,6 +12,8 @@ type Operator struct {
 	LoginName string `json:"login_name"`
 	// 用户所属部门，仅当 Type 为 OperatorAuthenticatedUser 时需要
 	Department []Department `json:"department,omitempty"`
+	//直属部门编号, 如果直属部门的第三方ID不为空，则是直属部门的第三方ID，否则是AF自身的uuid
+	DepartmentCode string `json:"department_code,omitempty"`
 	// 用户代理，仅当 Type 为 OperatorAuthenticatedUser 时需要
 	Agent Agent `json:"agent,omitempty"`
 }
