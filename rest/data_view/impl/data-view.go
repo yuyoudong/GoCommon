@@ -574,3 +574,16 @@ func (d *DrivenImpl) CreateWorkOrderTask(ctx context.Context, req *driven.Create
 	}
 	return res, nil
 }
+
+func (d *DrivenImpl) CreateExploreTask(ctx context.Context, req *driven.CreateExploreTaskReq) (*driven.CreateExploreTaskResp, error) {
+	errorMsg := "dataViewDriven CreateExploreTask "
+	urlStr := d.baseURL + "/api/internal/data-view/v1/explore-task"
+	res := &driven.CreateExploreTaskResp{}
+	log.Infof(errorMsg+" url:%s \n ", urlStr)
+	err := base.CallInternal(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	if err != nil {
+		log.WithContext(ctx).Error(errorMsg+"http.NewRequest error", zap.Error(err))
+		return nil, err
+	}
+	return res, nil
+}

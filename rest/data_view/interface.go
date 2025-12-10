@@ -31,6 +31,7 @@ type Driven interface {
 	GetTableCount(ctx context.Context, departmentID string) (int64, error)
 	GetByAuditStatus(ctx context.Context, req *GetByAuditStatusReq) (*GetByAuditStatusResp, error)
 	CreateWorkOrderTask(ctx context.Context, req *CreateWorkOrderTaskReq) (*CreateWorkOrderTaskResp, error)
+	CreateExploreTask(ctx context.Context, req *CreateExploreTaskReq) (*CreateExploreTaskResp, error)
 }
 
 // FormViewExplore 原数据视图探查相关
@@ -41,6 +42,7 @@ type FormViewExplore interface {
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 	BatchGetExploreReport(ctx context.Context, req *BatchGetExploreReportReq) (*BatchGetExploreReportResp, error)
 	GetExploreTskList(ctx context.Context, workOrderId string) (*ListExploreTaskResp, error)
+	GetViewExploreReport(ctx context.Context, id string, version *int32) (*ExploreReportResp, error)
 }
 
 type InternalFormView interface {
@@ -508,6 +510,23 @@ type ExploreTaskInfo struct {
 	CreatedBy      string `json:"created_by"`      // 发起人
 	FinishedAt     int64  `json:"finished_at"`     // 结束时间
 	Remark         string `json:"remark"`          // 异常原因
+}
+
+//endregion
+
+//region CreateExploreTaskReq
+
+type CreateExploreTaskReq struct {
+	WorkOrderID  string `json:"work_order_id" binding:"required,uuid"` // 工单id
+	FormViewID   string `json:"form_view_id" binding:"required"`       // 视图id
+	CreatedByUID string `json:"created_by_uid" binding:"required"`     // 创建人id
+	TotalSample  int64  `json:"total_sample" binding:"omitempty"`      // 采样数据量,0为全量数据
+	Version      int32  `json:"version" binding:"omitempty"`           // 版本
+}
+
+type CreateExploreTaskResp struct {
+	FormViewId string `json:"form_view_id"`
+	TaskId     string `json:"task_id"`
 }
 
 //endregion

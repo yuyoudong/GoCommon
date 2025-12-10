@@ -24,6 +24,19 @@ func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty
 	return resp, err
 }
 
+func (d *DrivenImpl) GetViewExploreReport(ctx context.Context, id string, version *int32) (*driven.ExploreReportResp, error) {
+	urlStr := d.baseURL + "/api/data-view/v1/form-view/explore-report"
+	args := struct {
+		ID      string `query:"id"`
+		version *int32 `query:"version"`
+	}{
+		ID:      id,
+		version: version,
+	}
+	resp, err := base.GET[*driven.ExploreReportResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
 func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (*driven.GetBusinessUpdateTimeResp, error) {
 	urlStr := d.baseURL + "/api/data-view/v1/form-view/:id/business-update-time"
 	args := struct {
