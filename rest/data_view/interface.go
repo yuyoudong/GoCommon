@@ -41,7 +41,7 @@ type FormViewExplore interface {
 	QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
 	BatchGetExploreReport(ctx context.Context, req *BatchGetExploreReportReq) (*BatchGetExploreReportResp, error)
-	GetExploreTskList(ctx context.Context, workOrderId string) (*ListExploreTaskResp, error)
+	GetExploreTaskList(ctx context.Context, workOrderId string) (*ListExploreTaskResp, error)
 	GetViewExploreReport(ctx context.Context, id string, version *int32) (*ExploreReportResp, error)
 }
 
