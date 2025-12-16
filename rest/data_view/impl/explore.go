@@ -25,7 +25,7 @@ func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty
 }
 
 func (d *DrivenImpl) GetViewExploreReport(ctx context.Context, id string, version *int32) (*driven.ExploreReportResp, error) {
-	urlStr := d.baseURL + "/api/data-view/v1/form-view/explore-report"
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report"
 	args := struct {
 		ID      string `query:"id"`
 		version *int32 `query:"version"`
