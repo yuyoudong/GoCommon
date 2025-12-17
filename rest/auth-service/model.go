@@ -1,4 +1,4 @@
-package v1
+package auth_service
 
 import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/enum"
@@ -34,16 +34,32 @@ func GetActionEn(s string) string {
 	return ActionManage.String
 }
 
-type PermissionResource struct {
-	ServiceName    string `json:"service_name"`
-	Path           string `json:"path"`
-	Method         string `json:"method"`
-	Action         string `json:"action"`
-	Scope          string `json:"scope"`
-	PermissionName string `json:"permission_name"`
+type MenuResource struct {
+	ServiceName string `json:"service_name"`
+	Path        string `json:"path"`
+	Method      string `json:"method"`
+	Action      string `json:"action"`
+	Resource    string `json:"resource"`
 }
 
-func ServiceAC(rs []*PermissionResource) gin.HandlerFunc {
+// MenuResourceCheckRequest 权限请求参数
+type MenuResourceCheckRequest struct {
+	UserID string `json:"user_id"`
+	Path   string `json:"path"`
+	Method string `json:"method"`
+}
+
+// MenuResourceCheckResponse 权限请求返回结果
+type MenuResourceCheckResponse struct {
+	Path     string `json:"path"`
+	Method   string `json:"method"`
+	Action   string `json:"action"`
+	Scope    string `json:"scope"`
+	Resource string `json:"resource"`
+	Effect   string `json:"effect"`
+}
+
+func ServiceAC(rs []*MenuResource) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ginx.ResOKJson(c, rs)
 	}
