@@ -40,6 +40,7 @@ type UserSpec struct {
 	ThirdServiceID string `json:"gateway_id,omitempty"`
 	// 第三方用户ID
 	ThirdUserId string `json:"third_user_id,omitempty"` //第三方用户ID
+	Sex         string `json:"sex,omitempty"`           //性别
 }
 
 // 用户类型

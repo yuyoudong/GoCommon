@@ -2,10 +2,10 @@ package workflow
 
 import (
 	"context"
-	"encoding/json"
-	"time"
-
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/workflow/common"
+	"encoding/json"
+	"fmt"
+	"time"
 )
 
 type WorkflowDriven interface {
@@ -70,10 +70,16 @@ type Auditor struct {
 
 // ApplyDetail 表示申请详情
 type ApplyDetail struct {
-	Process  Process             `json:"process"`  // 流程信息
-	Data     string              `json:"data"`     // 申请数据，JSON字符串
-	dataDict map[string]any      
+	Process  Process `json:"process"` // 流程信息
+	Data     string  `json:"data"`    // 申请数据，JSON字符串
+	dataDict map[string]any
 	Workflow ApplyDetailWorkflow `json:"workflow"` // 工作流信息
+}
+
+func (a ApplyDetail) DecodeData() map[string]any {
+	ds := make(map[string]any)
+	json.Unmarshal([]byte(a.Data), &ds)
+	return ds
 }
 
 func (a *ApplyDetail) StrValue(key string) string {
@@ -81,12 +87,6 @@ func (a *ApplyDetail) StrValue(key string) string {
 		a.dataDict = a.DecodeData()
 	}
 	return fmt.Sprintf("%v", a.dataDict[key])
-}
-
-func (a ApplyDetail) DecodeData() map[string]any {
-	ds := make(map[string]any)
-	json.Unmarshal([]byte(a.Data), &ds)
-	return ds
 }
 
 // Process 表示流程信息

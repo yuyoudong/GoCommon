@@ -39,8 +39,9 @@ type DataPush interface {
 }
 
 type QueryCatalogIDReq struct {
-	CatalogID string `uri:"catalog_id"`
-	Limit     int    `query:"limit"`
+	CatalogID  string `uri:"catalog_id"`
+	Limit      int    `query:"limit"`
+	ReportShow bool   `json:"report_show"` //上报信息展示
 }
 
 type QueryCatalogSimpleResp struct {
@@ -180,7 +181,7 @@ type ColumnInfo struct {
 	SourceSystemId      string `json:"source_system_id,omitempty"`      // 来源系统id
 	SourceSystemSchema  string `json:"source_system_schema,omitempty"`  // 来源系统
 	SourceSystemLevel   int32  `json:"source_system_level,omitempty"`   // 来源系统分级 1 自建自用 2 国直(国家部委统一平台) 3省直(省级统一平台) 4市直(市级统一平台) 5县直(县级统一平台)
-	InfoItemLevel       int32  `json:"info_item_level,omitempty"`       // 信息项分级 1级 2级 3级 4级
+	InfoItemLevel       string `json:"info_item_level"`                 // 信息项分级
 }
 
 //endregion
