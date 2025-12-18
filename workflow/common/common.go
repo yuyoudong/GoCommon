@@ -17,6 +17,18 @@ const (
 	AUDIT_RESULT_UNDONE = "undone"
 )
 
+// 常见的审核状态，客户端保存的, 不是workflow定义的状态
+const (
+	AUDIT_PENDING     string = "pending"     // 待处理
+	AUDIT_AUDITING    string = "auditing"    // 审批中
+	AUDIT_REJECT      string = "reject"      // 申请被拒绝
+	AUDIT_PASS        string = "pass"        // 申请被允许
+	AUDIT_UNDONE      string = "undone"      // 申请被发起者撤回
+	AUDIT_AUTHORIZING string = "authorizing" // 授权中
+	AUDIT_FAILED      string = "failed"      // 失败。创建资源失败，或应用权限策略失败
+	AUDIT_COMPLETED   string = "completed"   // 完成
+)
+
 const (
 	AUDIT_PROCESS_TOPIC = "workflow.audit.msg" // 审核进度消息TOPIC（SUB）
 
@@ -101,25 +113,30 @@ func (apm *AuditProcessMsg) GetAuditMsg() *string {
 	if len(apm.ProcessInputModel.Fields.AuditMsg) > 0 {
 		return &apm.ProcessInputModel.WFCurComment
 	}
-	return &apm.ProcessInputModel.Fields.AuditMsg
+	auditAdvice := apm.ProcessInputModel.Fields.AuditMsg
+	// workflow 里不填审核意见时默认是 default_comment, 排除这种情况
+	if auditAdvice == "default_comment" {
+		auditAdvice = ""
+	}
+	return &auditAdvice
 }
 
 func (apm *AuditProcessMsg) GetAuditType() string {
 	return apm.ProcessDef.Category
 }
 
-// AuditProcessDelMsg 审核流程删除消息
+// AuditProcDefDelMsg 审核流程删除消息
 type AuditProcDefDelMsg struct {
 	ProcDefKeys []string `json:"proc_def_keys"` // 被删除的审核流程定义key集合
 }
 
-// AuditResult 流程审核最终结果
+// AuditResultMsg 流程审核最终结果
 type AuditResultMsg struct {
 	ApplyID string `json:"apply_id"` // 审核申请id
 	Result  string `json:"result"`   // 审核结果 "pass": 通过  "reject": 拒绝  "undone": 撤销
 }
 
-// AuditApplyProcessInfo
+// AuditApplyProcessInfo 审核流程信息
 type AuditApplyProcessInfo struct {
 	AuditType  string `json:"audit_type"`
 	ApplyID    string `json:"apply_id"`

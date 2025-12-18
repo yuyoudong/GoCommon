@@ -6,6 +6,7 @@ import (
 	authServiceV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/auth-service/v1"
 	metaV1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/api/meta/v1"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
+	auth_service "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -19,18 +20,14 @@ import (
 	"path"
 )
 
-type AuthServiceV1Interface interface {
-	// 策略验证
-	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]authServiceV1.EnforceResponse, error)
-	// 获取指定的指标维度规则
-	GetIndicatorDimensionalRule(ctx context.Context, id string) (*authServiceV1.IndicatorDimensionalRule, error)
-	// 获取访问者拥有的资源
-	ListSubjectObjects(ctx context.Context, opts *authServiceV1.SubjectObjectsListOptions) (*metaV1.List[authServiceV1.ObjectWithPermissions], error)
-}
-
 type AuthServiceV1Client struct {
 	base   *url.URL
 	client *http.Client
+}
+
+// NewForBaseAndClient 根据 GoCommon/rest/base 的配置和指定的 HTTP 客户端创建 AuthServiceV1Interface
+func NewForBaseAndClient(client *http.Client) (auth_service.AuthServiceV1Interface, error) {
+	return NewForServiceConfigAndClient(base.Service, client)
 }
 
 func New(base *url.URL, client *http.Client) *AuthServiceV1Client {
@@ -40,7 +37,7 @@ func New(base *url.URL, client *http.Client) *AuthServiceV1Client {
 	}
 }
 
-func NewBaseClient(client *http.Client) AuthServiceV1Interface {
+func NewBaseClient(client *http.Client) auth_service.AuthServiceV1Interface {
 	realURL, _ := url.Parse(base.Service.AuthServiceHost)
 	realURL.Path = path.Join(realURL.Path, "api", "auth-service", "v1")
 	return &AuthServiceV1Client{
@@ -59,11 +56,6 @@ func NewForServiceConfigAndClient(config *base.ServiceConfig, client *http.Clien
 	base.Path = path.Join(base.Path, "api", "auth-service", "v1")
 
 	return New(base, client), nil
-}
-
-// 根据 GoCommon/rest/base 的配置和指定的 HTTP 客户端创建 AuthServiceV1Interface
-func NewForBaseAndClient(client *http.Client) (AuthServiceV1Interface, error) {
-	return NewForServiceConfigAndClient(base.Service, client)
 }
 
 // Enforce implements AuthServiceV1Interface.
@@ -279,8 +271,6 @@ func (c *AuthServiceV1Client) ListSubjectObjects(ctx context.Context, opts *auth
 
 	return
 }
-
-var _ AuthServiceV1Interface = &AuthServiceV1Client{}
 
 func setHeaderAuthorization(ctx context.Context, req *http.Request) {
 	if len(req.Header.Get("Authorization")) != 0 {

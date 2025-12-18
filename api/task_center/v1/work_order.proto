@@ -109,6 +109,7 @@ message DataFusionDetail {
     string run_end_at =7;
     string datasource_id =8;
     string datasource_name =9;
+    string datasource_type =10;
 }
 message FusionField  {
     string c_name =1;
@@ -151,4 +152,5 @@ message DataQualityRuleResource {
     string rule_config =6;
     string rule_description =7;
     string data_source_id = 8;
+    string dimension_type =9;
 }

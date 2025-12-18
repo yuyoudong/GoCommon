@@ -37,6 +37,10 @@ func AuditLogger(logger audit.Logger, configurationCenter configuration_center.D
 	}
 }
 
+func AuditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.DepartmentPath) (auditDepartments []v1.Department) {
+	return auditDepartmentsFromUserParentDeps(userParentDeps)
+}
+
 // auditDepartmentsFromUserParentDeps converts
 // []configuration_center.DepartmentPath to []audit.Department.
 func auditDepartmentsFromUserParentDeps(userParentDeps []configuration_center.DepartmentPath) (auditDepartments []v1.Department) {

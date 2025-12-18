@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"github.com/araddon/dateparse"
 	"github.com/jinzhu/copier"
+	"net/http"
 	"time"
 )
 
@@ -18,6 +19,19 @@ func (d *DrivenImpl) GetExploreReport(ctx context.Context, id string, thirdParty
 	}{
 		ID:         id,
 		ThirdParty: thirdParty,
+	}
+	resp, err := base.GET[*driven.ExploreReportResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
+func (d *DrivenImpl) GetViewExploreReport(ctx context.Context, id string, version *int32) (*driven.ExploreReportResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report"
+	args := struct {
+		ID      string `query:"id"`
+		version *int32 `query:"version"`
+	}{
+		ID:      id,
+		version: version,
 	}
 	resp, err := base.GET[*driven.ExploreReportResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
@@ -35,10 +49,10 @@ func (d *DrivenImpl) GetViewBusinessUpdateTime(ctx context.Context, id string) (
 }
 
 // QueryViewExplore 查询整理探查结果
-func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string) (*driven.ViewExploreDetail, error) {
+func (d *DrivenImpl) QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*driven.ViewExploreDetail, error) {
 	exploreResult := &driven.ViewExploreDetail{}
 	//step1:查询探查结果
-	exportDetail, err := d.GetExploreReport(ctx, formViewID, false)
+	exportDetail, err := d.GetExploreReport(ctx, formViewID, thirdParty)
 	if err != nil {
 		return exploreResult, err
 	}
@@ -128,5 +142,27 @@ func (d *DrivenImpl) GetExploreRule(ctx context.Context, req *driven.GetRuleList
 		Enable:     req.Enable,
 	}
 	resp, err := base.GET[[]*driven.GetRuleResp](ctx, d.httpClient, urlStr, args)
+	return resp, err
+}
+
+func (d *DrivenImpl) BatchGetExploreReport(ctx context.Context, req *driven.BatchGetExploreReportReq) (*driven.BatchGetExploreReportResp, error) {
+	errorMsg := "dataViewDriven BatchGetExploreReport "
+	urlStr := d.baseURL + "/api/internal/data-view/v1/form-view/explore-report/batch"
+	res := &driven.BatchGetExploreReportResp{}
+	err := base.CallWithToken(ctx, d.httpClient, errorMsg, http.MethodPost, urlStr, req, res)
+	if err != nil {
+		return res, err
+	}
+	return res, nil
+}
+
+func (d *DrivenImpl) GetExploreTaskList(ctx context.Context, workOrderId string) (*driven.ListExploreTaskResp, error) {
+	urlStr := d.baseURL + "/api/internal/data-view/v1/explore-task"
+	args := struct {
+		WorkOrderId string `query:"work_order_id"`
+	}{
+		WorkOrderId: workOrderId,
+	}
+	resp, err := base.GET[*driven.ListExploreTaskResp](ctx, d.httpClient, urlStr, args)
 	return resp, err
 }

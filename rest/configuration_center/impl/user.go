@@ -2,7 +2,6 @@ package impl
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -10,6 +9,8 @@ import (
 	"net/url"
 	"path"
 	"strings"
+
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 
 	"go.uber.org/zap"
 
@@ -186,6 +187,8 @@ func messageFromMsgAndArgs(msgAndArgs ...any) string {
 	return fmt.Sprintf(msgAndArgs[0].(string), msgAndArgs[1:]...)
 }
 
+// GetUserInfo 获取用户信息，带第三方部门ID
+// 国开分支还没有该接口
 func (c *ConfigurationCenterDriven) GetUserInfo(ctx context.Context, userID string) (*configuration_center.UserRespItem, error) {
 	urlStr := fmt.Sprintf("%v%v/%v", c.baseURL, "/api/internal/configuration-center/v1/user", userID)
 	return base.GET[*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
@@ -199,4 +202,9 @@ func (c *ConfigurationCenterDriven) GetUserInfoSlice(ctx context.Context, userID
 		UserID: userID,
 	}
 	return base.GET[*base.PageResult[configuration_center.UserRespItem]](ctx, c.client, urlStr, args)
+}
+
+func (c *ConfigurationCenterDriven) GetUsersByDeptRoleID(ctx context.Context, deptID, roleID string) ([]*configuration_center.UserRespItem, error) {
+	urlStr := fmt.Sprintf("%v%v?role_id=%v&depart_id=%v", c.baseURL, "/api/internal/configuration-center/v1/users/filter", roleID, deptID)
+	return base.GET[[]*configuration_center.UserRespItem](ctx, c.client, urlStr, nil)
 }

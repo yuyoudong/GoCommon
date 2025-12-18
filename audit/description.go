@@ -7,6 +7,11 @@ import (
 )
 
 const descriptionFormat = "%s%q%s%q"
+const descriptionFormatWithoutObject = "%s%q%s"
+
+func GenerateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, object audit.ResourceObject) string {
+	return generateSimplifiedChineseDescription(operator, operation, object)
+}
 
 // generateSimplifiedChineseDescription generates Simplified Chinese
 func generateSimplifiedChineseDescription(operator *audit.Operator, operation audit.Operation, object audit.ResourceObject) string {
@@ -15,6 +20,9 @@ func generateSimplifiedChineseDescription(operator *audit.Operator, operation au
 
 	var operationName string = operation.SimplifiedChineseName()
 
+	if object.GetName() == "" {
+		return fmt.Sprintf(descriptionFormatWithoutObject, operatorType, operatorName, operationName)
+	}
 	return fmt.Sprintf(descriptionFormat, operatorType, operatorName, operationName, object.GetName())
 }
 

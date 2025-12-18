@@ -12,15 +12,17 @@ func LocalToken() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		tokenID := c.GetHeader("Authorization")
 		userInfo := &User{
-			ID:   "266c6a42-6131-4d62-8f39-853e7093701c",
-			Name: "admin",
+			ID:   c.GetHeader("user_id"),
+			Name: c.GetHeader("user_name"),
 		}
 		c.Set(interception.InfoName, userInfo)
 		c.Set(interception.Token, tokenID)
+		interception.SetGinContextWithAuth(c, tokenID)
 		c.Set(interception.TokenType, interception.TokenTypeUser)
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.InfoName, userInfo))
 		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.Token, tokenID))
-
+		c.Request = c.Request.WithContext(context.WithValue(c.Request.Context(), interception.TokenType, interception.TokenTypeUser))
+		c.Request = c.Request.WithContext(interception.NewContextWithAuth(c.Request.Context(), tokenID))
 		c.Next()
 	}
 }

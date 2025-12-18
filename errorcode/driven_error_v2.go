@@ -1,0 +1,30 @@
+package errorcode
+
+import (
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/errorx"
+	"os"
+)
+
+var ServiceName = func() string {
+	serviceName := os.Getenv("SERVICE_NAME")
+	if serviceName != "" {
+		return serviceName
+	}
+	return "Common"
+}()
+
+var (
+	publicModule   = errorx.New(ServiceName + ".Public.")
+	workflowModule = errorx.New(ServiceName + ".Workflow.")
+)
+
+var (
+	PublicDatabaseErr        = publicModule.Description("DatabaseError", "数据库异常")
+	PublicQueryUserInfoError = publicModule.Description("QueryUserInfoError", "查询用户信息错误")
+	PublicInternalErr        = publicModule.Description("InternalError", "内部错误")
+)
+
+var (
+	AuditProcessNotExistErr = workflowModule.Description("AuditProcessNotExistErr", "审核策略不存在或配置错误,请检查审核策略")
+	AuditMsgSendErr         = workflowModule.Description("AuditMsgSendErr", "审核消息发送错误")
+)

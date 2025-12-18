@@ -210,3 +210,41 @@ func (c *ConfigurationCenterDriven) GetDepartmentsByIds(ctx context.Context, ids
 	}
 	return departmentInfoSlice, nil
 }
+
+// 获取用户主部门及子部门ID集合
+func (c *ConfigurationCenterDriven) GetMainDepartIdsByUserID(ctx context.Context, userID string) ([]string, error) {
+	urlStr := fmt.Sprintf("%s/api/internal/configuration-center/v1/user/%s/main-depart-ids", c.baseURL, userID)
+	request, _ := http.NewRequest("GET", urlStr, nil)
+	resp, err := c.client.Do(request)
+	if err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetMainDepartIdsByUserID client.Do error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	defer func() {
+		_ = resp.Body.Close()
+	}()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetMainDepartIdsByUserID io.ReadAll error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	var dept []string
+	if resp.StatusCode != http.StatusOK {
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, util.BytesToString(body))
+	}
+	if err = json.Unmarshal(body, &dept); err != nil {
+		log.WithContext(ctx).Errorf("ConfigurationCenterDriven GetMainDepartIdsByUserID json.Unmarshal error, %v", err)
+		return nil, errorcode.Detail(errorcode.GetDepartmentPrecision, err)
+	}
+	return dept, nil
+}
+
+func (c *ConfigurationCenterDriven) GetDepartmentInMap(ctx context.Context, ids []string) (res map[string]*configuration_center.DepartmentObject, err error) {
+	infoSlice, err := c.GetDepartmentsByIds(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	return lo.SliceToMap(infoSlice, func(item *configuration_center.DepartmentObject) (string, *configuration_center.DepartmentObject) {
+		return item.ID, item
+	}), nil
+}

@@ -30,14 +30,20 @@ type Driven interface {
 	FormViewExplore
 	InternalFormView
 	GetTableCount(ctx context.Context, departmentID string) (int64, error)
+	GetByAuditStatus(ctx context.Context, req *GetByAuditStatusReq) (*GetByAuditStatusResp, error)
+	CreateWorkOrderTask(ctx context.Context, req *CreateWorkOrderTaskReq) (*CreateWorkOrderTaskResp, error)
+	CreateExploreTask(ctx context.Context, req *CreateExploreTaskReq) (*CreateExploreTaskResp, error)
 }
 
 // FormViewExplore 原数据视图探查相关
 type FormViewExplore interface {
 	GetExploreReport(ctx context.Context, id string, thirdParty bool) (*ExploreReportResp, error)
 	GetViewBusinessUpdateTime(ctx context.Context, id string) (*GetBusinessUpdateTimeResp, error)
-	QueryViewExplore(ctx context.Context, formViewID string) (*ViewExploreDetail, error)
+	QueryViewExplore(ctx context.Context, formViewID string, thirdParty bool) (*ViewExploreDetail, error)
 	GetExploreRule(ctx context.Context, req *GetRuleListReq) ([]*GetRuleResp, error)
+	BatchGetExploreReport(ctx context.Context, req *BatchGetExploreReportReq) (*BatchGetExploreReportResp, error)
+	GetExploreTaskList(ctx context.Context, workOrderId string) (*ListExploreTaskResp, error)
+	GetViewExploreReport(ctx context.Context, id string, version *int32) (*ExploreReportResp, error)
 }
 
 type InternalFormView interface {
@@ -439,3 +445,115 @@ type SubViewSpec struct {
 	// 行列规则（子视图）的详细定义，JSON 字符串
 	Detail string `json:"detail,omitempty" example:"{\"fields\":[{\"id\":\"84d26012-e586-4559-93c3-42e1caa49707\",\"name_en\":\"a1611\",\"name\":\"a1611\",\"data_type\":\"int\"}],\"row_filters\":{\"where\":[],\"where_relation\":\"and\"}}"`
 }
+
+//region GetByAuditStatusReq
+
+type GetByAuditStatusReq struct {
+	Offset         *int     `json:"offset" form:"offset" binding:"omitempty"`
+	Limit          *int     `json:"limit" form:"limit" binding:"omitempty"`
+	Keyword        string   `json:"keyword" form:"keyword" binding:"KeywordTrimSpace,omitempty,min=1,max=255"` // 关键字查询，字符无限制
+	DatasourceType string   `json:"datasource_type" form:"datasource_type" binding:"omitempty"`                // 数据源类型
+	DatasourceIds  []string `json:"-" `
+	DatasourceId   string   `json:"datasource_id" form:"datasource_id" binding:"omitempty,uuid"`                        // 数据源id
+	PublishStatus  string   `json:"publish_status" form:"publish_status" binding:"omitempty,oneof=publish unpublished"` // 发布状态
+	IsAudited      *bool    `json:"is_audited"  form:"is_audited" binding:"omitempty"`                                  // 是否已稽核
+}
+
+type GetByAuditStatusResp struct {
+	Entries    []*FormViewInfo `json:"entries" binding:"required"`                       // 对象列表
+	TotalCount int64           `json:"total_count" binding:"required,gte=0" example:"3"` // 当前筛选条件下的对象数量
+}
+
+type FormViewInfo struct {
+	ID                 string `json:"id"`                   // 逻辑视图uuid
+	UniformCatalogCode string `json:"uniform_catalog_code"` // 逻辑视图编码
+	TechnicalName      string `json:"technical_name"`       // 表技术名称
+	BusinessName       string `json:"business_name"`        // 表业务名称
+	DepartmentID       string `json:"department_id"`        // 所属部门id
+	DepartmentPath     string `json:"department_path"`      // 所属部门路径
+}
+
+//endregion
+
+type BatchGetExploreReportReq struct {
+	IDs              []string `json:"ids" binding:"required,min=1,dive,uuid"` // 逻辑视图ID列表（至少1个，支持单个ID）
+	Version          *int32   `json:"version" binding:"omitempty"`            // 报告版本（可选，不传默认nil，获取最新版本）
+	ThirdParty       bool     `json:"third_party" binding:"omitempty"`        // 第三方报告（可选，不传默认false）
+	HasQualityReport bool     `json:"has_quality_report" binding:"omitempty"` // 是否有质量报告标识（可选，不传默认false）
+}
+
+type BatchGetExploreReportResp struct {
+	Reports []*BatchExploreReportItem `json:"reports"` // 报告列表
+}
+
+type BatchExploreReportItem struct {
+	FormViewID       string             `json:"form_view_id"`       // 逻辑视图ID
+	Success          bool               `json:"success"`            // 是否成功获取报告
+	HasQualityReport bool               `json:"has_quality_report"` // 是否存在质量报告（可用性标识）
+	Error            string             `json:"error,omitempty"`    // 错误信息（如果失败）
+	Report           *ExploreReportResp `json:"report,omitempty"`   // 报告内容（如果成功）
+}
+
+//region CreateWorkOrderTaskReq
+
+type CreateWorkOrderTaskReq struct {
+	WorkOrderID  string   `json:"work_order_id" binding:"required,uuid"` // 工单id
+	FormViewIDs  []string `json:"form_view_ids" binding:"required"`      // 视图id
+	CreatedByUID string   `json:"created_by_uid" binding:"required"`     // 创建人id
+	TotalSample  int64    `json:"total_sample" binding:"omitempty"`      // 采样数据量,0为全量数据
+}
+
+type CreateWorkOrderTaskResp struct {
+	Result []Result `json:"result"`
+}
+
+type Result struct {
+	FormViewId string
+	TaskId     string
+	Error      error
+}
+
+//endregion
+
+//region GetExploreTskList
+
+type ListExploreTaskResp struct {
+	Entries    []*ExploreTaskInfo `json:"entries"`     // 对象列表
+	TotalCount int64              `json:"total_count"` // 当前筛选条件下的对象数量
+}
+
+type ExploreTaskInfo struct {
+	TaskID         string `json:"task_id"`         // 任务id
+	Type           string `json:"type"`            // 任务类型
+	DatasourceID   string `json:"datasource_id"`   // 数据源id
+	DatasourceName string `json:"datasource_name"` // 数据源名称
+	DatasourceType string `json:"datasource_type"` // 数据源类型
+	FormViewID     string `json:"form_view_id"`    // 视图id
+	FormViewName   string `json:"form_view_name"`  // 视图名称
+	FormViewType   string `json:"form_view_type"`  // 视图类型
+	Status         string `json:"status"`          // 任务状态
+	Config         string `json:"config"`          // 探查配置
+	CreatedAt      int64  `json:"created_at"`      // 开始时间
+	CreatedBy      string `json:"created_by"`      // 发起人
+	FinishedAt     int64  `json:"finished_at"`     // 结束时间
+	Remark         string `json:"remark"`          // 异常原因
+}
+
+//endregion
+
+//region CreateExploreTaskReq
+
+type CreateExploreTaskReq struct {
+	WorkOrderID  string `json:"work_order_id" binding:"required,uuid"` // 工单id
+	FormViewID   string `json:"form_view_id" binding:"required"`       // 视图id
+	CreatedByUID string `json:"created_by_uid" binding:"required"`     // 创建人id
+	TotalSample  int64  `json:"total_sample" binding:"omitempty"`      // 采样数据量,0为全量数据
+	Version      int32  `json:"version" binding:"omitempty"`           // 版本
+}
+
+type CreateExploreTaskResp struct {
+	FormViewId string `json:"form_view_id"`
+	TaskId     string `json:"task_id"`
+}
+
+//endregion

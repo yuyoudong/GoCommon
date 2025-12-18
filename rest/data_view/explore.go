@@ -3,14 +3,43 @@ package data_view
 // region 视图探查结果
 
 type ExploreReportResp struct {
-	ExploreTime         int64                 `json:"explore_time,omitempty"` // 探查时间
-	Overview            *ReportOverview       `json:"overview,omitempty"`     // 总览信息
-	ExploreViewDetails  []*RuleResult         `json:"explore_view_details"`   // 视图级探查结果详情
-	ExploreFieldDetails []*ExploreFieldDetail `json:"explore_field_details"`  // 字段级探查结果详情
+	Code                   string                `json:"code" `                    // 数据探查报告编号
+	TaskId                 string                `json:"task_id" `                 // 任务ID
+	Version                int32                 `json:"version" `                 // 任务版本
+	ExploreTime            int64                 `json:"explore_time,omitempty"`   // 探查时间
+	Overview               *ReportOverview       `json:"overview,omitempty"`       // 总览信息
+	TotalSample            int64                 `json:"total_sample"`             // 采样条数
+	ExploreMetadataDetails *ExploreDetails       `json:"explore_metadata_details"` // 元数据级探查结果详情
+	ExploreFieldDetails    []*ExploreFieldDetail `json:"explore_field_details"`    // 字段级探查结果详情
+	ExploreRowDetails      *ExploreDetails       `json:"explore_row_details"`      // 行级探查结果详情
+	ExploreViewDetails     []*RuleResult         `json:"explore_view_details"`     // 视图级探查结果详情
 }
 
 type ReportOverview struct {
+	ScoreTrends []*ScoreTrend      `json:"score_trend,omitempty"` // 六性评分历史趋势数据
+	Fields      *ExploreFieldsInfo `json:"fields,omitempty"`      // 表字段信息
 	DimensionScores
+}
+
+type ExploreDetails struct {
+	ExploreDetails []*RuleResult `json:"explore_details"` // 探查结果详情
+	DimensionScores
+}
+
+type ScoreTrend struct {
+	TaskId               string   `json:"task_id" `              // 任务ID
+	Version              int      `json:"version" `              // 任务版本
+	ExploreTime          int64    `json:"explore_time"`          // 探查时间
+	CompletenessScore    *float64 `json:"completeness_score"`    // 完整性维度评分，缺省为NULL
+	UniquenessScore      *float64 `json:"uniqueness_score"`      // 唯一性维度评分，缺省为NULL
+	StandardizationScore *float64 `json:"standardization_score"` // 规范性维度评分，缺省为NULL
+	AccuracyScore        *float64 `json:"accuracy_score"`        // 准确性维度评分，缺省为NULL
+	ConsistencyScore     *float64 `json:"consistency_score"`     // 一致性维度评分，缺省为NULL
+}
+
+type ExploreFieldsInfo struct {
+	TotalCount   int `json:"total_count"`   // 总字段数
+	ExploreCount int `json:"explore_count"` // 探查字段数
 }
 
 type RuleResult struct {

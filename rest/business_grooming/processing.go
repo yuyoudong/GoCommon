@@ -30,3 +30,11 @@ type FormPathInfoResp struct {
 	DepartmentPathID   string `json:"department_path_id"`   //业务表部门
 	DepartmentPathName string `json:"department_path_name"` //部门名称
 }
+
+// MainBusinessModelResp 主干业务及其关联的业务模型信息（扁平结构）
+type MainBusinessModelResp struct {
+	MainBusinessID   string `json:"main_business_id"`   //主干业务ID
+	MainBusinessName string `json:"main_business_name"` //主干业务名称
+	ModelID          string `json:"model_id"`           //业务模型ID
+	ModelName        string `json:"model_name"`         //业务模型名称
+}
