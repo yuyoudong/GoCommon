@@ -23,19 +23,6 @@ import (
 	"strings"
 )
 
-// AuthServiceInternalV1Interface  auth-service 内部接口的客户端
-type AuthServiceInternalV1Interface interface {
-	Enforce(ctx context.Context, requests []v1.EnforceRequest) (responses []v1.EnforceResponse, err error) // 策略验证
-	RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *v1.RulePolicyEnforceEffect, err error)
-	PermissionCheck(ctx context.Context, requests *authServiceV1.PermissionCheckRequest) (responses *authServiceV1.PermissionCheckResponse, err error) // 接口权限校验
-	ListPolicies(ctx context.Context, opts *v1.PolicyListOptions) ([]v1.Policy, error)                                                                 // 获取权限策略列表
-	ListIndicatorDimensionalRules(ctx context.Context, opts *v1.IndicatorDimensionalRuleListOptions) (*v1.IndicatorDimensionalRuleList, error)         // 获取指标维度规则列表
-	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*v1.IndicatorDimensionalRule, err error)
-	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
-	FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error)
-	QueryViewHasDWHDataAuthRequestForm(ctx context.Context, uid string, dataViewIDSlice []string) (map[string]int, error)
-}
-
 type AuthServiceInternalV1Client struct {
 	base   *url.URL
 	client *http.Client
