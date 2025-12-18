@@ -63,26 +63,26 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 
 			var id, name string
 			// 查看是否是AF应用中创建的账号
-			appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
-			if err != nil {
-				log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
-				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
-				return
-			}
-			id = appinfo.ID
-			name = appinfo.Name
+			//appinfo, err := m.configurationCenterDriven.GetAppsByAccountId(newCtx, info.VisitorID)
+			//if err != nil {
+			//	log.WithContext(c.Request.Context()).Error("configuration GetAppsByAccountId err", zap.Error(err))
+			//	ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetAppInfoFailure))
+			//	return
+			//}
+			//id = appinfo.ID
+			//name = appinfo.Name
 
 			// 如果应用没有查到就是proton部署控制台建的账号
-			if appinfo.ID == "" {
-				userInfo, err := m.userMgm.GetAppInfo(c, info.VisitorID)
-				if err != nil {
-					log.WithContext(c.Request.Context()).Error("TokenInterception userMgm GetAppInfo", zap.Error(err))
-					ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
-					return
-				}
-				id = userInfo.ID
-				name = userInfo.Name
+			//if appinfo.ID == "" {
+			userInfoApp, err := m.userMgm.GetAppInfo(c, info.VisitorID)
+			if err != nil {
+				log.WithContext(c.Request.Context()).Error("TokenInterception userMgm GetAppInfo", zap.Error(err))
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
+				return
 			}
+			id = userInfoApp.ID
+			name = userInfoApp.Name
+			//}
 
 			userInfo := &middleware.User{ID: id, Name: name, UserType: interception.TokenTypeClient}
 			// 保存访问者到 Context 用于鉴权
@@ -155,14 +155,20 @@ func (m *Middleware) ShouldTokenInterception() gin.HandlerFunc {
 				return
 			}
 			// 获取 hydra 账号对应的 AnyFabric 应用
-			app, err := m.configurationCenterDriven.GetAppsByAccountId(ctx, info.VisitorID)
-			// 未找到对应的 AnyFabric 时，返回的 err 为 nil，app.ID 为 空
-			if err != nil || app.ID == "" {
-				span.RecordError(err)
+			//app, err := m.configurationCenterDriven.GetAppsByAccountId(ctx, info.VisitorID)
+			//// 未找到对应的 AnyFabric 时，返回的 err 为 nil，app.ID 为 空
+			//if err != nil || app.ID == "" {
+			//	span.RecordError(err)
+			//	return
+			//}
+			userInfoApp, err := m.userMgm.GetAppInfo(c, info.VisitorID)
+			if err != nil {
+				log.WithContext(c.Request.Context()).Error("TokenInterception userMgm ShouldTokenInterception", zap.Error(err))
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.GetProtonAppInfoFailure))
 				return
 			}
 			// 保存访问者到 Context 用于鉴权
-			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: app.ID})
+			interception.SetGinContextWithAuthServiceSubject(c, &v1.Subject{Type: v1.SubjectAPP, ID: userInfoApp.ID})
 
 		// 访问者是一个用户
 		default:
