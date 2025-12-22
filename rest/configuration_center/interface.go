@@ -53,16 +53,8 @@ type UserAndRoleService interface {
 	GetUser(ctx context.Context, id string, opts GetUserOptions) (*User, error)
 	GetUsers(ctx context.Context, ids []string) ([]*User, error)
 	GetBaseUserByIds(ctx context.Context, ids []string) ([]*UserBase, error)
-	//UsersRoles 返回当前用户拥有的角色列表
-	UsersRoles(ctx context.Context) ([]Role, error)
-	GetRolesInfo(ctx context.Context, rid, uid string) (bool, error)
-	HasRoles(ctx context.Context, roles ...string) (bool, error)
-	// GetRoleIDs 返回指定用户所拥有角色的 ID 列表，如果未指定用户则返回所有角色
-	GetRoleIDs(ctx context.Context, userID string) ([]string, error)
 	GetUserInfo(ctx context.Context, userID string) (*UserRespItem, error)
 	GetUserInfoSlice(ctx context.Context, userID ...string) (*base.PageResult[UserRespItem], error)
-	GetCheckUserPermission(ctx context.Context, permissionId, uid string) (bool, error)
-
 	GetUsersByDeptRoleID(ctx context.Context, deptID, roleID string) ([]*UserRespItem, error)
 }
 
