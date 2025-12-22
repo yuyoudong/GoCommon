@@ -22,6 +22,7 @@ var (
 	PublicDatabaseErr        = publicModule.Description("DatabaseError", "数据库异常")
 	PublicQueryUserInfoError = publicModule.Description("QueryUserInfoError", "查询用户信息错误")
 	PublicInternalErr        = publicModule.Description("InternalError", "内部错误")
+	PublicDecodeJsonErr      = publicModule.Description("DecodeJsonErr", "解析json错误")
 )
 
 var (
