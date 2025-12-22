@@ -2,8 +2,6 @@ package user_management
 
 import (
 	"context"
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -38,10 +36,11 @@ var (
 )
 
 type usermgntSvc struct {
-	baseURL      string
-	httpClient   httpclient.HTTPClient
-	httpClientEx httpclient.HTTPClient
-	roleTypeMap  map[string]RoleType
+	baseURL       string
+	publicBaseURL string
+	httpClient    httpclient.HTTPClient
+	httpClientEx  httpclient.HTTPClient
+	roleTypeMap   map[string]RoleType
 }
 
 // NewUserMgnt 创建UserMgnt服务处理对象
@@ -58,9 +57,10 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 			"normal_user": NormalUser,
 		}
 		usermgnt = &usermgntSvc{
-			baseURL:      fmt.Sprintf("http://%s/api/user-management", UserMgntUrl),
-			httpClient:   httpClient,
-			httpClientEx: httpClient,
+			baseURL:       fmt.Sprintf("http://%s/api/user-management", UserMgntUrl),
+			publicBaseURL: fmt.Sprintf("%s/api/user-management", base.Service.UserMgnPublicHost),
+			httpClient:    httpClient,
+			httpClientEx:  httpClient,
 			//mqClient:     msqclient.NewProtonMSQClient(config.MQHost, config.MQPort, config.MQLookupdHost, config.MQLookupdPort, config.MQConnectorType),
 			roleTypeMap: roleTypeMap,
 		}
@@ -607,27 +607,4 @@ func (u *usermgntSvc) GetDepartmentInfo(ctx context.Context, departmentIds []str
 		res = append(res, info)
 	}
 	return
-}
-
-// GetUserManagementAppList 获取应用账户列表
-func (u *usermgntSvc) GetUserManagementAppList(ctx context.Context, args *AppListArgs) (result *base.PageResult[AppEntry], err error) {
-	// 构建URL，添加查询参数
-	target := fmt.Sprintf("%s/v1/apps?limit=%d&offset=%d&direction=%s&sort=%s", u.baseURL, args.Limit, args.Offset, args.Direction, args.Sort)
-	if args.Keyword != "" {
-		target = fmt.Sprintf("%s&keyword=%s", target, args.Keyword)
-	}
-
-	// 发送GET请求
-	respParam, err := u.httpClient.Get(ctx, target, nil)
-	if err != nil {
-		log.WithContext(ctx).Error("GetUserManagementAppList failed", zap.Error(err), zap.String("url", target))
-		return
-	}
-	payload, _ := json.Marshal(respParam)
-	result = &base.PageResult[AppEntry]{}
-	if err = json.Unmarshal(payload, result); err != nil {
-		log.WithContext(ctx).Error("GetUserManagementAppList failed", zap.Error(err), zap.String("url", target))
-		return nil, errorcode.PublicDecodeJsonErr.Detail(err.Error())
-	}
-	return result, nil
 }

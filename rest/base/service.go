@@ -111,6 +111,7 @@ func (s *ServiceConfig) GetServiceHostByName(name string) string {
 type ServiceConfig struct {
 	AuthServiceHost            string `env:"AUTH_SERVICE_HOST" host:"auth-service:8155"`
 	UserMgnHost                string `env:"USER_MANAGE_HOST" host:"user-management-private:30980"`
+	UserMgnPublicHost          string `env:"USER_MANAGE_PUBLIC_HOST" host:"user-management-public:30980"`
 	HydraAdminHost             string `env:"HYDRA_HOST" host:"hydra-admin:4445"`
 	HydraPublicHost            string `env:"HYDRA_PUBLIC_HOST" host:"hydra-public:4444"`
 	ConfigurationCenterHost    string `env:"CONFIGURATION_CENTER_HOST" host:"configuration-center:8133"`
