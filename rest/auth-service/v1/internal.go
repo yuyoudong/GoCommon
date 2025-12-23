@@ -8,6 +8,7 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	auth_service "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service"
+	driven "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/logx/zapx"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
@@ -335,4 +336,17 @@ func (c *AuthServiceInternalV1Client) QueryViewHasDWHDataAuthRequestForm(ctx con
 	return lo.SliceToMap(ds, func(item *DWHDataAuthRequestInfoResp) (string, int) {
 		return item.DataID, 1
 	}), err
+}
+
+func (c *AuthServiceInternalV1Client) MenuResourceActions(ctx context.Context, userID, resourceID string) (*driven.MenuResourceActionsResp, error) {
+	args := struct {
+		UserID     string `query:"user_id"`
+		ResourceID string `query:"resource_id"`
+	}{
+		UserID:     userID,
+		ResourceID: resourceID,
+	}
+	realURL := c.path("menu-resource/actions")
+	resp, err := base.GET[*driven.MenuResourceActionsResp](ctx, c.client, realURL, args)
+	return resp, err
 }

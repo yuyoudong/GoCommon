@@ -19,7 +19,8 @@ type AuthServiceV1Interface interface {
 type AuthServiceInternalV1Interface interface {
 	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error) // 策略验证
 	RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *authServiceV1.RulePolicyEnforceEffect, err error)
-	MenuResourceCheck(ctx context.Context, requests *MenuResourceCheckRequest) (responses *MenuResourceCheckResponse, err error)                                     // 接口权限校验
+	MenuResourceCheck(ctx context.Context, requests *MenuResourceCheckRequest) (responses *MenuResourceCheckResponse, err error) // 接口权限校验
+	MenuResourceActions(ctx context.Context, userID, resourceID string) (*MenuResourceActionsResp, error)
 	ListPolicies(ctx context.Context, opts *authServiceV1.PolicyListOptions) ([]authServiceV1.Policy, error)                                                         // 获取权限策略列表
 	ListIndicatorDimensionalRules(ctx context.Context, opts *authServiceV1.IndicatorDimensionalRuleListOptions) (*authServiceV1.IndicatorDimensionalRuleList, error) // 获取指标维度规则列表
 	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*authServiceV1.IndicatorDimensionalRule, err error)

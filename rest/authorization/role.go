@@ -10,6 +10,7 @@ type Role interface {
 	ListAccessorRoles(ctx context.Context, req *ListAccessorRolesArgs) ([]*RoleMetaInfo, error)
 	ListUserRoles(ctx context.Context, uid string) ([]*RoleMetaInfo, error)
 	ListUserRoleID(ctx context.Context, uid string) ([]string, error)
+	HasInnerBusinessRoles(ctx context.Context, uid string) ([]string, error)
 	ListRoles(ctx context.Context, req *RoleListArgs) (*base.PageResult[RoleDetail], error)
 	ListRoleMembers(ctx context.Context, req *RoleMemberArgs) (*base.PageResult[MemberInfo], error)
 	ListRoleTotalMembers(ctx context.Context, roleID string) ([]*MemberInfo, error)

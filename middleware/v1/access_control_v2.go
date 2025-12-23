@@ -4,7 +4,8 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/errorcode"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/interception"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/middleware"
-	auth_service "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/authorization"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/telemetry/log"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/go-frame/core/transport/rest/ginx"
 	"github.com/gin-gonic/gin"
 	"net/http"
@@ -21,8 +22,13 @@ func GetUserIDFromContext(c *gin.Context) string {
 	return ""
 }
 
-// CheckPermission 验证用户的权限, 默认有用户ID，没有就返回false
-func (m *Middleware) CheckPermission() gin.HandlerFunc {
+func (m *Middleware) MenuPermissionMarker() *middleware.MenuResourceMarkerGenerator {
+	return &middleware.MenuResourceMarkerGenerator{
+		HandlerGenerator: m.checkResourceAuth,
+	}
+}
+
+func (m *Middleware) checkResourceAuth(action string, menuKeys ...string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		requestPath := c.FullPath()
 		//内部接口不需要
@@ -37,33 +43,35 @@ func (m *Middleware) CheckPermission() gin.HandlerFunc {
 			return
 		}
 		//当前还不知道怎么处理结果
-		authReq := &auth_service.MenuResourceCheckRequest{
-			UserID: userID,
-			Path:   requestPath,
-			Method: c.Request.Method,
-		}
-		resp, err := m.authServiceInternalClient.MenuResourceCheck(c, authReq)
-		if err != nil {
-			//没有加的也允许通过
-			if strings.Contains(err.Error(), "record not found") {
+		for _, menuKey := range menuKeys {
+			authReq := &authorization.OperationCheckArgs{
+				Accessor: authorization.Accessor{
+					ID:   userID,
+					Type: authorization.ACCESSOR_TYPE_USER,
+				},
+				Resource: authorization.ResourceObject{
+					ID:   menuKey,
+					Type: authorization.RESOURCE_TYPE_MENUS,
+				},
+				Operation: []string{action},
+				Include:   []string{authorization.INCLUDE_OBLIGATIONS},
+				Method:    "GET",
+			}
+			result, err := m.authorization.OperationCheck(c, authReq)
+			if err != nil {
+				log.Errorf("CheckUserPermission Error %v", err.Error())
+				ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AuthServiceException))
+				return
+			}
+			//如果有一个允许，就可以访问
+			if result.Result {
+				//设置范围
+				c.Set(interception.PermissionScope, result.OperationScope())
 				c.Next()
 				return
 			}
-			ginx.AbortResponseWithCode(c, http.StatusBadRequest, errorcode.Desc(errorcode.AuthServiceException))
-			return
 		}
 		//被拒绝了
-		if resp.Effect == "deny" {
-			if resp.Resource != "" {
-				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, resp.Resource))
-			} else {
-				ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.AuthorizationFailure))
-			}
-			return
-		}
-		//设置范围
-		c.Set(interception.PermissionScope, resp.Scope)
-		c.Next()
-		return
+		ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, strings.Join(menuKeys, ",")))
 	}
 }

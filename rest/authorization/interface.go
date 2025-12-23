@@ -1,5 +1,7 @@
 package authorization
 
+import "github.com/samber/lo"
+
 type Driven interface {
 	Resource
 	Role
@@ -29,3 +31,38 @@ const (
 	API_RESOURCE_NAME         = "af_api"
 	SUB_SERVICE_RESOURCE_NAME = "af_api_row_rule"
 )
+
+// InnerSystemRoles ISF 内置系统角色
+var InnerSystemRoles = []string{
+	"7dcfcc9c-ad02-11e8-aa06-000c29358ad6",
+	"d2bd2082-ad03-11e8-aa06-000c29358ad6",
+	"d8998f72-ad03-11e8-aa06-000c29358ad6",
+	"def246f2-ad03-11e8-aa06-000c29358ad6",
+	"e63e1c88-ad03-11e8-aa06-000c29358ad6",
+	"f06ac18e-ad03-11e8-aa06-000c29358ad6",
+}
+
+// InnerBusinessRoles ISF 内置业务角色
+var InnerBusinessRoles = []string{
+	"00990824-4bf7-11f0-8fa7-865d5643e61f",
+	"3fb94948-5169-11f0-b662-3a7bdba2913f",
+	"1572fb82-526f-11f0-bde6-e674ec8dde71",
+}
+
+// innerBusinessRoleMap 内置角色映射
+var innerBusinessRoleMap = lo.SliceToMap(InnerBusinessRoles, func(item string) (string, bool) {
+	return item, true
+})
+
+func IsInnerBusinessRole(role string) bool {
+	return innerBusinessRoleMap[role]
+}
+
+func HasInnerBusinessRole(roles ...string) bool {
+	for _, role := range roles {
+		if IsInnerBusinessRole(role) {
+			return true
+		}
+	}
+	return false
+}

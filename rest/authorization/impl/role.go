@@ -100,3 +100,18 @@ func (d drivenImpl) HasRoles(ctx context.Context, uid string, roleID ...string) 
 	}
 	return false, nil
 }
+
+// HasInnerBusinessRoles 判断用户是都有某个内置角色
+func (d drivenImpl) HasInnerBusinessRoles(ctx context.Context, uid string) ([]string, error) {
+	roles, err := d.ListUserRoles(ctx, uid)
+	if err != nil {
+		return nil, err
+	}
+	rs := make([]string, 0)
+	for _, role := range roles {
+		if driven.IsInnerBusinessRole(role.ID) {
+			rs = append(rs, role.ID)
+		}
+	}
+	return rs, nil
+}
