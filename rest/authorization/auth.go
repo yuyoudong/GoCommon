@@ -4,6 +4,7 @@ import (
 	"context"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
 	"fmt"
+	"github.com/samber/lo"
 	"time"
 )
 
@@ -52,6 +53,13 @@ type AccessorPolicy struct {
 	ExpiresAt time.Time       `json:"expires_at"` //到期时间(秒级)，RFC3339格式，UNIX TIME时间纪元(1970-01-01T08:00:00+08:00)表示永久有效
 }
 
+func (a *AccessorPolicy) Allowed() []string {
+	if a.Operation == nil {
+		return []string{}
+	}
+	return a.Operation.Allowed()
+}
+
 type ResourceObject struct {
 	ID   string `json:"id"`   //资源唯一标识
 	Name string `json:"name"` //资源名称, 仅作结果返回
@@ -61,6 +69,12 @@ type ResourceObject struct {
 type Operations struct {
 	Allow []*OperationObject `json:"allow"` //允许操作
 	Deny  []*OperationObject `json:"deny"`  //拒绝操作
+}
+
+func (o *Operations) Allowed() []string {
+	return lo.Times(len(o.Allow), func(i int) string {
+		return o.Allow[i].ID
+	})
 }
 
 //endregion
