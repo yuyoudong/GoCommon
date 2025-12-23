@@ -42,11 +42,17 @@ var InnerSystemRoles = []string{
 	"f06ac18e-ad03-11e8-aa06-000c29358ad6",
 }
 
+const (
+	ROLE_DATA_MANAGER = "00990824-4bf7-11f0-8fa7-865d5643e61f" //数据管理员
+	ROLE_AI_MANAGER   = "3fb94948-5169-11f0-b662-3a7bdba2913f" //AI管理员
+	ROLE_APP_MANAGER  = "1572fb82-526f-11f0-bde6-e674ec8dde71" //应用管理员
+)
+
 // InnerBusinessRoles ISF 内置业务角色
 var InnerBusinessRoles = []string{
-	"00990824-4bf7-11f0-8fa7-865d5643e61f",
-	"3fb94948-5169-11f0-b662-3a7bdba2913f",
-	"1572fb82-526f-11f0-bde6-e674ec8dde71",
+	ROLE_DATA_MANAGER,
+	ROLE_AI_MANAGER,
+	ROLE_APP_MANAGER,
 }
 
 // innerBusinessRoleMap 内置角色映射
