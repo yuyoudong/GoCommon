@@ -26,4 +26,5 @@ type AuthServiceInternalV1Interface interface {
 	GetIndicatorRules(ctx context.Context, ruleID ...string) (ds []*authServiceV1.IndicatorDimensionalRule, err error)
 	GetRulesByIndicators(ctx context.Context, indicators ...string) (ds map[string][]string, err error)
 	FilterPolicyHasExpiredObjects(ctx context.Context, objectID ...string) (ds []string, err error)
+	QueryViewHasDWHDataAuthRequestForm(ctx context.Context, uid string, dataViewIDSlice []string) (map[string]int, error)
 }
