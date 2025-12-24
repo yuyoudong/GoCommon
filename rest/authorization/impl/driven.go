@@ -7,17 +7,23 @@ import (
 )
 
 type drivenImpl struct {
-	baseURL    string
-	httpClient *http.Client
+	privateBaseURL string
+	publicBaseURL  string
+	httpClient     *http.Client
 }
 
 func NewDriven(client *http.Client) driven.Driven {
 	return &drivenImpl{
-		baseURL:    base.Service.Authorization,
-		httpClient: client,
+		privateBaseURL: base.Service.AuthorizationPrivateHost,
+		publicBaseURL:  base.Service.AuthorizationPublicHost,
+		httpClient:     client,
 	}
 }
 
 func (d drivenImpl) path(uri string) string {
-	return d.baseURL + uri
+	return d.privateBaseURL + uri
+}
+
+func (d drivenImpl) publicPath(uri string) string {
+	return d.publicBaseURL + uri
 }

@@ -134,10 +134,11 @@ type ServiceConfig struct {
 	DataSyncHost         string `env:"DATA_SYNC_CONNECT_HOST" host:"data-sync-connect:80"`
 	DemandManagementHost string `env:"DEMAND_MANAGEMENT_HOST" host:"demand-management:8280"   permission:"false"`
 	// basic-search
-	BasicSearchHost     string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
-	SceneAnalysisHost   string `env:"SCENE_ANALYSIS_HOST" host:"scene-analysis:8193"`
-	AfSailorServiceHost string `env:"AF_SAILOR_SERVICE_HOST" host:"af-sailor-service:80"`
-	Authorization       string `env:"AUTHORIZATION_HOST" host:"authorization-private:30920"`
+	BasicSearchHost          string `env:"BASIC_SEARCH_HOST" host:"basic-search:8163"`
+	SceneAnalysisHost        string `env:"SCENE_ANALYSIS_HOST" host:"scene-analysis:8193"`
+	AfSailorServiceHost      string `env:"AF_SAILOR_SERVICE_HOST" host:"af-sailor-service:80"`
+	AuthorizationPublicHost  string `env:"AUTHORIZATION_PUBLIC_HOST" host:"authorization-public:30920"`
+	AuthorizationPrivateHost string `env:"AUTHORIZATION_PRIVATE_HOST" host:"authorization-private:30920"`
 }
 
 func fixSchema(s string) string {

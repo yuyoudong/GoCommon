@@ -9,7 +9,7 @@ import (
 
 func (d drivenImpl) GetAccessorPolicy(ctx context.Context, req *driven.AccessorPolicyArgs) (*base.PageResult[driven.AccessorPolicy], error) {
 	uri := "/api/authorization/v1/accessor-policy"
-	return base.GET[*base.PageResult[driven.AccessorPolicy]](ctx, d.httpClient, d.path(uri), req)
+	return base.GET[*base.PageResult[driven.AccessorPolicy]](ctx, d.httpClient, d.publicPath(uri), req)
 }
 
 func (d drivenImpl) OperationCheck(ctx context.Context, req *driven.OperationCheckArgs) (*driven.OperationCheckResult, error) {
