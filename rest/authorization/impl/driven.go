@@ -24,6 +24,10 @@ func (d drivenImpl) path(uri string) string {
 	return d.privateBaseURL + uri
 }
 
+func (d drivenImpl) privatePath(uri string) string {
+	return d.privateBaseURL + uri
+}
+
 func (d drivenImpl) publicPath(uri string) string {
 	return d.publicBaseURL + uri
 }

@@ -16,20 +16,24 @@ type Resource interface {
 }
 
 type ResourceConfig struct {
-	ID          string `json:"id,omitempty"`
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	InstanceUrl string `json:"instance_url"`
-	DataStruct  string `json:"data_struct"`
-	Operation   []struct {
-		Id   string `json:"id"`
-		Name []struct {
-			Language string `json:"language"`
-			Value    string `json:"value"`
-		} `json:"name"`
-		Description string   `json:"description"`
-		Scope       []string `json:"scope"`
-	} `json:"operation"`
+	ID          string              `json:"id,omitempty"`
+	Name        string              `json:"name"`
+	Description string              `json:"description"`
+	InstanceUrl string              `json:"instance_url"`
+	DataStruct  string              `json:"data_struct"`
+	Operation   []ResourceOperation `json:"operation"`
+}
+
+type ResourceOperation struct {
+	ID          string                  `json:"id"`
+	Name        []ResourceOperationName `json:"name"`
+	Description string                  `json:"description"`
+	Scope       []string                `json:"scope"`
+}
+
+type ResourceOperationName struct {
+	Language string `json:"language"`
+	Value    string `json:"value"`
 }
 
 // ResourceTypeScope 资源信息
