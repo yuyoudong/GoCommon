@@ -37,6 +37,12 @@ type DrivenUserMgnt interface {
 	GetDepartments(ctx context.Context, level int) (info []*DepartmentInfo, err error)
 	GetDepartmentParentInfo(ctx context.Context, ids, fields string) (info []*DepartmentParentInfo, err error)
 	GetDepartmentInfo(ctx context.Context, departmentIds []string, fields string) (info []*DepartmentInfo, err error)
+	UserManagementApp
+}
+
+type UserManagementApp interface {
+	GetUserManagementAppList(ctx context.Context, args *AppListArgs) (result *base.PageResult[AppEntry], err error)
+	GetUserManagementApp(ctx context.Context, id string) (result *AppEntry, err error)
 }
 
 // UserInfo 用户基本信息
