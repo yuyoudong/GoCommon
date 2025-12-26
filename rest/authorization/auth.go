@@ -23,7 +23,8 @@ type Authorization interface {
 	GetResourcePolicy(ctx context.Context, req *GetResourcePolicyReq) (*base.PageResult[ResourcePolicy], error)
 	//ResourceFilter  资源过滤
 	ResourceFilter(ctx context.Context, req *ResourceFilterArgs) ([]*ResourceFilterResp, error)
-
+	//ResourceList 资源列表,可以查询用户最终的资源
+	ResourceList(ctx context.Context, req *ResourceListArgs) ([]*ResourceListRespItem, error)
 	AuthExtend
 }
 
@@ -227,6 +228,48 @@ func (r *ResourceFilterResp) OperationScope() string {
 		return ""
 	}
 	return r.Include.OperationScope()
+}
+
+//endregion
+
+//region  ResourceFilter
+
+type ResourceListArgs struct {
+	Method    string         `json:"method"`
+	Accessor  Accessor       `json:"accessor"`
+	Resource  ResourceObject `json:"resource"`
+	Operation []string       `json:"operation"`
+	Include   []string       `json:"include"`
+}
+
+type ResourceListRespItem struct {
+	Id      string            `json:"id"`
+	Include IncludeObligation `json:"include"`
+}
+
+type IncludeObligation struct {
+	OperationObligations []ObligationWithOperation `json:"operation_obligations"`
+}
+
+type ObligationWithOperation struct {
+	Operation   string           `json:"operation"`
+	Obligations []ObligationItem `json:"obligations"`
+}
+
+type ObligationItem struct {
+	TypeID string `json:"type_id"`
+	Value  any    `json:"value"`
+}
+
+// GenUserResourceOperations 生成用户资源操作
+func GenUserResourceOperations(objs []*ResourceListRespItem) map[string][]string {
+	ops := make(map[string][]string)
+	for _, obj := range objs {
+		for _, op := range obj.Include.OperationObligations {
+			ops[obj.Id] = append(ops[obj.Id], op.Operation)
+		}
+	}
+	return ops
 }
 
 //endregion
