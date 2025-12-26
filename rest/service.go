@@ -6,6 +6,8 @@ import (
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service"
 	af_sailor_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/af_sailor_service/impl"
 	auth_service_v1 "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/auth-service/v1"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/authorization"
+	authorization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/authorization/impl"
 	basic_bigdata_service_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/basic_bigdata_service/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming"
 	business_grooming_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/business_grooming/impl"
@@ -62,6 +64,7 @@ type Service struct {
 	Sail                   af_sailor.Driven
 	SailService            af_sailor_service.Driven
 	UserManagement         user_management.DrivenUserMgnt
+	Authorization          authorization.Driven
 }
 
 // Set 所有rest服务的注入集合
@@ -88,6 +91,7 @@ var Set = wire.NewSet(
 	auth_service_v1.NewBaseClient,
 	auth_service_v1.NewInternalForBase,
 	user_management.NewUserMgntByService,
+	authorization_impl.NewDriven,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,

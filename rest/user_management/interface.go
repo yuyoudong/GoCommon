@@ -1,6 +1,9 @@
 package user_management
 
-import "context"
+import (
+	"context"
+	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/base"
+)
 
 // DrivenUserMgnt 服务处理接口
 type DrivenUserMgnt interface {
@@ -17,6 +20,8 @@ type DrivenUserMgnt interface {
 	//DeleteAnonymous(anonymousID []string) (err error)
 	// 获取应用账户信息
 	GetAppInfo(ctx context.Context, appID string) (info AppInfo, err error)
+	// GetUserManagementAppList 获取应用账户列表
+	GetUserManagementAppList(ctx context.Context, args *AppListArgs) (result *base.PageResult[AppEntry], err error)
 	// GetDepIDsByUserID 获取用户所属部门ID
 	GetDepIDsByUserID(ctx context.Context, userID string) (pathIDs []string, err error)
 	// BatchGetUserInfoByID 批量获取用户的基础信息
@@ -32,6 +37,12 @@ type DrivenUserMgnt interface {
 	GetDepartments(ctx context.Context, level int) (info []*DepartmentInfo, err error)
 	GetDepartmentParentInfo(ctx context.Context, ids, fields string) (info []*DepartmentParentInfo, err error)
 	GetDepartmentInfo(ctx context.Context, departmentIds []string, fields string) (info []*DepartmentInfo, err error)
+	UserManagementApp
+}
+
+type UserManagementApp interface {
+	GetUserManagementAppList(ctx context.Context, args *AppListArgs) (result *base.PageResult[AppEntry], err error)
+	GetUserManagementApp(ctx context.Context, id string) (result *AppEntry, err error)
 }
 
 // UserInfo 用户基本信息
@@ -69,10 +80,38 @@ const (
 	AccessorGroupInternal              // 内部组
 )
 
-// AppInfo 文档信息
+type AppListArgs struct {
+	Limit     int    `query:"limit"`
+	Offset    int    `query:"offset"`
+	Direction string `query:"direction"`
+	Sort      string `query:"sort"`
+	Keyword   string `query:"keyword"`
+}
+
+func NewDefaultAppListArgs() *AppListArgs {
+	return &AppListArgs{
+		Limit:  20,
+		Offset: 0,
+	}
+}
+func NewAllAppListArgs() *AppListArgs {
+	return &AppListArgs{
+		Limit:  1000,
+		Offset: 0,
+	}
+}
+
+// AppInfo 应用账户信息
 type AppInfo struct {
-	ID   string //  应用账户ID
-	Name string //  应用账户名称
+	ID   string // 应用账户ID
+	Name string // 应用账户名称
+}
+
+// AppEntry 应用账户条目
+type AppEntry struct {
+	ID             string `json:"id"`
+	Name           string `json:"name"`
+	CredentialType string `json:"credential_type"`
 }
 
 // RoleType 用户角色类型

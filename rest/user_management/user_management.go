@@ -36,10 +36,11 @@ var (
 )
 
 type usermgntSvc struct {
-	baseURL      string
-	httpClient   httpclient.HTTPClient
-	httpClientEx httpclient.HTTPClient
-	roleTypeMap  map[string]RoleType
+	baseURL       string
+	publicBaseURL string
+	httpClient    httpclient.HTTPClient
+	httpClientEx  httpclient.HTTPClient
+	roleTypeMap   map[string]RoleType
 }
 
 // NewUserMgnt 创建UserMgnt服务处理对象
@@ -56,9 +57,10 @@ func NewUserMgnt(httpClient httpclient.HTTPClient, UserMgntUrl string) DrivenUse
 			"normal_user": NormalUser,
 		}
 		usermgnt = &usermgntSvc{
-			baseURL:      fmt.Sprintf("http://%s/api/user-management", UserMgntUrl),
-			httpClient:   httpClient,
-			httpClientEx: httpClient,
+			baseURL:       fmt.Sprintf("http://%s/api/user-management", UserMgntUrl),
+			publicBaseURL: fmt.Sprintf("%s/api/user-management", base.Service.UserMgnPublicHost),
+			httpClient:    httpClient,
+			httpClientEx:  httpClient,
 			//mqClient:     msqclient.NewProtonMSQClient(config.MQHost, config.MQPort, config.MQLookupdHost, config.MQLookupdPort, config.MQConnectorType),
 			roleTypeMap: roleTypeMap,
 		}

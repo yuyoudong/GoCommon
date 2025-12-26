@@ -56,8 +56,12 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 	)
 
 	//几种错误处理
-	if resp.StatusCode != http.StatusOK {
+	if !statusOK(resp.StatusCode) {
 		return respData, errorcode.Detail(errorcode.RequestFailedError, string(body))
+	}
+	//这种一般都是无返回内容，直接返回正确即可
+	if len(body) <= 0 {
+		return respData, nil
 	}
 	err = jsoniter.Unmarshal(body, &respData)
 	if err != nil {
@@ -65,4 +69,8 @@ func Call[R any](ctx context.Context, client *http.Client, method, url string, a
 		return respData, errorcode.Detail(errorcode.UnmarshalResponseError, err.Error())
 	}
 	return respData, nil
+}
+
+func statusOK(code int) bool {
+	return code-http.StatusOK < 100
 }

@@ -31,3 +31,18 @@ func SeAuthorizationIfEmpty(ctx context.Context, h http.Header) {
 		return
 	}
 }
+
+func AuthorizationHeader(ctx context.Context) http.Header {
+	h := http.Header{}
+	SeAuthorizationIfEmpty(ctx, h)
+	return h
+}
+
+func AuthorizationHeaderMap(ctx context.Context) map[string]string {
+	h := AuthorizationHeader(ctx)
+	result := map[string]string{}
+	for k, v := range h {
+		result[k] = v[0]
+	}
+	return result
+}

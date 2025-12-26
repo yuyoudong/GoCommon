@@ -26,10 +26,20 @@ type Indicator struct {
 	Name string `json:"name,omitempty"`
 	// 指标类型
 	IndicatorType IndicatorType `json:"indicator_type,omitempty"`
-	// Owner ID
-	OwnerID string `json:"owner_id,omitempty"`
-	// Owner 的显示名称
-	OwnerName string `json:"owner_name,omitempty"`
+	// Deprecated: use Owners.OwnerID
+	OwnerId string `json:"owner_id"`
+	// Deprecated: use Owners.OwnerName``
+	OwnerName  string `json:"owner_name"`
+	Department struct {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+	} `json:"department"`
+	Owners []DataApplicationServiceOwner `json:"owners,omitempty"`
+}
+
+type DataApplicationServiceOwner struct {
+	OwnerID   string `json:"owner_id"`
+	OwnerName string `json:"owner_name"`
 }
 
 // 指标类型
