@@ -59,7 +59,7 @@ func (d drivenImpl) GetResourcePolicy(ctx context.Context, req *driven.GetResour
 
 // ResourceList  资源列举
 func (d drivenImpl) ResourceList(ctx context.Context, req *driven.ResourceListArgs) ([]*driven.ResourceListRespItem, error) {
-	uri := fmt.Sprintf("/api/authorization/v1/resource-list")
-	resp, err := base.PUT[[]*driven.ResourceListRespItem](ctx, d.httpClient, d.privatePath(uri), req)
+	uri := "/api/authorization/v1/resource-list"
+	resp, err := base.POST[[]*driven.ResourceListRespItem](ctx, d.httpClient, d.privatePath(uri), req)
 	return resp, err
 }
