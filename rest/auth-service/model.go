@@ -24,6 +24,8 @@ var (
 	ActionOffline = enum.New[EnumAction](6, "offline", "下线")
 )
 
+var ActionValueList = enum.Values("EnumAction")
+
 var manageActionDict = map[string]bool{
 	ActionCreate.String:  true,
 	ActionUpdate.String:  true,
