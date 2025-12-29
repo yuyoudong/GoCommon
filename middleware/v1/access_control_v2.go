@@ -54,7 +54,7 @@ func (m *Middleware) checkResourceAuth(action string, menuKeys ...string) gin.Ha
 					Type: authorization.RESOURCE_TYPE_MENUS,
 				},
 				Operation: []string{action},
-				Include:   []string{authorization.INCLUDE_OBLIGATIONS},
+				Include:   []string{authorization.INCLUDE_OPERATION_OBLIGATIONS},
 				Method:    "GET",
 			}
 			result, err := m.authorization.OperationCheck(c, authReq)

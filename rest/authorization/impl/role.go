@@ -67,7 +67,7 @@ func (d drivenImpl) ListAccessorRoles(ctx context.Context, req *driven.ListAcces
 func (d drivenImpl) ListUserRoles(ctx context.Context, uid string) ([]*driven.RoleMetaInfo, error) {
 	args := &driven.ListAccessorRolesArgs{
 		AccessorID:   uid,
-		AccessorType: "user",
+		AccessorType: driven.ACCESSOR_TYPE_USER,
 		Limit:        1000,
 	}
 	return d.ListAccessorRoles(ctx, args)

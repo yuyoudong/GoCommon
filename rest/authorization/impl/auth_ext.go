@@ -26,11 +26,11 @@ func (d drivenImpl) menuResourceEnforce(ctx context.Context, userID string, key 
 	arg := &driven.OperationCheckArgs{
 		Accessor: driven.Accessor{
 			ID:   userID,
-			Type: "user",
+			Type: driven.ACCESSOR_TYPE_USER,
 		},
 		Resource: driven.ResourceObject{
 			ID:   key,
-			Type: "af_menus",
+			Type: driven.RESOURCE_TYPE_MENUS,
 		},
 		Operation: []string{operation},
 		Include:   []string{"operation_obligations"},
@@ -52,18 +52,18 @@ func (d drivenImpl) menuResourcesEnforce(ctx context.Context, userID string, key
 	arg := &driven.ResourceFilterArgs{
 		Accessor: driven.Accessor{
 			ID:   userID,
-			Type: "user",
+			Type: driven.ACCESSOR_TYPE_USER,
 		},
 		Method: "GET",
 		Resources: lo.Times(len(keys), func(index int) driven.ResourceObject {
 			return driven.ResourceObject{
 				ID:   keys[index],
-				Type: "af_menus",
+				Type: driven.RESOURCE_TYPE_MENUS,
 			}
 		}),
 		Operation:      []string{operation},
 		AllowOperation: true,
-		Include:        []string{"operation_obligations"},
+		Include:        []string{driven.INCLUDE_OPERATION_OBLIGATIONS},
 	}
 	resources, err := d.ResourceFilter(ctx, arg)
 	if err != nil {
