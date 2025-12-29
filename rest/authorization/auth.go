@@ -261,18 +261,4 @@ type ObligationItem struct {
 	Value  any    `json:"value"`
 }
 
-// GenUserResourceOperations 生成用户资源操作
-func GenUserResourceOperations(objs []*ResourceListRespItem) map[string][]string {
-	ops := make(map[string][]string)
-	for _, obj := range objs {
-		if obj.Id == "*" {
-			ops[obj.Id] = []string{"read"}
-		}
-		for _, op := range obj.Include.OperationObligations {
-			ops[obj.Id] = append(ops[obj.Id], op.Operation)
-		}
-	}
-	return ops
-}
-
 //endregion

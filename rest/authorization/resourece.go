@@ -64,8 +64,9 @@ type OperationObject struct {
 // region GetResourceOperations
 
 type GetResourceOperationsArgs struct {
-	Method    string            `json:"method"`    //方法  GET，必填
-	Resources []*ResourceObject `json:"resources"` //资源列表, 必填
+	Method    string           `json:"method"`    //方法  GET，必填
+	Accessor  Accessor         `json:"accessor"`  //访问者
+	Resources []ResourceObject `json:"resources"` //资源列表, 必填
 }
 
 type ResourceOperations struct {

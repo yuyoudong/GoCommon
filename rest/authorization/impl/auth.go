@@ -63,3 +63,8 @@ func (d drivenImpl) ResourceList(ctx context.Context, req *driven.ResourceListAr
 	resp, err := base.POST[[]*driven.ResourceListRespItem](ctx, d.httpClient, d.privatePath(uri), req)
 	return resp, err
 }
+
+func (d drivenImpl) UserResourceFilter(ctx context.Context, req *driven.ResourceFilterArgs) ([]*driven.ResourceFilterResp, error) {
+	uri := "/api/authorization/v1/resource-filter"
+	return base.POST[[]*driven.ResourceFilterResp](ctx, d.httpClient, d.path(uri), req)
+}
