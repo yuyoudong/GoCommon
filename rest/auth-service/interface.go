@@ -8,7 +8,7 @@ import (
 
 type AuthServiceV1Interface interface {
 	// 策略验证
-	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]authServiceV1.EnforceResponse, error)
+	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) ([]bool, error)
 	// 获取指定的指标维度规则
 	GetIndicatorDimensionalRule(ctx context.Context, id string) (*authServiceV1.IndicatorDimensionalRule, error)
 	// 获取访问者拥有的资源
@@ -17,7 +17,7 @@ type AuthServiceV1Interface interface {
 
 // AuthServiceInternalV1Interface  auth-service 内部接口的客户端
 type AuthServiceInternalV1Interface interface {
-	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error) // 策略验证
+	Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []bool, err error) // 策略验证
 	RuleEnforce(ctx context.Context, arg *authServiceV1.RulePolicyEnforce) (effectResp *authServiceV1.RulePolicyEnforceEffect, err error)
 	MenuResourceCheck(ctx context.Context, requests *MenuResourceCheckRequest) (responses *MenuResourceCheckResponse, err error) // 接口权限校验
 	MenuResourceActions(ctx context.Context, userID, resourceID string) (*MenuResourceActionsResp, error)

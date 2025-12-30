@@ -59,7 +59,7 @@ func NewForServiceConfigAndClient(config *base.ServiceConfig, client *http.Clien
 }
 
 // Enforce implements AuthServiceV1Interface.
-func (c *AuthServiceV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []authServiceV1.EnforceResponse, err error) {
+func (c *AuthServiceV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []bool		, err error) {
 	log := log.WithContext(ctx)
 
 	ctx, span := trace.StartInternalSpan(ctx)

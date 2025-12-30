@@ -46,7 +46,7 @@ func (c *AuthServiceInternalV1Client) path(s string) string {
 }
 
 // Enforce  策略验证
-func (c *AuthServiceInternalV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []v1.EnforceResponse, err error) {
+func (c *AuthServiceInternalV1Client) Enforce(ctx context.Context, requests []authServiceV1.EnforceRequest) (responses []bool, err error) {
 	ctx, span := trace.StartInternalSpan(ctx)
 	defer span.End()
 
