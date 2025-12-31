@@ -36,6 +36,20 @@ func (m *Middleware) checkResourceAuth(action string, menuKeys ...string) gin.Ha
 			c.Next()
 			return
 		}
+		//尝试从context里面获取下
+		if len(menuKeys) <= 0 {
+			//没有标注的，放过
+			menuKeyStr, exists := c.Get(middleware.API_MENU_KEY)
+			if !exists {
+				c.Next()
+				return
+			}
+			menuKeys = strings.Split(menuKeyStr.(string), ",")
+			if len(menuKeys) <= 0 {
+				c.Next()
+				return
+			}
+		}
 		//获取用户ID
 		userID := GetUserIDFromContext(c)
 		if userID == "" {
