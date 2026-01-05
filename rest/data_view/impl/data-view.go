@@ -538,6 +538,15 @@ func (d *DrivenImpl) GetSyntheticDataCatalog(ctx context.Context, id string) (*v
 	}
 }
 
+func (d *DrivenImpl) GetSampleData(ctx context.Context, id string) (*driven.GetSampleDataRes, error) {
+	urlStr := fmt.Sprintf("%s/api/data-view/v1/logic-view/%s/sample-data", d.baseURL, id)
+	resp, err := base.Call[driven.GetSampleDataRes](ctx, d.httpClient, http.MethodGet, urlStr, struct{}{})
+	if err != nil {
+		return nil, err
+	}
+	return &resp, err
+}
+
 func (d *DrivenImpl) GetByAuditStatus(ctx context.Context, req *driven.GetByAuditStatusReq) (*driven.GetByAuditStatusResp, error) {
 	errorMsg := "dataViewDriven GetByAuditStatus "
 	urlStr := d.baseURL + "/api/data-view/v1/form-view/by-audit-status"

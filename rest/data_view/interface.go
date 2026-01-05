@@ -27,6 +27,7 @@ type Driven interface {
 	GetViewByName(ctx context.Context, name string, datasourceID string) (*GetViewFieldsResp, error)
 	GetViewInfo(ctx context.Context, req *GetViewInfoReq) (*GetViewInfoResp, error)
 	GetSyntheticDataCatalog(ctx context.Context, id string) (*virtual_engine.FetchDataRes, error)
+	GetSampleData(ctx context.Context, id string) (*GetSampleDataRes, error)
 	FormViewExplore
 	InternalFormView
 	GetTableCount(ctx context.Context, departmentID string) (int64, error)
@@ -554,6 +555,15 @@ type CreateExploreTaskReq struct {
 type CreateExploreTaskResp struct {
 	FormViewId string `json:"form_view_id"`
 	TaskId     string `json:"task_id"`
+}
+
+//endregion
+
+//region GetSampleData
+
+type GetSampleDataRes struct {
+	Type string `json:"type"` //合成/样例
+	*virtual_engine.FetchDataRes
 }
 
 //endregion
