@@ -6,6 +6,7 @@ type Driven interface {
 	Resource
 	Role
 	Authorization
+	Obligation
 }
 
 const (
@@ -17,7 +18,7 @@ const (
 )
 
 const (
-	RESOURCE_TYPE_MENUS = "idrm_menus"
+	OBLIGATION_TYPE_IDRM_DATA = "idrm_data_obligation_types" //义务类型名称
 )
 
 const (
@@ -25,7 +26,9 @@ const (
 	INCLUDE_OBLIGATION_TYPES      = "obligation_types"      //义务类型
 )
 
+// ResourceType 资源类型
 const (
+	RESOURCE_TYPE_MENUS       = "idrm_menus"
 	DATA_VIEW_RESOURCE_NAME   = "data_view"
 	SUB_VIEW_RESOURCE_NAME    = "data_view_row_column_rule"
 	API_RESOURCE_NAME         = "idrm_api"

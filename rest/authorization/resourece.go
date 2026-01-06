@@ -56,9 +56,10 @@ type Operation struct {
 }
 
 type OperationObject struct {
-	ID          string `json:"id"`          //操作唯一ID
-	Name        string `json:"name"`        //操作名称
-	Description string `json:"description"` //操作描述
+	ID          string           `json:"id"`                   //操作唯一ID
+	Name        string           `json:"name"`                 //操作名称
+	Description string           `json:"description"`          //操作描述
+	Obligations []ObligationItem `json:"obligation,omitempty"` //操作义务
 }
 
 // region GetResourceOperations

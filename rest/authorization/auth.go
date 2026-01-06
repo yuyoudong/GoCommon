@@ -9,6 +9,13 @@ import (
 )
 
 type Authorization interface {
+	AuthConfig  //获取配置， 配置什么返回什么
+	AuthEnforce //授权角色，返回实际权限的最终结果
+	AuthExtend  //扩展功能
+}
+
+// AuthConfig 策略配置相关，返回的是配置，不是最终的结果
+type AuthConfig interface {
 	//CreatePolicy  新建策略
 	CreatePolicy(ctx context.Context, req []*CreatePolicyReq) (*CreatePolicyResp, error)
 	//UpdatePolicy  更新策略
@@ -17,15 +24,18 @@ type Authorization interface {
 	DeletePolicy(ctx context.Context, ids string) error
 	//GetAccessorPolicy 获取访问者策略配置
 	GetAccessorPolicy(ctx context.Context, req *AccessorPolicyArgs) (*base.PageResult[AccessorPolicy], error)
-	//OperationCheck 单个决策, 返回值，true代表允许，false代表拒绝
-	OperationCheck(ctx context.Context, req *OperationCheckArgs) (*OperationCheckResult, error)
 	//GetResourcePolicy 获取资源实例策略配置
 	GetResourcePolicy(ctx context.Context, req *GetResourcePolicyReq) (*base.PageResult[ResourcePolicy], error)
+}
+
+// AuthEnforce 策略决策
+type AuthEnforce interface {
+	//OperationCheck 单个决策, 返回值，true代表允许，false代表拒绝
+	OperationCheck(ctx context.Context, req *OperationCheckArgs) (*OperationCheckResult, error)
 	//ResourceFilter  资源过滤
 	ResourceFilter(ctx context.Context, req *ResourceFilterArgs) ([]*ResourceFilterResp, error)
 	//ResourceList 资源列表,可以查询用户最终的资源
 	ResourceList(ctx context.Context, req *ResourceListArgs) ([]*ResourceListRespItem, error)
-	AuthExtend
 }
 
 type AuthExtend interface {
@@ -50,7 +60,7 @@ type AccessorPolicyArgs struct {
 type AccessorPolicy struct {
 	ID        string          `json:"id"`         //策略唯一标识
 	Resource  *ResourceObject `json:"resource"`   //资源
-	Operation *Operations     `json:"operation"`  //操作
+	Operation *AuthOperation  `json:"operation"`  //操作
 	ExpiresAt time.Time       `json:"expires_at"` //到期时间(秒级)，RFC3339格式，UNIX TIME时间纪元(1970-01-01T08:00:00+08:00)表示永久有效
 }
 
@@ -67,12 +77,12 @@ type ResourceObject struct {
 	Type string `json:"type"` //资源类型
 }
 
-type Operations struct {
+type AuthOperation struct {
 	Allow []*OperationObject `json:"allow"` //允许操作
 	Deny  []*OperationObject `json:"deny"`  //拒绝操作
 }
 
-func (o *Operations) Allowed() []string {
+func (o *AuthOperation) Allowed() []string {
 	return lo.Times(len(o.Allow), func(i int) string {
 		return o.Allow[i].ID
 	})
@@ -100,11 +110,11 @@ type ObligationIncludeBody struct {
 }
 
 type OperationObligation struct {
-	Operation   string       `json:"operation"`
-	Obligations []Obligation `json:"obligations"`
+	Operation   string           `json:"operation"`
+	Obligations []ObligationItem `json:"obligations"`
 }
 
-type Obligation struct {
+type ObligationItem struct {
 	Value  map[string]any `json:"value"`
 	TypeId string         `json:"type_id"`
 }
@@ -140,16 +150,16 @@ func (o *OperationCheckResult) OperationScope() string {
 type CreatePolicyReq struct {
 	Accessor  Accessor       `json:"accessor"`
 	Resource  ResourceObject `json:"resource"`
-	Operation Operations     `json:"operation"`
+	Operation AuthOperation  `json:"operation"`
 	ExpiresAt string         `json:"expires_at"`
 }
 
 type Accessor struct {
-	ID         string `json:"id"`          //资源唯一标识
-	Type       string `json:"type"`        //资源类型
-	Name       string `json:"name"`        //资源名称
-	Ip         string `json:"ip"`          //访问ip
-	ClientType string `json:"client_type"` //终端类型
+	ID         string `json:"id"`                    //资源唯一标识
+	Type       string `json:"type"`                  //资源类型
+	Name       string `json:"name,omitempty"`        //资源名称
+	Ip         string `json:"ip,omitempty"`          //访问ip
+	ClientType string `json:"client_type,omitempty"` //终端类型
 }
 
 type CreatePolicyResp struct {
@@ -161,8 +171,8 @@ type CreatePolicyResp struct {
 //region UpdatePolicy
 
 type UpdatePolicyReq struct {
-	Operation Operations `json:"operation"`
-	ExpiresAt string     `json:"expires_at"`
+	Operation AuthOperation `json:"operation"`
+	ExpiresAt string        `json:"expires_at"`
 }
 
 //endregion
@@ -189,10 +199,10 @@ type GetResourcePolicyReq struct {
 }
 
 type ResourcePolicy struct {
-	ID        string     `json:"id"`         //策略ID
-	Accessor  Accessor   `json:"accessor"`   //访问者
-	Operation Operations `json:"operation"`  //操作
-	ExpiresAt time.Time  `json:"expires_at"` //到期时间(秒级)
+	ID        string        `json:"id"`         //策略ID
+	Accessor  Accessor      `json:"accessor"`   //访问者
+	Operation AuthOperation `json:"operation"`  //操作
+	ExpiresAt time.Time     `json:"expires_at"` //到期时间(秒级)
 }
 
 //endregion
@@ -254,11 +264,6 @@ type IncludeObligation struct {
 type ObligationWithOperation struct {
 	Operation   string           `json:"operation"`
 	Obligations []ObligationItem `json:"obligations"`
-}
-
-type ObligationItem struct {
-	TypeID string `json:"type_id"`
-	Value  any    `json:"value"`
 }
 
 //endregion

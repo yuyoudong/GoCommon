@@ -14,6 +14,11 @@ const (
 	SCOPE_DEPARTMENT = "department" //本部门
 	SCOPE_SELF       = "self"       //仅自己
 )
+const (
+	SCOPE_CN_ALL        = "all"        //全部
+	SCOPE_CN_DEPARTMENT = "department" //本部门
+	SCOPE_CN_SELF       = "self"       //仅自己
+)
 
 // Set 设置菜单key，批量设置，适合gin.Group 内部使用
 func Set(menus ...string) gin.HandlerFunc {
