@@ -53,3 +53,7 @@ func get(ctx context.Context, key string) (string, error) {
 
 	return t, nil
 }
+
+func GetHeaderScope(c *gin.Context) string {
+	return c.GetHeader(PermissionScope)
+}

@@ -6,13 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-type EnumScope enum.Object
-
-var (
-	ScopeAll               = enum.New[EnumScope](1, "All", "全部")
-	ScopeCurrentDepartment = enum.New[EnumScope](2, "CurrentDepartment", "本部门")
-)
-
 type EnumAction enum.Object
 
 var (
@@ -32,20 +25,6 @@ var manageActionDict = map[string]bool{
 	ActionDelete.String:  true,
 	ActionImport.String:  true,
 	ActionOffline.String: true,
-}
-
-func GetScopeEn(s string) string {
-	if s == ScopeAll.Display {
-		return ScopeAll.String
-	}
-	return ScopeCurrentDepartment.String
-}
-
-func GetActionEn(s string) string {
-	if s == ActionRead.Display {
-		return ActionRead.String
-	}
-	return ActionRead.String
 }
 
 type MenuResource struct {

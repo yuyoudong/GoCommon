@@ -86,6 +86,7 @@ func (m *Middleware) checkResourceAuth(action string, menuKeys ...string) gin.Ha
 			}
 		}
 		//被拒绝了
-		ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, strings.Join(menuKeys, ",")))
+		menuKeyCNNames := middleware.GetMenuComments(menuKeys)
+		ginx.AbortResponseWithCode(c, http.StatusForbidden, errorcode.Desc(errorcode.PermissionCheckFailure, strings.Join(menuKeyCNNames, ",")))
 	}
 }
