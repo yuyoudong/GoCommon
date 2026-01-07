@@ -22,6 +22,7 @@ type Driven interface {
 	GetUsingType(ctx context.Context) (int, error)
 	Generate(ctx context.Context, id string, count int) (*CodeList, error)
 	GetBusinessMatters(ctx context.Context, ids []string) (res []*BusinessMattersObject, err error)
+	GetBusinessMatterPage(ctx context.Context, req *GetBusinessMatterPageReq) (res *GetBusinessMatterPageRes, err error)
 }
 
 type ApplicationService interface {
