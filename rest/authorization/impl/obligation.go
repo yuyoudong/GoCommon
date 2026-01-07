@@ -8,6 +8,6 @@ import (
 
 func (d drivenImpl) CreateObligationType(ctx context.Context, typeName string, req *driven.ObligationTypeReq) error {
 	uri := "/api/authorization/v1/obligation-types/" + typeName
-	_, err := base.PUT[any](ctx, d.httpClient, d.publicPath(uri), req)
+	_, err := base.PUT[any](ctx, d.httpClient, d.privatePath(uri), req)
 	return err
 }

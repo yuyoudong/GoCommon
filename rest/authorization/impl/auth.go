@@ -29,12 +29,12 @@ func (d drivenImpl) GetResourceOperations(ctx context.Context, req *driven.GetRe
 
 func (d drivenImpl) GetResourceTypeOperations(ctx context.Context, req *driven.GetResourceTypeOperationsArgs) ([]*driven.ResourceOperations, error) {
 	uri := "/api/authorization/v1/resource-type-operation"
-	return base.POST[[]*driven.ResourceOperations](ctx, d.httpClient, d.path(uri), req)
+	return base.POST[[]*driven.ResourceOperations](ctx, d.httpClient, d.privatePath(uri), req)
 }
 
 func (d drivenImpl) CreatePolicy(ctx context.Context, req []*driven.CreatePolicyReq) (*driven.CreatePolicyResp, error) {
 	uri := "/api/authorization/v1/policy"
-	return base.POST[*driven.CreatePolicyResp](ctx, d.httpClient, d.publicPath(uri), req)
+	return base.POST[*driven.CreatePolicyResp](ctx, d.httpClient, d.privatePath(uri), req)
 }
 
 func (d drivenImpl) UpdatePolicy(ctx context.Context, ids string, req []*driven.UpdatePolicyReq) error {

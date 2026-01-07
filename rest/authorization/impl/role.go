@@ -56,7 +56,7 @@ func (d drivenImpl) ListRoleTotalMembers(ctx context.Context, roleID string) ([]
 // ListAccessorRoles 获取访问者的角色列表
 func (d drivenImpl) ListAccessorRoles(ctx context.Context, req *driven.ListAccessorRolesArgs) ([]*driven.RoleMetaInfo, error) {
 	uri := "/api/authorization/v1/accessor_roles"
-	roles, err := base.GET[*base.PageResult[driven.RoleMetaInfo]](ctx, d.httpClient, d.path(uri), req)
+	roles, err := base.GET[*base.PageResult[driven.RoleMetaInfo]](ctx, d.httpClient, d.privatePath(uri), req)
 	if err != nil {
 		return nil, err
 	}

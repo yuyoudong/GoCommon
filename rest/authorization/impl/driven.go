@@ -20,10 +20,6 @@ func NewDriven(client *http.Client) driven.Driven {
 	}
 }
 
-func (d drivenImpl) path(uri string) string {
-	return d.privateBaseURL + uri
-}
-
 func (d drivenImpl) privatePath(uri string) string {
 	return d.privateBaseURL + uri
 }
