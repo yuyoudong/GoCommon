@@ -943,3 +943,25 @@ func (c *ConfigurationCenterDriven) GetBusinessMatters(ctx context.Context, ids 
 		return res, errors.New(errorMsg + string(body))
 	}
 }
+
+func (c *ConfigurationCenterDriven) GetBusinessMatterPage(ctx context.Context, req *configuration_center.GetBusinessMatterPageReq) (res *configuration_center.GetBusinessMatterPageRes, err error) {
+	errorMsg := "DrivenConfigurationCenter GetBusinessMatterPage "
+	urlStr := fmt.Sprintf("%s/api/configuration-center/v1/business_matters?limit=%d", c.baseURL, req.Limit)
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
+
+	resp, err := c.client.Do(request)
+	if err != nil {
+		return res, err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return res, err
+	}
+	if resp.StatusCode == http.StatusOK {
+		err = jsoniter.Unmarshal(body, &res)
+		return
+	} else {
+		return res, errors.New(errorMsg + string(body))
+	}
+}

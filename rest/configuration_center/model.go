@@ -295,3 +295,23 @@ type BusinessMattersObject struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
 }
+
+type GetBusinessMatterPageReq struct {
+	Limit int `json:"limit"`
+}
+
+type GetBusinessMatterPageRes struct {
+	Entries    []GetBusinessMatterPageEntry `json:"entries"`
+	TotalCount int                          `json:"total_count"`
+}
+
+type GetBusinessMatterPageEntry struct {
+	ID              string `json:"id"`
+	Name            string `json:"name"`
+	TypeKey         string `json:"type_key"`
+	TypeValue       string `json:"type_value"`
+	DepartmentID    string `json:"department_id"`
+	DepartmentName  string `json:"department_name"`
+	DepartmentPath  string `json:"department_path"`
+	MaterialsNumber int    `json:"materials_number"`
+}
