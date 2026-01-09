@@ -15,6 +15,7 @@ var (
 	ActionDelete  = enum.New[EnumAction](4, "delete", "删除")
 	ActionImport  = enum.New[EnumAction](5, "import", "导入")
 	ActionOffline = enum.New[EnumAction](6, "offline", "下线")
+	ActionOnline  = enum.New[EnumAction](7, "online", "上线")
 )
 
 var ActionValueList = enum.Values("EnumAction")
