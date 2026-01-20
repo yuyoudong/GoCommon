@@ -35,6 +35,7 @@ import (
 	scene_analysis_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/scene_analysis/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization"
 	standardization_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/standardization/impl"
+	studio_web_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/studio_web/impl"
 	task_center "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center"
 	task_center_impl "devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/task_center/impl"
 	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoCommon/rest/user_management"
@@ -92,6 +93,7 @@ var Set = wire.NewSet(
 	auth_service_v1.NewInternalForBase,
 	user_management.NewUserMgntByService,
 	authorization_impl.NewDriven,
+	studio_web_impl.NewDriven,
 
 	label_impl.NewBigDataDriven,
 	points_management_impl.NewPointsEventPubRepoImpl,

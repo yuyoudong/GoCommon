@@ -139,6 +139,7 @@ type ServiceConfig struct {
 	AfSailorServiceHost      string `env:"AF_SAILOR_SERVICE_HOST" host:"af-sailor-service:80"`
 	AuthorizationPublicHost  string `env:"AUTHORIZATION_PUBLIC_HOST" host:"authorization-public:30920"`
 	AuthorizationPrivateHost string `env:"AUTHORIZATION_PRIVATE_HOST" host:"authorization-private:30920"`
+	StudioWebServiceHost     string `env:"STUDIO_WEB_SERVICE_HOST" host:"studio-web-service:8877"`
 }
 
 func fixSchema(s string) string {
