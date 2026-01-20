@@ -14,7 +14,10 @@ type drivenImpl struct {
 }
 
 func NewDriven(client *http.Client) driven.Driven {
-	return &drivenImpl{client: client}
+	return &drivenImpl{
+		baseURL: base.Service.StudioWebServiceHost,
+		client:  client,
+	}
 }
 
 func (d drivenImpl) InsertWebApps(ctx context.Context, req []*driven.WebAppConfig) error {
