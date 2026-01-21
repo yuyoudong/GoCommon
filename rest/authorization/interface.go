@@ -30,6 +30,7 @@ const (
 const (
 	RESOURCE_TYPE_MENUS       = "idrm_menus"                //数据语义治理菜单
 	RESOURCE_SMART_DATA_QUERY = "smart_data_query"          //智能问数
+	RESOURCE_SMART_DATA_FIND  = "smart_data_find"           //智能找数
 	DATA_VIEW_RESOURCE_NAME   = "data_view"                 //视图
 	SUB_VIEW_RESOURCE_NAME    = "data_view_row_column_rule" //视图行列规则
 	API_RESOURCE_NAME         = "idrm_api"                  //API
