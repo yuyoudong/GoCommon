@@ -124,8 +124,8 @@ type ServiceConfig struct {
 	MetaDataHost               string `env:"METADATA_HOST" host:"af-vega-metadata:80"`
 	DataApplicationServiceHost string `env:"DATA_APPLICATION_SERVICE_HOST" host:"data-application-service:8156"`
 	StandardizationHost        string `env:"STANDARDIZATION_HOST" host:"standardization:80"`
-	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST" host:"workflow-rest:9800"`
-	DocAuditRestHost           string `env:"DOC_AUDIT_REST_HOST" host:"doc-audit-rest:9800"`
+	WorkFlowRestHost           string `env:"WORKFLOW_REST_HOST" host:"flow-audit-config:9800"`
+	DocAuditRestHost           string `env:"DOC_AUDIT_REST_HOST" host:"flow-audit-core:9800"`
 	// AnyRobot host, such as https://anyrobot.example.org
 	AnyRobotHost         string `env:"ANYROBOT_HOST"`
 	VirtualEngineHost    string `env:"VIRTUAL_ENGINE_HOST" host:"af-vega-gateway:8099"`
