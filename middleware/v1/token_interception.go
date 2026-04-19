@@ -27,8 +27,12 @@ func (m *Middleware) TokenInterception() gin.HandlerFunc {
 		tokenID := c.GetHeader("Authorization")
 		token := strings.TrimPrefix(tokenID, "Bearer ")
 		if tokenID == "" || token == "" {
-			ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.Desc(errorcode.NotAuthentication))
-			return
+			token = c.Query("tokenid")
+			if token == "" {
+				ginx.AbortResponseWithCode(c, http.StatusUnauthorized, errorcode.Desc(errorcode.NotAuthentication))
+				return
+			}
+			tokenID = "Bearer " + token
 		}
 		info, err := m.hydra.Introspect(newCtx, token)
 		if err != nil {
