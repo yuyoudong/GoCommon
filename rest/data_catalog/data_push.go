@@ -81,9 +81,9 @@ type TaskExecuteHistoryReq struct {
 type TaskLogInfo struct {
 	StartTime         string `json:"start_time"`          //请求时间
 	EndTime           string `json:"end_time"`            //完成时间
-	SyncCount         string `json:"sync_count"`          //推送总数
-	CountBefore       *int64 `json:"count_before"`        //推送前目标表数据量
-	CountAfter        *int64 `json:"count_after"`         //推送后目标表数据量
+	SyncCount         string  `json:"sync_count"`          //推送总数
+	CountBefore       *string `json:"count_before"`        //推送前目标表数据量
+	CountAfter        *string `json:"count_after"`         //推送后目标表数据量
 	SyncTime          string `json:"sync_time"`           //执行时间，单位，秒
 	SyncMethod        string `json:"sync_method"`         //执行方式
 	Status            string `json:"status"`              //状态
